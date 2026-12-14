@@ -23,3 +23,25 @@
   - Created `.vercelignore` and `vercel.json`; linked and deployed `hr-remedy-education` (`https://hr-remedy-education.vercel.app`) with `NEXT_PUBLIC_DEMO_MODE=true` and `ALLOW_INDEXING=false`.
   - Verified `typecheck:web`, `lint:web`, `build:web`, `X-Robots-Tag: noindex, nofollow`, `/robots.txt`, and Playwright live crawl across 47 routes and 8 viewports.
 - **Handover Docs Added:** `docs/FRONTEND-STATUS.md`, `docs/VERCEL-DEPLOYMENT.md`, `docs/BACKEND-PENDING.md`.
+
+---
+
+## 2026-12-14 — Claude Code: cleanup, motion architecture, 3D background, deploy
+
+Checkpoints (git): `3ac5e52` baseline (Antigravity state) → `480bedd` motion + 3D + header cleanup →
+`eb8bae0` accessibility + mobile load fixes → `d4e59f9` focus reveal fix → docs commit.
+
+- Removed public Student Login, Upcoming Batches, Updates/notifications, demo-control flag and
+  animation pause buttons; kept auth, portals, batch data, routes. See `docs/FRONTEND-CLEANUP.md`.
+- Prototype folder: not present at the approved path, so nothing was deleted. The real copy at the OneDrive path was left untouched.
+- Added `apps/web/src/animations/` (GSAP/ScrollTrigger reveals, Lenis, Framer Motion page fade,
+  React Three Fiber 11-scene knowledge network with static fallback). See `docs/ANIMATION-IMPLEMENTATION.md`.
+- Accessibility review done; all fixable findings applied. Open decision: visible marquee pause control.
+- Measured performance (no regression vs baseline; mobile LCP gap is pre-existing): `docs/PERFORMANCE-REPORT.md`.
+- Visual parity: `docs/VISUAL-PARITY-REPORT.md`.
+
+### Continue from here
+1. Mobile performance: hydrate homepage sections lazily / as server components; dynamic-import GSAP.
+2. Decide on a visible pause control for the logo marquee (accessibility reviewer recommends it).
+3. The prototype copy under OneDrive can be archived/removed only with an explicit instruction.
+4. Keep `ALLOW_INDEXING=false` until launch is authorised.

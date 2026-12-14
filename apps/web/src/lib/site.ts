@@ -44,7 +44,6 @@ export const FOOTER_LINKS: { heading: string; links: NavItem[] }[] = [
     links: [
       { label: 'Online training', href: '/online-training' },
       { label: 'Classroom training in Pune', href: '/classroom-training' },
-      { label: 'Upcoming batches', href: '/upcoming-batches' },
       { label: 'Compare programmes', href: '/compare' },
       { label: 'Free student tools', href: '/free-student-tools' },
       { label: 'Placement assistance', href: '/placements' },
@@ -66,7 +65,6 @@ export const FOOTER_LINKS: { heading: string; links: NavItem[] }[] = [
     links: [
       { label: 'Contact us', href: '/contact' },
       { label: 'Talk to a counsellor', href: '/counselling' },
-      { label: 'Student login', href: '/login' },
       { label: 'FAQ', href: '/faq' },
       { label: 'Verify a certificate', href: '/verify-certificate' },
       { label: 'Privacy policy', href: '/privacy-policy' },
