@@ -12,7 +12,9 @@
 /* ── 3D background layer ──
    Fixed behind content but above section background colours, so the network shows in the
    gutters of tinted bands. All page content (.wrap) sits above it; it never receives pointer events. */
-.bg3d { position: fixed; inset: 0; z-index: 1; pointer-events: none; contain: strict; }
+/* The scene sits behind the page; each section's (translucent) background decides how much of it shows. */
+.bg3d { position: fixed; inset: 0; z-index: 0; pointer-events: none; contain: strict; }
+#main > section, #main > div > section, #main > div:not(.bg3d) { position: relative; }
 .bg3d canvas { animation: mo-fade 1.6s ease both; }
 .bg3d-static { position: absolute; inset: 0; width: 100%; height: 100%; }
 #main .wrap, #main .container-page, #main .crumbs { position: relative; z-index: 2; }

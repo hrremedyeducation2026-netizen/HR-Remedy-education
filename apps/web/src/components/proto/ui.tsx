@@ -210,7 +210,7 @@ export function Tabs({
 }
 
 const trapStack: HTMLElement[] = [];
-function useTrap(open: boolean, onClose: () => void) {
+export function useTrap(open: boolean, onClose: () => void) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open || !ref.current) return;
@@ -410,35 +410,13 @@ export function Reveal({ children, as: Tag = 'div', className = '', delay = 0 }:
   );
 }
 
+/**
+ * Kept for existing callers. Card tilt is now handled site-wide by `animations/interactions/tilt.ts`
+ * (one delegated listener writing CSS variables), so this only returns a ref.
+ */
 export function useTilt<T extends HTMLElement>(max = 3) {
-  const ref = useRef<T>(null);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ok = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!ok) return;
-    let raf = 0;
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        el.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateY(-2px)`;
-      });
-    };
-    const leave = () => {
-      cancelAnimationFrame(raf);
-      el.style.transform = '';
-    };
-    el.addEventListener('pointermove', move);
-    el.addEventListener('pointerleave', leave);
-    return () => {
-      el.removeEventListener('pointermove', move);
-      el.removeEventListener('pointerleave', leave);
-    };
-  }, [max]);
-  return ref;
+  void max;
+  return useRef<T>(null);
 }
 
 export function Empty({ icon, title, children }: { icon?: ReactNode; title: string; children?: ReactNode }) {

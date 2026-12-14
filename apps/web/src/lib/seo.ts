@@ -20,7 +20,8 @@ export function buildMetadata(p: PageSeo): Metadata {
   const index = INDEXABLE && !p.noindex;
   return {
     // CMS titles that already carry the brand must not get the “| HR Remedy India Education” suffix again.
-    title: /hr remedy india/i.test(p.title) ? { absolute: p.title } : p.title,
+    // A short trailing “| HR Remedy” is replaced by the full suffix rather than doubled.
+    title: /hr remedy india/i.test(p.title) ? { absolute: p.title } : p.title.replace(/\s*[|–-]\s*HR Remedy\s*$/i, ''),
     description: truncate(p.description, 165),
     alternates: { canonical: url },
     robots: index ? { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } : { index: false, follow: !p.noindex },

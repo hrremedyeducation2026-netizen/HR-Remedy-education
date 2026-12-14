@@ -30,6 +30,8 @@ export interface ChromeCategory {
   shortName: string;
   intro: string;
   color: string;
+  /** Soft tint of the category colour (menu and card backgrounds). */
+  tint?: string;
   programmes: { title: string; href: string }[];
   total: number;
 }
@@ -79,6 +81,15 @@ function useOutside(ref: React.RefObject<HTMLElement | null>, on: boolean, close
 
 function MegaMenu({ categories, onClose }: { categories: ChromeCategory[]; onClose: () => void }) {
   const [catSlug, setCatSlug] = useState(categories[0]?.slug ?? 'hr');
+  const listRef = useRef<HTMLDivElement>(null);
+  // Hover intent between categories: a short delay stops the list flickering when the pointer crosses
+  // other categories on its way to the programme list.
+  const switchT = useRef(0);
+  const preview = (slug: string, delay = 70) => {
+    window.clearTimeout(switchT.current);
+    switchT.current = window.setTimeout(() => setCatSlug(slug), delay);
+  };
+  useEffect(() => () => window.clearTimeout(switchT.current), []);
   const c = categories.find((x) => x.slug === catSlug) ?? categories[0];
   if (!c) return null;
   return (
@@ -86,39 +97,55 @@ function MegaMenu({ categories, onClose }: { categories: ChromeCategory[]; onClo
       <ul className="mega-cats">
         {categories.map((x) => (
           <li key={x.slug}>
-            <button
-              type="button"
+            {/* The category name is a real link to its own page; hovering or focusing it previews its programmes. */}
+            <Link
+              href={`/training/${x.slug}`}
               className="mega-cat"
-              aria-pressed={x.slug === catSlug}
-              aria-controls="mega-list"
-              onMouseEnter={() => setCatSlug(x.slug)}
-              onFocus={() => setCatSlug(x.slug)}
-              onClick={() => setCatSlug(x.slug)}
+              data-active={x.slug === catSlug || undefined}
+              style={{ ['--fam' as string]: x.color }}
+              onPointerEnter={() => preview(x.slug)}
+              onFocus={() => preview(x.slug, 0)}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowRight') {
+                  e.preventDefault();
+                  setCatSlug(x.slug);
+                  requestAnimationFrame(() => listRef.current?.querySelector<HTMLElement>('a')?.focus());
+                }
+              }}
+              onClick={onClose}
             >
               <span className="fam-dot" style={{ ['--fam' as string]: x.color }} />
-              {x.name}
-            </button>
+              <span className="mega-cat-name">{x.name}</span>
+              <span className="mega-cat-n" aria-label={`${x.total} programmes`}>
+                {x.total}
+              </span>
+            </Link>
           </li>
         ))}
         <li>
-          <Link className="mega-cat" href="/training" onClick={onClose} style={{ marginTop: 8, fontWeight: 600, color: 'var(--green-700)' }}>
+          <Link className="mega-cat mega-all" href="/training" onClick={onClose}>
             All Practical Training <ArrowRight size={16} aria-hidden />
           </Link>
         </li>
       </ul>
-      <div>
-        <p className="xs muted" style={{ margin: '4px 10px 8px', fontWeight: 600 }}>
-          {c.name} · {c.total} {c.total === 1 ? 'programme' : 'programmes'}
+      <div className="mega-progs" style={{ ['--fam' as string]: c.color, ['--fam-t' as string]: c.tint }}>
+        <p className="mega-progs-h">
+          <Link href={`/training/${c.slug}`} onClick={onClose}>
+            {c.name}
+          </Link>
+          <span>
+            {c.total} {c.total === 1 ? 'programme' : 'programmes'}
+          </span>
         </p>
-        <div className="mega-list" id="mega-list">
-          {c.programmes.slice(0, 12).map((k) => (
-            <Link key={k.href} href={k.href} onClick={onClose}>
+        <div className="mega-list" id="mega-list" ref={listRef} key={c.slug}>
+          {c.programmes.map((k, i) => (
+            <Link key={k.href} href={k.href} onClick={onClose} style={{ ['--i' as string]: i }}>
               {k.title}
             </Link>
           ))}
         </div>
-        <Link href={`/training/${c.slug}`} onClick={onClose} className="small" style={{ display: 'inline-block', margin: '10px 10px 0', fontWeight: 600 }}>
-          Explore {c.name} →
+        <Link href={`/training/${c.slug}`} onClick={onClose} className="mega-more">
+          Explore all {c.name} <ArrowRight size={15} aria-hidden />
         </Link>
       </div>
       <div className="mega-feat">
@@ -286,20 +313,23 @@ function SearchOverlay({ open, onClose, searchDocs }: { open: boolean; onClose: 
   );
 }
 
+/** A mobile-menu row whose label navigates and whose chevron (a separate button) expands the submenu. */
+function Row({ label, href, id, expanded, onToggle, onNavigate, level = 1 }: { label: string; href: string; id: string; expanded: boolean; onToggle: () => void; onNavigate: () => void; level?: 1 | 2 }) {
+  return (
+    <div className={`m-row m-row-${level}`}>
+      <Link href={href} onClick={onNavigate} className="m-row-link">
+        {label}
+      </Link>
+      <button type="button" className="m-row-caret" aria-expanded={expanded} aria-controls={id} aria-label={`${expanded ? 'Hide' : 'Show'} ${label} options`} onClick={onToggle}>
+        <ChevronDown size={18} aria-hidden />
+      </button>
+    </div>
+  );
+}
+
 function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () => void; categories: ChromeCategory[] }) {
   const [sub, setSub] = useState<string | null>(null);
-  const groups: [string, [string, string][]][] = [
-    [
-      'Practical Training',
-      [
-        ...categories.map((c) => [c.name, `/training/${c.slug}`] as [string, string]),
-        ['All Practical Training', '/training'],
-        ['Find your career path', '/free-student-tools/career-path-finder'],
-        ['Compare Practical Training', '/compare'],
-      ],
-    ],
-    ['About Us', ABOUT_LINKS],
-  ];
+  const [cat, setCat] = useState<string | null>(null);
   return (
     <Drawer
       open={open}
@@ -315,33 +345,56 @@ function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () 
         <Link href="/" onClick={onClose}>
           Home
         </Link>
-        {groups.map(([g, links]) => (
-          <div key={g}>
-            <button
-              type="button"
-              className="m-l"
-              aria-expanded={sub === g}
-              aria-controls={`msub-${g.replace(/\W+/g, '')}`}
-              onClick={() => setSub(sub === g ? null : g)}
-            >
-              {g}
-              <ChevronDown
-                size={18}
-                aria-hidden
-                style={{ transform: sub === g ? 'rotate(180deg)' : undefined, transition: 'transform .2s' }}
-              />
-            </button>
-            {sub === g && (
-              <div className="m-sub" id={`msub-${g.replace(/\W+/g, '')}`}>
-                {links.map(([l, to]) => (
-                  <Link key={to} href={to} onClick={onClose}>
-                    {l}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
+        <div>
+          <Row onNavigate={onClose} label="Practical Training" href="/training" id="msub-training" expanded={sub === 'training'} onToggle={() => setSub(sub === 'training' ? null : 'training')} />
+          {sub === 'training' && (
+            <div className="m-sub" id="msub-training">
+              {categories.map((c) => (
+                <div key={c.slug} style={{ ['--fam' as string]: c.color }}>
+                  <Row
+                    onNavigate={onClose}
+                    level={2}
+                    label={c.name}
+                    href={`/training/${c.slug}`}
+                    id={`msub-cat-${c.slug}`}
+                    expanded={cat === c.slug}
+                    onToggle={() => setCat(cat === c.slug ? null : c.slug)}
+                  />
+                  {cat === c.slug && (
+                    <div className="m-sub m-sub-progs" id={`msub-cat-${c.slug}`}>
+                      {c.programmes.map((p) => (
+                        <Link key={p.href} href={p.href} onClick={onClose}>
+                          {p.title}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+              <Link href="/training" onClick={onClose}>
+                All Practical Training
+              </Link>
+              <Link href="/free-student-tools/career-path-finder" onClick={onClose}>
+                Find your career path
+              </Link>
+              <Link href="/compare" onClick={onClose}>
+                Compare Practical Training
+              </Link>
+            </div>
+          )}
+        </div>
+        <div>
+          <Row onNavigate={onClose} label="About Us" href="/about" id="msub-about" expanded={sub === 'about'} onToggle={() => setSub(sub === 'about' ? null : 'about')} />
+          {sub === 'about' && (
+            <div className="m-sub" id="msub-about">
+              {ABOUT_LINKS.map(([l, to]) => (
+                <Link key={to} href={to} onClick={onClose}>
+                  {l}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
         <Link href="/placements" onClick={onClose}>
           Placements
         </Link>
@@ -450,6 +503,31 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
     return () => window.removeEventListener('keydown', k);
   }, []);
 
+  // Desktop hover intent: open after a short pause, close after a longer one so the pointer can travel
+  // into the panel. Keyboard focus leaving the item closes it; touch uses the chevron button.
+  const openT = useRef(0);
+  const closeT = useRef(0);
+  useEffect(() => () => {
+    window.clearTimeout(openT.current);
+    window.clearTimeout(closeT.current);
+  }, []);
+  const hoverProps = (key: string) => ({
+    onPointerEnter: (e: React.PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      window.clearTimeout(closeT.current);
+      window.clearTimeout(openT.current);
+      openT.current = window.setTimeout(() => setOpen(key), 80);
+    },
+    onPointerLeave: (e: React.PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      window.clearTimeout(openT.current);
+      closeT.current = window.setTimeout(() => setOpen((o) => (o === key ? null : o)), 220);
+    },
+    onBlur: (e: React.FocusEvent<HTMLLIElement>) => {
+      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen((o) => (o === key ? null : o));
+    },
+  });
+
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`));
 
   return (
@@ -502,21 +580,22 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
                   Home
                 </Link>
               </li>
-              <li
-                onBlur={(e) => {
-                  if (open === 'courses' && !e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(null);
-                }}
-              >
-                <button
-                  type="button"
-                  className={`nav-link ${isActive('/training') ? 'active' : ''}`}
-                  aria-expanded={open === 'courses'}
-                  aria-controls="mega"
-                  onClick={() => setOpen(open === 'courses' ? null : 'courses')}
-                >
-                  Practical Training
-                  <ChevronDown size={15} aria-hidden />
-                </button>
+              <li className="nav-dd" {...hoverProps('courses')}>
+                <div className="nav-split">
+                  <Link className={`nav-link ${isActive('/training') ? 'active' : ''}`} href="/training">
+                    Practical Training
+                  </Link>
+                  <button
+                    type="button"
+                    className="nav-caret"
+                    aria-expanded={open === 'courses'}
+                    aria-controls="mega"
+                    aria-label="Show Practical Training menu"
+                    onClick={() => setOpen(open === 'courses' ? null : 'courses')}
+                  >
+                    <ChevronDown size={15} aria-hidden />
+                  </button>
+                </div>
                 {open === 'courses' && (
                   <div id="mega">
                     <MegaMenu categories={categories} onClose={() => setOpen(null)} />
@@ -538,21 +617,22 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
                   Free Tools for Student
                 </Link>
               </li>
-              <li
-                onBlur={(e) => {
-                  if (open === 'about' && !e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(null);
-                }}
-              >
-                <button
-                  type="button"
-                  className="nav-link"
-                  aria-expanded={open === 'about'}
-                  aria-controls="dd-about"
-                  onClick={() => setOpen(open === 'about' ? null : 'about')}
-                >
-                  About Us
-                  <ChevronDown size={15} aria-hidden />
-                </button>
+              <li className="nav-dd" {...hoverProps('about')}>
+                <div className="nav-split">
+                  <Link className={`nav-link ${isActive('/about') ? 'active' : ''}`} href="/about">
+                    About Us
+                  </Link>
+                  <button
+                    type="button"
+                    className="nav-caret"
+                    aria-expanded={open === 'about'}
+                    aria-controls="dd-about"
+                    aria-label="Show About Us menu"
+                    onClick={() => setOpen(open === 'about' ? null : 'about')}
+                  >
+                    <ChevronDown size={15} aria-hidden />
+                  </button>
+                </div>
                 {open === 'about' && (
                   <div className="dd" id="dd-about">
                     {ABOUT_LINKS.map(([l, to]) => (
@@ -750,5 +830,5 @@ export function SiteFooterClient({ categories }: { categories: ChromeCategory[] 
 
 export function mapChromeCategory(slug: string, name: string, shortName: string, intro: string, programmes: { title: string; href: string }[], total: number): ChromeCategory {
   const fam = CAT_SLUG_TO_FAMILY[slug] ?? 'hr';
-  return { slug, name, shortName, intro, color: catById(fam).color, programmes, total };
+  return { slug, name, shortName, intro, color: catById(fam).color, tint: catById(fam).tint, programmes, total };
 }

@@ -43,9 +43,9 @@ export class ScrollMapper {
 
     let values: number[];
     if (!raw.some((v) => !Number.isNaN(v))) {
-      // Default journey for inner pages: hero cloud → connections → clusters.
+      // Inner pages: the whole bridge is crossed over the page's own sections.
       const n = Math.max(1, secs.length);
-      values = secs.map((_, i) => (n === 1 ? 0 : (i / (n - 1)) * 3));
+      values = secs.map((_, i) => (n === 1 ? 0 : (i / (n - 1)) * (SCENE_COUNT - 1)));
     } else {
       values = raw.slice();
       for (let i = 0; i < values.length; i++) {

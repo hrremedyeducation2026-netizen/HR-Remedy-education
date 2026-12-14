@@ -131,7 +131,7 @@ export default async function HomePage() {
       <ProgrammeExplorerProto categories={categories} programmes={programmes} />
 
       {/* 4. FIND YOUR CAREER PATH */}
-      <section className="section cp-home" aria-labelledby="cp-home-h" data-scene="4">
+      <section className="section cp-home" aria-labelledby="cp-home-h" data-scene="4" data-tone="sky">
         <div className="wrap cp-home-grid">
           <div>
             <span className="eyebrow">Find Your Career Path</span>
@@ -145,7 +145,7 @@ export default async function HomePage() {
       </section>
 
       {/* 5. INDUSTRY READINESS */}
-      <section className="section-tight band-paper" aria-labelledby="rd-h" data-scene="5">
+      <section className="section-tight band-paper" aria-labelledby="rd-h" data-scene="5" data-tone="deep">
         <div className="wrap ready-band">
           <Gauge size={36} aria-hidden />
           <div>
@@ -164,7 +164,7 @@ export default async function HomePage() {
       <StudentQuestions />
 
       {/* 7. PLACEMENTS */}
-      <section className="section band-paper" aria-labelledby="pl-h" data-scene="6">
+      <section className="section band-paper" aria-labelledby="pl-h" data-scene="6" data-tone="green">
         <div className="wrap">
           <div className="section-head">
             <div>
@@ -201,7 +201,7 @@ export default async function HomePage() {
       <ExpertModel compact />
 
       {/* 10. STUDENT SUCCESS STORIES */}
-      <section className="section band-paper" aria-labelledby="st-h" data-scene="8.2">
+      <section className="section band-paper" aria-labelledby="st-h" data-scene="8.2" data-tone="dark">
         <div className="wrap">
           <div className="section-head">
             <div>
@@ -227,7 +227,7 @@ export default async function HomePage() {
       </section>
 
       {/* 11. FREE STUDENT TOOLS */}
-      <section className="section" aria-labelledby="ft-h" data-scene="8.5">
+      <section className="section" aria-labelledby="ft-h" data-scene="8.5" data-tone="sky">
         <div className="wrap">
           <div className="section-head">
             <div>
@@ -241,7 +241,7 @@ export default async function HomePage() {
       </section>
 
       {/* 12. CERTIFICATIONS & AWARDS */}
-      <section className="section band-paper" aria-labelledby="rec-h" data-scene="8.8">
+      <section className="section band-paper" aria-labelledby="rec-h" data-scene="8.8" data-tone="peach">
         <div className="wrap">
           <div className="section-head">
             <div>
@@ -258,7 +258,7 @@ export default async function HomePage() {
       </section>
 
       {/* 13. HERITAGE + LEADERSHIP */}
-      <section className="section" aria-labelledby="her-h" data-scene="9">
+      <section className="section" aria-labelledby="her-h" data-scene="9" data-tone="mint">
         <div className="wrap ach-grid2">
           <Directors short headingLevel={3} />
           <div>
@@ -277,7 +277,7 @@ export default async function HomePage() {
       </section>
 
       {/* 14. FAQ */}
-      <section className="section band-paper" aria-labelledby="faq-h" data-scene="9.5">
+      <section className="section band-paper" aria-labelledby="faq-h" data-scene="9.5" data-tone="indigo">
         <div className="wrap faq-grid">
           <div>
             <span className="eyebrow">Questions</span>

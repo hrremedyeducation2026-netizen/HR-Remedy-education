@@ -45,3 +45,23 @@ Checkpoints (git): `3ac5e52` baseline (Antigravity state) → `480bedd` motion +
 2. Decide on a visible pause control for the logo marquee (accessibility reviewer recommends it).
 3. The prototype copy under OneDrive can be archived/removed only with an explicit instruction.
 4. Keep `ALLOW_INDEXING=false` until launch is authorised.
+
+## 2026-12-14 — Claude Code: phase 2 (interactive animation, colour, navigation, videos)
+
+- Reference B inspected in a real browser. Findings are in `docs/ANIMATION-REFERENCE-AUDIT.md`; nothing was copied.
+- New original 3D background, "A perfect bridge" (`three/BridgeJourney.tsx`):
+  - It is drawn behind translucent section tones and is reversible on scroll.
+  - A static SVG bridge is used when there is no WebGL or reduced motion is on.
+- Palette and category identities:
+  - Six category colours (HR emerald, DM violet, CR blue, Pharma teal, DS indigo, Entrepreneurship amber), set in `tokens.css`.
+  - Homepage sections alternate tinted and deep-green bands.
+- Navigation:
+  - The Practical Training and About Us labels are links; a separate chevron button opens each menu.
+  - Mega-menu categories link to `/training/<slug>` and preview all of their programmes.
+  - Hover intent, a hover bridge, Escape and outside click are handled. The mobile label navigates and the chevron expands.
+- Card tilt, premium buttons, varied entrances: card hinge, hero recession, timeline draw.
+- Student videos:
+  - Root cause fixed (a class swap shrank the thumbnails).
+  - Layout is 3/2/1 per row with a 16:9 modal; the iframe loads on click only.
+- Category pages now include "Tools you will practise on" (from programme data) and "Explore other practical training".
+  Doubled brand suffix removed from titles.

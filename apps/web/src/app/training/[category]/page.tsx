@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { CATEGORIES } from '@hrri/content';
+import { CATEGORIES, PUBLISHED_CATEGORIES, PUBLISHED_PROGRAMMES } from '@hrri/content';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
 import { Accordion, Crumbs, Photo } from '@/components/proto/ui';
@@ -34,6 +34,11 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const path = `/training/${c.slug}`;
   const famId = CAT_SLUG_TO_FAMILY[c.slug] ?? 'hr';
   const protoCat = catById(famId);
+  // Tools named on this category's programme pages, most used first (no tool is listed that a programme doesn't name).
+  const toolCount = new Map<string, number>();
+  for (const p of PUBLISHED_PROGRAMMES) if (p.categorySlug === c.slug) for (const t of p.tools ?? []) toolCount.set(t, (toolCount.get(t) ?? 0) + 1);
+  const tools = [...toolCount.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t);
+  const others = PUBLISHED_CATEGORIES.filter((o) => o.slug !== c.slug);
 
   return (
     <div style={{ ['--fam' as string]: protoCat.color }} className={`cat cat-${famId}`}>
@@ -141,6 +146,21 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         </div>
       </section>
 
+      {tools.length > 0 && (
+        <section className="section cat-tools" aria-labelledby="t-h">
+          <div className="wrap">
+            <span className="eyebrow">Hands-on</span>
+            <h2 id="t-h">Tools you will practise on</h2>
+            <p className="muted">As named on the {c.shortName || c.name} programme pages.</p>
+            <ul className="cat-tool-list">
+              {tools.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {c.faqs.length > 0 && (
         <section className="section band-paper" id="faq" aria-labelledby="f-h">
           <div className="wrap faq-grid">
@@ -151,6 +171,29 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
               </p>
             </div>
             <Accordion items={c.faqs.map((f) => ({ title: f.q, body: <p>{f.a}</p> }))} />
+          </div>
+        </section>
+      )}
+
+      {others.length > 0 && (
+        <section className="section cat-related" aria-labelledby="r-h">
+          <div className="wrap">
+            <span className="eyebrow">Related training</span>
+            <h2 id="r-h">Explore other practical training</h2>
+            <ul className="cat-related-list">
+              {others.map((o) => {
+                const oc = catById(CAT_SLUG_TO_FAMILY[o.slug] ?? 'hr');
+                return (
+                  <li key={o.slug}>
+                    <Link href={`/training/${o.slug}`} className="cat-related-card" style={{ ['--fam' as string]: oc.color, ['--fam-t' as string]: oc.tint }}>
+                      <span className="fam-dot" aria-hidden="true" />
+                      <span>{o.name}</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
       )}

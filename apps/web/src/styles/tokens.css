@@ -12,14 +12,15 @@
 :root {
   --paper-100: #ffffff; --paper-200: #f7f8f7; --paper-300: #f0f2f1; --card: #ffffff;
   --line: #e1e5e2; --line-strong: #7d8681;
-  --ink-900: #222825; --ink-700: #414843; --ink-500: #626a65;
+  --ink-900: #172522; --ink-700: #414843; --ink-500: #626a65;
   --green-600: #087956; --green-700: #066246; --green-100: #e7f3ee; --leather: #087956;
   --marigold-400: #c9a063; --marigold-100: #f6efe3; --marigold-800: #7a5a22;
   --forest-900: #064a35;
-  --fam-hr: #23734a; --fam-dm: #b4441c; --fam-cr: #0f6e64; --fam-pharma: #7b3f8f; --fam-ds: #3d5a12; --fam-ent: #8a5a00;
+  /* Category identities: HR emerald, DM violet, CR blue, Pharma teal, DS indigo, Entrepreneurship amber (all >= 4.5:1 on white and on their tint). */
+  --fam-hr: #047857; --fam-dm: #6d28d9; --fam-cr: #0369a1; --fam-pharma: #0f766e; --fam-ds: #4338ca; --fam-ent: #9a4a07;
   --fam-fin: #1f4e79; --fam-scm: #5c4a1a; --fam-mkt: #a3264a; --fam-ops: #42566b; --fam-hcm: #1d6f8a; --fam-ib: #6a3d1f; --fam-it: #2b4c8c; --fam-ai: #5b3f8c; --fam-cloud: #1f6f8b;
   /* new: soft tints of each category colour for backgrounds */
-  --fam-hr-t: #e6f2e1; --fam-dm-t: #f8e6dc; --fam-cr-t: #dcefec; --fam-pharma-t: #efe3f3; --fam-ds-t: #e7eedb; --fam-ent-t: #f6ead2;
+  --fam-hr-t: #e3f7ec; --fam-dm-t: #ede9fe; --fam-cr-t: #e0f2fe; --fam-pharma-t: #ccfbf1; --fam-ds-t: #e0e7ff; --fam-ent-t: #ffedd5;
   --fam-fin-t: #e1ebf5; --fam-scm-t: #efe8d6; --fam-mkt-t: #f6dfe6; --fam-ops-t: #e3e8ee; --fam-hcm-t: #dceef3; --fam-ib-t: #f1e4da; --fam-it-t: #e3e9f5; --fam-ai-t: #ece6f5; --fam-cloud-t: #ddeef4;
   --ok: #23734a; --ok-bg: #e3f1e8; --warn: #7a4c00; --warn-bg: #fcefd0; --err: #b42318; --err-bg: #fae1dc; --info: #1a3696; --info-bg: #e4e9fb;
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-20: 80px;

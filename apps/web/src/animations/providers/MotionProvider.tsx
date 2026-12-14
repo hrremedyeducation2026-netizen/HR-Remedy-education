@@ -10,6 +10,7 @@ import { BEZIER, DURATION } from '../config/motionTokens';
 import { isFinePointer, isMobileWidth } from '../config/device';
 import { setLenis } from '../lib/smoothScroll';
 import { initHeroParallax, initScrollReveals } from '../reveal/scrollReveal';
+import { initTilt } from '../interactions/tilt';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger);
@@ -48,6 +49,9 @@ export function MotionProvider() {
       setLenis(null);
     };
   }, [reduced]);
+
+  // 3D card tilt: one delegated listener for every page (fine pointers only).
+  useEffect(() => (reduced ? undefined : initTilt()), [reduced]);
 
   // Reveals + page transition, per route.
   useEffect(() => {

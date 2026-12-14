@@ -141,7 +141,17 @@ export function initScrollReveals(root: HTMLElement, opts: { mobile: boolean }):
       items.push(...claim(Array.from(g.children) as HTMLElement[]));
     }
     if (items.length) {
-      gsap.set(items, { y: d.card, opacity: 0, transition: 'none' });
+      // Cards swing in on their left edge (a restrained version of a page-turn), small lists simply rise.
+      const flip = (el: HTMLElement) => !opts.mobile && el.offsetWidth > 180 && el.offsetHeight > 90;
+      gsap.set(items, {
+        y: d.card,
+        opacity: 0,
+        transition: 'none',
+        rotationY: (_i: number, el: HTMLElement) => (flip(el) ? -24 : 0),
+        rotationX: (_i: number, el: HTMLElement) => (flip(el) ? 6 : 0),
+        transformPerspective: 1000,
+        transformOrigin: '0% 50%',
+      });
       ScrollTrigger.batch(items, {
         start: REVEAL_START,
         once: true,
@@ -149,11 +159,13 @@ export function initScrollReveals(root: HTMLElement, opts: { mobile: boolean }):
           gsap.to(batch, {
             y: 0,
             opacity: 1,
-            duration: DURATION.card,
+            rotationY: 0,
+            rotationX: 0,
+            duration: DURATION.card * 1.25,
             ease: EASE.out,
             stagger: STAGGER.items,
             overwrite: true,
-            clearProps: 'transform,opacity,transition',
+            clearProps: 'transform,opacity,transition,transformOrigin',
           }),
       });
     }
@@ -168,6 +180,15 @@ export function initScrollReveals(root: HTMLElement, opts: { mobile: boolean }):
         clearProps: 'transform,opacity',
         scrollTrigger: { trigger: el, start: 'top 95%', once: true },
       });
+    }
+
+    // 7b. Heritage timeline: the rail draws from left to right and each milestone steps in after it.
+    for (const rail of q('.htl-rail')) {
+      const lis = claim(Array.from(rail.children) as HTMLElement[]);
+      if (!lis.length) continue;
+      const tl = gsap.timeline({ scrollTrigger: { trigger: rail, start: 'top 85%', once: true } });
+      tl.from(lis, { clipPath: 'inset(0 100% 0 0)', duration: 0.7, ease: 'power2.inOut', stagger: 0.18, clearProps: 'clipPath' });
+      tl.from(lis, { y: 18, opacity: 0, duration: 0.5, ease: EASE.out, stagger: 0.18, clearProps: 'transform,opacity' }, 0.25);
     }
 
     // 8. Remaining cards that are not inside a group (single feature cards, forms).
@@ -226,6 +247,16 @@ export function initHeroParallax(root: HTMLElement): () => void {
       gsap.to('.hero-ph2', { y: -56, ease: 'none', scrollTrigger: st });
       gsap.to('.seal', { y: -80, ease: 'none', scrollTrigger: st });
       gsap.to('.hero-art .hb', { y: 36, ease: 'none', scrollTrigger: st });
+      // The hero copy tips back into depth as the visitor scrolls away (and returns when scrolling up).
+      gsap.to('.hero-copy', {
+        rotationX: 16,
+        z: -140,
+        opacity: 0.35,
+        transformPerspective: 1100,
+        transformOrigin: '50% 100%',
+        ease: 'none',
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom 15%', scrub: 0.5 },
+      });
     }, hero);
   });
   return () => {

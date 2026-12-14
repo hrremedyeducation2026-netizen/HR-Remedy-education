@@ -18,7 +18,8 @@ export async function Header() {
       shortName: c.shortName || c.name,
       intro: c.intro,
       color: catById(fam).color,
-      programmes: catProgs.slice(0, 12).map((p) => ({ title: p.shortTitle || p.title, href: `/training/${p.categorySlug}/${p.slug}` })),
+      tint: catById(fam).tint,
+      programmes: catProgs.map((p) => ({ title: p.shortTitle || p.title, href: `/training/${p.categorySlug}/${p.slug}` })),
       total: catProgs.length,
     };
   });

@@ -56,7 +56,7 @@ export function BackgroundLayer() {
 
   return (
     <div ref={layer} className={`bg3d bg3d-${mode}`} aria-hidden="true">
-      {mode === 'static' ? <StaticFallback /> : <BackgroundScene tier={mode} routeKey={pathname} layerRef={layer} onDegrade={degrade} />}
+      {mode === 'static' ? <StaticFallback /> : <BackgroundScene tier={mode} routeKey={pathname} layerRef={layer} onDegrade={degrade} subtle={pathname !== '/'} />}
     </div>
   );
 }
