@@ -1,0 +1,298 @@
+import type { LandingPage } from '@hrri/shared';
+
+const UPDATED = '2026-12-14';
+const VENUE = 'Classroom batches run from the HR Remedy India training centre in Baner, Pune. Learners who cannot travel can join the same programmes as live online sessions.';
+
+/**
+ * Keyword-specific landing pages. Each targets one primary keyword that no other page targets.
+ * Location pages exist only for Pune (the verified training location). Do not add cities without a real centre.
+ */
+export const LANDING_PAGES: LandingPage[] = [
+  {
+    path: '/training/hr/pune',
+    type: 'location',
+    intent: 'local',
+    location: 'pune',
+    categorySlug: 'hr',
+    programmeSlugs: ['generalist', 'payroll', 'analytics', 'pg-diploma-hrm', 'hr-business-partner'],
+    status: 'published',
+    seo: {
+      title: 'HR Training in Pune – Practical HR Classes in Baner',
+      description: 'Practical HR training in Pune since 2007: HR generalist, payroll, HR analytics and HRBP classes in Baner, with weekday and weekend batches. Talk to a counsellor.',
+      h1: 'HR training in Pune',
+      primaryKeyword: 'hr training in pune',
+      secondaryKeywords: ['hr classes in pune', 'hr courses in pune', 'hr training institute in pune', 'practical hr training in pune', 'hr certification in pune'],
+    },
+    hero: { eyebrow: 'Practical HR training · Baner, Pune', lead: 'Classroom HR training in Pune from a team that has worked in recruitment, payroll and HR services in the city since 2007.' },
+    sections: [
+      {
+        heading: 'Why learn HR in Pune',
+        body: [
+          'Pune has a large base of IT and IT-enabled services companies, automotive and engineering manufacturers, and a growing number of start-ups and shared-service centres. Each of them needs recruiters, HR generalists and payroll executives, and many hire freshers who can show practical skills.',
+          'HR Remedy India has worked with employers in Pune since 2007 on recruitment, payroll and HR services. That work feeds the classroom: trainers use the formats and portals they use with clients, and placement assistance draws on the same network.',
+        ],
+      },
+      {
+        heading: 'What a Pune classroom batch looks like',
+        body: [VENUE, 'Weekday batches suit freshers and students; weekend batches are listed on the official site for working professionals. A counsellor confirms the current timetable.'],
+        bullets: ['Small batches with hands-on practice', 'Mock payroll and statutory working in Excel', 'Job portal sourcing practice', 'CV preparation and interview practice'],
+      },
+      {
+        heading: 'Which HR programme to choose',
+        body: ['Freshers usually begin with HR Generalist Practical Training. Graduates who want a complete qualification choose the PG Diploma in HRM. Working HR professionals add a master certification such as HR analytics, payroll or HR business partner.'],
+      },
+    ],
+    faqs: [
+      { q: 'Where are HR classes held in Pune?', a: 'Classroom batches run from the HR Remedy India training centre in Baner, Pune. Contact the training desk for directions before your first visit.' },
+      { q: 'Is there a weekend HR batch in Pune?', a: 'Weekend batches for working professionals are listed on the official site. A counsellor confirms which batches are open now.' },
+      { q: 'Can I switch between classroom and online?', a: 'Ask a counsellor. Where the same programme runs in both modes, the training desk can advise whether switching is possible for your batch.' },
+    ],
+    updatedAt: UPDATED,
+  },
+  {
+    path: '/training/digital-marketing/pune',
+    type: 'location',
+    intent: 'local',
+    location: 'pune',
+    categorySlug: 'digital-marketing',
+    programmeSlugs: ['digital-marketing-with-ai', 'seo', 'google-ads', 'meta-ads', 'social-media-marketing'],
+    status: 'published',
+    seo: {
+      title: 'Digital Marketing Course in Pune – Practical Classes with AI',
+      description: 'Digital marketing classes in Pune with AI tools: SEO, Google Ads, Meta Ads, social media and analytics, with live projects. Classroom in Baner or live online.',
+      h1: 'Digital marketing course in Pune',
+      primaryKeyword: 'digital marketing course in pune',
+      secondaryKeywords: ['digital marketing training in pune', 'digital marketing classes in pune', 'digital marketing institute in pune'],
+    },
+    hero: { eyebrow: 'Digital marketing · Baner, Pune', lead: 'Learn digital marketing in Pune by running campaign formats with AI tools, guided by trainers who work on live accounts.' },
+    sections: [
+      {
+        heading: 'Digital marketing jobs in Pune',
+        body: [
+          'Pune’s agencies, start-ups, education businesses and manufacturers all market online. Entry-level roles usually ask for practical skill in one or two channels — SEO, paid ads or social media — plus the ability to read reports.',
+          'The Pune classroom programme focuses on exactly that: planning a campaign, building it, measuring it and explaining the results.',
+        ],
+      },
+      {
+        heading: 'How the Pune batches work',
+        body: [VENUE, 'Business owners in Pune can work on their own brand during the programme, which the official programme page lists as an option.'],
+        bullets: ['Live projects and case studies', 'Google Ads and Meta Ads practice', 'AI tools for research and content', 'Portfolio of campaign work'],
+      },
+    ],
+    faqs: [
+      { q: 'Which digital marketing course in Pune should I start with?', a: 'Digital Marketing with AI covers every major channel and suits most beginners. Choose SEO, Google Ads or Meta Ads if you already know which channel you want to specialise in.' },
+      { q: 'Do I need a laptop?', a: 'A laptop is strongly recommended for practice and projects. Ask the training desk about classroom arrangements.' },
+    ],
+    updatedAt: UPDATED,
+  },
+  {
+    path: '/training/clinical-research/pune',
+    type: 'location',
+    intent: 'local',
+    location: 'pune',
+    categorySlug: 'clinical-research',
+    programmeSlugs: ['pg-diploma-clinical-research', 'pharmacovigilance', 'clinical-data-management', 'medical-coding'],
+    status: 'published',
+    seo: {
+      title: 'Clinical Research Course in Pune – Practical Training',
+      description: 'Clinical research course in Pune: trials, CDM, pharmacovigilance, medical coding and regulatory affairs, with a practical phase. For pharmacy and life-science graduates.',
+      h1: 'Clinical research course in Pune',
+      primaryKeyword: 'clinical research course in pune',
+      secondaryKeywords: ['clinical research training in pune', 'clinical research institute in pune', 'clinical research classes in pune'],
+    },
+    hero: { eyebrow: 'Clinical research · Baner, Pune', lead: 'Clinical research training in Pune for pharmacy, life-science and nursing graduates, with theory followed by a practical phase.' },
+    sections: [
+      {
+        heading: 'Clinical research careers from Pune',
+        body: [
+          'Pune and the wider Maharashtra region host contract research organisations, hospitals running trials, pharmacovigilance teams and data management centres. Entry roles include clinical research coordinator, drug safety associate, clinical data associate and medical coder.',
+          'The Pune programme explains how each of these roles fits into the life of a clinical trial, so you can choose a direction before you specialise.',
+        ],
+      },
+      { heading: 'Classroom and practical phase', body: [VENUE, 'The official programme describes a theory phase followed by a practical phase. The training desk confirms in writing where and how the practical phase runs for your batch.'] },
+    ],
+    faqs: [
+      { q: 'Can a B.Pharm graduate join clinical research training in Pune?', a: 'Yes. Pharmacy graduates are one of the main groups who join. Life-science, nursing and allied-health graduates also join.' },
+      { q: 'Is the practical phase in Pune?', a: 'The training desk confirms the practical-phase arrangement for each batch before enrolment.' },
+    ],
+    updatedAt: UPDATED,
+  },
+  {
+    path: '/training/pharmaceutical/pune',
+    type: 'location',
+    intent: 'local',
+    location: 'pune',
+    categorySlug: 'pharmaceutical',
+    programmeSlugs: ['sales-marketing', 'brand-management', 'quality-control-assurance', 'production-manufacturing'],
+    status: 'published',
+    seo: {
+      title: 'Pharma Courses in Pune – Practical Pharmaceutical Training',
+      description: 'Pharma courses in Pune for B.Pharm and science graduates: pharma sales and marketing, brand management, QC and QA, and production. Classroom or online.',
+      h1: 'Pharmaceutical training in Pune',
+      primaryKeyword: 'pharma courses in pune',
+      secondaryKeywords: ['pharmaceutical training in pune', 'pharma training institute in pune'],
+    },
+    hero: { eyebrow: 'Pharmaceutical · Baner, Pune', lead: 'Practical pharmaceutical training in Pune for the commercial and plant-side roles that pharmacy graduates move into.' },
+    sections: [
+      {
+        heading: 'Pharma roles around Pune',
+        body: [
+          'Maharashtra has a substantial pharmaceutical manufacturing and distribution base, and Pune-area plants, marketing teams and distributors recruit pharmacy and science graduates for sales, quality and production roles.',
+          'Each programme in Pune focuses on the documents and decisions of one role family, so you can show employers you understand the work.',
+        ],
+      },
+      {
+        heading: 'Choosing between the pharma programmes',
+        body: ['The four pharmaceutical programmes split into two directions. Pick the one that matches the work you want to do every day, not only the job title.'],
+        bullets: [
+          'Pharma sales and marketing — how products are promoted to doctors, chemists and hospitals, ethically and within the rules that govern pharma promotion.',
+          'Brand management — how a pharma brand is positioned, launched and managed across its life cycle, working with sales and medical teams.',
+          'Quality control and quality assurance — how quality is tested, documented and assured under good manufacturing practice.',
+          'Production and manufacturing — how medicines are produced on the plant floor and how production stays compliant and documented.',
+        ],
+      },
+      { heading: 'Training format', body: [VENUE, 'Each programme is practical: you work with the documents, formats and decisions of the role rather than only reading about them, and a counsellor can confirm the next batch dates and fees.'] },
+    ],
+    faqs: [
+      { q: 'Which pharma course in Pune suits a fresher?', a: 'It depends on whether you prefer field and communication work (sales, brand) or laboratory and plant work (QC, QA, production). A counsellor can help you decide.' },
+      { q: 'Can I join the pharma programmes online from outside Pune?', a: 'Yes. The same programmes run as live online sessions for learners who cannot attend the Baner centre.' },
+    ],
+    updatedAt: UPDATED,
+  },
+  {
+    path: '/training/data-science/pune',
+    type: 'location',
+    intent: 'local',
+    location: 'pune',
+    categorySlug: 'data-science',
+    programmeSlugs: ['data-analytics', 'python', 'machine-learning', 'generative-ai'],
+    status: 'published',
+    seo: {
+      title: 'Data Science Course in Pune – Python, ML & Generative AI',
+      description: 'Data science course in Pune: Python, data analytics, Power BI, machine learning, deep learning and generative AI with projects. Classroom in Baner or online.',
+      h1: 'Data science course in Pune',
+      primaryKeyword: 'data science course in pune',
+      secondaryKeywords: ['data science training in pune', 'data science classes in pune', 'data science institute in pune'],
+    },
+    hero: { eyebrow: 'Data science · Baner, Pune', lead: 'Hands-on data science training in Pune, from Python and dashboards to machine learning and generative AI.' },
+    sections: [
+      {
+        heading: 'Data careers in Pune',
+        body: [
+          'Pune is one of India’s larger technology hubs, with IT services companies, product companies and analytics teams in sectors from automotive to banking. Data analyst roles are the most common entry point; data scientist and machine learning roles usually follow experience.',
+          'The Pune programme builds a project portfolio — predictive models, sentiment analysis, dashboards — that you can show in interviews.',
+        ],
+      },
+      { heading: 'Training format', body: [VENUE, 'The official data science pages describe a duration of 3 to 6 months depending on the programme.'] },
+    ],
+    faqs: [{ q: 'Is data science training in Pune suitable for non-engineers?', a: 'Yes, if you are comfortable with numbers. Commerce, science and statistics graduates often start with data analytics and Python.' }],
+    updatedAt: UPDATED,
+  },
+  {
+    path: '/training/entrepreneurship/pune',
+    type: 'location',
+    intent: 'local',
+    location: 'pune',
+    categorySlug: 'entrepreneurship',
+    programmeSlugs: ['entrepreneurship-training', 'business-start-up', 'profitable-small-business'],
+    status: 'published',
+    seo: {
+      title: 'Entrepreneurship Course in Pune – Practical Start-up Training',
+      description: 'Entrepreneurship training in Pune: business models, finance, legal setup, funding, marketing and a team simulation. Classroom or online.',
+      h1: 'Entrepreneurship and start-up training in Pune',
+      // The programme page /training/entrepreneurship/business-start-up owns "business startup course in pune".
+      primaryKeyword: 'entrepreneurship course in pune',
+      secondaryKeywords: ['entrepreneurship training in pune', 'startup training in pune'],
+    },
+    hero: { eyebrow: 'Entrepreneurship · Baner, Pune', lead: 'Plan, register, fund and launch a business with structured entrepreneurship training in Pune.' },
+    sections: [
+      {
+        heading: 'Starting up in Pune',
+        body: [
+          'Pune has an active start-up and small-business community across technology, manufacturing, food, education and services. Founders here need the same fundamentals anywhere: a viable model, clean finances, the right legal entity and a route to customers.',
+          'The programme follows the official nine-module entrepreneurship syllabus and ends with a team business simulation and business-plan presentation.',
+        ],
+      },
+      {
+        heading: 'Which entrepreneurship programme fits you',
+        body: ['Three programmes cover different stages of the journey. Choose by where you are today.'],
+        bullets: [
+          'Entrepreneurship training — the complete nine-module programme, from the business environment to a team business simulation and a business-plan presentation.',
+          'Business start-up — turning an idea into a plan you can act on: idea assessment, business model, registration choices, basic finance and first customers.',
+          'How to run a profitable small business — for people already trading: pricing, costs, cash flow and steady sales growth.',
+        ],
+      },
+      { heading: 'Training format', body: [VENUE, 'Sessions are practical and discussion-based: you work on your own idea or business wherever possible, so the plan you leave with is one you can use.'] },
+    ],
+    faqs: [
+      { q: 'Is this programme suitable for existing business owners?', a: 'Yes. Owners often join to strengthen finance, marketing and operations, and some choose How to Run a Profitable Small Business instead.' },
+      { q: 'Do I need a business idea before joining?', a: 'No. Business start-up training begins with idea assessment, so you can join with an idea to test. A counsellor can suggest the right programme if you are still exploring.' },
+    ],
+    updatedAt: UPDATED,
+  },
+  {
+    path: '/online-training',
+    type: 'mode',
+    intent: 'commercial',
+    programmeSlugs: ['generalist', 'analytics', 'digital-marketing-with-ai', 'pg-diploma-clinical-research', 'data-analytics'],
+    status: 'published',
+    seo: {
+      title: 'Online Practical Training – Live HR, Marketing & Data Classes',
+      description: 'Live online practical training from HR Remedy India: HR, digital marketing, clinical research, data science and more, taught by industry trainers across India.',
+      h1: 'Live online practical training',
+      primaryKeyword: 'online hr training in india',
+      secondaryKeywords: ['online practical training', 'live online hr classes', 'online digital marketing course'],
+    },
+    hero: { eyebrow: 'Live online · Across India', lead: 'The same practical programmes as the Pune classroom, delivered as live interactive sessions you can join from anywhere in India.' },
+    sections: [
+      {
+        heading: 'How online practical training works',
+        body: [
+          'Online batches are live and interactive, not pre-recorded courses. Trainers demonstrate tasks on screen, learners practise on the same sample data and formats, and doubts are resolved in session.',
+          'Recorded session support is provided for revision, as listed on the official programme pages. Assignments and projects are submitted and reviewed through the student portal.',
+        ],
+        bullets: ['Live interactive sessions', 'Practice on real formats and tools', 'Recorded sessions for revision', 'Assignments reviewed by trainers', 'CV and interview preparation'],
+      },
+      {
+        heading: 'What you need',
+        body: ['A laptop or desktop with a stable internet connection, a headset and Microsoft Excel or an equivalent spreadsheet. Specific programmes may need free software, which the trainer helps you install.'],
+      },
+    ],
+    faqs: [
+      { q: 'Are online classes live or recorded?', a: 'Live. Recordings are provided for revision, but sessions are taught live with interaction.' },
+      { q: 'Is the certificate different for online learners?', a: 'No. The programme completion certificate is the same for classroom and online learners who complete the programme.' },
+    ],
+    updatedAt: UPDATED,
+  },
+  {
+    path: '/classroom-training',
+    type: 'mode',
+    intent: 'local',
+    location: 'pune',
+    programmeSlugs: ['generalist', 'payroll', 'digital-marketing-with-ai', 'pharmacovigilance', 'entrepreneurship-training'],
+    status: 'published',
+    seo: {
+      title: 'Classroom Training in Pune – Practical Training Centre, Baner',
+      description: 'Classroom practical training at the HR Remedy India centre in Baner, Pune: HR, digital marketing, clinical research, pharma, data science and entrepreneurship.',
+      h1: 'Classroom training in Pune',
+      primaryKeyword: 'classroom training in pune',
+      secondaryKeywords: ['offline hr classes in pune', 'practical training institute in pune'],
+    },
+    hero: { eyebrow: 'Classroom · Baner, Pune', lead: 'Learn face to face with trainers and a batch of peers at the HR Remedy India training centre in Baner, Pune.' },
+    sections: [
+      {
+        heading: 'Why choose classroom training',
+        body: [
+          'Classroom training suits learners who want structure, immediate feedback and the energy of a batch. Practice happens side by side with the trainer, which helps with hands-on tasks such as payroll working, campaign set-up or data cleaning.',
+          'The centre is in Baner, Pune. Visit the contact page for the address and call the training desk before visiting.',
+        ],
+        bullets: ['Face-to-face practice with trainers', 'Peer learning in small batches', 'Weekday and weekend batches', 'Same certificate as online'],
+      },
+    ],
+    faqs: [{ q: 'Can I visit before enrolling?', a: 'Yes. Call the training desk to book a counselling visit.' }],
+    updatedAt: UPDATED,
+  },
+];
+
+export const PUBLISHED_LANDING_PAGES = LANDING_PAGES.filter((p) => p.status === 'published');
+export const getLandingPage = (path: string) => LANDING_PAGES.find((p) => p.path === path);

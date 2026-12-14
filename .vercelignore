@@ -1,0 +1,17 @@
+# Security & lean upload exclusions for Vercel frontend deployment
+.env
+.env.*
+!.env.example
+.data/
+dev-mail/
+storage/
+backups/
+node_modules/
+.next/
+apps/web/.next/
+HR-Remedy-Final-Prototype/
+infrastructure/
+tests/
+docs/
+*.log
+*.tsbuildinfo

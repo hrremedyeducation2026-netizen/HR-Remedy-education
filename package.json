@@ -1,0 +1,52 @@
+{
+  "name": "hr-remedy-education",
+  "private": true,
+  "version": "1.0.0",
+  "description": "HR Remedy India Education \u00e2\u20ac\u201d production EdTech platform (Next.js + Express + MongoDB)",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n db,api,worker,web -c gray,green,yellow,cyan \"npm:db:start\" \"npm:dev:api\" \"npm:dev:worker\" \"npm:dev:web\"",
+    "dev:web": "npm run dev -w @hrri/web",
+    "build:web": "npm run build -w @hrri/web",
+    "start:web": "npm run start -w @hrri/web",
+    "typecheck:web": "npm run typecheck -w @hrri/web",
+    "lint:web": "npm run lint -w @hrri/web",
+    "dev:api": "node scripts/database/wait-for-mongo.mjs && npm run dev -w @hrri/api",
+    "dev:worker": "node scripts/database/wait-for-mongo.mjs && npm run dev -w @hrri/worker",
+    "db:start": "node scripts/database/local-mongo.mjs",
+    "build": "npm run build -w @hrri/api && npm run build -w @hrri/worker && npm run build -w @hrri/web",
+    "start": "concurrently -k -n api,worker,web \"npm run start -w @hrri/api\" \"npm run start -w @hrri/worker\" \"npm run start -w @hrri/web\"",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "db:migrate": "tsx scripts/database/migrate.ts",
+    "db:seed": "tsx scripts/database/seed.ts",
+    "db:backup": "tsx scripts/database/backup.ts",
+    "db:restore": "tsx scripts/database/restore.ts",
+    "catalogue:build": "node scripts/imports/build-catalogue.mjs",
+    "seo:audit": "tsx scripts/seo/audit.ts",
+    "seo:keywords": "node scripts/seo/build-keyword-master.mjs",
+    "media:load-test": "tsx scripts/media/load-test.ts",
+    "readiness": "tsx scripts/testing/readiness.ts",
+    "lighthouse": "node scripts/testing/lighthouse.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "^24.10.0",
+    "bson": "7.3.4",
+    "concurrently": "10.1.0",
+    "mongodb-memory-server": "12.0.0",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

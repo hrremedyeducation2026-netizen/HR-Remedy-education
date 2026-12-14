@@ -1,0 +1,2898 @@
+{
+ "families": [
+  {
+   "id": "hr",
+   "slug": "human-resources",
+   "name": "Practical HR Training",
+   "short": "Human Resources",
+   "color": "var(--fam-hr)",
+   "tint": "var(--fam-hr-t)",
+   "intro": "Recruitment, payroll, compliance, analytics and the everyday work of an HR team, practised on the formats HR teams use.",
+   "mood": "People-focused and practical",
+   "photo": "classroom-batch",
+   "careers": [
+    {
+     "role": "HR Executive / HR Generalist",
+     "work": "Hiring support, onboarding, employee records and day-to-day HR operations."
+    },
+    {
+     "role": "Recruiter / Talent Acquisition Associate",
+     "work": "Sourcing on job portals, screening, scheduling interviews and offers."
+    },
+    {
+     "role": "Payroll Executive",
+     "work": "Attendance, salary structures, payroll processing and statutory deductions."
+    },
+    {
+     "role": "HR Analyst",
+     "work": "HR dashboards, attrition and hiring metrics, reports for managers."
+    }
+   ],
+   "eligibility": "Graduates and postgraduates (BBA, MBA HR, B.Com and others) and working professionals moving into HR. Confirm exact eligibility per programme with a counsellor.",
+   "methods": [
+    "Classroom training",
+    "Live online sessions",
+    "Practice on real HR formats",
+    "Mock payroll in Excel"
+   ],
+   "resources": [
+    "HR Generalist syllabus",
+    "Payroll practice activity"
+   ]
+  },
+  {
+   "id": "dm",
+   "slug": "digital-marketing",
+   "name": "Practical Digital Marketing Training",
+   "short": "Digital Marketing",
+   "color": "var(--fam-dm)",
+   "tint": "var(--fam-dm-t)",
+   "intro": "SEO, social media, ads and analytics, with AI tools used along the way. Learn by running real campaign formats.",
+   "mood": "Energetic and contemporary",
+   "photo": "learners-office-group",
+   "careers": [
+    {
+     "role": "Digital Marketing Executive",
+     "work": "Plans and runs campaigns across search, social and email."
+    },
+    {
+     "role": "SEO Executive",
+     "work": "Keyword research, on-page fixes, content briefs and ranking reports."
+    },
+    {
+     "role": "Social Media Executive",
+     "work": "Content calendars, posting, community replies and insights."
+    },
+    {
+     "role": "Performance Marketing Associate",
+     "work": "Google and Meta ads, budgets, tracking and reporting."
+    }
+   ],
+   "eligibility": "Students, graduates, business owners and professionals. No coding background needed.",
+   "methods": [
+    "Classroom training",
+    "Live online sessions",
+    "Campaign dashboards",
+    "AI tools in practice"
+   ],
+   "resources": [
+    "AI in Digital Marketing programme page"
+   ]
+  },
+  {
+   "id": "cr",
+   "slug": "clinical-research",
+   "name": "Practical Clinical Research Training",
+   "short": "Clinical Research",
+   "color": "var(--fam-cr)",
+   "tint": "var(--fam-cr-t)",
+   "intro": "Trials, data management, drug safety, medical coding and regulatory work, explained in the order a medicine reaches patients.",
+   "mood": "Clear, structured and trustworthy",
+   "photo": "learners-with-certificates",
+   "careers": [
+    {
+     "role": "Clinical Research Coordinator",
+     "work": "Supports trial sites: participant visits, consent records and study documents."
+    },
+    {
+     "role": "Drug Safety Associate (Pharmacovigilance)",
+     "work": "Collects, assesses and reports adverse events."
+    },
+    {
+     "role": "Clinical Data Associate",
+     "work": "Enters, cleans and validates trial data."
+    },
+    {
+     "role": "Medical Coder",
+     "work": "Converts diagnoses and procedures into standard medical codes."
+    }
+   ],
+   "eligibility": "Usually life-science, pharmacy, nursing and medical graduates. Employer requirements vary by role.",
+   "methods": [
+    "Classroom training",
+    "Live online sessions",
+    "Case-based learning",
+    "ICH-GCP awareness"
+   ],
+   "resources": [
+    "After Pharmacy, What Next? webinar"
+   ]
+  },
+  {
+   "id": "pharma",
+   "slug": "pharmaceutical-training",
+   "name": "Practical Pharmaceutical Training",
+   "short": "Pharma",
+   "color": "var(--fam-pharma)",
+   "tint": "var(--fam-pharma-t)",
+   "intro": "Sales, brand management, quality and manufacturing in the pharmaceutical industry, from raw materials to finished medicines.",
+   "mood": "Professional and academic",
+   "photo": "workshop-venue-group",
+   "careers": [
+    {
+     "role": "Medical Representative",
+     "work": "Explains products to doctors and pharmacies in a territory."
+    },
+    {
+     "role": "QA / QC Officer",
+     "work": "Tests materials and products and maintains quality systems (GMP)."
+    },
+    {
+     "role": "Production Trainee",
+     "work": "Works on manufacturing lines following documented procedures."
+    },
+    {
+     "role": "Product / Brand Executive",
+     "work": "Supports brand plans, launches and promotional material."
+    }
+   ],
+   "eligibility": "Pharmacy and science graduates, and sales professionals moving into pharma. Confirm per programme.",
+   "methods": [
+    "Classroom training",
+    "Live online sessions",
+    "Role-play and case studies"
+   ],
+   "resources": [
+    "After Pharmacy, What Next? webinar"
+   ]
+  },
+  {
+   "id": "ds",
+   "slug": "data-science",
+   "name": "Practical Data Science Training",
+   "short": "Data Science",
+   "color": "var(--fam-ds)",
+   "tint": "var(--fam-ds-t)",
+   "intro": "Python, machine learning, AI and turning data into clear charts that help people decide.",
+   "mood": "Analytical and hands-on",
+   "photo": "batch-group-office",
+   "careers": [
+    {
+     "role": "Data Analyst",
+     "work": "Cleans data, builds reports and dashboards, answers business questions."
+    },
+    {
+     "role": "Junior Data Scientist",
+     "work": "Builds and tests simple predictive models."
+    },
+    {
+     "role": "Business Intelligence Associate",
+     "work": "Maintains dashboards and KPIs for teams."
+    }
+   ],
+   "eligibility": "Graduates comfortable with numbers. Engineering or statistics background helps but is not always required.",
+   "methods": [
+    "Live online sessions",
+    "Hands-on notebooks",
+    "Project work"
+   ],
+   "resources": []
+  },
+  {
+   "id": "ent",
+   "slug": "entrepreneurship",
+   "name": "Practical Entrepreneurship Training",
+   "short": "Entrepreneurship",
+   "color": "var(--fam-ent)",
+   "tint": "var(--fam-ent-t)",
+   "intro": "Planning, starting and running a small business in India, including government start-up schemes.",
+   "mood": "Warm and practical",
+   "photo": "celebration-office",
+   "careers": [
+    {
+     "role": "Founder / small business owner",
+     "work": "Plans, funds, sells and runs a new business."
+    },
+    {
+     "role": "Business development roles",
+     "work": "Finds customers and partners for a growing company."
+    }
+   ],
+   "eligibility": "Aspiring founders, family-business members and professionals planning their own venture.",
+   "methods": [
+    "Classroom training",
+    "Workshops",
+    "Mentoring sessions"
+   ],
+   "resources": []
+  },
+  {
+   "id": "fin",
+   "slug": "finance",
+   "name": "Practical Finance Training",
+   "short": "Finance",
+   "mood": "Precise and dependable",
+   "photo": "learners-office-group",
+   "intro": "Accounting, financial statements, budgeting, GST and financial modelling, practised in Excel on realistic business data.",
+   "careers": [
+    {
+     "role": "Accounts Executive",
+     "work": "Records transactions, reconciles accounts and supports month-end close."
+    },
+    {
+     "role": "Finance Executive",
+     "work": "Budgets, payments, reports and coordination with auditors."
+    },
+    {
+     "role": "Financial Analyst",
+     "work": "Analyses performance, builds models and explains the numbers."
+    },
+    {
+     "role": "Banking Operations Executive",
+     "work": "Handles accounts, payments, KYC and loan documentation."
+    }
+   ],
+   "eligibility": "Commerce, management and other graduates comfortable with numbers. Confirm exact eligibility with a counsellor.",
+   "methods": [
+    "Classroom training",
+    "Live online sessions",
+    "Excel practice on sample data"
+   ],
+   "color": "var(--fam-fin)",
+   "tint": "var(--fam-fin-t)",
+   "resources": []
+  },
+  {
+   "id": "scm",
+   "slug": "supply-chain-management",
+   "name": "Practical Supply Chain Management Training",
+   "short": "Supply Chain",
+   "mood": "Organised and practical",
+   "photo": "workshop-venue-group",
+   "intro": "Procurement, inventory, warehousing, logistics and planning, practised on sample stock reports, purchase orders and dispatch plans.",
+   "careers": [
+    {
+     "role": "Procurement Executive",
+     "work": "Raises purchase orders, compares quotations and manages vendors."
+    },
+    {
+     "role": "Inventory Executive",
+     "work": "Tracks stock, sets reorder levels and runs stock audits."
+    },
+    {
+     "role": "Logistics Coordinator",
+     "work": "Plans dispatches, coordinates transporters and tracks deliveries."
+    },
+    {
+     "role": "Supply Chain Analyst",
+     "work": "Builds KPIs and reports to improve service and cost."
+    }
+   ],
+   "eligibility": "Graduates in commerce, management, science or engineering. Confirm exact eligibility with a counsellor.",
+   "methods": [
+    "Classroom training",
+    "Live online sessions",
+    "Case-based exercises"
+   ],
+   "color": "var(--fam-scm)",
+   "tint": "var(--fam-scm-t)",
+   "resources": []
+  },
+  {
+   "id": "mkt",
+   "slug": "marketing",
+   "name": "Practical Marketing Training",
+   "short": "Marketing",
+   "mood": "Creative and persuasive",
+   "photo": "batch-group-selfie",
+   "intro": "Market research, branding, sales, positioning and campaign planning across every channel, practised on real-world briefs.",
+   "careers": [
+    {
+     "role": "Marketing Executive",
+     "work": "Plans and coordinates campaigns, events and promotional material."
+    },
+    {
+     "role": "Brand Executive",
+     "work": "Supports brand plans, positioning and launches."
+    },
+    {
+     "role": "Business Development Executive",
+     "work": "Finds and converts new customers and partners."
+    },
+    {
+     "role": "Market Research Associate",
+     "work": "Designs surveys, analyses findings and reports insights."
+    }
+   ],
+   "eligibility": "Graduates from any stream who enjoy communication and ideas. Confirm exact eligibility with a counsellor.",
+   "methods": [
+    "Classroom training",
+    "Live online sessions",
+    "Role-play and briefs"
+   ],
+   "color": "var(--fam-mkt)",
+   "tint": "var(--fam-mkt-t)",
+   "resources": []
+  },
+  {
+   "id": "ops",
+   "slug": "operations-management",
+   "name": "Practical Operations Management Training",
+   "short": "Operations",
+   "mood": "Structured and efficient",
+   "photo": "batch-group-office",
+   "intro": "Process mapping, SOPs, resource planning, quality and operational reporting, practised on everyday business scenarios.",
+   "careers": [
+    {
+     "role": "Operations Executive",
+     "work": "Keeps daily work on track and coordinates teams."
+    },
+    {
+     "role": "Process Coordinator",
+     "work": "Documents processes, writes SOPs and tracks adherence."
+    },
+    {
+     "role": "Operations Analyst",
+     "work": "Measures performance and finds improvements."
+    },
+    {
+     "role": "Project Coordinator",
+     "work": "Plans tasks, tracks timelines and reports progress."
+    }
+   ],
+   "eligibility": "Graduates from any stream. Confirm exact eligibility with a counsellor.",
+   "methods": [
+    "Classroom training",
+    "Live online sessions",
+    "Process workshops"
+   ],
+   "color": "var(--fam-ops)",
+   "tint": "var(--fam-ops-t)",
+   "resources": []
+  },
+  {
+   "id": "hcm",
+   "slug": "healthcare-management",
+   "name": "Practical Healthcare Management Training",
+   "short": "Healthcare Management",
+   "mood": "Caring and organised",
+   "photo": "learners-with-certificates",
+   "intro": "Hospital administration, patient services, documentation, billing and quality, practised with fictional patient data.",
+   "careers": [
+    {
+     "role": "Hospital Administration Executive",
+     "work": "Supports departments, rosters, records and front-office operations."
+    },
+    {
+     "role": "Healthcare Operations Executive",
+     "work": "Improves patient flow and coordinates services."
+    },
+    {
+     "role": "Patient Relations Executive",
+     "work": "Guides patients and families and handles feedback."
+    },
+    {
+     "role": "Healthcare Coordinator",
+     "work": "Coordinates appointments, billing and insurance documentation."
+    }
+   ],
+   "eligibility": "Life-science, nursing, pharmacy, allied-health and management graduates. Confirm exact eligibility with a counsellor.",
+   "methods": [
+    "Classroom training",
+    "Live online sessions",
+    "Case-based exercises"
+   ],
+   "color": "var(--fam-hcm)",
+   "tint": "var(--fam-hcm-t)",
+   "resources": []
+  },
+  {
+   "id": "ib",
+   "slug": "international-business",
+   "name": "Practical International Business Training",
+   "short": "International Business",
+   "mood": "Global and enterprising",
+   "photo": "celebration-office",
+   "intro": "Export-import documentation, Incoterms, international logistics, global marketing and trade finance basics, practised on sample orders.",
+   "careers": [
+    {
+     "role": "Export Executive",
+     "work": "Prepares export documents and coordinates shipments."
+    },
+    {
+     "role": "Import Documentation Executive",
+     "work": "Handles import paperwork and customs coordination."
+    },
+    {
+     "role": "International Sales Executive",
+     "work": "Develops overseas buyers and manages orders."
+    },
+    {
+     "role": "Trade Operations Executive",
+     "work": "Manages payments, letters of credit and trade records."
+    }
+   ],
+   "eligibility": "Commerce and management graduates and business owners. Confirm exact eligibility with a counsellor.",
+   "methods": [
+    "Classroom training",
+    "Live online sessions",
+    "Document workshops"
+   ],
+   "color": "var(--fam-ib)",
+   "tint": "var(--fam-ib-t)",
+   "resources": []
+  },
+  {
+   "id": "it",
+   "slug": "information-technology",
+   "name": "Practical Information Technology Training",
+   "short": "Information Technology",
+   "mood": "Logical and hands-on",
+   "photo": "classroom-batch",
+   "intro": "Web development, backend APIs, databases, testing and deployment, practised by building real working applications.",
+   "careers": [
+    {
+     "role": "Full Stack Developer",
+     "work": "Builds the frontend and backend of web applications."
+    },
+    {
+     "role": "Software Tester / QA Engineer",
+     "work": "Plans tests, finds defects and checks releases."
+    },
+    {
+     "role": "Backend Developer",
+     "work": "Writes APIs, business logic and database code."
+    },
+    {
+     "role": "Application Support Engineer",
+     "work": "Keeps applications running and resolves user issues."
+    }
+   ],
+   "eligibility": "Engineering, BCA, MCA, B.Sc and other graduates interested in software. Confirm exact eligibility with a counsellor.",
+   "methods": [
+    "Classroom training",
+    "Live online sessions",
+    "Project-based coding"
+   ],
+   "color": "var(--fam-it)",
+   "tint": "var(--fam-it-t)",
+   "resources": []
+  },
+  {
+   "id": "ai",
+   "slug": "artificial-intelligence",
+   "name": "Practical Artificial Intelligence (AI) Technology Training",
+   "short": "Artificial Intelligence",
+   "mood": "Curious and responsible",
+   "photo": "batch-group-office",
+   "intro": "Python, machine learning, generative AI, retrieval, AI agents and workflow automation, practised on small real-world applications.",
+   "careers": [
+    {
+     "role": "AI Application Developer",
+     "work": "Builds applications that use AI models and APIs."
+    },
+    {
+     "role": "Machine Learning Engineer",
+     "work": "Prepares data, trains models and checks their quality."
+    },
+    {
+     "role": "AI Automation Developer",
+     "work": "Automates business workflows with AI and automation tools."
+    },
+    {
+     "role": "Data Scientist",
+     "work": "Analyses data and builds predictive models."
+    }
+   ],
+   "eligibility": "Engineering, computer and science graduates, and developers. Confirm exact eligibility with a counsellor.",
+   "methods": [
+    "Classroom training",
+    "Live online sessions",
+    "Build-and-evaluate projects"
+   ],
+   "color": "var(--fam-ai)",
+   "tint": "var(--fam-ai-t)",
+   "resources": []
+  },
+  {
+   "id": "cloud",
+   "slug": "cloud-technology",
+   "name": "Practical Cloud Technology Training",
+   "short": "Cloud Technology",
+   "mood": "Reliable and scalable",
+   "photo": "workshop-venue-group",
+   "intro": "Linux, cloud fundamentals, containers, CI/CD, infrastructure as code and monitoring, practised on sample deployments.",
+   "careers": [
+    {
+     "role": "Cloud Engineer",
+     "work": "Designs and runs applications on cloud infrastructure."
+    },
+    {
+     "role": "DevOps Engineer",
+     "work": "Automates builds, deployments and infrastructure."
+    },
+    {
+     "role": "Cloud Support Engineer",
+     "work": "Resolves cloud service issues for users and teams."
+    },
+    {
+     "role": "Linux Administrator",
+     "work": "Manages servers, users, security and updates."
+    }
+   ],
+   "eligibility": "Engineering, BCA, MCA and IT graduates, and system administrators. Confirm exact eligibility with a counsellor.",
+   "methods": [
+    "Classroom training",
+    "Live online sessions",
+    "Hands-on lab exercises"
+   ],
+   "color": "var(--fam-cloud)",
+   "tint": "var(--fam-cloud-t)",
+   "resources": []
+  }
+ ],
+ "programmes": [
+  {
+   "suits": [
+    "Fresh graduates who want to start in HR, with or without an MBA",
+    "HR professionals who want hands-on practice",
+    "Working professionals moving into HR"
+   ],
+   "practise": [
+    "Boolean search and sourcing on job portals",
+    "A mock payroll in Excel, from attendance to payslip",
+    "Payroll software demonstrations",
+    "Case studies and a practical project",
+    "CV preparation for HR roles"
+   ],
+   "modules": [
+    {
+     "title": "Recruitment",
+     "items": [
+      "Understanding a job description",
+      "Sourcing on job portals with Boolean search",
+      "Screening and shortlisting profiles",
+      "Scheduling and coordinating interviews",
+      "Offer and joining follow-up"
+     ]
+    },
+    {
+     "title": "Core HR and HR administration",
+     "items": [
+      "Onboarding and joining formalities",
+      "Employee records and HR documentation",
+      "The employee lifecycle from joining to exit",
+      "Exit formalities"
+     ]
+    },
+    {
+     "title": "Payroll management",
+     "items": [
+      "Salary structure and CTC break-up",
+      "From attendance and leave to payable days",
+      "Mock payroll in Excel",
+      "Payroll software demonstration"
+     ]
+    },
+    {
+     "title": "Statutory compliance",
+     "items": [
+      "Employees’ Provident Fund (EPF)",
+      "Employees’ State Insurance (ESI)",
+      "Professional Tax (PT)",
+      "Gratuity",
+      "TDS on salary"
+     ]
+    },
+    {
+     "title": "Labour law basics",
+     "items": [
+      "Overview of the main labour laws an HR generalist works with",
+      "Where compliance shows up in daily HR work"
+     ]
+    }
+   ],
+   "faqs": [
+    {
+     "q": "Do I need an MBA to join?",
+     "a": "No. The current training page says graduates with or without an MBA can join, as can working professionals."
+    },
+    {
+     "q": "Is the training online or in a classroom?",
+     "a": "Both formats are listed: classroom sessions and online sessions. Ask a counselor which batches are open now."
+    },
+    {
+     "q": "What practical work will I do?",
+     "a": "You practise recruitment sourcing, a mock payroll in Excel and employee lifecycle paperwork, and finish with a practical project."
+    }
+   ],
+   "sourceUrl": "https://www.hrremedyindia.com/hr-certification-courses-hr-classes/",
+   "verification": "source_checked",
+   "status": "published",
+   "id": "c-hr-generalist",
+   "slug": "hr-generalist",
+   "family": "hr",
+   "title": "HR Generalist Practical Training",
+   "summary": "Learn the day-to-day work of an HR generalist by doing it: hiring, payroll and the employee lifecycle, practised on real formats.",
+   "learn": [
+    "Source and screen candidates on job portals",
+    "Run a mock payroll in Excel",
+    "Handle joining, records and exit formalities"
+   ],
+   "eligibility": "Open to undergraduates, postgraduates and working professionals, as published on the current training page.",
+   "delivery": "Live interactive sessions with recorded support. Classroom training or live online.",
+   "duration": "100+ hours of learning, as published.",
+   "certificate": "Programme completion certificate from HR Remedy India for the full programme.",
+   "keywords": [
+    "hr generalist",
+    "recruitment",
+    "payroll",
+    "employee lifecycle",
+    "onboarding",
+    "pf",
+    "esi",
+    "labour law",
+    "hr training",
+    "fresher"
+   ],
+   "originalSlug": "hr-certification-courses-hr-classes"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/pg-diploma-in-human-resource-management/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-pg-hrm",
+   "slug": "pg-hrm",
+   "family": "hr",
+   "title": "PG Diploma in Human Resource Management",
+   "summary": "A longer programme covering the main areas of HR management, from hiring to compliance.",
+   "learn": [
+    "Core areas of HR management",
+    "Recruitment, payroll and compliance basics",
+    "How HR supports business decisions"
+   ],
+   "keywords": [
+    "pg diploma",
+    "hrm",
+    "human resource management",
+    "diploma"
+   ],
+   "originalSlug": "pg-diploma-in-human-resource-management"
+  },
+  {
+   "suits": [
+    "HR professionals who want to work with data",
+    "HR analysts and consultants",
+    "Graduates aiming for HR analytics roles"
+   ],
+   "practise": [
+    "Case studies with HR data sets",
+    "Excel exercises and dashboards",
+    "Power BI reports built from HR data",
+    "Real-time assignments"
+   ],
+   "modules": [
+    {
+     "title": "Introduction to people analytics",
+     "items": [
+      "What people analytics is and is not",
+      "Questions HR teams ask of their data"
+     ]
+    },
+    {
+     "title": "Value through data and HR metrics",
+     "items": [
+      "Common HR metrics",
+      "The HR analytics value pyramid",
+      "Creating strategic value from analysis"
+     ]
+    },
+    {
+     "title": "Capabilities and skills",
+     "items": [
+      "HR analytics capabilities in a team",
+      "Skills an HR analyst needs"
+     ]
+    },
+    {
+     "title": "HR analytics in Excel",
+     "items": [
+      "Cleaning and analysing HR data",
+      "Building dashboards in Excel"
+     ]
+    },
+    {
+     "title": "Power BI for HR",
+     "items": [
+      "Connecting HR data in Power BI",
+      "Visualising and publishing HR reports"
+     ]
+    }
+   ],
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/people-analytics-course/",
+   "verification": "source_checked",
+   "status": "published",
+   "id": "c-hr-analytics",
+   "slug": "hr-analytics",
+   "family": "hr",
+   "title": "Master Certification in HR Analytics",
+   "summary": "Use HR data to answer real questions about hiring, exits and performance, and present the answer in Excel and Power BI dashboards.",
+   "learn": [
+    "Choose the HR metrics that matter",
+    "Build HR dashboards in Excel",
+    "Connect and visualise HR data in Power BI"
+   ],
+   "delivery": "Online, with live and recorded sessions, as published.",
+   "keywords": [
+    "hr analytics",
+    "people analytics",
+    "power bi",
+    "excel",
+    "dashboard",
+    "attrition",
+    "metrics",
+    "data"
+   ],
+   "mergedFrom": [
+    "best-hr-analytics-training-certification"
+   ],
+   "originalSlug": "people-analytics-course"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/hr-audit-training-courses-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-hr-audit",
+   "slug": "hr-audit",
+   "family": "hr",
+   "title": "Master Certification in HR Audit",
+   "summary": "Learn how HR processes and records are reviewed, so you can spot gaps in documentation and compliance.",
+   "learn": [
+    "What an HR audit checks",
+    "Reviewing HR records and policies",
+    "Writing up findings clearly"
+   ],
+   "keywords": [
+    "hr audit",
+    "audit",
+    "compliance",
+    "documentation"
+   ],
+   "originalSlug": "hr-audit-training-courses-pune"
+  },
+  {
+   "suits": [
+    "Freshers who want a payroll role",
+    "HR professionals who handle salaries",
+    "Business owners who run their own payroll"
+   ],
+   "practise": [
+    "Excel-based payroll assignments",
+    "Live projects",
+    "Doubt-solving sessions",
+    "CV preparation"
+   ],
+   "modules": [
+    {
+     "title": "Salary structuring",
+     "items": [
+      "CTC, gross and net pay",
+      "Earnings and deduction heads"
+     ]
+    },
+    {
+     "title": "Statutory compliance",
+     "items": [
+      "Provident Fund (PF)",
+      "ESIC",
+      "Professional Tax (PT)",
+      "TDS on salary"
+     ]
+    },
+    {
+     "title": "Payroll processing",
+     "items": [
+      "Attendance and leave inputs",
+      "Monthly payroll run and checks",
+      "Payslips and registers"
+     ]
+    },
+    {
+     "title": "Settlements and bonus",
+     "items": [
+      "Full-and-final settlement",
+      "Bonus calculation"
+     ]
+    }
+   ],
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/hr-payroll-training-in-pune/",
+   "verification": "source_checked",
+   "status": "published",
+   "id": "c-payroll",
+   "slug": "payroll",
+   "family": "hr",
+   "title": "Practical Payroll Training",
+   "summary": "Practise salary structuring, statutory deductions and monthly payroll processing on Excel-based assignments.",
+   "learn": [
+    "Structure salaries and CTC",
+    "Calculate PF, ESIC, PT and TDS",
+    "Process payroll and full-and-final settlements"
+   ],
+   "eligibility": "Open to undergraduates, postgraduates and working professionals, as published.",
+   "delivery": "Live and recorded sessions. Classroom training or live online.",
+   "keywords": [
+    "payroll",
+    "salary",
+    "ctc",
+    "pf",
+    "esic",
+    "pt",
+    "tds",
+    "full and final",
+    "bonus",
+    "payslip"
+   ],
+   "originalSlug": "hr-payroll-training-in-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/hrbp-course-in-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-comp-ben",
+   "slug": "comp-ben",
+   "family": "hr",
+   "title": "Master Certification in Compensation and Benefits",
+   "summary": "Understand how pay and benefits are designed, compared and communicated to employees.",
+   "learn": [
+    "Pay structures and salary bands",
+    "Employee benefits and policies",
+    "Comparing pay against the market"
+   ],
+   "keywords": [
+    "compensation",
+    "benefits",
+    "c&b",
+    "pay",
+    "salary bands",
+    "rewards"
+   ],
+   "originalSlug": "hrbp-course-in-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/human-resource-classes/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-pms",
+   "slug": "pms",
+   "family": "hr",
+   "title": "Master Certification in Performance Management System",
+   "summary": "Learn how goals, reviews and feedback cycles are set up and run in an organisation.",
+   "learn": [
+    "Goal setting and KRAs",
+    "Running review cycles",
+    "Giving and recording feedback"
+   ],
+   "keywords": [
+    "pms",
+    "performance management",
+    "appraisal",
+    "kra",
+    "kpi",
+    "review"
+   ],
+   "originalSlug": "human-resource-classes"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/hr-business-partner-certification/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-hrbp",
+   "slug": "hrbp",
+   "family": "hr",
+   "title": "Master HR Business Partner Certification",
+   "summary": "Learn how HR works alongside business teams to plan people, solve problems and support growth.",
+   "learn": [
+    "The HR business partner role",
+    "Workforce planning conversations",
+    "Using HR data with managers"
+   ],
+   "keywords": [
+    "hrbp",
+    "business partner",
+    "strategic hr"
+   ],
+   "originalSlug": "hr-business-partner-certification"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/people-analytics-course/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-adv-hr",
+   "slug": "adv-hr",
+   "family": "hr",
+   "title": "Executive Master Certification in Advanced HR Practices",
+   "summary": "A longer, combined programme across several HR specialisations for learners who want breadth and depth.",
+   "learn": [
+    "Several HR specialisations in one programme",
+    "Practical assignments across HR functions",
+    "Building a portfolio of HR work"
+   ],
+   "duration": "8–10 months of practical learning, as published.",
+   "keywords": [
+    "executive",
+    "advanced hr",
+    "master programme"
+   ],
+   "originalSlug": "executive-master-certification-advance-hr-practices"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/hr-certification-online/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-digital-hr",
+   "slug": "digital-hr",
+   "family": "hr",
+   "title": "Digital HR Training",
+   "summary": "Learn how HR teams use software and online tools for hiring, records and employee self-service.",
+   "learn": [
+    "HR software and portals",
+    "Digital onboarding and records",
+    "Employee self-service tools"
+   ],
+   "keywords": [
+    "digital hr",
+    "hrms",
+    "hr software",
+    "online hr"
+   ],
+   "originalSlug": "hr-certification-online"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/hr-generalist-training-certification-course-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-ai-hr",
+   "slug": "ai-hr",
+   "family": "hr",
+   "title": "AI in HR Certification",
+   "summary": "See where AI tools can help with HR work such as writing job descriptions, screening and reporting, and where human judgement is needed.",
+   "learn": [
+    "AI tools for everyday HR tasks",
+    "Writing useful prompts for HR work",
+    "Using AI responsibly with employee data"
+   ],
+   "keywords": [
+    "ai in hr",
+    "artificial intelligence",
+    "chatgpt",
+    "prompt",
+    "hr tech"
+   ],
+   "originalSlug": "hr-generalist-training-certification-course-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/hr-certification-institute/",
+   "verification": "title_listed",
+   "status": "in_review",
+   "id": "c-global-payroll",
+   "slug": "global-payroll",
+   "family": "hr",
+   "title": "Global Payroll Certification",
+   "summary": "Learn how payroll works when a company pays employees in more than one country.",
+   "learn": [
+    "How payroll differs across countries",
+    "Working with payroll partners abroad",
+    "Checks before a multi-country payroll run"
+   ],
+   "keywords": [
+    "global payroll",
+    "international payroll",
+    "payroll"
+   ],
+   "originalSlug": "hr-certification-institute"
+  },
+  {
+   "suits": [
+    "Students and job seekers",
+    "Business owners and entrepreneurs",
+    "Working professionals",
+    "People returning after a career break",
+    "Web developers and graphic designers"
+   ],
+   "practise": [
+    "Live projects and assignments",
+    "Live case studies",
+    "Campaign simulations",
+    "Business owners can run their own live marketing"
+   ],
+   "modules": [
+    {
+     "title": "Search engine optimisation",
+     "items": [
+      "Keyword research",
+      "On-page and off-page SEO"
+     ]
+    },
+    {
+     "title": "Social media marketing",
+     "items": [
+      "Platform strategy",
+      "Content planning"
+     ]
+    },
+    {
+     "title": "Paid advertising",
+     "items": [
+      "Google Ads and display",
+      "Pay-per-click basics"
+     ]
+    },
+    {
+     "title": "Email, SMS and content marketing",
+     "items": [
+      "Email and SMS campaigns",
+      "Content and inbound marketing"
+     ]
+    },
+    {
+     "title": "Analytics",
+     "items": [
+      "Web and Google Analytics",
+      "Reading campaign results"
+     ]
+    },
+    {
+     "title": "AI tools in marketing",
+     "items": [
+      "Prompt writing for marketing tasks",
+      "AI-assisted targeting and content"
+     ]
+    },
+    {
+     "title": "Career preparation",
+     "items": [
+      "CV and interview preparation"
+     ]
+    }
+   ],
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/ai-in-digital-marketing-courses/",
+   "verification": "source_checked",
+   "status": "published",
+   "id": "c-dm-ai",
+   "slug": "dm-ai",
+   "family": "dm",
+   "title": "Digital Marketing with AI",
+   "summary": "Broad digital marketing training covering SEO, social media, ads, email and analytics, with AI tools such as ChatGPT used for research and content.",
+   "learn": [
+    "Plan SEO, social and ad campaigns",
+    "Use AI tools for research and content",
+    "Read campaign results in analytics"
+   ],
+   "delivery": "Classroom training or live online, with live classes and recorded videos.",
+   "certificate": "Digital marketing certificate on completing the training.",
+   "keywords": [
+    "digital marketing",
+    "ai",
+    "chatgpt",
+    "seo",
+    "social media",
+    "google ads",
+    "email marketing",
+    "analytics"
+   ],
+   "originalSlug": "ai-in-digital-marketing-courses"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/seo-course-in-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-seo",
+   "slug": "seo",
+   "family": "dm",
+   "mergedFrom": [
+    "seo-training-certification-course-pune"
+   ],
+   "title": "Search Engine Optimisation (SEO)",
+   "summary": "Learn how websites earn visibility in search results, from keyword research to technical fixes. Includes the advanced SEO track.",
+   "learn": [
+    "Keyword research and intent",
+    "On-page and technical SEO",
+    "Link building and reporting"
+   ],
+   "keywords": [
+    "seo",
+    "search engine optimisation",
+    "search engine optimization",
+    "keywords",
+    "google ranking",
+    "advanced seo"
+   ],
+   "originalSlug": "seo-course-in-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/best-digital-marketing-training-in-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-smm",
+   "slug": "smm",
+   "family": "dm",
+   "mergedFrom": [
+    "social-media-marketing-training"
+   ],
+   "title": "Social Media Marketing",
+   "summary": "Plan, create and measure social media content for a brand or a business.",
+   "learn": [
+    "Choosing the right platforms",
+    "Planning a content calendar",
+    "Measuring reach and engagement"
+   ],
+   "keywords": [
+    "social media",
+    "smm",
+    "instagram",
+    "facebook",
+    "linkedin",
+    "content"
+   ],
+   "originalSlug": "best-digital-marketing-training-in-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/best-digital-marketing-classes-in-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-google-ads",
+   "slug": "google-ads",
+   "family": "dm",
+   "title": "Google Ads (SEM)",
+   "summary": "Set up and manage search and display campaigns, and understand what you are paying for.",
+   "learn": [
+    "Search and display campaigns",
+    "Keywords, bids and budgets",
+    "Reading campaign reports"
+   ],
+   "keywords": [
+    "google ads",
+    "sem",
+    "ppc",
+    "paid search",
+    "adwords"
+   ],
+   "originalSlug": "best-digital-marketing-classes-in-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/best-digital-marketing-course-in-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-ga",
+   "slug": "ga",
+   "family": "dm",
+   "title": "Google Analytics Certification",
+   "summary": "Learn to read website traffic and conversions so you can explain what is working.",
+   "learn": [
+    "Setting up analytics",
+    "Traffic and conversion reports",
+    "Turning reports into decisions"
+   ],
+   "keywords": [
+    "google analytics",
+    "ga4",
+    "analytics",
+    "website traffic",
+    "reports"
+   ],
+   "originalSlug": "best-digital-marketing-course-in-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/digital-marketing-classes-near-me/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-affiliate",
+   "slug": "affiliate",
+   "family": "dm",
+   "title": "Affiliate Marketing",
+   "summary": "Understand how affiliate programmes work and how partners earn from referrals.",
+   "learn": [
+    "How affiliate programmes work",
+    "Choosing products and partners",
+    "Tracking referrals"
+   ],
+   "keywords": [
+    "affiliate",
+    "affiliate marketing",
+    "referral"
+   ],
+   "originalSlug": "digital-marketing-classes-near-me"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/digital-marketing-course-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-meta-ads",
+   "slug": "meta-ads",
+   "family": "dm",
+   "title": "Advanced Meta Ads Training",
+   "summary": "Run and optimise ad campaigns on Facebook and Instagram.",
+   "learn": [
+    "Campaign structure in Meta Ads Manager",
+    "Audiences and creatives",
+    "Optimising for results"
+   ],
+   "keywords": [
+    "meta ads",
+    "facebook ads",
+    "instagram ads",
+    "paid social"
+   ],
+   "originalSlug": "digital-marketing-course-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/seo-training-institute-in-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-perf-ai",
+   "slug": "perf-ai",
+   "family": "dm",
+   "title": "Performance Marketing with AI",
+   "summary": "Plan paid campaigns around measurable results, using AI tools to test and improve them.",
+   "learn": [
+    "Performance metrics such as CPA and ROAS",
+    "Testing creatives and audiences",
+    "AI tools for campaign optimisation"
+   ],
+   "keywords": [
+    "performance marketing",
+    "ai",
+    "roas",
+    "paid ads",
+    "growth"
+   ],
+   "originalSlug": "seo-training-institute-in-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/pg-diploma-in-clinical-research/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-clinical-research",
+   "slug": "clinical-research",
+   "family": "cr",
+   "title": "Clinical Research",
+   "summary": "An introduction to how new medicines are tested, who is involved and the rules that guide the work.",
+   "learn": [
+    "Phases of clinical research",
+    "Roles in a clinical study",
+    "Ethics and good clinical practice"
+   ],
+   "keywords": [
+    "clinical research",
+    "gcp",
+    "clinical",
+    "pharma"
+   ],
+   "originalSlug": "pg-diploma-in-clinical-research"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/clinical-research-courses/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-clinical-trials",
+   "slug": "clinical-trials",
+   "family": "cr",
+   "title": "Clinical Trials",
+   "summary": "Follow a clinical trial from planning to close-out and learn the documents each stage needs.",
+   "learn": [
+    "Trial design and protocols",
+    "Site and patient management",
+    "Trial documentation"
+   ],
+   "keywords": [
+    "clinical trial",
+    "trials",
+    "protocol",
+    "cra"
+   ],
+   "originalSlug": "clinical-research-courses"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/clinical-data-management-courses-in-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-cdm",
+   "slug": "cdm",
+   "family": "cr",
+   "title": "Clinical Data Management",
+   "summary": "Learn how trial data is collected, checked and prepared for analysis.",
+   "learn": [
+    "Case report forms",
+    "Data validation and queries",
+    "Database lock"
+   ],
+   "keywords": [
+    "clinical data management",
+    "cdm",
+    "crf",
+    "data"
+   ],
+   "originalSlug": "clinical-data-management-courses-in-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/pharmacovigilance-courses-in-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-pv",
+   "slug": "pv",
+   "family": "cr",
+   "title": "Pharmacovigilance",
+   "summary": "Learn how the safety of medicines is monitored and how adverse events are reported.",
+   "learn": [
+    "Adverse event reporting",
+    "Case processing",
+    "Safety databases and timelines"
+   ],
+   "keywords": [
+    "pharmacovigilance",
+    "pv",
+    "drug safety",
+    "adverse event"
+   ],
+   "originalSlug": "pharmacovigilance-courses-in-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/medical-coding-course-in-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-medical-coding",
+   "slug": "medical-coding",
+   "family": "cr",
+   "title": "Medical Coding",
+   "summary": "Learn to turn clinical documentation into standard medical codes used for records and billing.",
+   "learn": [
+    "Reading clinical documentation",
+    "Diagnosis and procedure code sets",
+    "Accuracy checks in coding"
+   ],
+   "keywords": [
+    "medical coding",
+    "icd",
+    "cpt",
+    "coding",
+    "healthcare"
+   ],
+   "originalSlug": "medical-coding-course-in-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/best-clinical-research-training-institute/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-regulatory",
+   "slug": "regulatory",
+   "family": "cr",
+   "title": "Regulatory Affairs",
+   "summary": "Understand how medicines are approved and the documents regulators expect.",
+   "learn": [
+    "How approvals work",
+    "Regulatory submissions",
+    "Keeping products compliant"
+   ],
+   "keywords": [
+    "regulatory affairs",
+    "regulatory",
+    "submissions",
+    "approval"
+   ],
+   "originalSlug": "best-clinical-research-training-institute"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/clinical-research-classes-in-pune/",
+   "verification": "title_listed",
+   "status": "draft",
+   "id": "c-medical-writing",
+   "slug": "medical-writing",
+   "family": "cr",
+   "title": "Medical Writing",
+   "summary": "Learn to write clear clinical and scientific documents.",
+   "learn": [
+    "Types of medical documents",
+    "Writing for regulators and doctors",
+    "Reviewing and editing"
+   ],
+   "keywords": [
+    "medical writing",
+    "scientific writing",
+    "clinical documents"
+   ],
+   "originalSlug": "clinical-research-classes-in-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/pharma-sales-marketing-management/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-pharma-sales",
+   "slug": "pharma-sales",
+   "family": "pharma",
+   "title": "Pharma Sales and Marketing Management",
+   "summary": "Learn how pharmaceutical products are sold and marketed to doctors, chemists and hospitals.",
+   "learn": [
+    "The pharma sales cycle",
+    "Territory and customer planning",
+    "Ethical promotion"
+   ],
+   "keywords": [
+    "pharma sales",
+    "medical representative",
+    "pharma marketing",
+    "mr"
+   ],
+   "originalSlug": "pharma-sales-marketing-management"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/pharmaceutical-brand-management/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-pharma-brand",
+   "slug": "pharma-brand",
+   "family": "pharma",
+   "title": "Pharmaceutical Brand Management",
+   "summary": "Understand how pharma brands are positioned, launched and managed over time.",
+   "learn": [
+    "Brand positioning",
+    "Product launches",
+    "Tracking brand performance"
+   ],
+   "keywords": [
+    "brand management",
+    "pharma brand",
+    "product manager"
+   ],
+   "originalSlug": "pharmaceutical-brand-management"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/quality-control-quality-assurance/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-qcqa",
+   "slug": "qcqa",
+   "family": "pharma",
+   "title": "Quality Control and Quality Assurance",
+   "summary": "Learn how pharma quality is tested, documented and assured.",
+   "learn": [
+    "QC testing basics",
+    "QA systems and documentation",
+    "Good manufacturing practice"
+   ],
+   "keywords": [
+    "quality control",
+    "quality assurance",
+    "qc",
+    "qa",
+    "gmp"
+   ],
+   "originalSlug": "quality-control-quality-assurance"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/production-manufacturing/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-production",
+   "slug": "production",
+   "family": "pharma",
+   "title": "Production and Manufacturing",
+   "summary": "Understand how medicines are produced on a manufacturing floor.",
+   "learn": [
+    "Manufacturing processes",
+    "Batch records",
+    "Safety and compliance on the floor"
+   ],
+   "keywords": [
+    "production",
+    "manufacturing",
+    "pharma plant"
+   ],
+   "originalSlug": "production-manufacturing"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/data-analytics-courses-in-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-python",
+   "slug": "python",
+   "family": "ds",
+   "title": "Python",
+   "summary": "Learn Python from the basics and use it to work with data.",
+   "learn": [
+    "Python basics",
+    "Working with data in Python",
+    "Writing small, useful scripts"
+   ],
+   "keywords": [
+    "python",
+    "programming",
+    "coding",
+    "pandas"
+   ],
+   "originalSlug": "data-analytics-courses-in-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/best-machine-learning-course-in-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-ml",
+   "slug": "ml",
+   "family": "ds",
+   "title": "Machine Learning",
+   "summary": "Learn how machines learn patterns from data and how to build simple models.",
+   "learn": [
+    "Supervised and unsupervised learning",
+    "Building and testing models",
+    "Choosing the right algorithm"
+   ],
+   "keywords": [
+    "machine learning",
+    "ml",
+    "models",
+    "python"
+   ],
+   "originalSlug": "best-machine-learning-course-in-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/best-data-science-course-in-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-ai",
+   "slug": "ai",
+   "family": "ds",
+   "title": "Artificial Intelligence",
+   "summary": "An overview of artificial intelligence and where it is used in real work.",
+   "learn": [
+    "Core AI ideas",
+    "Where AI is used today",
+    "Limits and responsible use"
+   ],
+   "keywords": [
+    "artificial intelligence",
+    "ai"
+   ],
+   "originalSlug": "best-data-science-course-in-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/best-data-science-classes-in-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-dl",
+   "slug": "dl",
+   "family": "ds",
+   "title": "Deep Learning",
+   "summary": "Learn how neural networks work and where deep learning is used.",
+   "learn": [
+    "Neural network basics",
+    "Image and text models",
+    "Training and evaluating models"
+   ],
+   "keywords": [
+    "deep learning",
+    "neural networks",
+    "ai"
+   ],
+   "originalSlug": "best-data-science-classes-in-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/best-data-science-training-institute-in-pune/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-genai",
+   "slug": "genai",
+   "family": "ds",
+   "title": "Generative AI",
+   "summary": "Understand how generative AI tools create text and images, and how to use them well.",
+   "learn": [
+    "How generative models work",
+    "Prompt writing",
+    "Using generative AI at work"
+   ],
+   "keywords": [
+    "generative ai",
+    "genai",
+    "chatgpt",
+    "prompt",
+    "llm"
+   ],
+   "originalSlug": "best-data-science-training-institute-in-pune"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/best-data-analytics-courses-with-placements/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-data-analytics",
+   "slug": "data-analytics",
+   "family": "ds",
+   "title": "Data Analytics and Visualisation",
+   "summary": "Clean, analyse and present data so others can understand it at a glance.",
+   "learn": [
+    "Cleaning and analysing data",
+    "Charts and dashboards",
+    "Presenting findings"
+   ],
+   "keywords": [
+    "data analytics",
+    "visualisation",
+    "visualization",
+    "dashboard",
+    "excel",
+    "power bi"
+   ],
+   "originalSlug": "best-data-analytics-courses-with-placements"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/business-start-up-training/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-startup",
+   "slug": "startup",
+   "family": "ent",
+   "title": "Business Start-up Training",
+   "summary": "Turn a business idea into a plan you can act on.",
+   "learn": [
+    "Testing a business idea",
+    "Writing a simple business plan",
+    "First steps to register and launch"
+   ],
+   "keywords": [
+    "startup",
+    "business",
+    "start up",
+    "business plan"
+   ],
+   "originalSlug": "business-start-up-training"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/small-business-start-up-training/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-profitable",
+   "slug": "profitable",
+   "family": "ent",
+   "title": "How to Run a Profitable Small Business",
+   "summary": "Learn the basics of pricing, costs and cash flow for a small business.",
+   "learn": [
+    "Pricing and costs",
+    "Cash flow basics",
+    "Growing sales steadily"
+   ],
+   "keywords": [
+    "small business",
+    "profit",
+    "business",
+    "cash flow"
+   ],
+   "originalSlug": "small-business-start-up-training"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/entrepreneurial-training-program/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-ent-training",
+   "slug": "ent-training",
+   "family": "ent",
+   "title": "Entrepreneurship Training",
+   "summary": "Build the habits and skills an entrepreneur needs, from planning to selling.",
+   "learn": [
+    "Entrepreneurial mindset",
+    "Planning and goal setting",
+    "Selling and networking"
+   ],
+   "keywords": [
+    "entrepreneurship",
+    "entrepreneur",
+    "business skills"
+   ],
+   "originalSlug": "entrepreneurial-training-program"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/entrepreneurship-development-program/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-startup-india",
+   "slug": "startup-india",
+   "family": "ent",
+   "title": "Start Up India Scheme Guidance",
+   "summary": "Understand the Startup India initiative and how a new business can work with it.",
+   "learn": [
+    "What Startup India offers",
+    "Eligibility basics",
+    "Preparing to apply"
+   ],
+   "keywords": [
+    "startup india",
+    "scheme",
+    "government",
+    "startup"
+   ],
+   "originalSlug": "entrepreneurship-development-program"
+  },
+  {
+   "suits": null,
+   "practise": [],
+   "modules": null,
+   "faqs": [],
+   "sourceUrl": "https://www.hrremedyindia.com/entrepreneurship-skills-development-program/",
+   "verification": "title_listed",
+   "status": "published",
+   "id": "c-startup-india-lp",
+   "slug": "startup-india-lp",
+   "family": "ent",
+   "title": "Start Up India Learning Programme",
+   "summary": "A learning programme for first-time founders covering the early stages of a start-up.",
+   "learn": [
+    "Early-stage start-up planning",
+    "Building a small team",
+    "Finding first customers"
+   ],
+   "keywords": [
+    "startup india",
+    "learning programme",
+    "founder",
+    "startup"
+   ],
+   "originalSlug": "entrepreneurship-skills-development-program"
+  },
+  {
+   "suits": [
+    "Commerce and management graduates starting in finance or accounts",
+    "Professionals from other fields moving into a finance role",
+    "Small business owners who want to read their own numbers"
+   ],
+   "practise": [
+    "Journal entries and a trial balance from sample vouchers",
+    "Ratio analysis on a published annual report",
+    "A monthly budget with variance analysis",
+    "GST invoice and return walkthrough on sample data",
+    "A three-statement model in Excel"
+   ],
+   "modules": [
+    {
+     "title": "Financial accounting",
+     "items": [
+      "Double-entry bookkeeping and journals",
+      "Ledgers, trial balance and adjustments",
+      "Bank reconciliation"
+     ]
+    },
+    {
+     "title": "Financial statement analysis",
+     "items": [
+      "Balance sheet, P&L and cash flow",
+      "Key ratios and what they show",
+      "Reading an annual report"
+     ]
+    },
+    {
+     "title": "Budgeting and financial planning",
+     "items": [
+      "Departmental and project budgets",
+      "Variance analysis",
+      "Forecasting basics"
+     ]
+    },
+    {
+     "title": "Advanced Excel for finance",
+     "items": [
+      "Lookups, pivots and conditional formatting",
+      "Scenario and sensitivity tables",
+      "Dashboards for management"
+     ]
+    },
+    {
+     "title": "GST and taxation fundamentals",
+     "items": [
+      "GST structure, invoices and returns",
+      "TDS and income-tax basics",
+      "Compliance calendar"
+     ]
+    },
+    {
+     "title": "Financial modelling and reporting",
+     "items": [
+      "Three-statement model",
+      "Management and statutory reporting",
+      "Presenting numbers to non-finance colleagues"
+     ]
+    },
+    {
+     "title": "Banking operations",
+     "items": [
+      "Accounts, payments and clearing",
+      "Loans, KYC and documentation",
+      "Treasury basics"
+     ]
+    }
+   ],
+   "faqs": [
+    {
+     "q": "Do I need an accounting background?",
+     "a": "A commerce background helps, but the programme starts from the fundamentals of double-entry bookkeeping. A counsellor can advise based on your studies."
+    }
+   ],
+   "sourceUrl": "https://www.hrremedyindia.com/practical-finance-training/",
+   "verification": "proposed",
+   "status": "published",
+   "id": "c-finance",
+   "slug": "finance",
+   "family": "fin",
+   "title": "Practical Finance Training",
+   "summary": "Work the way a finance team works: record transactions, read financial statements, prepare budgets and build simple models in Excel.",
+   "learn": [
+    "Record and reconcile everyday transactions",
+    "Read a balance sheet, P&L and cash-flow statement",
+    "Prepare a departmental budget in Excel"
+   ],
+   "keywords": [
+    "finance",
+    "accounts",
+    "accounting",
+    "gst",
+    "tax",
+    "budget",
+    "excel",
+    "financial modelling",
+    "banking",
+    "tally"
+   ],
+   "tools": [
+    "Microsoft Excel",
+    "Tally (demonstration)",
+    "GST portal walkthrough",
+    "Google Sheets"
+   ],
+   "projects": [
+    "Close the books for a sample month of a trading business",
+    "Compare two companies using ratio analysis",
+    "Build next year’s budget for a small department"
+   ],
+   "delivery": "Classroom training or live online (to be confirmed)",
+   "originalSlug": "practical-finance-training"
+  },
+  {
+   "suits": [
+    "Graduates in commerce, engineering or management interested in operations",
+    "Professionals in stores, purchase or dispatch roles",
+    "Career changers who like planning and coordination"
+   ],
+   "practise": [
+    "A vendor comparison sheet for three quotations",
+    "Reorder levels and safety stock on a sample stock register",
+    "A warehouse layout and picking plan",
+    "A dispatch plan with transport costs",
+    "A supply chain KPI dashboard"
+   ],
+   "modules": [
+    {
+     "title": "Procurement and vendor management",
+     "items": [
+      "Purchase requisitions and purchase orders",
+      "Quotation comparison and negotiation basics",
+      "Vendor evaluation and rating"
+     ]
+    },
+    {
+     "title": "Inventory management",
+     "items": [
+      "ABC analysis",
+      "Reorder levels, lead time and safety stock",
+      "Stock audits and reconciliation"
+     ]
+    },
+    {
+     "title": "Warehouse management",
+     "items": [
+      "Receiving, storage and picking",
+      "Layout and space planning",
+      "Documentation: GRN, challans and gate passes"
+     ]
+    },
+    {
+     "title": "Logistics and distribution",
+     "items": [
+      "Modes of transport and costing",
+      "Dispatch planning",
+      "Distribution networks"
+     ]
+    },
+    {
+     "title": "Demand and production planning",
+     "items": [
+      "Forecasting basics",
+      "Material requirement planning",
+      "Capacity and production schedules"
+     ]
+    },
+    {
+     "title": "Supply chain analytics and ERP",
+     "items": [
+      "KPIs: fill rate, inventory turns, OTIF",
+      "ERP fundamentals and workflows",
+      "Excel dashboards"
+     ]
+    }
+   ],
+   "faqs": [
+    {
+     "q": "Do I need an engineering degree?",
+     "a": "No. Supply chain roles are open to commerce, management, science and engineering graduates. Employer requirements vary by role."
+    }
+   ],
+   "sourceUrl": "https://www.hrremedyindia.com/practical-supply-chain-management-training/",
+   "verification": "proposed",
+   "status": "published",
+   "id": "c-scm",
+   "slug": "scm",
+   "family": "scm",
+   "title": "Practical Supply Chain Management Training",
+   "summary": "Plan, buy, store and deliver: practise procurement, inventory, warehousing and logistics decisions on realistic sample data.",
+   "learn": [
+    "Raise and compare purchase orders and quotations",
+    "Track stock and spot shortages before they happen",
+    "Plan dispatches and read logistics reports"
+   ],
+   "keywords": [
+    "supply chain",
+    "scm",
+    "procurement",
+    "purchase",
+    "inventory",
+    "warehouse",
+    "logistics",
+    "erp",
+    "sap",
+    "demand planning"
+   ],
+   "tools": [
+    "Microsoft Excel",
+    "ERP workflow demonstration",
+    "Google Sheets"
+   ],
+   "projects": [
+    "Fix a stock-out problem using a sample inventory report",
+    "Select a vendor from three quotations and justify it",
+    "Plan a week of dispatches for a distributor"
+   ],
+   "delivery": "Classroom training or live online (to be confirmed)",
+   "originalSlug": "practical-supply-chain-management-training"
+  },
+  {
+   "suits": [
+    "Graduates who enjoy people, ideas and persuasion",
+    "Sales professionals moving into marketing",
+    "Founders who want to market their own products"
+   ],
+   "practise": [
+    "A short customer survey and summary of findings",
+    "A competitor positioning map",
+    "A brand brief and campaign plan",
+    "A sales pitch role-play",
+    "A simple marketing performance report"
+   ],
+   "modules": [
+    {
+     "title": "Market research and consumer behaviour",
+     "items": [
+      "Survey and interview design",
+      "Segmentation and personas",
+      "Why customers buy"
+     ]
+    },
+    {
+     "title": "Brand management and positioning",
+     "items": [
+      "Brand identity and positioning statements",
+      "Competitor mapping",
+      "Product positioning"
+     ]
+    },
+    {
+     "title": "Marketing strategy and campaign planning",
+     "items": [
+      "Marketing mix",
+      "Campaign objectives and budgets",
+      "Offline and online channels"
+     ]
+    },
+    {
+     "title": "Sales and business development",
+     "items": [
+      "Sales process and pipeline",
+      "Pitching and objection handling",
+      "Key account basics"
+     ]
+    },
+    {
+     "title": "Customer relationship management",
+     "items": [
+      "CRM workflows",
+      "Retention and loyalty",
+      "Customer feedback loops"
+     ]
+    },
+    {
+     "title": "Marketing analytics",
+     "items": [
+      "Measuring campaigns",
+      "Reading sales and market data",
+      "Reporting to management"
+     ]
+    }
+   ],
+   "faqs": [
+    {
+     "q": "How is this different from Practical Digital Marketing Training?",
+     "a": "Practical Marketing Training covers research, branding, sales and strategy across all channels. Practical Digital Marketing Training focuses on online channels such as SEO, social media and paid ads."
+    }
+   ],
+   "sourceUrl": "https://www.hrremedyindia.com/practical-marketing-training/",
+   "verification": "proposed",
+   "status": "published",
+   "id": "c-marketing",
+   "slug": "marketing",
+   "family": "mkt",
+   "title": "Practical Marketing Training",
+   "summary": "Research a market, understand customers, position a product and plan a campaign: the core marketing work behind every brand, online and offline.",
+   "learn": [
+    "Run a small market research study",
+    "Write a positioning statement and campaign brief",
+    "Plan sales targets and track a pipeline"
+   ],
+   "keywords": [
+    "marketing",
+    "brand",
+    "branding",
+    "sales",
+    "market research",
+    "crm",
+    "business development",
+    "positioning",
+    "consumer behaviour"
+   ],
+   "tools": [
+    "Microsoft Excel",
+    "Google Forms",
+    "CRM demonstration",
+    "Canva"
+   ],
+   "projects": [
+    "Position a new snack brand against three competitors",
+    "Plan a launch campaign with a fixed budget",
+    "Build a sales pipeline report for a sample team"
+   ],
+   "delivery": "Classroom training or live online (to be confirmed)",
+   "originalSlug": "practical-marketing-training"
+  },
+  {
+   "suits": [
+    "Graduates who like organising people, time and tasks",
+    "Supervisors and coordinators who want structured methods",
+    "Career changers into operations or quality roles"
+   ],
+   "practise": [
+    "A process map for a service request",
+    "An SOP for a recurring task",
+    "A weekly resource plan for a small team",
+    "A quality checklist and audit",
+    "An operations performance report"
+   ],
+   "modules": [
+    {
+     "title": "Process management and optimisation",
+     "items": [
+      "Process mapping",
+      "Finding waste and bottlenecks",
+      "Improvement ideas and trials"
+     ]
+    },
+    {
+     "title": "Resource planning and project coordination",
+     "items": [
+      "Work allocation and rosters",
+      "Project plans and trackers",
+      "Coordinating across teams"
+     ]
+    },
+    {
+     "title": "Quality management",
+     "items": [
+      "Quality checklists and audits",
+      "Root-cause analysis",
+      "Corrective and preventive action"
+     ]
+    },
+    {
+     "title": "SOP development",
+     "items": [
+      "Writing clear SOPs",
+      "Version control and training",
+      "Measuring adherence"
+     ]
+    },
+    {
+     "title": "Operations analytics and reporting",
+     "items": [
+      "KPIs and dashboards",
+      "Productivity measurement",
+      "Operational reports for management"
+     ]
+    }
+   ],
+   "faqs": [
+    {
+     "q": "Which industries need operations roles?",
+     "a": "Almost all: manufacturing, services, healthcare, logistics, IT-enabled services and retail all hire operations coordinators and analysts. Employer requirements vary."
+    }
+   ],
+   "sourceUrl": "https://www.hrremedyindia.com/practical-operations-management-training/",
+   "verification": "proposed",
+   "status": "published",
+   "id": "c-operations",
+   "slug": "operations",
+   "family": "ops",
+   "title": "Practical Operations Management Training",
+   "summary": "Make work run smoothly: map processes, write SOPs, plan resources, track quality and report performance to management.",
+   "learn": [
+    "Map a process and find bottlenecks",
+    "Write a clear standard operating procedure",
+    "Track performance with simple KPIs"
+   ],
+   "keywords": [
+    "operations",
+    "process",
+    "sop",
+    "quality",
+    "productivity",
+    "project coordination",
+    "lean",
+    "kpi",
+    "reporting"
+   ],
+   "tools": [
+    "Microsoft Excel",
+    "Flowchart tools",
+    "Project tracker templates"
+   ],
+   "projects": [
+    "Reduce turnaround time for a sample service process",
+    "Write and test an SOP for new-joiner onboarding",
+    "Build a weekly operations dashboard"
+   ],
+   "delivery": "Classroom training or live online (to be confirmed)",
+   "originalSlug": "practical-operations-management-training"
+  },
+  {
+   "suits": [
+    "Life-science, nursing, pharmacy and allied-health graduates",
+    "Management graduates interested in healthcare",
+    "Hospital staff moving into administrative roles"
+   ],
+   "practise": [
+    "An outpatient appointment schedule using fictional data",
+    "A patient admission and discharge document set",
+    "A sample billing and insurance claim walkthrough",
+    "A patient feedback analysis",
+    "A department quality checklist"
+   ],
+   "modules": [
+    {
+     "title": "Hospital administration and healthcare operations",
+     "items": [
+      "Departments and patient flow",
+      "Front office and patient services",
+      "Rosters and resource planning"
+     ]
+    },
+    {
+     "title": "Hospital documentation and information systems",
+     "items": [
+      "Medical records and confidentiality",
+      "Healthcare information systems",
+      "Admission, transfer and discharge records"
+     ]
+    },
+    {
+     "title": "Healthcare billing administration",
+     "items": [
+      "Billing workflows",
+      "Insurance and TPA basics",
+      "Claim documentation"
+     ]
+    },
+    {
+     "title": "Healthcare quality and compliance",
+     "items": [
+      "Quality indicators",
+      "Accreditation awareness",
+      "Compliance fundamentals"
+     ]
+    },
+    {
+     "title": "Healthcare HR and patient relations",
+     "items": [
+      "Staffing and training in hospitals",
+      "Patient communication",
+      "Handling complaints"
+     ]
+    }
+   ],
+   "faqs": [
+    {
+     "q": "Do I need a medical degree?",
+     "a": "No. Healthcare management focuses on administration and operations. Life-science, allied-health and management graduates commonly take this path. Employer requirements vary."
+    }
+   ],
+   "sourceUrl": "https://www.hrremedyindia.com/practical-healthcare-management-training/",
+   "verification": "proposed",
+   "status": "published",
+   "id": "c-healthcare-mgmt",
+   "slug": "healthcare-mgmt",
+   "family": "hcm",
+   "title": "Practical Healthcare Management Training",
+   "summary": "The administrative side of hospitals and clinics: patient services, documentation, billing, quality and healthcare information systems.",
+   "learn": [
+    "Organise patient appointments and service flow",
+    "Maintain hospital records and documentation",
+    "Understand billing, insurance and compliance basics"
+   ],
+   "keywords": [
+    "healthcare management",
+    "hospital administration",
+    "hospital",
+    "patient",
+    "medical administration",
+    "healthcare billing",
+    "his",
+    "nabh"
+   ],
+   "tools": [
+    "Microsoft Excel",
+    "Hospital information system demonstration",
+    "Scheduling templates"
+   ],
+   "projects": [
+    "Redesign an outpatient queue to reduce waiting time",
+    "Prepare a discharge document checklist",
+    "Analyse a month of sample patient feedback"
+   ],
+   "delivery": "Classroom training or live online (to be confirmed)",
+   "originalSlug": "practical-healthcare-management-training"
+  },
+  {
+   "suits": [
+    "Commerce and management graduates interested in global trade",
+    "Family-business members exploring exports",
+    "Professionals in logistics or sales moving into trade roles"
+   ],
+   "practise": [
+    "An export checklist and document set for a sample order",
+    "Incoterm selection for three scenarios",
+    "A landed-cost calculation",
+    "A market-entry brief for a product",
+    "A cross-cultural communication role-play"
+   ],
+   "modules": [
+    {
+     "title": "International trade and foreign trade fundamentals",
+     "items": [
+      "How trade works",
+      "Foreign trade policy basics",
+      "IEC and registrations"
+     ]
+    },
+    {
+     "title": "Import-export documentation and export management",
+     "items": [
+      "Invoice, packing list, bill of lading",
+      "Certificates of origin",
+      "Customs clearance steps"
+     ]
+    },
+    {
+     "title": "International logistics and global supply chains",
+     "items": [
+      "Incoterms",
+      "Freight, containers and forwarders",
+      "Global sourcing"
+     ]
+    },
+    {
+     "title": "Global marketing and business strategy",
+     "items": [
+      "Market selection and entry modes",
+      "Pricing for export markets",
+      "International business strategy"
+     ]
+    },
+    {
+     "title": "International finance fundamentals",
+     "items": [
+      "Letters of credit and payment terms",
+      "Exchange rates and risk",
+      "Export incentives awareness"
+     ]
+    },
+    {
+     "title": "Cross-cultural business communication",
+     "items": [
+      "Communicating with overseas buyers",
+      "Negotiation across cultures",
+      "Business etiquette"
+     ]
+    }
+   ],
+   "faqs": [
+    {
+     "q": "Is this only for people starting an export business?",
+     "a": "No. It suits anyone aiming for export, import, logistics or international sales roles, as well as entrepreneurs."
+    }
+   ],
+   "sourceUrl": "https://www.hrremedyindia.com/practical-international-business-training/",
+   "verification": "proposed",
+   "status": "published",
+   "id": "c-intl-business",
+   "slug": "intl-business",
+   "family": "ib",
+   "title": "Practical International Business Training",
+   "summary": "How goods and services cross borders: export-import documentation, international logistics, global marketing and trade finance basics.",
+   "learn": [
+    "Prepare a complete export documentation set",
+    "Choose shipping terms (Incoterms) for a deal",
+    "Plan entry into a new overseas market"
+   ],
+   "keywords": [
+    "international business",
+    "export",
+    "import",
+    "exim",
+    "foreign trade",
+    "incoterms",
+    "global marketing",
+    "international logistics",
+    "dgft"
+   ],
+   "tools": [
+    "Microsoft Excel",
+    "Sample trade document templates",
+    "Freight calculators"
+   ],
+   "projects": [
+    "Prepare documents for a fictional textile export to the UAE",
+    "Calculate landed cost for an imported machine",
+    "Write a market-entry plan for a spice brand"
+   ],
+   "delivery": "Classroom training or live online (to be confirmed)",
+   "originalSlug": "practical-international-business-training"
+  },
+  {
+   "suits": [
+    "Engineering, BCA, MCA and B.Sc graduates starting a software career",
+    "Graduates from other streams moving into IT roles",
+    "Working professionals who want practical development skills"
+   ],
+   "practise": [
+    "A responsive multi-page website from a design brief",
+    "A REST API with authentication and a PostgreSQL database",
+    "Unit and API tests for a sample application",
+    "Pull requests, code review and branching on GitHub",
+    "Deploying a full stack project"
+   ],
+   "modules": [
+    {
+     "title": "Web foundations",
+     "items": [
+      "Semantic HTML5 and accessible markup",
+      "CSS3 layout with Flexbox and Grid",
+      "Responsive design"
+     ]
+    },
+    {
+     "title": "JavaScript and TypeScript",
+     "items": [
+      "Modern JavaScript",
+      "TypeScript types and interfaces",
+      "Working with APIs in the browser"
+     ]
+    },
+    {
+     "title": "Frontend with React",
+     "items": [
+      "Components, state and props",
+      "Routing and forms",
+      "Calling a backend API"
+     ]
+    },
+    {
+     "title": "Backend development",
+     "items": [
+      "Node.js and Express basics",
+      "Python or Java server fundamentals",
+      "REST API design and error handling"
+     ]
+    },
+    {
+     "title": "Databases",
+     "items": [
+      "SQL fundamentals",
+      "PostgreSQL schema design",
+      "Connecting an application to a database"
+     ]
+    },
+    {
+     "title": "Testing and quality",
+     "items": [
+      "Manual and automated testing",
+      "API testing with Postman",
+      "Bug reports and test cases"
+     ]
+    },
+    {
+     "title": "Git, deployment and teamwork",
+     "items": [
+      "Git branching and pull requests",
+      "Deployment fundamentals",
+      "Working in an agile team"
+     ]
+    }
+   ],
+   "faqs": [
+    {
+     "q": "Do I need to know programming already?",
+     "a": "No. The outline starts with web foundations. A counsellor can suggest the right starting point based on your background."
+    }
+   ],
+   "sourceUrl": "https://www.hrremedyindia.com/practical-information-technology-training/",
+   "verification": "proposed",
+   "status": "published",
+   "id": "c-it",
+   "slug": "it",
+   "family": "it",
+   "title": "Practical Information Technology Training",
+   "summary": "Build and ship a working web application: frontend, backend, database, testing and deployment, practised the way a development team works.",
+   "learn": [
+    "Build responsive pages with HTML, CSS, JavaScript and React",
+    "Write a REST API in Node.js or Python and connect a database",
+    "Test, version and deploy a project with Git and GitHub"
+   ],
+   "keywords": [
+    "it",
+    "information technology",
+    "software",
+    "web development",
+    "full stack",
+    "react",
+    "javascript",
+    "node",
+    "java",
+    "python developer",
+    "sql",
+    "testing",
+    "developer"
+   ],
+   "tools": [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "Git and GitHub",
+    "Postman"
+   ],
+   "projects": [
+    "A task-management web app with login, built end to end",
+    "An API for a fictional library with search and borrowing",
+    "A test plan and bug report for a sample e-commerce checkout"
+   ],
+   "delivery": "Classroom training or live online (to be confirmed)",
+   "originalSlug": "practical-information-technology-training"
+  },
+  {
+   "suits": [
+    "Engineering, computer and science graduates",
+    "Developers and analysts adding AI skills",
+    "Professionals who want to automate work with AI"
+   ],
+   "practise": [
+    "Cleaning a dataset and training a classifier",
+    "Prompt design and evaluation for a business task",
+    "A retrieval-augmented question-answering app over sample documents",
+    "An automated workflow that drafts and routes emails",
+    "A responsible-AI checklist for a project"
+   ],
+   "modules": [
+    {
+     "title": "Python for AI",
+     "items": [
+      "Python, NumPy and Pandas",
+      "Working with data files and APIs",
+      "Notebooks and reproducible work"
+     ]
+    },
+    {
+     "title": "Machine learning fundamentals",
+     "items": [
+      "Supervised and unsupervised learning",
+      "Training, testing and overfitting",
+      "scikit-learn workflows"
+     ]
+    },
+    {
+     "title": "Generative AI and LLMs",
+     "items": [
+      "How large language models work",
+      "Prompt engineering",
+      "Using AI APIs safely"
+     ]
+    },
+    {
+     "title": "Retrieval and vector databases",
+     "items": [
+      "Embeddings",
+      "Retrieval-augmented generation",
+      "Chunking and evaluation"
+     ]
+    },
+    {
+     "title": "AI agents and automation",
+     "items": [
+      "Tool-using agents",
+      "Agentic workflows",
+      "Workflow automation tools"
+     ]
+    },
+    {
+     "title": "NLP and evaluation",
+     "items": [
+      "Text classification and extraction",
+      "Model evaluation metrics",
+      "Human review loops"
+     ]
+    },
+    {
+     "title": "Responsible AI",
+     "items": [
+      "Privacy and data protection",
+      "Bias and fairness",
+      "Documenting limitations"
+     ]
+    }
+   ],
+   "faqs": [
+    {
+     "q": "Is this a research programme?",
+     "a": "No. The proposed outline focuses on practical AI application skills. Advanced research topics are outside its scope."
+    }
+   ],
+   "sourceUrl": "https://www.hrremedyindia.com/practical-artificial-intelligence-training/",
+   "verification": "proposed",
+   "status": "published",
+   "id": "c-ai-tech",
+   "slug": "ai-tech",
+   "family": "ai",
+   "title": "Practical Artificial Intelligence (AI) Technology Training",
+   "summary": "Use Python, machine learning and generative AI to build small, useful AI applications responsibly: from data to a working assistant or automation.",
+   "learn": [
+    "Prepare data and train a basic machine learning model in Python",
+    "Build a generative AI application with an LLM API and retrieval",
+    "Automate a business workflow and evaluate the results"
+   ],
+   "keywords": [
+    "ai",
+    "artificial intelligence",
+    "machine learning",
+    "ml",
+    "generative ai",
+    "genai",
+    "llm",
+    "rag",
+    "ai agents",
+    "agentic",
+    "prompt engineering",
+    "nlp",
+    "automation",
+    "n8n"
+   ],
+   "tools": [
+    "Python",
+    "Jupyter",
+    "Pandas",
+    "NumPy",
+    "scikit-learn",
+    "LLM APIs",
+    "Workflow automation tools"
+   ],
+   "projects": [
+    "A support-ticket classifier trained on a sample dataset",
+    "A policy-document assistant that cites its sources",
+    "An automated lead-qualification workflow with human approval"
+   ],
+   "delivery": "Classroom training or live online (to be confirmed)",
+   "originalSlug": "practical-artificial-intelligence-training"
+  },
+  {
+   "suits": [
+    "Engineering, BCA, MCA and IT graduates",
+    "System administrators and support engineers moving to cloud roles",
+    "Developers who want deployment and DevOps skills"
+   ],
+   "practise": [
+    "Setting up and securing a Linux server",
+    "Designing a simple cloud network",
+    "Containerising a web application",
+    "A CI/CD pipeline that tests and deploys code",
+    "A monitoring dashboard with alerts"
+   ],
+   "modules": [
+    {
+     "title": "Linux administration",
+     "items": [
+      "Shell, users and permissions",
+      "Processes, services and logs",
+      "Server management basics"
+     ]
+    },
+    {
+     "title": "Cloud fundamentals",
+     "items": [
+      "Compute, storage and networking",
+      "Concepts across major cloud providers",
+      "Cost and shared responsibility"
+     ]
+    },
+    {
+     "title": "Cloud networking and security",
+     "items": [
+      "Networks, subnets and firewalls",
+      "Identity and access basics",
+      "Cloud security fundamentals"
+     ]
+    },
+    {
+     "title": "Containers",
+     "items": [
+      "Docker images and containers",
+      "Kubernetes basics",
+      "Application deployment"
+     ]
+    },
+    {
+     "title": "CI/CD",
+     "items": [
+      "Build and test pipelines",
+      "Deployment strategies",
+      "Rollbacks"
+     ]
+    },
+    {
+     "title": "Infrastructure as code",
+     "items": [
+      "Terraform basics",
+      "Version-controlled infrastructure",
+      "Environments"
+     ]
+    },
+    {
+     "title": "Monitoring and reliability",
+     "items": [
+      "Metrics, logs and alerts",
+      "Incident response basics",
+      "Reliability practices"
+     ]
+    }
+   ],
+   "faqs": [
+    {
+     "q": "Will I get a cloud provider certification?",
+     "a": "Provider certifications are issued only by the providers themselves. This proposed outline teaches practical skills; it does not include an official provider certification."
+    }
+   ],
+   "sourceUrl": "https://www.hrremedyindia.com/practical-cloud-technology-training/",
+   "verification": "proposed",
+   "status": "published",
+   "id": "c-cloud",
+   "slug": "cloud",
+   "family": "cloud",
+   "title": "Practical Cloud Technology Training",
+   "summary": "Run applications in the cloud: Linux, networking, containers, CI/CD, infrastructure as code and monitoring, practised on sample deployments.",
+   "learn": [
+    "Administer Linux servers and cloud networking basics",
+    "Containerise and deploy an application with Docker and Kubernetes",
+    "Automate builds and infrastructure, then monitor them"
+   ],
+   "keywords": [
+    "cloud",
+    "cloud computing",
+    "aws",
+    "azure",
+    "google cloud",
+    "gcp",
+    "devops",
+    "docker",
+    "kubernetes",
+    "linux",
+    "terraform",
+    "ci/cd",
+    "sre"
+   ],
+   "tools": [
+    "Linux",
+    "Docker",
+    "Kubernetes",
+    "Terraform",
+    "GitHub Actions",
+    "Major cloud provider consoles"
+   ],
+   "projects": [
+    "Deploy a containerised web app with a CI/CD pipeline",
+    "Write Terraform for a small three-tier environment",
+    "Build a monitoring dashboard and respond to a simulated incident"
+   ],
+   "delivery": "Classroom training or live online (to be confirmed)",
+   "originalSlug": "practical-cloud-technology-training"
+  }
+ ]
+}

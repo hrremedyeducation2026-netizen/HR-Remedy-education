@@ -1,0 +1,947 @@
+[
+ {
+  "slug": "finance",
+  "categorySlug": "finance",
+  "title": "Practical Finance Training",
+  "summary": "Work the way a finance team works: record transactions, read financial statements, prepare budgets and build simple models in Excel.",
+  "learn": [
+   "Record and reconcile everyday transactions",
+   "Read a balance sheet, P&L and cash-flow statement",
+   "Prepare a departmental budget in Excel"
+  ],
+  "suits": [
+   "Commerce and management graduates starting in finance or accounts",
+   "Professionals from other fields moving into a finance role",
+   "Small business owners who want to read their own numbers"
+  ],
+  "practise": [
+   "Journal entries and a trial balance from sample vouchers",
+   "Ratio analysis on a published annual report",
+   "A monthly budget with variance analysis",
+   "GST invoice and return walkthrough on sample data",
+   "A three-statement model in Excel"
+  ],
+  "modules": [
+   {
+    "title": "Financial accounting",
+    "items": [
+     "Double-entry bookkeeping and journals",
+     "Ledgers, trial balance and adjustments",
+     "Bank reconciliation"
+    ]
+   },
+   {
+    "title": "Financial statement analysis",
+    "items": [
+     "Balance sheet, P&L and cash flow",
+     "Key ratios and what they show",
+     "Reading an annual report"
+    ]
+   },
+   {
+    "title": "Budgeting and financial planning",
+    "items": [
+     "Departmental and project budgets",
+     "Variance analysis",
+     "Forecasting basics"
+    ]
+   },
+   {
+    "title": "Advanced Excel for finance",
+    "items": [
+     "Lookups, pivots and conditional formatting",
+     "Scenario and sensitivity tables",
+     "Dashboards for management"
+    ]
+   },
+   {
+    "title": "GST and taxation fundamentals",
+    "items": [
+     "GST structure, invoices and returns",
+     "TDS and income-tax basics",
+     "Compliance calendar"
+    ]
+   },
+   {
+    "title": "Financial modelling and reporting",
+    "items": [
+     "Three-statement model",
+     "Management and statutory reporting",
+     "Presenting numbers to non-finance colleagues"
+    ]
+   },
+   {
+    "title": "Banking operations",
+    "items": [
+     "Accounts, payments and clearing",
+     "Loans, KYC and documentation",
+     "Treasury basics"
+    ]
+   }
+  ],
+  "tools": [
+   "Microsoft Excel",
+   "Tally (demonstration)",
+   "GST portal walkthrough",
+   "Google Sheets"
+  ],
+  "projects": [
+   "Close the books for a sample month of a trading business",
+   "Compare two companies using ratio analysis",
+   "Build next year’s budget for a small department"
+  ],
+  "faqs": [
+   {
+    "q": "Do I need an accounting background?",
+    "a": "A commerce background helps, but the programme starts from the fundamentals of double-entry bookkeeping. A counsellor can advise based on your studies."
+   }
+  ],
+  "keywords": [
+   "finance",
+   "accounts",
+   "accounting",
+   "gst",
+   "tax",
+   "budget",
+   "excel",
+   "financial modelling",
+   "banking",
+   "tally"
+  ]
+ },
+ {
+  "slug": "scm",
+  "categorySlug": "supply-chain-management",
+  "title": "Practical Supply Chain Management Training",
+  "summary": "Plan, buy, store and deliver: practise procurement, inventory, warehousing and logistics decisions on realistic sample data.",
+  "learn": [
+   "Raise and compare purchase orders and quotations",
+   "Track stock and spot shortages before they happen",
+   "Plan dispatches and read logistics reports"
+  ],
+  "suits": [
+   "Graduates in commerce, engineering or management interested in operations",
+   "Professionals in stores, purchase or dispatch roles",
+   "Career changers who like planning and coordination"
+  ],
+  "practise": [
+   "A vendor comparison sheet for three quotations",
+   "Reorder levels and safety stock on a sample stock register",
+   "A warehouse layout and picking plan",
+   "A dispatch plan with transport costs",
+   "A supply chain KPI dashboard"
+  ],
+  "modules": [
+   {
+    "title": "Procurement and vendor management",
+    "items": [
+     "Purchase requisitions and purchase orders",
+     "Quotation comparison and negotiation basics",
+     "Vendor evaluation and rating"
+    ]
+   },
+   {
+    "title": "Inventory management",
+    "items": [
+     "ABC analysis",
+     "Reorder levels, lead time and safety stock",
+     "Stock audits and reconciliation"
+    ]
+   },
+   {
+    "title": "Warehouse management",
+    "items": [
+     "Receiving, storage and picking",
+     "Layout and space planning",
+     "Documentation: GRN, challans and gate passes"
+    ]
+   },
+   {
+    "title": "Logistics and distribution",
+    "items": [
+     "Modes of transport and costing",
+     "Dispatch planning",
+     "Distribution networks"
+    ]
+   },
+   {
+    "title": "Demand and production planning",
+    "items": [
+     "Forecasting basics",
+     "Material requirement planning",
+     "Capacity and production schedules"
+    ]
+   },
+   {
+    "title": "Supply chain analytics and ERP",
+    "items": [
+     "KPIs: fill rate, inventory turns, OTIF",
+     "ERP fundamentals and workflows",
+     "Excel dashboards"
+    ]
+   }
+  ],
+  "tools": [
+   "Microsoft Excel",
+   "ERP workflow demonstration",
+   "Google Sheets"
+  ],
+  "projects": [
+   "Fix a stock-out problem using a sample inventory report",
+   "Select a vendor from three quotations and justify it",
+   "Plan a week of dispatches for a distributor"
+  ],
+  "faqs": [
+   {
+    "q": "Do I need an engineering degree?",
+    "a": "No. Supply chain roles are open to commerce, management, science and engineering graduates. Employer requirements vary by role."
+   }
+  ],
+  "keywords": [
+   "supply chain",
+   "scm",
+   "procurement",
+   "purchase",
+   "inventory",
+   "warehouse",
+   "logistics",
+   "erp",
+   "sap",
+   "demand planning"
+  ]
+ },
+ {
+  "slug": "marketing",
+  "categorySlug": "marketing",
+  "title": "Practical Marketing Training",
+  "summary": "Research a market, understand customers, position a product and plan a campaign: the core marketing work behind every brand, online and offline.",
+  "learn": [
+   "Run a small market research study",
+   "Write a positioning statement and campaign brief",
+   "Plan sales targets and track a pipeline"
+  ],
+  "suits": [
+   "Graduates who enjoy people, ideas and persuasion",
+   "Sales professionals moving into marketing",
+   "Founders who want to market their own products"
+  ],
+  "practise": [
+   "A short customer survey and summary of findings",
+   "A competitor positioning map",
+   "A brand brief and campaign plan",
+   "A sales pitch role-play",
+   "A simple marketing performance report"
+  ],
+  "modules": [
+   {
+    "title": "Market research and consumer behaviour",
+    "items": [
+     "Survey and interview design",
+     "Segmentation and personas",
+     "Why customers buy"
+    ]
+   },
+   {
+    "title": "Brand management and positioning",
+    "items": [
+     "Brand identity and positioning statements",
+     "Competitor mapping",
+     "Product positioning"
+    ]
+   },
+   {
+    "title": "Marketing strategy and campaign planning",
+    "items": [
+     "Marketing mix",
+     "Campaign objectives and budgets",
+     "Offline and online channels"
+    ]
+   },
+   {
+    "title": "Sales and business development",
+    "items": [
+     "Sales process and pipeline",
+     "Pitching and objection handling",
+     "Key account basics"
+    ]
+   },
+   {
+    "title": "Customer relationship management",
+    "items": [
+     "CRM workflows",
+     "Retention and loyalty",
+     "Customer feedback loops"
+    ]
+   },
+   {
+    "title": "Marketing analytics",
+    "items": [
+     "Measuring campaigns",
+     "Reading sales and market data",
+     "Reporting to management"
+    ]
+   }
+  ],
+  "tools": [
+   "Microsoft Excel",
+   "Google Forms",
+   "CRM demonstration",
+   "Canva"
+  ],
+  "projects": [
+   "Position a new snack brand against three competitors",
+   "Plan a launch campaign with a fixed budget",
+   "Build a sales pipeline report for a sample team"
+  ],
+  "faqs": [
+   {
+    "q": "How is this different from Practical Digital Marketing Training?",
+    "a": "Practical Marketing Training covers research, branding, sales and strategy across all channels. Practical Digital Marketing Training focuses on online channels such as SEO, social media and paid ads."
+   }
+  ],
+  "keywords": [
+   "marketing",
+   "brand",
+   "branding",
+   "sales",
+   "market research",
+   "crm",
+   "business development",
+   "positioning",
+   "consumer behaviour"
+  ]
+ },
+ {
+  "slug": "operations",
+  "categorySlug": "operations-management",
+  "title": "Practical Operations Management Training",
+  "summary": "Make work run smoothly: map processes, write SOPs, plan resources, track quality and report performance to management.",
+  "learn": [
+   "Map a process and find bottlenecks",
+   "Write a clear standard operating procedure",
+   "Track performance with simple KPIs"
+  ],
+  "suits": [
+   "Graduates who like organising people, time and tasks",
+   "Supervisors and coordinators who want structured methods",
+   "Career changers into operations or quality roles"
+  ],
+  "practise": [
+   "A process map for a service request",
+   "An SOP for a recurring task",
+   "A weekly resource plan for a small team",
+   "A quality checklist and audit",
+   "An operations performance report"
+  ],
+  "modules": [
+   {
+    "title": "Process management and optimisation",
+    "items": [
+     "Process mapping",
+     "Finding waste and bottlenecks",
+     "Improvement ideas and trials"
+    ]
+   },
+   {
+    "title": "Resource planning and project coordination",
+    "items": [
+     "Work allocation and rosters",
+     "Project plans and trackers",
+     "Coordinating across teams"
+    ]
+   },
+   {
+    "title": "Quality management",
+    "items": [
+     "Quality checklists and audits",
+     "Root-cause analysis",
+     "Corrective and preventive action"
+    ]
+   },
+   {
+    "title": "SOP development",
+    "items": [
+     "Writing clear SOPs",
+     "Version control and training",
+     "Measuring adherence"
+    ]
+   },
+   {
+    "title": "Operations analytics and reporting",
+    "items": [
+     "KPIs and dashboards",
+     "Productivity measurement",
+     "Operational reports for management"
+    ]
+   }
+  ],
+  "tools": [
+   "Microsoft Excel",
+   "Flowchart tools",
+   "Project tracker templates"
+  ],
+  "projects": [
+   "Reduce turnaround time for a sample service process",
+   "Write and test an SOP for new-joiner onboarding",
+   "Build a weekly operations dashboard"
+  ],
+  "faqs": [
+   {
+    "q": "Which industries need operations roles?",
+    "a": "Almost all: manufacturing, services, healthcare, logistics, IT-enabled services and retail all hire operations coordinators and analysts. Employer requirements vary."
+   }
+  ],
+  "keywords": [
+   "operations",
+   "process",
+   "sop",
+   "quality",
+   "productivity",
+   "project coordination",
+   "lean",
+   "kpi",
+   "reporting"
+  ]
+ },
+ {
+  "slug": "healthcare-mgmt",
+  "categorySlug": "healthcare-management",
+  "title": "Practical Healthcare Management Training",
+  "summary": "The administrative side of hospitals and clinics: patient services, documentation, billing, quality and healthcare information systems.",
+  "learn": [
+   "Organise patient appointments and service flow",
+   "Maintain hospital records and documentation",
+   "Understand billing, insurance and compliance basics"
+  ],
+  "suits": [
+   "Life-science, nursing, pharmacy and allied-health graduates",
+   "Management graduates interested in healthcare",
+   "Hospital staff moving into administrative roles"
+  ],
+  "practise": [
+   "An outpatient appointment schedule using fictional data",
+   "A patient admission and discharge document set",
+   "A sample billing and insurance claim walkthrough",
+   "A patient feedback analysis",
+   "A department quality checklist"
+  ],
+  "modules": [
+   {
+    "title": "Hospital administration and healthcare operations",
+    "items": [
+     "Departments and patient flow",
+     "Front office and patient services",
+     "Rosters and resource planning"
+    ]
+   },
+   {
+    "title": "Hospital documentation and information systems",
+    "items": [
+     "Medical records and confidentiality",
+     "Healthcare information systems",
+     "Admission, transfer and discharge records"
+    ]
+   },
+   {
+    "title": "Healthcare billing administration",
+    "items": [
+     "Billing workflows",
+     "Insurance and TPA basics",
+     "Claim documentation"
+    ]
+   },
+   {
+    "title": "Healthcare quality and compliance",
+    "items": [
+     "Quality indicators",
+     "Accreditation awareness",
+     "Compliance fundamentals"
+    ]
+   },
+   {
+    "title": "Healthcare HR and patient relations",
+    "items": [
+     "Staffing and training in hospitals",
+     "Patient communication",
+     "Handling complaints"
+    ]
+   }
+  ],
+  "tools": [
+   "Microsoft Excel",
+   "Hospital information system demonstration",
+   "Scheduling templates"
+  ],
+  "projects": [
+   "Redesign an outpatient queue to reduce waiting time",
+   "Prepare a discharge document checklist",
+   "Analyse a month of sample patient feedback"
+  ],
+  "faqs": [
+   {
+    "q": "Do I need a medical degree?",
+    "a": "No. Healthcare management focuses on administration and operations. Life-science, allied-health and management graduates commonly take this path. Employer requirements vary."
+   }
+  ],
+  "keywords": [
+   "healthcare management",
+   "hospital administration",
+   "hospital",
+   "patient",
+   "medical administration",
+   "healthcare billing",
+   "his",
+   "nabh"
+  ]
+ },
+ {
+  "slug": "intl-business",
+  "categorySlug": "international-business",
+  "title": "Practical International Business Training",
+  "summary": "How goods and services cross borders: export-import documentation, international logistics, global marketing and trade finance basics.",
+  "learn": [
+   "Prepare a complete export documentation set",
+   "Choose shipping terms (Incoterms) for a deal",
+   "Plan entry into a new overseas market"
+  ],
+  "suits": [
+   "Commerce and management graduates interested in global trade",
+   "Family-business members exploring exports",
+   "Professionals in logistics or sales moving into trade roles"
+  ],
+  "practise": [
+   "An export checklist and document set for a sample order",
+   "Incoterm selection for three scenarios",
+   "A landed-cost calculation",
+   "A market-entry brief for a product",
+   "A cross-cultural communication role-play"
+  ],
+  "modules": [
+   {
+    "title": "International trade and foreign trade fundamentals",
+    "items": [
+     "How trade works",
+     "Foreign trade policy basics",
+     "IEC and registrations"
+    ]
+   },
+   {
+    "title": "Import-export documentation and export management",
+    "items": [
+     "Invoice, packing list, bill of lading",
+     "Certificates of origin",
+     "Customs clearance steps"
+    ]
+   },
+   {
+    "title": "International logistics and global supply chains",
+    "items": [
+     "Incoterms",
+     "Freight, containers and forwarders",
+     "Global sourcing"
+    ]
+   },
+   {
+    "title": "Global marketing and business strategy",
+    "items": [
+     "Market selection and entry modes",
+     "Pricing for export markets",
+     "International business strategy"
+    ]
+   },
+   {
+    "title": "International finance fundamentals",
+    "items": [
+     "Letters of credit and payment terms",
+     "Exchange rates and risk",
+     "Export incentives awareness"
+    ]
+   },
+   {
+    "title": "Cross-cultural business communication",
+    "items": [
+     "Communicating with overseas buyers",
+     "Negotiation across cultures",
+     "Business etiquette"
+    ]
+   }
+  ],
+  "tools": [
+   "Microsoft Excel",
+   "Sample trade document templates",
+   "Freight calculators"
+  ],
+  "projects": [
+   "Prepare documents for a fictional textile export to the UAE",
+   "Calculate landed cost for an imported machine",
+   "Write a market-entry plan for a spice brand"
+  ],
+  "faqs": [
+   {
+    "q": "Is this only for people starting an export business?",
+    "a": "No. It suits anyone aiming for export, import, logistics or international sales roles, as well as entrepreneurs."
+   }
+  ],
+  "keywords": [
+   "international business",
+   "export",
+   "import",
+   "exim",
+   "foreign trade",
+   "incoterms",
+   "global marketing",
+   "international logistics",
+   "dgft"
+  ]
+ },
+ {
+  "slug": "it",
+  "categorySlug": "information-technology",
+  "title": "Practical Information Technology Training",
+  "summary": "Build and ship a working web application: frontend, backend, database, testing and deployment, practised the way a development team works.",
+  "learn": [
+   "Build responsive pages with HTML, CSS, JavaScript and React",
+   "Write a REST API in Node.js or Python and connect a database",
+   "Test, version and deploy a project with Git and GitHub"
+  ],
+  "suits": [
+   "Engineering, BCA, MCA and B.Sc graduates starting a software career",
+   "Graduates from other streams moving into IT roles",
+   "Working professionals who want practical development skills"
+  ],
+  "practise": [
+   "A responsive multi-page website from a design brief",
+   "A REST API with authentication and a PostgreSQL database",
+   "Unit and API tests for a sample application",
+   "Pull requests, code review and branching on GitHub",
+   "Deploying a full stack project"
+  ],
+  "modules": [
+   {
+    "title": "Web foundations",
+    "items": [
+     "Semantic HTML5 and accessible markup",
+     "CSS3 layout with Flexbox and Grid",
+     "Responsive design"
+    ]
+   },
+   {
+    "title": "JavaScript and TypeScript",
+    "items": [
+     "Modern JavaScript",
+     "TypeScript types and interfaces",
+     "Working with APIs in the browser"
+    ]
+   },
+   {
+    "title": "Frontend with React",
+    "items": [
+     "Components, state and props",
+     "Routing and forms",
+     "Calling a backend API"
+    ]
+   },
+   {
+    "title": "Backend development",
+    "items": [
+     "Node.js and Express basics",
+     "Python or Java server fundamentals",
+     "REST API design and error handling"
+    ]
+   },
+   {
+    "title": "Databases",
+    "items": [
+     "SQL fundamentals",
+     "PostgreSQL schema design",
+     "Connecting an application to a database"
+    ]
+   },
+   {
+    "title": "Testing and quality",
+    "items": [
+     "Manual and automated testing",
+     "API testing with Postman",
+     "Bug reports and test cases"
+    ]
+   },
+   {
+    "title": "Git, deployment and teamwork",
+    "items": [
+     "Git branching and pull requests",
+     "Deployment fundamentals",
+     "Working in an agile team"
+    ]
+   }
+  ],
+  "tools": [
+   "HTML5",
+   "CSS3",
+   "JavaScript",
+   "TypeScript",
+   "React",
+   "Node.js",
+   "PostgreSQL",
+   "Git and GitHub",
+   "Postman"
+  ],
+  "projects": [
+   "A task-management web app with login, built end to end",
+   "An API for a fictional library with search and borrowing",
+   "A test plan and bug report for a sample e-commerce checkout"
+  ],
+  "faqs": [
+   {
+    "q": "Do I need to know programming already?",
+    "a": "No. The outline starts with web foundations. A counsellor can suggest the right starting point based on your background."
+   }
+  ],
+  "keywords": [
+   "it",
+   "information technology",
+   "software",
+   "web development",
+   "full stack",
+   "react",
+   "javascript",
+   "node",
+   "java",
+   "python developer",
+   "sql",
+   "testing",
+   "developer"
+  ]
+ },
+ {
+  "slug": "ai-tech",
+  "categorySlug": "artificial-intelligence",
+  "title": "Practical Artificial Intelligence (AI) Technology Training",
+  "summary": "Use Python, machine learning and generative AI to build small, useful AI applications responsibly: from data to a working assistant or automation.",
+  "learn": [
+   "Prepare data and train a basic machine learning model in Python",
+   "Build a generative AI application with an LLM API and retrieval",
+   "Automate a business workflow and evaluate the results"
+  ],
+  "suits": [
+   "Engineering, computer and science graduates",
+   "Developers and analysts adding AI skills",
+   "Professionals who want to automate work with AI"
+  ],
+  "practise": [
+   "Cleaning a dataset and training a classifier",
+   "Prompt design and evaluation for a business task",
+   "A retrieval-augmented question-answering app over sample documents",
+   "An automated workflow that drafts and routes emails",
+   "A responsible-AI checklist for a project"
+  ],
+  "modules": [
+   {
+    "title": "Python for AI",
+    "items": [
+     "Python, NumPy and Pandas",
+     "Working with data files and APIs",
+     "Notebooks and reproducible work"
+    ]
+   },
+   {
+    "title": "Machine learning fundamentals",
+    "items": [
+     "Supervised and unsupervised learning",
+     "Training, testing and overfitting",
+     "scikit-learn workflows"
+    ]
+   },
+   {
+    "title": "Generative AI and LLMs",
+    "items": [
+     "How large language models work",
+     "Prompt engineering",
+     "Using AI APIs safely"
+    ]
+   },
+   {
+    "title": "Retrieval and vector databases",
+    "items": [
+     "Embeddings",
+     "Retrieval-augmented generation",
+     "Chunking and evaluation"
+    ]
+   },
+   {
+    "title": "AI agents and automation",
+    "items": [
+     "Tool-using agents",
+     "Agentic workflows",
+     "Workflow automation tools"
+    ]
+   },
+   {
+    "title": "NLP and evaluation",
+    "items": [
+     "Text classification and extraction",
+     "Model evaluation metrics",
+     "Human review loops"
+    ]
+   },
+   {
+    "title": "Responsible AI",
+    "items": [
+     "Privacy and data protection",
+     "Bias and fairness",
+     "Documenting limitations"
+    ]
+   }
+  ],
+  "tools": [
+   "Python",
+   "Jupyter",
+   "Pandas",
+   "NumPy",
+   "scikit-learn",
+   "LLM APIs",
+   "Workflow automation tools"
+  ],
+  "projects": [
+   "A support-ticket classifier trained on a sample dataset",
+   "A policy-document assistant that cites its sources",
+   "An automated lead-qualification workflow with human approval"
+  ],
+  "faqs": [
+   {
+    "q": "Is this a research programme?",
+    "a": "No. The proposed outline focuses on practical AI application skills. Advanced research topics are outside its scope."
+   }
+  ],
+  "keywords": [
+   "ai",
+   "artificial intelligence",
+   "machine learning",
+   "ml",
+   "generative ai",
+   "genai",
+   "llm",
+   "rag",
+   "ai agents",
+   "agentic",
+   "prompt engineering",
+   "nlp",
+   "automation",
+   "n8n"
+  ]
+ },
+ {
+  "slug": "cloud",
+  "categorySlug": "cloud-technology",
+  "title": "Practical Cloud Technology Training",
+  "summary": "Run applications in the cloud: Linux, networking, containers, CI/CD, infrastructure as code and monitoring, practised on sample deployments.",
+  "learn": [
+   "Administer Linux servers and cloud networking basics",
+   "Containerise and deploy an application with Docker and Kubernetes",
+   "Automate builds and infrastructure, then monitor them"
+  ],
+  "suits": [
+   "Engineering, BCA, MCA and IT graduates",
+   "System administrators and support engineers moving to cloud roles",
+   "Developers who want deployment and DevOps skills"
+  ],
+  "practise": [
+   "Setting up and securing a Linux server",
+   "Designing a simple cloud network",
+   "Containerising a web application",
+   "A CI/CD pipeline that tests and deploys code",
+   "A monitoring dashboard with alerts"
+  ],
+  "modules": [
+   {
+    "title": "Linux administration",
+    "items": [
+     "Shell, users and permissions",
+     "Processes, services and logs",
+     "Server management basics"
+    ]
+   },
+   {
+    "title": "Cloud fundamentals",
+    "items": [
+     "Compute, storage and networking",
+     "Concepts across major cloud providers",
+     "Cost and shared responsibility"
+    ]
+   },
+   {
+    "title": "Cloud networking and security",
+    "items": [
+     "Networks, subnets and firewalls",
+     "Identity and access basics",
+     "Cloud security fundamentals"
+    ]
+   },
+   {
+    "title": "Containers",
+    "items": [
+     "Docker images and containers",
+     "Kubernetes basics",
+     "Application deployment"
+    ]
+   },
+   {
+    "title": "CI/CD",
+    "items": [
+     "Build and test pipelines",
+     "Deployment strategies",
+     "Rollbacks"
+    ]
+   },
+   {
+    "title": "Infrastructure as code",
+    "items": [
+     "Terraform basics",
+     "Version-controlled infrastructure",
+     "Environments"
+    ]
+   },
+   {
+    "title": "Monitoring and reliability",
+    "items": [
+     "Metrics, logs and alerts",
+     "Incident response basics",
+     "Reliability practices"
+    ]
+   }
+  ],
+  "tools": [
+   "Linux",
+   "Docker",
+   "Kubernetes",
+   "Terraform",
+   "GitHub Actions",
+   "Major cloud provider consoles"
+  ],
+  "projects": [
+   "Deploy a containerised web app with a CI/CD pipeline",
+   "Write Terraform for a small three-tier environment",
+   "Build a monitoring dashboard and respond to a simulated incident"
+  ],
+  "faqs": [
+   {
+    "q": "Will I get a cloud provider certification?",
+    "a": "Provider certifications are issued only by the providers themselves. This proposed outline teaches practical skills; it does not include an official provider certification."
+   }
+  ],
+  "keywords": [
+   "cloud",
+   "cloud computing",
+   "aws",
+   "azure",
+   "google cloud",
+   "gcp",
+   "devops",
+   "docker",
+   "kubernetes",
+   "linux",
+   "terraform",
+   "ci/cd",
+   "sre"
+  ]
+ }
+]

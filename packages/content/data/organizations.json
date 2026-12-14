@@ -1,0 +1,1208 @@
+[
+ {
+  "slug": "tcs",
+  "name": "Tata Consultancy Services",
+  "logo": "/media/logos/clients/tcs.webp",
+  "width": 161,
+  "height": 43,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "hdfc-bank",
+  "name": "HDFC Bank",
+  "logo": "/media/logos/clients/hdfc-bank.webp",
+  "width": 143,
+  "height": 48,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "larsen-toubro",
+  "name": "Larsen & Toubro",
+  "logo": "/media/logos/clients/larsen-toubro.webp",
+  "width": 157,
+  "height": 44,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "philips",
+  "name": "Philips",
+  "logo": "/media/logos/clients/philips.webp",
+  "width": 142,
+  "height": 49,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "infosys",
+  "name": "Infosys",
+  "logo": "/media/logos/clients/infosys.webp",
+  "width": 113,
+  "height": 61,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "ultratech-cement",
+  "name": "UltraTech Cement",
+  "logo": "/media/logos/clients/ultratech-cement.webp",
+  "width": 110,
+  "height": 63,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "taj-hotels",
+  "name": "Taj Hotels Resorts and Palaces",
+  "logo": "/media/logos/clients/taj-hotels.webp",
+  "width": 111,
+  "height": 62,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "tata-technologies",
+  "name": "Tata Technologies",
+  "logo": "/media/logos/clients/tata-technologies.webp",
+  "width": 143,
+  "height": 48,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "schneider-electric",
+  "name": "Schneider Electric",
+  "logo": "/media/logos/clients/schneider-electric.webp",
+  "width": 134,
+  "height": 52,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "kotak-mahindra-bank",
+  "name": "Kotak Mahindra Bank",
+  "logo": "/media/logos/clients/kotak-mahindra-bank.webp",
+  "width": 149,
+  "height": 46,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "amtek",
+  "name": "AMTEK",
+  "logo": "/media/logos/clients/amtek.webp",
+  "width": 159,
+  "height": 43,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "fis",
+  "name": "FIS",
+  "logo": "/media/logos/clients/fis.webp",
+  "width": 128,
+  "height": 54,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "vijaya-developers-369",
+  "name": "Vijaya Developers 369",
+  "logo": "/media/logos/clients/vijaya-developers-369.webp",
+  "width": 76,
+  "height": 64,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "norgren",
+  "name": "Norgren",
+  "logo": "/media/logos/clients/norgren.webp",
+  "width": 157,
+  "height": 44,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "avasoft",
+  "name": "AVASOFT",
+  "logo": "/media/logos/clients/avasoft.webp",
+  "width": 168,
+  "height": 35,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "jfe",
+  "name": "JFE",
+  "logo": "/media/logos/clients/jfe.webp",
+  "width": 148,
+  "height": 47,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "paysquare",
+  "name": "Paysquare",
+  "logo": "/media/logos/clients/paysquare.webp",
+  "width": 99,
+  "height": 63,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "pantaloons",
+  "name": "Pantaloons",
+  "logo": "/media/logos/clients/pantaloons.webp",
+  "width": 143,
+  "height": 48,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "idea",
+  "name": "Idea",
+  "logo": "/media/logos/clients/idea.webp",
+  "width": 143,
+  "height": 48,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "intact",
+  "name": "Intact",
+  "logo": "/media/logos/clients/intact.webp",
+  "width": 131,
+  "height": 44,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "amdocs",
+  "name": "Amdocs",
+  "logo": "/media/logos/clients/amdocs.webp",
+  "width": 157,
+  "height": 44,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "lohmann",
+  "name": "Lohmann",
+  "logo": "/media/logos/clients/lohmann.webp",
+  "width": 138,
+  "height": 50,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "topsource-worldwide",
+  "name": "TopSource Worldwide",
+  "logo": "/media/logos/clients/topsource-worldwide.webp",
+  "width": 159,
+  "height": 44,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "spartan",
+  "name": "Spartan",
+  "logo": "/media/logos/clients/spartan.webp",
+  "width": 132,
+  "height": 52,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "bitwise",
+  "name": "Bitwise",
+  "logo": "/media/logos/clients/bitwise.webp",
+  "width": 151,
+  "height": 46,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "schaeffler",
+  "name": "Schaeffler Group Industrial",
+  "logo": "/media/logos/clients/schaeffler.webp",
+  "width": 126,
+  "height": 55,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "datamatics",
+  "name": "Datamatics",
+  "logo": "/media/logos/clients/datamatics.webp",
+  "width": 168,
+  "height": 29,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "testo",
+  "name": "Testo",
+  "logo": "/media/logos/clients/testo.webp",
+  "width": 133,
+  "height": 52,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "hcl",
+  "name": "HCL",
+  "logo": "/media/logos/clients/hcl.webp",
+  "width": 168,
+  "height": 34,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "sas",
+  "name": "SAS",
+  "logo": "/media/logos/clients/sas.webp",
+  "width": 111,
+  "height": 63,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "urs-systems",
+  "name": "URS Systems",
+  "logo": "/media/logos/clients/urs-systems.webp",
+  "width": 156,
+  "height": 44,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "einfochips",
+  "name": "eInfochips",
+  "logo": "/media/logos/clients/einfochips.webp",
+  "width": 129,
+  "height": 54,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "capgemini",
+  "name": "Capgemini",
+  "logo": "/media/logos/clients/capgemini.webp",
+  "width": 159,
+  "height": 44,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "aditya-birla-group",
+  "name": "Aditya Birla Group",
+  "logo": "/media/logos/clients/aditya-birla-group.webp",
+  "width": 112,
+  "height": 62,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "fujitsu",
+  "name": "Fujitsu",
+  "logo": "/media/logos/clients/fujitsu.webp",
+  "width": 121,
+  "height": 57,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "sbi-life",
+  "name": "SBI Life Insurance",
+  "logo": "/media/logos/clients/sbi-life.webp",
+  "width": 168,
+  "height": 40,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "jcb",
+  "name": "JCB",
+  "logo": "/media/logos/clients/jcb.webp",
+  "width": 136,
+  "height": 51,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "tata-projects",
+  "name": "Tata Projects",
+  "logo": "/media/logos/clients/tata-projects.webp",
+  "width": 116,
+  "height": 60,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "wns",
+  "name": "WNS",
+  "logo": "/media/logos/clients/wns.webp",
+  "width": 125,
+  "height": 50,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "nutanix",
+  "name": "Nutanix",
+  "logo": "/media/logos/clients/nutanix.webp",
+  "width": 168,
+  "height": 35,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "torrent-pharma",
+  "name": "Torrent Pharma",
+  "logo": "/media/logos/clients/torrent-pharma.webp",
+  "width": 140,
+  "height": 49,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "tata-aia-life",
+  "name": "Tata AIA Life",
+  "logo": "/media/logos/clients/tata-aia-life.webp",
+  "width": 168,
+  "height": 39,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "iac",
+  "name": "International Automotive Components (IAC)",
+  "logo": "/media/logos/clients/iac.webp",
+  "width": 149,
+  "height": 47,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "birla-a1-cement",
+  "name": "Birla A1 Premium Cement",
+  "logo": "/media/logos/clients/birla-a1-cement.webp",
+  "width": 88,
+  "height": 64,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "blue-star",
+  "name": "Blue Star",
+  "logo": "/media/logos/clients/blue-star.webp",
+  "width": 168,
+  "height": 34,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "lumedx",
+  "name": "LUMEDX",
+  "logo": "/media/logos/clients/lumedx.webp",
+  "width": 145,
+  "height": 48,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "crmnext",
+  "name": "CRMNEXT",
+  "logo": "/media/logos/clients/crmnext.webp",
+  "width": 73,
+  "height": 64,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "panalpina",
+  "name": "Panalpina",
+  "logo": "/media/logos/clients/panalpina.webp",
+  "width": 161,
+  "height": 43,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "enzene-biosciences",
+  "name": "Enzene Biosciences",
+  "logo": "/media/logos/clients/enzene-biosciences.webp",
+  "width": 119,
+  "height": 58,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "aegis",
+  "name": "Aegis",
+  "logo": "/media/logos/clients/aegis.webp",
+  "width": 143,
+  "height": 48,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "amway",
+  "name": "Amway",
+  "logo": "/media/logos/clients/amway.webp",
+  "width": 165,
+  "height": 42,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "damco",
+  "name": "Damco",
+  "logo": "/media/logos/clients/damco.webp",
+  "width": 168,
+  "height": 34,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "jbm-group",
+  "name": "JBM Group",
+  "logo": "/media/logos/clients/jbm-group.webp",
+  "width": 124,
+  "height": 56,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "topcem-cement",
+  "name": "Topcem Cement",
+  "logo": "/media/logos/clients/topcem-cement.webp",
+  "width": 70,
+  "height": 64,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "citec",
+  "name": "Citec",
+  "logo": "/media/logos/clients/citec.webp",
+  "width": 136,
+  "height": 51,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "payrule",
+  "name": "PayRule",
+  "logo": "/media/logos/clients/payrule.webp",
+  "width": 123,
+  "height": 45,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "datacore",
+  "name": "DataCore Technologies",
+  "logo": "/media/logos/clients/datacore.webp",
+  "width": 141,
+  "height": 49,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "knorr-bremse",
+  "name": "Knorr-Bremse",
+  "logo": "/media/logos/clients/knorr-bremse.webp",
+  "width": 125,
+  "height": 55,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "schnell-drone",
+  "name": "Schnell Drone Technologies",
+  "logo": "/media/logos/clients/schnell-drone.webp",
+  "width": 131,
+  "height": 53,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "tata-business-support-services",
+  "name": "Tata Business Support Services",
+  "logo": "/media/logos/clients/tata-business-support-services.webp",
+  "width": 143,
+  "height": 48,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "green-innovation",
+  "name": "Green Innovation",
+  "logo": "/media/logos/clients/green-innovation.webp",
+  "width": 143,
+  "height": 48,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "spark-minda",
+  "name": "Spark Minda",
+  "logo": "/media/logos/clients/spark-minda.webp",
+  "width": 161,
+  "height": 43,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "kirpekar",
+  "name": "Kirpekar",
+  "logo": "/media/logos/clients/kirpekar.webp",
+  "width": 137,
+  "height": 50,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "surelock",
+  "name": "SureLock",
+  "logo": "/media/logos/clients/surelock.webp",
+  "width": 127,
+  "height": 54,
+  "relationship": "historical_client",
+  "source": "Client logo section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "accenture",
+  "name": "Accenture",
+  "logo": "/media/logos/alumni-employers/accenture.webp",
+  "width": 151,
+  "height": 43,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "unilever",
+  "name": "Unilever",
+  "logo": "/media/logos/alumni-employers/unilever.webp",
+  "width": 58,
+  "height": 64,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "wipro",
+  "name": "Wipro",
+  "logo": "/media/logos/alumni-employers/wipro.webp",
+  "width": 80,
+  "height": 64,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "novartis",
+  "name": "Novartis",
+  "logo": "/media/logos/alumni-employers/novartis.webp",
+  "width": 103,
+  "height": 63,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "hyundai",
+  "name": "Hyundai",
+  "logo": "/media/logos/alumni-employers/hyundai.webp",
+  "width": 124,
+  "height": 46,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "cognizant",
+  "name": "Cognizant",
+  "logo": "/media/logos/alumni-employers/cognizant.webp",
+  "width": 164,
+  "height": 33,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "itc",
+  "name": "ITC Limited",
+  "logo": "/media/logos/alumni-employers/itc.webp",
+  "width": 62,
+  "height": 64,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "tech-mahindra",
+  "name": "Tech Mahindra",
+  "logo": "/media/logos/alumni-employers/tech-mahindra.webp",
+  "width": 142,
+  "height": 42,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "dr-reddys",
+  "name": "Dr. Reddy's",
+  "logo": "/media/logos/alumni-employers/dr-reddys.webp",
+  "width": 133,
+  "height": 33,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "volkswagen-group",
+  "name": "Volkswagen Group",
+  "logo": "/media/logos/alumni-employers/volkswagen-group.webp",
+  "width": 100,
+  "height": 36,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "genpact",
+  "name": "Genpact",
+  "logo": "/media/logos/alumni-employers/genpact.webp",
+  "width": 112,
+  "height": 44,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "basf",
+  "name": "BASF",
+  "logo": "/media/logos/alumni-employers/basf.webp",
+  "width": 139,
+  "height": 50,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "ashok-leyland",
+  "name": "Ashok Leyland",
+  "logo": "/media/logos/alumni-employers/ashok-leyland.webp",
+  "width": 132,
+  "height": 47,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "bny-mellon",
+  "name": "BNY Mellon",
+  "logo": "/media/logos/alumni-employers/bny-mellon.webp",
+  "width": 115,
+  "height": 43,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "mahindra",
+  "name": "Mahindra",
+  "logo": "/media/logos/alumni-employers/mahindra.webp",
+  "width": 131,
+  "height": 34,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "eaton",
+  "name": "Eaton",
+  "logo": "/media/logos/alumni-employers/eaton.webp",
+  "width": 99,
+  "height": 30,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "covance",
+  "name": "Covance",
+  "logo": "/media/logos/alumni-employers/covance.webp",
+  "width": 147,
+  "height": 38,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "atos",
+  "name": "Atos",
+  "logo": "/media/logos/alumni-employers/atos.webp",
+  "width": 105,
+  "height": 37,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "menlo-worldwide-logistics",
+  "name": "Menlo Worldwide Logistics",
+  "logo": "/media/logos/alumni-employers/menlo-worldwide-logistics.webp",
+  "width": 139,
+  "height": 50,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "future-pipe-industries",
+  "name": "Future Pipe Industries",
+  "logo": "/media/logos/alumni-employers/future-pipe-industries.webp",
+  "width": 132,
+  "height": 47,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "brandm",
+  "name": "BrandM Advertising & Entertainment",
+  "logo": "/media/logos/alumni-employers/brandm.webp",
+  "width": 118,
+  "height": 39,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "herbalife",
+  "name": "Herbalife",
+  "logo": "/media/logos/alumni-employers/herbalife.webp",
+  "width": 130,
+  "height": 32,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "alembic",
+  "name": "Alembic",
+  "logo": "/media/logos/alumni-employers/alembic.webp",
+  "width": 142,
+  "height": 49,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "bvg-india",
+  "name": "BVG India",
+  "logo": "/media/logos/alumni-employers/bvg-india.webp",
+  "width": 122,
+  "height": 57,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "bigbasket",
+  "name": "bigbasket",
+  "logo": "/media/logos/alumni-employers/bigbasket.webp",
+  "width": 140,
+  "height": 49,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "celkon-mobiles",
+  "name": "Celkon Mobiles",
+  "logo": "/media/logos/alumni-employers/celkon-mobiles.webp",
+  "width": 151,
+  "height": 46,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "bion",
+  "name": "Bion",
+  "logo": "/media/logos/alumni-employers/bion.webp",
+  "width": 112,
+  "height": 50,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "benteler-automotive",
+  "name": "Benteler Automotive",
+  "logo": "/media/logos/alumni-employers/benteler-automotive.webp",
+  "width": 132,
+  "height": 45,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "logicash",
+  "name": "Logicash",
+  "logo": "/media/logos/alumni-employers/logicash.webp",
+  "width": 142,
+  "height": 35,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "piramal",
+  "name": "Piramal",
+  "logo": "/media/logos/alumni-employers/piramal.webp",
+  "width": 107,
+  "height": 51,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "kirloskar",
+  "name": "Kirloskar",
+  "logo": "/media/logos/alumni-employers/kirloskar.webp",
+  "width": 132,
+  "height": 46,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "iqvia",
+  "name": "IQVIA",
+  "logo": "/media/logos/alumni-employers/iqvia.webp",
+  "width": 112,
+  "height": 24,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "bristlecone",
+  "name": "Bristlecone",
+  "logo": "/media/logos/alumni-employers/bristlecone.webp",
+  "width": 140,
+  "height": 49,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "newaskar-logistics",
+  "name": "Newaskar Logistics Services",
+  "logo": "/media/logos/alumni-employers/newaskar-logistics.webp",
+  "width": 138,
+  "height": 50,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "spa-instruments",
+  "name": "SPA Instruments",
+  "logo": "/media/logos/alumni-employers/spa-instruments.webp",
+  "width": 150,
+  "height": 46,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "live-india",
+  "name": "Live India",
+  "logo": "/media/logos/alumni-employers/live-india.webp",
+  "width": 139,
+  "height": 50,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "ola",
+  "name": "OLA",
+  "logo": "/media/logos/alumni-employers/ola.webp",
+  "width": 127,
+  "height": 49,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "emcure",
+  "name": "Emcure",
+  "logo": "/media/logos/alumni-employers/emcure.webp",
+  "width": 129,
+  "height": 39,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "serco",
+  "name": "Serco",
+  "logo": "/media/logos/alumni-employers/serco.webp",
+  "width": 123,
+  "height": 50,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "caelestis",
+  "name": "Caelestis",
+  "logo": "/media/logos/alumni-employers/caelestis.webp",
+  "width": 115,
+  "height": 34,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "deccan-honda",
+  "name": "Deccan Honda (Bafna Auto Cars)",
+  "logo": "/media/logos/alumni-employers/deccan-honda.webp",
+  "width": 121,
+  "height": 43,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "indus-health-plus",
+  "name": "Indus Health Plus",
+  "logo": "/media/logos/alumni-employers/indus-health-plus.webp",
+  "width": 133,
+  "height": 52,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "ccube9-infotech",
+  "name": "Ccube9 Infotech",
+  "logo": "/media/logos/alumni-employers/ccube9-infotech.webp",
+  "width": 141,
+  "height": 49,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "mukta-a2-cinemas",
+  "name": "Mukta A2 Cinemas",
+  "logo": "/media/logos/alumni-employers/mukta-a2-cinemas.webp",
+  "width": 139,
+  "height": 39,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "sciformix",
+  "name": "Sciformix",
+  "logo": "/media/logos/alumni-employers/sciformix.webp",
+  "width": 125,
+  "height": 37,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "greenovative",
+  "name": "Greenovative",
+  "logo": "/media/logos/alumni-employers/greenovative.webp",
+  "width": 166,
+  "height": 33,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "endurance",
+  "name": "Endurance",
+  "logo": "/media/logos/alumni-employers/endurance.webp",
+  "width": 94,
+  "height": 64,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "medilink-hospital",
+  "name": "Medilink Hospital",
+  "logo": "/media/logos/alumni-employers/medilink-hospital.webp",
+  "width": 139,
+  "height": 50,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "globant",
+  "name": "Globant",
+  "logo": "/media/logos/alumni-employers/globant.webp",
+  "width": 145,
+  "height": 48,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "sun-pharma",
+  "name": "Sun Pharma",
+  "logo": "/media/logos/alumni-employers/sun-pharma.webp",
+  "width": 48,
+  "height": 64,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "innovapoint",
+  "name": "Innovapoint",
+  "logo": "/media/logos/alumni-employers/innovapoint.webp",
+  "width": 150,
+  "height": 24,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "forvia-faurecia",
+  "name": "Forvia Faurecia",
+  "logo": "/media/logos/alumni-employers/forvia-faurecia.webp",
+  "width": 144,
+  "height": 45,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "norwich-clinical-services",
+  "name": "Norwich Clinical Services",
+  "logo": "/media/logos/alumni-employers/norwich-clinical-services.webp",
+  "width": 121,
+  "height": 32,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "incubate-soft",
+  "name": "Incubate Soft",
+  "logo": "/media/logos/alumni-employers/incubate-soft.webp",
+  "width": 138,
+  "height": 50,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "syncom-formulations",
+  "name": "Syncom Formulations (India) Limited",
+  "logo": "/media/logos/alumni-employers/syncom-formulations.webp",
+  "width": 140,
+  "height": 49,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "jvs-group",
+  "name": "JVS Group",
+  "logo": "/media/logos/alumni-employers/jvs-group.webp",
+  "width": 110,
+  "height": 45,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "lumax-cornaglia",
+  "name": "Lumax Cornaglia",
+  "logo": "/media/logos/alumni-employers/lumax-cornaglia.webp",
+  "width": 141,
+  "height": 49,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "mobisoft",
+  "name": "Mobisoft",
+  "logo": "/media/logos/alumni-employers/mobisoft.webp",
+  "width": 138,
+  "height": 38,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "johnson",
+  "name": "Johnson",
+  "logo": "/media/logos/alumni-employers/johnson.webp",
+  "width": 119,
+  "height": 44,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "sogefi",
+  "name": "Sogefi Group",
+  "logo": "/media/logos/alumni-employers/sogefi.webp",
+  "width": 144,
+  "height": 48,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "softcon",
+  "name": "Softcon",
+  "logo": "/media/logos/alumni-employers/softcon.webp",
+  "width": 126,
+  "height": 55,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "mmis",
+  "name": "MMIS",
+  "logo": "/media/logos/alumni-employers/mmis.webp",
+  "width": 135,
+  "height": 51,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "symantec",
+  "name": "Symantec",
+  "logo": "/media/logos/alumni-employers/symantec.webp",
+  "width": 130,
+  "height": 53,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "russell-group",
+  "name": "Russell Group of Companies",
+  "logo": "/media/logos/alumni-employers/russell-group.webp",
+  "width": 58,
+  "height": 64,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "xceptionaire",
+  "name": "Xceptionaire Technologies",
+  "logo": "/media/logos/alumni-employers/xceptionaire.webp",
+  "width": 147,
+  "height": 32,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "sairung",
+  "name": "Sairung",
+  "logo": "/media/logos/alumni-employers/sairung.webp",
+  "width": 109,
+  "height": 37,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "edynamic",
+  "name": "eDynamic",
+  "logo": "/media/logos/alumni-employers/edynamic.webp",
+  "width": 144,
+  "height": 42,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "sancheti",
+  "name": "Sancheti",
+  "logo": "/media/logos/alumni-employers/sancheti.webp",
+  "width": 117,
+  "height": 26,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "ilink-digital",
+  "name": "iLink Digital",
+  "logo": "/media/logos/alumni-employers/ilink-digital.webp",
+  "width": 148,
+  "height": 23,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ },
+ {
+  "slug": "wex",
+  "name": "Wex",
+  "logo": "/media/logos/alumni-employers/wex.webp",
+  "width": 140,
+  "height": 49,
+  "relationship": "learner_employer",
+  "source": "\"Our Students are working with\" section, hrremedyindia.com (via approved prototype)"
+ }
+]

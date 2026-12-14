@@ -1,0 +1,43 @@
+# dependencies
+node_modules/
+.pnp*
+
+# builds
+.next/
+dist/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# env & secrets — never commit real credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# local data
+.data/
+storage/
+apps/api/storage/
+backups/
+dev-mail/
+
+# test output
+test-results/
+playwright-report/
+coverage/
+lighthouse-reports/*.html
+docs/screenshots/tmp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+npm-debug.log*
+
+.vercel

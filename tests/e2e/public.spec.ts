@@ -1,0 +1,48 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('public site', () => {
+  test('homepage: one H1, brand, primary navigation says Practical Training', async ({ page, isMobile }) => {
+    await page.goto('/');
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page).toHaveTitle(/HR Remedy India/);
+    if (isMobile) await page.getByRole('button', { name: /menu/i }).first().click();
+    const nav = page.getByRole('navigation', { name: /main|primary/i }).first();
+    await expect(nav.getByText('Practical Training').first()).toBeVisible();
+    await expect(nav.getByRole('link', { name: /^courses$/i })).toHaveCount(0);
+  });
+
+  test('programme page: course schema, canonical, enrolment CTAs', async ({ page }) => {
+    await page.goto('/training/hr/generalist');
+    await expect(page.locator('h1')).toHaveCount(1);
+    const types = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(types.join(' ')).toContain('"Course"');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/training\/hr\/generalist$/);
+    await expect(page.getByRole('link', { name: /talk to a counsellor/i }).first()).toBeVisible();
+  });
+
+  test('legacy /courses URLs redirect and unknown pages 404', async ({ page, request }) => {
+    const r = await request.get('/courses', { maxRedirects: 0 });
+    expect([301, 308]).toContain(r.status());
+    const missing = await page.goto('/training/hr/does-not-exist');
+    expect(missing?.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+
+  test('robots and sitemap are served', async ({ request }) => {
+    const robots = await request.get('/robots.txt');
+    expect(robots.ok()).toBe(true);
+    const sitemap = await request.get('/sitemap.xml');
+    expect(sitemap.ok()).toBe(true);
+    expect(await sitemap.text()).toContain('/training/hr/generalist');
+  });
+
+  test('skip link moves focus to main content', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'keyboard test');
+    await page.goto('/');
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link', { name: /skip to (main )?content/i });
+    await expect(skip).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#main')).toBeFocused();
+  });
+});

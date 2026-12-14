@@ -1,0 +1,102 @@
+{
+ "graphic": "/assets/legacy/history/our-history.webp",
+ "graphicSource": "https://www.hrremedyindia.com/wp-content/uploads/2025/01/HR-Remedy-History_New-img.png",
+ "conflicts": [
+  "About us says “Founded in 2007” and also “started … as Job Consultancy in 2008”; the history graphic starts at 2008.",
+  "The 2016 milestone (10K students trained) differs from the homepage claim of 1,00,000+ students; neither figure is used as a statistic."
+ ],
+ "founder": {
+  "name": "Sachin Patle",
+  "role": "Founder & CEO",
+  "photo": "/assets/legacy/leadership/sachin-patle.webp",
+  "summary": "Founder and CEO of HR Remedy India, with more than two decades of experience and an academic background in pharmaceutical sciences and management from Symbiosis, Pune.",
+  "source": "https://www.hrremedyindia.com/about-us/",
+  "note": "Summary paraphrased from the third-person biography on the original About page; it is not a quotation."
+ },
+ "milestones": [
+  {
+   "year": 2007,
+   "title": "HR Remedy India founded",
+   "text": "Founded in Pune as an HR consulting firm.",
+   "source": "About us: “Founded in 2007, HR Remedy India Pvt Ltd …”; confirmed by management.",
+   "status": "verified"
+  },
+  {
+   "year": 2008,
+   "title": "Recruitment & practical training",
+   "text": "Started as a job consultancy, with recruitment and practical training.",
+   "source": "Our History graphic (2008); About us: “We started our company as Job Consultancy in 2008”.",
+   "status": "source"
+  },
+  {
+   "year": 2010,
+   "title": "Payroll outsourcing & corporate training",
+   "text": "Added payroll outsourcing and corporate training services.",
+   "source": "Our History graphic (2010).",
+   "status": "source"
+  },
+  {
+   "year": 2012,
+   "title": "RPO & HR consulting",
+   "text": "Recruitment process outsourcing and HR consulting.",
+   "source": "Our History graphic (2012).",
+   "status": "source"
+  },
+  {
+   "year": 2013,
+   "title": "HR Practical Training Handbook",
+   "text": "Published an HR practical training handbook.",
+   "source": "About us text (2013).",
+   "status": "confirm"
+  },
+  {
+   "year": 2014,
+   "title": "HR shared services & digital marketing training",
+   "text": "HR shared services and the first digital marketing training.",
+   "source": "Our History graphic (2014).",
+   "status": "source"
+  },
+  {
+   "year": 2016,
+   "title": "10K students trained",
+   "text": "The history graphic marks 10,000 students trained by 2016.",
+   "source": "Our History graphic (2016).",
+   "status": "confirm"
+  },
+  {
+   "year": 2018,
+   "title": "HR audit & HR analytics services",
+   "text": "HR audit and HR analytics services.",
+   "source": "Our History graphic (2018).",
+   "status": "source"
+  },
+  {
+   "year": 2020,
+   "title": "Clinical research & data science training",
+   "text": "Clinical research and data science training programmes.",
+   "source": "Our History graphic (2020).",
+   "status": "source"
+  },
+  {
+   "year": 2022,
+   "title": "10th edition of the HR Handbook",
+   "text": "Launched the 10th edition of the HR Handbook.",
+   "source": "Our History graphic (2022).",
+   "status": "source"
+  },
+  {
+   "year": 2024,
+   "title": "Recruitment franchise & business incubation centre",
+   "text": "Recruitment franchise programme and a business incubation centre.",
+   "source": "Our History graphic (2024).",
+   "status": "source"
+  },
+  {
+   "year": 2025,
+   "title": "Growth consulting",
+   "text": "Growth consulting for businesses.",
+   "source": "Our History graphic (2025).",
+   "status": "source"
+  }
+ ]
+}
