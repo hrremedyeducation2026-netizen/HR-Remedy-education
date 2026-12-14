@@ -186,7 +186,10 @@ export function initScrollReveals(root: HTMLElement, opts: { mobile: boolean }):
   // Keyboard / screen-reader focus must never land on something still invisible: finish its reveal now.
   const onFocus = (e: FocusEvent) => {
     for (let el = e.target as Element | null; el && el !== root; el = el.parentElement) {
-      if (used.has(el)) gsap.getTweensOf(el).forEach((t) => t.progress(1));
+      if (!used.has(el)) continue;
+      // Batched items have no tween until they enter view, so finish any tween and then force the final state.
+      gsap.getTweensOf(el).forEach((t) => t.progress(1).kill());
+      gsap.set(el, { clearProps: 'transform,opacity,transition' });
     }
   };
   // Printing shows everything exactly as designed.
