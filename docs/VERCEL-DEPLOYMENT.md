@@ -3,7 +3,7 @@
 **Project Name:** `hr-remedy-education`  
 **Vercel Team / Account:** `n-abhishek-s-projects` (`n-abhishek-s`)  
 **Production Preview URL:** `https://hr-remedy-education.vercel.app`  
-**Latest Deployment ID:** `dpl_EHLtd8xJcezjqnsM7TWSTSFveAfG`  
+**Latest Deployment ID:** `dpl_7wGFr8USTELAFM2FH2UpVzdCwG67` (2026-12-14, motion + 3D release, commit `9bc5a56`; previous `dpl_EHLtd8xJcezjqnsM7TWSTSFveAfG`)  
 **Unrelated Projects Preserved:** `https://hr-remedy-final-prototype.vercel.app/` was NOT modified or overwritten.
 
 ---
