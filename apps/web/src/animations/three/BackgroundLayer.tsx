@@ -23,7 +23,20 @@ export function BackgroundLayer() {
   useEffect(() => {
     if (excluded || tier) return;
     let cancelled = false;
-    const go = () => !cancelled && setTier(detectTier());
+    const INPUT = ['scroll', 'pointerdown', 'touchstart', 'keydown'] as const;
+    const stopWaiting = () => INPUT.forEach((t) => window.removeEventListener(t, onInput));
+    const onInput = () => {
+      stopWaiting();
+      if (!cancelled) setTier(detectTier());
+    };
+    const go = () => {
+      if (cancelled) return;
+      const t = detectTier();
+      // Phones and tablets: fetch the 3D bundle on the first scroll/touch, so it never competes with
+      // first load on a slow CPU (the hero is fully designed without it).
+      if (t === 'mobile' || t === 'tablet') INPUT.forEach((e) => window.addEventListener(e, onInput, { once: true, passive: true }));
+      else setTier(t);
+    };
     const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
     // Wait for the page (LCP image, fonts) before fetching the 3D bundle.
     const schedule = () => (ric ? ric(go, { timeout: 2500 }) : window.setTimeout(go, 1200));
@@ -31,6 +44,7 @@ export function BackgroundLayer() {
     else window.addEventListener('load', schedule, { once: true });
     return () => {
       cancelled = true;
+      stopWaiting();
       window.removeEventListener('load', schedule);
     };
   }, [excluded, tier]);

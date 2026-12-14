@@ -56,6 +56,10 @@ function LogoMarquee({
       role="region"
       aria-labelledby={labelledBy}
       tabIndex={0}
+      onPointerUp={(e) => {
+        // Touch screens have no hover: a tap pauses / resumes the rows (keyboard focus and hover pause them too).
+        if (e.pointerType !== 'mouse') e.currentTarget.classList.toggle('paused-tap');
+      }}
       style={{ ['--dur' as string]: `${Math.max(30, items.length * 3.2)}s` }}
     >
       <div className="lmq-track">

@@ -16,6 +16,17 @@ type Props = {
   trigger?: 'scroll' | 'load';
 };
 
+/** Plain text of the heading (screen readers get it as one phrase, not word by word). */
+function textOf(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join('');
+  if (isValidElement(node)) {
+    const el = node as ReactElement<{ children?: ReactNode; className?: string }>;
+    return el.props.className?.includes('sr-only') ? '' : textOf(el.props.children);
+  }
+  return '';
+}
+
 function split(node: ReactNode, counter: { i: number }, key = 'w'): ReactNode {
   if (typeof node === 'string' || typeof node === 'number') {
     const parts = String(node).split(/(\s+)/);
@@ -45,7 +56,13 @@ function split(node: ReactNode, counter: { i: number }, key = 'w'): ReactNode {
 export function AnimatedHeading({ as = 'h2', children, className, id, style, trigger = 'scroll' }: Props) {
   const Tag = as as ElementType;
   return (
-    <Tag className={['ah', className].filter(Boolean).join(' ')} id={id} style={style} data-split={trigger}>
+    <Tag
+      className={['ah', className].filter(Boolean).join(' ')}
+      id={id}
+      style={style}
+      data-split={trigger}
+      aria-label={textOf(children).replace(/\s+/g, ' ').trim()}
+    >
       {split(children, { i: 0 })}
     </Tag>
   );

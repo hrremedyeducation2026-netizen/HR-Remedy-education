@@ -183,9 +183,24 @@ export function initScrollReveals(root: HTMLElement, opts: { mobile: boolean }):
     }
   }, root);
 
+  // Keyboard / screen-reader focus must never land on something still invisible: finish its reveal now.
+  const onFocus = (e: FocusEvent) => {
+    for (let el = e.target as Element | null; el && el !== root; el = el.parentElement) {
+      if (used.has(el)) gsap.getTweensOf(el).forEach((t) => t.progress(1));
+    }
+  };
+  // Printing shows everything exactly as designed.
+  const onPrint = () => ctx.revert();
+  root.addEventListener('focusin', onFocus);
+  window.addEventListener('beforeprint', onPrint);
+
   // Jumping past a trigger (anchor link, fast scroll, refresh mid-page) still fires onEnter, so nothing
   // stays hidden; ctx.revert() removes every inline style if motion is switched off.
-  return () => ctx.revert();
+  return () => {
+    root.removeEventListener('focusin', onFocus);
+    window.removeEventListener('beforeprint', onPrint);
+    ctx.revert();
+  };
 }
 
 /** Restrained parallax for the hero photo collage (desktop only). */

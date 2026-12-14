@@ -17,7 +17,7 @@
 .bg3d-static { position: absolute; inset: 0; width: 100%; height: 100%; }
 #main .wrap, #main .container-page, #main .crumbs { position: relative; z-index: 2; }
 .ftr { position: relative; z-index: 2; }
-@media print { .bg3d { display: none !important; } }
+@media print { .bg3d { display: none !important; } #main [style*='opacity'] { opacity: 1 !important; transform: none !important; } }
 
 /* ── Split headings (AnimatedHeading) ── */
 .ah-w { display: inline-block; }
@@ -30,7 +30,8 @@
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion='reduce']) .hero .hero-eyebrow { animation: mo-rise .6s var(--mo-ease) .05s backwards; }
   html:not([data-motion='reduce']) .hero h1 .ah-i { animation: mo-word var(--mo-text) var(--mo-expo) backwards; animation-delay: calc(.14s + var(--i) * 45ms); }
-  html:not([data-motion='reduce']) .hero .lede { animation: mo-rise .7s var(--mo-ease) .42s backwards; }
+  /* The lede is the mobile LCP element: it slides but is never transparent, so it paints at first paint. */
+  html:not([data-motion='reduce']) .hero .lede { animation: mo-lift .7s var(--mo-ease) .2s backwards; }
   html:not([data-motion='reduce']) .hero .hero-ctas > * { animation: mo-rise .6s var(--mo-ease) .56s backwards; }
   html:not([data-motion='reduce']) .hero .hero-ctas > * + * { animation-delay: .66s; }
   html:not([data-motion='reduce']) .hero .hero-ph1 { animation: mo-photo var(--mo-image) var(--mo-expo) .1s backwards; }
@@ -43,6 +44,7 @@
 }
 @keyframes mo-fade { from { opacity: 0; } }
 @keyframes mo-rise { from { opacity: 0; translate: 0 18px; } }
+@keyframes mo-lift { from { translate: 0 12px; } }
 @keyframes mo-word { from { opacity: 0; translate: 0 .5em; } }
 @keyframes mo-photo { from { translate: 0 22px; scale: 1.02; } }
 @keyframes mo-settle { from { scale: 1.08; } }
@@ -65,10 +67,10 @@ html:not([data-motion='reduce']) .course-card:active, html:not([data-motion='red
 .field input, .field select, .field textarea, .input { transition: border-color .2s var(--mo-ease), box-shadow .2s var(--mo-ease), background-color .2s var(--mo-ease); }
 
 /* Footer motion preference: styled exactly like the neighbouring footer links. */
-.motion-pref { background: none; border: 0; padding: 0; font: inherit; color: #f1f5ef; cursor: pointer; }
+.motion-pref { background: none; border: 0; padding: 4px 0; min-height: 24px; font: inherit; color: #f1f5ef; cursor: pointer; }
 .motion-pref:hover { text-decoration: underline; }
 .motion-pref:focus-visible { outline: 2px solid var(--marigold-400); outline-offset: 2px; }
-.motion-pref[aria-pressed='true']::after { content: ' · on'; color: var(--marigold-400); }
+.motion-pref[aria-pressed='true']::after { content: ' · on' / ''; color: var(--marigold-400); }
 
 /* Reduced motion: no decorative motion at all. */
 @media (prefers-reduced-motion: reduce) { .bg3d canvas { display: none; } }

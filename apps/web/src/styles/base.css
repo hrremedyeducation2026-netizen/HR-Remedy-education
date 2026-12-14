@@ -56,7 +56,7 @@ em.serif, .serif-i { font-family: var(--font-display); font-style: italic; font-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
-html[data-motion='reduce'] *, html[data-motion='reduce'] *::before, html[data-motion='reduce'] *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+html[data-motion='reduce'] *, html[data-motion='reduce'] *::before, html[data-motion='reduce'] *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 
 /* a11y: programmatic heading focus after route change; sticky bars must not hide focus (2.4.11) */
 h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }

@@ -12,6 +12,12 @@ export const MOTION_PREF_SCRIPT = `try{if(localStorage.getItem('${KEY}')==='redu
  * on the hero and logo marquees: one switch stops every decorative animation, the 3D background and the
  * logo scrolling, and is remembered on this device. The operating-system setting is always respected too.
  */
+function subscribeOs(cb: () => void) {
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  mq.addEventListener('change', cb);
+  return () => mq.removeEventListener('change', cb);
+}
+
 function subscribe(cb: () => void) {
   const mo = new MutationObserver(cb);
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'] });
@@ -20,6 +26,7 @@ function subscribe(cb: () => void) {
 
 export function MotionPreference() {
   const reduced = useSyncExternalStore(subscribe, () => document.documentElement.dataset.motion === 'reduce', () => false);
+  const os = useSyncExternalStore(subscribeOs, () => matchMedia('(prefers-reduced-motion: reduce)').matches, () => false);
   const toggle = () => {
     const next = !reduced;
     if (next) document.documentElement.dataset.motion = 'reduce';
@@ -32,8 +39,14 @@ export function MotionPreference() {
     }
   };
   return (
-    <button type="button" className="motion-pref" aria-pressed={reduced} onClick={toggle}>
-      Reduce motion
+    <button
+      type="button"
+      className="motion-pref"
+      aria-pressed={reduced || os}
+      onClick={toggle}
+      title={os ? 'Motion is already reduced by your device settings' : undefined}
+    >
+      Reduce motion{os ? <span className="sr-only"> (already on in your device settings)</span> : null}
     </button>
   );
 }

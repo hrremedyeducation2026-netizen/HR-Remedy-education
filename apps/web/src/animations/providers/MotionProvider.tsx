@@ -33,7 +33,6 @@ export function MotionProvider() {
       smoothWheel: true,
       syncTouch: false,
       allowNestedScroll: true,
-      anchors: { offset: -96 },
       stopInertiaOnNavigate: true,
       prevent: (node) => !!node.closest?.('.drawer, .modal, .lb, .mega, [data-lenis-prevent]'),
     });
@@ -58,11 +57,9 @@ export function MotionProvider() {
     lastPath.current = pathname;
 
     if (navigated && !reduced) {
-      // Page transition: fast fade + small rise of the new page. Header and footer stay still.
-      animate(main, { opacity: [0, 1], y: [10, 0] }, { duration: DURATION.page, ease: BEZIER.out }).then(() => {
-        main.style.removeProperty('opacity');
-        main.style.removeProperty('transform');
-      });
+      // Page transition: fast fade of the new page (opacity only, so fixed/sticky children never shift).
+      // Header and footer stay still; in-page anchors use native jumps so focus follows the link.
+      animate(main, { opacity: [0, 1] }, { duration: DURATION.page, ease: BEZIER.out }).then(() => main.style.removeProperty('opacity'));
     }
     if (reduced) return;
 
