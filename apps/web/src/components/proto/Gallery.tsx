@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { PHOTOS } from '@/lib/proto/site';
+import { lockScroll } from '@/animations/lib/smoothScroll';
 
 export function Lightbox({
   names,
@@ -41,9 +42,11 @@ export function Lightbox({
     document.addEventListener('keydown', k);
     const ov = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const release = lockScroll();
     return () => {
       document.removeEventListener('keydown', k);
       document.body.style.overflow = ov;
+      release();
       prev?.focus?.();
     };
   }, [index, n, onClose, onIndex]);

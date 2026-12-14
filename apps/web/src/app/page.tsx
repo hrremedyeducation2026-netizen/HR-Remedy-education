@@ -14,6 +14,7 @@ import { ToolGrid } from '@/components/proto/ToolGrid';
 import { Accordion, Photo } from '@/components/proto/ui';
 import { VideoCard } from '@/components/proto/VideoCard';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { AnimatedHeading } from '@/animations/components/AnimatedHeading';
 import { getCatalogue } from '@/lib/data';
 import { GENERAL_FAQS, STUDENT_VIDEOS } from '@/lib/proto/content';
 import { SPECIALISATIONS } from '@/lib/proto/placements';
@@ -45,15 +46,15 @@ export default async function HomePage() {
       <JsonLd data={[organizationJsonLd(), websiteJsonLd(), localBusinessJsonLd()]} />
 
       {/* 1. HERO */}
-      <section className="hero">
+      <section className="hero" data-scene="0">
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <span className="eyebrow hero-eyebrow">
               {BRAND.siteName} · Since {BRAND.foundingYear}
             </span>
-            <h1>
+            <AnimatedHeading as="h1" trigger="load">
               <span className="h-big">{heritageLabel()}</span> of practical learning, now in one place.
-            </h1>
+            </AnimatedHeading>
             <p className="lede">
               Practical training taught by industry experts: Human Resources, digital marketing, finance, supply chain, healthcare, data, information
               technology, AI, cloud and more. Learn the work, then practise it.
@@ -110,8 +111,8 @@ export default async function HomePage() {
           <div className="paths">
             <p className="paths-q">What would you like to do next?</p>
             <ul>
-              {PATHS.map((p) => (
-                <li key={p.id}>
+              {PATHS.map((p, i) => (
+                <li key={p.id} style={{ ['--i' as string]: i }}>
                   <Link href={p.to}>
                     <p.icon size={18} aria-hidden />
                     {p.label}
@@ -130,11 +131,11 @@ export default async function HomePage() {
       <ProgrammeExplorerProto categories={categories} programmes={programmes} />
 
       {/* 4. FIND YOUR CAREER PATH */}
-      <section className="section cp-home" aria-labelledby="cp-home-h">
+      <section className="section cp-home" aria-labelledby="cp-home-h" data-scene="4">
         <div className="wrap cp-home-grid">
           <div>
             <span className="eyebrow">Find Your Career Path</span>
-            <h2 id="cp-home-h">Not sure where to start?</h2>
+            <AnimatedHeading id="cp-home-h">Not sure where to start?</AnimatedHeading>
             <p className="muted">Seven questions about your background and interests. You see the reasons behind every suggestion.</p>
           </div>
           <div className="card card-pad">
@@ -144,11 +145,11 @@ export default async function HomePage() {
       </section>
 
       {/* 5. INDUSTRY READINESS */}
-      <section className="section-tight band-paper" aria-labelledby="rd-h">
+      <section className="section-tight band-paper" aria-labelledby="rd-h" data-scene="5">
         <div className="wrap ready-band">
           <Gauge size={36} aria-hidden />
           <div>
-            <h2 id="rd-h">Are you industry-ready?</h2>
+            <AnimatedHeading id="rd-h">Are you industry-ready?</AnimatedHeading>
             <p style={{ margin: 0 }}>
               Twelve quick questions, including real workplace scenarios. Get a readiness score across eight areas and know what to work on next.
             </p>
@@ -163,12 +164,12 @@ export default async function HomePage() {
       <StudentQuestions />
 
       {/* 7. PLACEMENTS */}
-      <section className="section band-paper" aria-labelledby="pl-h">
+      <section className="section band-paper" aria-labelledby="pl-h" data-scene="6">
         <div className="wrap">
           <div className="section-head">
             <div>
               <span className="eyebrow">Placements</span>
-              <h2 id="pl-h">Placement support for every specialisation</h2>
+              <AnimatedHeading id="pl-h">Placement support for every specialisation</AnimatedHeading>
             </div>
             <p>
               CV preparation, interview practice and job references through HR Remedy India’s recruitment network. Placement support is not a job
@@ -200,12 +201,12 @@ export default async function HomePage() {
       <ExpertModel compact />
 
       {/* 10. STUDENT SUCCESS STORIES */}
-      <section className="section band-paper" aria-labelledby="st-h">
+      <section className="section band-paper" aria-labelledby="st-h" data-scene="8.2">
         <div className="wrap">
           <div className="section-head">
             <div>
               <span className="eyebrow">Student Success Stories</span>
-              <h2 id="st-h">Where learning has taken our students</h2>
+              <AnimatedHeading id="st-h">Where learning has taken our students</AnimatedHeading>
             </div>
             <p>
               Video stories published on HR Remedy India’s website and YouTube channel. Videos load from YouTube only when you press play.
@@ -226,12 +227,12 @@ export default async function HomePage() {
       </section>
 
       {/* 11. FREE STUDENT TOOLS */}
-      <section className="section" aria-labelledby="ft-h">
+      <section className="section" aria-labelledby="ft-h" data-scene="8.5">
         <div className="wrap">
           <div className="section-head">
             <div>
               <span className="eyebrow">Plan your next step</span>
-              <h2 id="ft-h">Free Student Tools</h2>
+              <AnimatedHeading id="ft-h">Free Student Tools</AnimatedHeading>
             </div>
             <p>Plan your next step with six free tools. No sign-up; everything runs in your browser and nothing is sent.</p>
           </div>
@@ -240,12 +241,12 @@ export default async function HomePage() {
       </section>
 
       {/* 12. CERTIFICATIONS & AWARDS */}
-      <section className="section band-paper" aria-labelledby="rec-h">
+      <section className="section band-paper" aria-labelledby="rec-h" data-scene="8.8">
         <div className="wrap">
           <div className="section-head">
             <div>
               <span className="eyebrow">Certifications &amp; awards</span>
-              <h2 id="rec-h">Recognised for recruitment, training and HR work</h2>
+              <AnimatedHeading id="rec-h">Recognised for recruitment, training and HR work</AnimatedHeading>
             </div>
             <p>Awards listed on HR Remedy India’s website from 2009 to 2024, most recent first.</p>
           </div>
@@ -257,12 +258,12 @@ export default async function HomePage() {
       </section>
 
       {/* 13. HERITAGE + LEADERSHIP */}
-      <section className="section" aria-labelledby="her-h">
+      <section className="section" aria-labelledby="her-h" data-scene="9">
         <div className="wrap ach-grid2">
           <Directors short headingLevel={3} />
           <div>
             <span className="eyebrow">Our heritage</span>
-            <h2 id="her-h">Since {BRAND.foundingYear}: our journey through the years</h2>
+            <AnimatedHeading id="her-h">Since {BRAND.foundingYear}: our journey through the years</AnimatedHeading>
             <p className="muted">
               From a Pune job consultancy to a practical training institute. Milestones come from the “Our History” graphic and About page on the
               company website.
@@ -276,11 +277,11 @@ export default async function HomePage() {
       </section>
 
       {/* 14. FAQ */}
-      <section className="section band-paper" aria-labelledby="faq-h">
+      <section className="section band-paper" aria-labelledby="faq-h" data-scene="9.5">
         <div className="wrap faq-grid">
           <div>
             <span className="eyebrow">Questions</span>
-            <h2 id="faq-h">Frequently asked</h2>
+            <AnimatedHeading id="faq-h">Frequently asked</AnimatedHeading>
             <p className="muted">
               Can’t find your answer? <Link href="/contact">Contact the training desk</Link>.
             </p>
@@ -293,12 +294,12 @@ export default async function HomePage() {
       </section>
 
       {/* 15. COUNSELLING ENQUIRY */}
-      <section className="section cta-band" aria-labelledby="cta-h">
+      <section className="section cta-band" aria-labelledby="cta-h" data-scene="10">
         <div className="wrap enquire-grid">
           <div>
-            <h2 id="cta-h">
+            <AnimatedHeading id="cta-h">
               Not sure which training fits? <em className="serif-i">Ask a counsellor.</em>
-            </h2>
+            </AnimatedHeading>
             <p className="lede">
               Tell us what you studied and what you want to do next. A counsellor will explain eligibility, the syllabus and the next batch.
             </p>

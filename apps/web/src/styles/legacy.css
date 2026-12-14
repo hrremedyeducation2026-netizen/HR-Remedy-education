@@ -147,9 +147,6 @@ html[data-motion='reduce'] .lshow .lrail .llist li { opacity: 1 !important; tran
 
 /* ── Infinite logo marquee ── */
 .lrows { position: relative; }
-.lmq-toggle { justify-self: end; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--card); color: var(--ink-900); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
-.lmq-toggle:hover { border-color: var(--color-primary); color: var(--color-primary); }
-.lmq-toggle:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 .lmq { --gap: 56px; --cell-w: 168px; --cell-h: 64px; position: relative; overflow: hidden; padding: 8px 0;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
 .lmq-track { display: flex; width: max-content; animation: lmq-slide var(--dur, 60s) linear infinite; will-change: transform; }
@@ -165,10 +162,10 @@ html[data-motion='reduce'] .lshow .lrail .llist li { opacity: 1 !important; tran
 @media (prefers-reduced-motion: reduce) {
   .lmq { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .lmq-track { animation: none; }
-  .lmq .llist[aria-hidden='true'], .lmq-toggle { display: none; }
+  .lmq .llist[aria-hidden='true'] { display: none; }
 }
 html[data-motion='reduce'] .lmq { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
 html[data-motion='reduce'] .lmq-track { animation: none; }
-html[data-motion='reduce'] .lmq .llist[aria-hidden='true'], html[data-motion='reduce'] .lmq-toggle { display: none; }
+html[data-motion='reduce'] .lmq .llist[aria-hidden='true'] { display: none; }
 .lrows { grid-template-columns: minmax(0, 1fr); } .lrows > * { min-width: 0; }
 .lmq:focus-visible { outline: 3px solid var(--color-primary); outline-offset: -3px; -webkit-mask-image: none; mask-image: none; }

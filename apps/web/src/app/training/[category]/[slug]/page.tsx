@@ -346,8 +346,8 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
               </p>
             </div>
             <div className="row" style={{ marginTop: 14 }}>
-              <Link className="btn btn-soft btn-sm" href="/upcoming-batches">
-                Upcoming batches
+              <Link className="btn btn-soft btn-sm" href="/counselling">
+                Ask about the next batch
               </Link>
               <a className="btn btn-sm" href={PHONE_HREF}>
                 Call {BRAND.phoneDisplay}

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Award as AwardIcon, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { DURATION } from '@/animations/config/motionTokens';
 import { prefersReduced } from '@/hooks/useReducedMotion';
 import { ACHIEVEMENTS, AWARD_AREAS, CERTIFICATIONS, HISTORY, SHOWCASE, STUDENT_SUCCESS } from '@/lib/proto/legacy-content';
 import { COMPANY } from '@/lib/proto/site';
@@ -14,14 +15,13 @@ const COUNTS = SHOWCASE.counts;
 export function CountUp({ value, suffix = '' }: { value: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const animated = useRef(false);
-  const [shown, setShown] = useState(value);
 
+  // The server renders the final value (readable without JavaScript and by crawlers). When the number
+  // scrolls into view GSAP counts up once, writing straight to the text node: no React re-render per frame.
   useEffect(() => {
     const el = ref.current;
-    if (!el || animated.current || prefersReduced() || !('IntersectionObserver' in window)) {
-      setShown(value);
-      return;
-    }
+    const node = el?.firstChild;
+    if (!el || !node || animated.current || prefersReduced() || !('IntersectionObserver' in window)) return;
     let tween: gsap.core.Tween | null = null;
     const io = new IntersectionObserver(
       ([e]) => {
@@ -29,13 +29,16 @@ export function CountUp({ value, suffix = '' }: { value: number; suffix?: string
         animated.current = true;
         io.disconnect();
         const counter = { v: 0 };
-        setShown(0);
         tween = gsap.to(counter, {
           v: value,
-          duration: 1.6,
+          duration: DURATION.counter,
           ease: 'power3.out',
-          onUpdate: () => setShown(Math.round(counter.v)),
-          onComplete: () => setShown(value),
+          onUpdate: () => {
+            node.nodeValue = `${Math.round(counter.v)}${suffix}`;
+          },
+          onComplete: () => {
+            node.nodeValue = `${value}${suffix}`;
+          },
         });
       },
       { threshold: 0.35 },
@@ -44,14 +47,14 @@ export function CountUp({ value, suffix = '' }: { value: number; suffix?: string
     return () => {
       io.disconnect();
       tween?.kill();
+      node.nodeValue = `${value}${suffix}`;
     };
-  }, [value]);
+  }, [value, suffix]);
 
   const widthCh = `${String(value).length + suffix.length}ch`;
   return (
     <span ref={ref} aria-hidden="true" className="cu" style={{ display: 'inline-block', minWidth: widthCh, fontVariantNumeric: 'tabular-nums' }}>
-      {shown}
-      {suffix}
+      {`${value}${suffix}`}
     </span>
   );
 }

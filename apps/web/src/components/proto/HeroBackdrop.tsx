@@ -1,7 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 const OUTER = 'M 150 556 C 290 574, 500 556, 614 452 S 690 170, 590 18';
@@ -11,17 +10,34 @@ const DUR = '14s';
 export function HeroBackdrop() {
   const reduced = useReducedMotion();
   const svg = useRef<SVGSVGElement>(null);
-  const [paused, setPaused] = useState(false);
-  const toggle = () => {
+
+  // Decorative loop: no visible control. It pauses itself whenever it cannot be seen (scrolled away or
+  // tab hidden) and is fully static for reduced motion (OS setting or the footer "Reduce motion" switch).
+  useEffect(() => {
     const el = svg.current;
-    if (!el) return;
-    if (paused) el.unpauseAnimations();
-    else el.pauseAnimations();
-    setPaused(!paused);
-  };
+    if (!el || reduced) return;
+    let onScreen = true;
+    const apply = () => {
+      const run = onScreen && !document.hidden;
+      if (run) el.unpauseAnimations();
+      else el.pauseAnimations();
+      el.classList.toggle('is-paused', !run);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      apply();
+    });
+    io.observe(el);
+    document.addEventListener('visibilitychange', apply);
+    return () => {
+      io.disconnect();
+      document.removeEventListener('visibilitychange', apply);
+    };
+  }, [reduced]);
+
   return (
     <>
-      <svg ref={svg} className={`hb${paused ? ' is-paused' : ''}`} viewBox="0 0 680 580" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <svg ref={svg} className="hb" viewBox="0 0 680 580" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
         <defs>
           <radialGradient id="hb-glow">
             <stop offset="0" stopColor="#c9a063" stopOpacity=".95" />
@@ -64,12 +80,6 @@ export function HeroBackdrop() {
           </>
         )}
       </svg>
-      {!reduced && (
-        <button type="button" className="hb-toggle" onClick={toggle} title={paused ? 'Play background animation' : 'Pause background animation'}>
-          {paused ? <Play size={14} aria-hidden /> : <Pause size={14} aria-hidden />}
-          <span className="sr-only">{paused ? 'Play background animation' : 'Pause background animation'}</span>
-        </button>
-      )}
     </>
   );
 }

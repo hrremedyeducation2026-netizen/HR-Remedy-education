@@ -6,7 +6,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUp,
-  Bell,
   Bookmark,
   CheckCircle2,
   ChevronDown,
@@ -16,14 +15,14 @@ import {
   Menu,
   Phone,
   Search,
-  User,
   X,
 } from 'lucide-react';
 import { BRAND } from '@hrri/shared';
-import { Drawer, Logo, Modal } from '@/components/proto/ui';
+import { Drawer, Logo } from '@/components/proto/ui';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { COMPANY, catById } from '@/lib/proto/site';
-import { fmtDate, onToast, protoActions, useProtoStore, type Toast } from '@/lib/proto/store';
+import { onToast, useProtoStore, type Toast } from '@/lib/proto/store';
+import { MotionPreference } from '@/animations/components/MotionPreference';
 
 export interface ChromeCategory {
   slug: string;
@@ -287,80 +286,6 @@ function SearchOverlay({ open, onClose, searchDocs }: { open: boolean; onClose: 
   );
 }
 
-function NotificationsDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const notices = useProtoStore((s) => s.notices);
-  const unread = notices.filter((n) => !n.read).length;
-  return (
-    <Drawer
-      open={open}
-      onClose={onClose}
-      title="Notifications"
-      footer={
-        <>
-          <p className="xs muted" style={{ margin: 0 }}>
-            Demonstration only: no SMS, WhatsApp message or email was sent.
-          </p>
-          <Link href="/blog" className="btn btn-soft btn-sm" onClick={onClose}>
-            Career guides &amp; updates
-          </Link>
-        </>
-      }
-    >
-      <div className="row between" style={{ marginBottom: 8 }}>
-        <span className="small muted" aria-live="polite">
-          {unread ? `${unread} unread` : 'All caught up'}
-        </span>
-        {unread > 0 && (
-          <button type="button" className="link-btn small" onClick={protoActions.markAllRead}>
-            Mark all as read
-          </button>
-        )}
-      </div>
-      {notices.length === 0 ? (
-        <div className="empty">
-          <Bell size={32} aria-hidden />
-          <h3>No notifications yet</h3>
-          <p className="small">Save a practical training programme, send an enquiry or book counselling and updates will appear here.</p>
-        </div>
-      ) : (
-        <ul className="np" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-          {notices.map((n) => (
-            <li key={n.id} className={`np-item ${n.read ? '' : 'unread'}`}>
-              <span className="dot" aria-hidden />
-              <div>
-                <h4>
-                  {!n.read && <span className="sr-only">Unread: </span>}
-                  {n.title}
-                </h4>
-                <p>{n.body}</p>
-                <div className="meta">
-                  <span>{fmtDate(n.at, true)}</span>
-                  {n.link && (
-                    <Link
-                      href={n.link}
-                      onClick={() => {
-                        protoActions.markRead(n.id);
-                        onClose();
-                      }}
-                    >
-                      {n.linkLabel ?? 'Open'}
-                    </Link>
-                  )}
-                  {!n.read && (
-                    <button type="button" className="link-btn xs" onClick={() => protoActions.markRead(n.id)}>
-                      Mark as read
-                    </button>
-                  )}
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Drawer>
-  );
-}
-
 function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () => void; categories: ChromeCategory[] }) {
   const [sub, setSub] = useState<string | null>(null);
   const groups: [string, [string, string][]][] = [
@@ -371,7 +296,6 @@ function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () 
         ['All Practical Training', '/training'],
         ['Find your career path', '/free-student-tools/career-path-finder'],
         ['Compare Practical Training', '/compare'],
-        ['Upcoming batches', '/upcoming-batches'],
       ],
     ],
     ['About Us', ABOUT_LINKS],
@@ -382,14 +306,9 @@ function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () 
       onClose={onClose}
       title="Menu"
       footer={
-        <>
-          <Link className="btn" href="/counselling" onClick={onClose}>
-            Talk to a Counsellor
-          </Link>
-          <Link className="btn btn-ghost" href="/login" onClick={onClose}>
-            Student login
-          </Link>
-        </>
+        <Link className="btn" href="/counselling" onClick={onClose}>
+          Talk to a Counsellor
+        </Link>
       }
     >
       <nav className="m-nav" aria-label="Main mobile navigation">
@@ -503,9 +422,7 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const [srch, setSrch] = useState(false);
-  const [bell, setBell] = useState(false);
   const navRef = useRef<HTMLUListElement>(null);
-  const unread = useProtoStore((s) => s.notices.filter((n) => !n.read).length);
   const saved = useProtoStore((s) => s.saved.length);
   const cmp = useProtoStore((s) => s.compare.length);
 
@@ -565,31 +482,6 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
               </a>
             </li>
           </ul>
-          <div className="strip-tools">
-            <Link href="/upcoming-batches" className="hide-sm">
-              Upcoming batches
-            </Link>
-            <button
-              type="button"
-              className="strip-btn"
-              onClick={() => setBell(true)}
-              aria-label={`Updates${unread ? `, ${unread} unread` : ''}`}
-            >
-              <Bell size={15} aria-hidden />
-              <span className="hide-sm" aria-hidden>
-                Updates
-              </span>
-              {unread > 0 && (
-                <span className="strip-count" aria-hidden>
-                  {unread > 9 ? '9+' : unread}
-                </span>
-              )}
-            </button>
-            <Link href="/login" className="strip-login">
-              <User size={15} aria-hidden />
-              <span>Student login</span>
-            </Link>
-          </div>
         </div>
       </div>
       <header className="hdr">
@@ -704,7 +596,6 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
         </div>
       </header>
       <SearchOverlay open={srch} onClose={() => setSrch(false)} searchDocs={searchDocs} />
-      <NotificationsDrawer open={bell} onClose={() => setBell(false)} />
       <MobileMenu open={mobile} onClose={() => setMobile(false)} categories={categories} />
     </>
   );
@@ -712,7 +603,6 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
 
 export function SiteFooterClient({ categories }: { categories: ChromeCategory[] }) {
   const [top, setTop] = useState(false);
-  const [panel, setPanel] = useState(false);
 
   useEffect(() => {
     const f = () => setTop(window.scrollY > 900);
@@ -770,9 +660,6 @@ export function SiteFooterClient({ categories }: { categories: ChromeCategory[] 
                   <Link href="/compare">Compare Practical Training</Link>
                 </li>
                 <li>
-                  <Link href="/upcoming-batches">Upcoming batches</Link>
-                </li>
-                <li>
                   <Link href="/online-training">Online training</Link>
                 </li>
                 <li>
@@ -827,9 +714,6 @@ export function SiteFooterClient({ categories }: { categories: ChromeCategory[] 
                 <li>
                   <Link href="/counselling">Book counselling</Link>
                 </li>
-                <li>
-                  <Link href="/login">Student login</Link>
-                </li>
               </ul>
             </div>
           </div>
@@ -841,13 +725,11 @@ export function SiteFooterClient({ categories }: { categories: ChromeCategory[] 
               <Link href="/refund-policy">Refunds</Link>
               <Link href="/cancellation-policy">Cancellation</Link>
               <Link href="/grievance">Grievance</Link>
+              <MotionPreference />
             </span>
           </div>
         </div>
       </footer>
-      <button type="button" className="preview-flag" onClick={() => setPanel(true)} aria-label="Management preview · Demo controls">
-        <i aria-hidden /> <span>Management preview · Demo controls</span>
-      </button>
       {top && (
         <button
           type="button"
@@ -861,26 +743,6 @@ export function SiteFooterClient({ categories }: { categories: ChromeCategory[] 
           <ArrowUp size={20} />
         </button>
       )}
-      <Modal open={panel} onClose={() => setPanel(false)} title="Frontend Demonstration Controls" eyebrow="Preview build">
-        <p className="small">
-          This frontend runs purely on verified <code>@hrri/content</code> data without backend servers or databases. All forms, student/staff
-          portals, and checkout screens are clearly marked simulation previews.
-        </p>
-        <div className="row" style={{ marginTop: 14 }}>
-          <Link href="/login" className="btn btn-sm" onClick={() => setPanel(false)}>
-            Student login &amp; demo portal
-          </Link>
-          <Link href="/dashboard" className="btn btn-soft btn-sm" onClick={() => setPanel(false)}>
-            Student dashboard
-          </Link>
-          <Link href="/verify-certificate" className="btn btn-soft btn-sm" onClick={() => setPanel(false)}>
-            Verify certificate (HRRI-DEMO-2026)
-          </Link>
-          <Link href="/checkout" className="btn btn-soft btn-sm" onClick={() => setPanel(false)}>
-            Enrolment checkout preview
-          </Link>
-        </div>
-      </Modal>
       <Toasts />
     </>
   );

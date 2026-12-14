@@ -1,4 +1,4 @@
-@layer base, prototype, components, utilities;
+@layer base, prototype, motion, components, utilities;
 @import 'tailwindcss';
 
 /* Portal/Admin Tailwind theme tokens */
@@ -40,6 +40,7 @@
 @import '../styles/legacy.css' layer(prototype);
 @import '../styles/revision.css' layer(prototype);
 @import '../styles/system.css' layer(prototype);
+@import '../styles/motion.css' layer(motion);
 
 /* Portal, admin & article compatibility helpers (scoped so prototype classes never conflict) */
 @layer components {

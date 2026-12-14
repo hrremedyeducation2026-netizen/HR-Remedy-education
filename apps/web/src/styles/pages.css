@@ -422,7 +422,7 @@
 
 /* ── print ── */
 @media print {
-  .no-print, .strip, .hdr, .ftr, .preview-flag, .to-top, .actionbar, .toasts, .crumbs { display: none !important; }
+  .no-print, .strip, .hdr, .ftr, .to-top, .actionbar, .toasts, .crumbs { display: none !important; }
   body { background: #fff; }
   .page-hero { background: none; padding: 0 0 12px; }
   .card { box-shadow: none; break-inside: avoid; }

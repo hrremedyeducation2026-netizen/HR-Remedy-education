@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { memo, useEffect, useId, useRef, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
 import { DIRECTORY_CTA } from '@/lib/proto/site';
 import { SHOWCASE, type LogoItem } from '@/lib/proto/legacy-content';
 
@@ -71,7 +70,9 @@ export function IndustryLogoShowcase() {
   const root = useRef<HTMLElement>(null);
   const [seen, setSeen] = useState(false);
   const [near, setNear] = useState(false);
-  const [paused, setPaused] = useState(false);
+  // Marquees run only while the section is on screen. Hover or keyboard focus pauses them (CSS);
+  // reduced motion turns them into a static, horizontally scrollable list. No visible toggle button.
+  const [onScreen, setOnScreen] = useState(false);
   const hid = useId().replace(/:/g, '');
   const [r1, r2, r3] = SHOWCASE.rows;
   const COUNTS = SHOWCASE.counts;
@@ -84,6 +85,7 @@ export function IndustryLogoShowcase() {
       const id = requestAnimationFrame(() => {
         setSeen(true);
         setNear(true);
+        setOnScreen(true);
       });
       return () => cancelAnimationFrame(id);
     }
@@ -105,11 +107,14 @@ export function IndustryLogoShowcase() {
       },
       { rootMargin: '800px 0px' },
     );
+    const vis = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { rootMargin: '120px 0px' });
     io.observe(el);
     pre.observe(el);
+    vis.observe(el);
     return () => {
       io.disconnect();
       pre.disconnect();
+      vis.disconnect();
     };
   }, []);
 
@@ -128,21 +133,17 @@ export function IndustryLogoShowcase() {
         </div>
       </div>
       <div className="lrows wrap">
-        <button type="button" className="lmq-toggle" onClick={() => setPaused((v) => !v)}>
-          {paused ? <Play size={16} aria-hidden /> : <Pause size={16} aria-hidden />}
-          <span>{paused ? 'Play logo scrolling' : 'Pause logo scrolling'}</span>
-        </button>
         <div>
           <h3 className="lgroup" id={`${hid}-g1`}>
             Organisations listed as clients on our website
           </h3>
-          <LogoMarquee id={`${hid}-r1`} items={[...r1, ...r2]} load={near} paused={paused || !seen} labelledBy={`${hid}-g1`} />
+          <LogoMarquee id={`${hid}-r1`} items={[...r1, ...r2]} load={near} paused={!seen || !onScreen} labelledBy={`${hid}-g1`} />
         </div>
         <div>
           <h3 className="lgroup" id={`${hid}-g2`}>
             Where our learners have worked
           </h3>
-          <LogoMarquee id={`${hid}-r3`} items={r3} load={near} paused={paused || !seen} reverse labelledBy={`${hid}-g2`} />
+          <LogoMarquee id={`${hid}-r3`} items={r3} load={near} paused={!seen || !onScreen} reverse labelledBy={`${hid}-g2`} />
         </div>
       </div>
       <div className="wrap lshow-foot">

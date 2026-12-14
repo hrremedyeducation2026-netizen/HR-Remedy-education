@@ -5,6 +5,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties
 import { createPortal } from 'react-dom';
 import { AlertCircle, Info, Plus, X } from 'lucide-react';
 import { PHOTOS } from '@/lib/proto/site';
+import { lockScroll } from '@/animations/lib/smoothScroll';
 
 export function Photo({
   name,
@@ -247,9 +248,11 @@ function useTrap(open: boolean, onClose: () => void) {
     document.addEventListener('keydown', onKey);
     const ov = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const release = lockScroll();
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = ov;
+      release();
       const idx = trapStack.indexOf(el);
       if (idx >= 0) trapStack.splice(idx, 1);
       void root;

@@ -253,9 +253,6 @@ html[data-motion='reduce'] .btn, html[data-motion='reduce'] [role='tabpanel'], h
 @keyframes hb-trail { from { stroke-dashoffset: .1; } to { stroke-dashoffset: -.9; } }
 .hb.is-paused .hb-trail { animation-play-state: paused; }
 .hb-hi { opacity: 0; animation: hb-in .6s ease .6s forwards; }
-.hb-toggle { position: absolute; right: 0; bottom: -6px; z-index: 2; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); background: #fff; color: var(--ink-700); cursor: pointer; transition: opacity var(--t-micro) var(--ease), border-color var(--t-micro) var(--ease); }
-.hb-toggle:hover, .hb-toggle:focus-visible { opacity: 1; border-color: var(--color-primary); color: var(--color-primary); }
-.hb-toggle:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 .hb-hi.is-static { opacity: 1; animation: none; }
 @keyframes hb-in { to { opacity: 1; } }
 .hero-art .hero-ph1, .hero-art .hero-ph2, .hero-art .seal { z-index: 1; }
@@ -272,7 +269,6 @@ html[data-motion='reduce'] .btn, html[data-motion='reduce'] [role='tabpanel'], h
 .ftr-grid h2, .bridge2-intro .eyebrow, .b2-sel, .b2-ex b, .band-dark .eyebrow, .site-footer .eyebrow { color: #e8cc9c; }
 .post-card.lead .muted, .post-card.lead .link-like { color: #e8cc9c; }
 .band-dark .eyebrow, .bridge2 .eyebrow, .bridge .eyebrow, .cta-band .eyebrow, .ftr .eyebrow, .ftr h2, .dash-stats b, .cta-band h2 em, .toast .ti, .toast a { color: #e8cc9c !important; }
-@media (max-width: 760px) { .hb-toggle { display: none; } }
 
 /* ═════════════ Highlighted figures (site-wide) ═════════════
    Deep-green cards, warm-gold numbers, white labels. Entrance: cards rise in turn, a gold bar grows

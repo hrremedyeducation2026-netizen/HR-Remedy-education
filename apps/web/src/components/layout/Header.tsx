@@ -53,7 +53,6 @@ export async function Header() {
       keywords: t.blurb,
     })),
     { type: 'page', title: 'Placement Assistance', to: '/placements', sub: 'Page' },
-    { type: 'page', title: 'Upcoming Batches', to: '/upcoming-batches', sub: 'Page' },
     { type: 'page', title: 'Classroom Training in Pune', to: '/classroom-training', sub: 'Page' },
     { type: 'page', title: 'Live Online Training', to: '/online-training', sub: 'Page' },
     { type: 'page', title: 'Industry Connections', to: '/industry-connections', sub: 'Page' },
