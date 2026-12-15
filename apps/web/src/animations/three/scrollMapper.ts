@@ -1,4 +1,4 @@
-import { SCENE_COUNT, clamp01 } from './sceneData';
+import { SCENE_COUNT, clamp01, smooth } from './sceneData';
 
 /** Scenes for reusable sections, wherever they appear (explicit data-scene always wins). */
 const CONTENT_SCENES: [string, number][] = [
@@ -8,7 +8,7 @@ const CONTENT_SCENES: [string, number][] = [
   ['.cp-home', 4],
   ['.ready-band', 5],
   ['.sq', 5.4],
-  ['.lstats', 6],
+  ['.lstats', 1],
   ['.bridge2', 7],
   ['.experts', 8],
   ['.lead1, .lead2', 9],
@@ -66,24 +66,31 @@ export class ScrollMapper {
     this.footerTop = f ? f.getBoundingClientRect().top + sy : document.documentElement.scrollHeight;
   }
 
-  /** Scene coordinate for the current scroll, plus a 0–1 fade as the footer arrives. */
-  read(): { s: number; fade: number } {
+  /**
+   * Scene coordinate for the current scroll, a 0–1 fade as the footer arrives, and t, the overall page
+   * progress (0–1, continuous) used for the sculpture's steady rotation and flow.
+   * Within a section the pose holds while it is being read and moves to the next pose over the second
+   * half of the section, so the form travels at section boundaries rather than under the reader.
+   */
+  read(): { s: number; fade: number; t: number } {
     const sy = window.scrollY;
     const vh = window.innerHeight;
     const fade = 1 - clamp01((sy + vh - this.footerTop + vh * 0.15) / (vh * 0.55));
+    const t = clamp01(sy / Math.max(1, document.documentElement.scrollHeight - vh));
     const { tops, values } = this;
-    if (!tops.length) return { s: 0, fade };
+    if (!tops.length) return { s: 0, fade, t };
     const focus = sy + vh * 0.45;
-    if (focus <= tops[0]) return { s: values[0], fade };
+    if (focus <= tops[0]) return { s: values[0], fade, t };
     for (let k = 0; k < tops.length; k++) {
       const start = tops[k];
       const end = k + 1 < tops.length ? tops[k + 1] : this.footerTop;
       if (focus < end || k === tops.length - 1) {
         const next = k + 1 < values.length ? values[k + 1] : values[k];
         const p = clamp01((focus - start) / Math.max(1, end - start));
-        return { s: values[k] + (next - values[k]) * p, fade };
+        const hold = smooth(clamp01((p - 0.45) / 0.55));
+        return { s: values[k] + (next - values[k]) * hold, fade, t };
       }
     }
-    return { s: values[values.length - 1], fade };
+    return { s: values[values.length - 1], fade, t };
   }
 }

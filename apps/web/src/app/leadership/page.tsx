@@ -20,7 +20,7 @@ export default function LeadershipPage() {
         title="Our journey through the years"
         lede="How an HR consulting firm in Pune grew a practical training institute alongside its recruitment, payroll and HR services."
       />
-      <section className="section-tight">
+      <section className="section-tight anchor-target" id="our-journey" aria-label="Our journey">
         <div className="wrap history-grid">
           <div>
             <HeritageTimeline variant="full" />

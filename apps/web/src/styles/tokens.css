@@ -42,3 +42,237 @@
   --wrap: 1200px; --header-h: 72px;
   --ease: cubic-bezier(.22,1,.36,1); --t-fast: 160ms; --t: 240ms; --t-slow: 420ms;
 }
+
+/* ═══════════ Brand colour system v3 (Dec 2026): emerald + champagne gold ═══════════
+   Sampled from the approved five-card statistics reference. Raw palette first, then semantic tokens.
+   Every component reads the semantic tokens; the older prototype names are re-pointed onto them so the
+   whole site moves together. (Unlayered on purpose: tokens.css is the only place :root values win.) */
+:root {
+  /* raw palette */
+  --hr-green-950: #062f27; /* dark background, footer */
+  --hr-green-900: #063d30; /* primary dark green, top bar */
+  --hr-green-850: #064536; /* deep green hover */
+  --hr-green-800: #145c46; /* corporate green */
+  --hr-green-700: #08644c; /* primary emerald: actions */
+  --hr-green-600: #0b7a5c; /* lighter stop for gradients */
+  --hr-green-200: #dcece3; /* light green */
+  --hr-green-100: #edf7f2; /* soft mint */
+  --hr-sage-100: #f2f6f3;  /* neutral sage */
+  --hr-ivory: #faf8f2;     /* warm ivory */
+  --hr-ivory-deep: #f4efe2;
+  --hr-gold-200: #ffdea0;  /* champagne gold: numbers, accents on dark */
+  --hr-gold-400: #e8bc60;  /* metallic gold: dividers, gold buttons */
+  --hr-gold-700: #7a5a1c;  /* gold text on light backgrounds (AA) */
+  --hr-white: #ffffff;
+
+  /* semantic tokens */
+  --sys-bg: var(--hr-white);
+  --sys-bg-ivory: var(--hr-ivory);
+  --sys-bg-mint: var(--hr-green-100);
+  --sys-bg-sage: var(--hr-sage-100);
+  --sys-bg-dark: var(--hr-green-950);
+  --sys-surface: var(--hr-white);
+  --sys-surface-elevated: var(--hr-white);
+  --sys-surface-dark: var(--hr-green-900);
+  --sys-action: var(--hr-green-700);
+  --sys-action-hover: var(--hr-green-850);
+  --sys-action-active: var(--hr-green-900);
+  --sys-action-fg: var(--hr-white);
+  --sys-secondary-bd: var(--hr-green-700);
+  --sys-secondary-fg: var(--hr-green-900);
+  --sys-accent: var(--hr-gold-400);
+  --sys-accent-soft: var(--hr-gold-200);
+  --sys-accent-ink: var(--hr-gold-700);
+  --sys-text: #172923;
+  --sys-text-2: #52675f;
+  --sys-text-on-dark: #ffffff;
+  --sys-text-on-dark-2: #d3e6dc;
+  --sys-border: #d9e7df;
+  --sys-border-strong: #b5cbbf;
+  --sys-icon: var(--hr-green-700);
+  --sys-focus: var(--hr-gold-400);
+  --sys-disabled-bg: #e4ebe7;
+  --sys-disabled-fg: #7d8c85;
+  --sys-shadow-1: 0 1px 2px rgba(6, 47, 39, .06), 0 10px 24px -16px rgba(6, 47, 39, .28);
+  --sys-shadow-2: 0 2px 6px rgba(6, 47, 39, .07), 0 24px 44px -24px rgba(6, 47, 39, .42);
+  --sys-radius-card: 18px;
+
+  /* prototype names re-pointed onto the system */
+  --ink-900: var(--sys-text); --ink-700: #3c4f48; --ink-500: var(--sys-text-2);
+  --green-600: var(--sys-action); --green-700: var(--sys-action-hover); --green-100: var(--hr-green-100);
+  --leather: var(--sys-action); --forest-900: var(--hr-green-900);
+  --marigold-400: var(--hr-gold-400); --marigold-100: #fbf3e2; --marigold-800: var(--hr-gold-700);
+  --paper-200: var(--hr-ivory); --paper-300: var(--hr-sage-100);
+  --line: var(--sys-border);
+  --shadow-paper: var(--sys-shadow-1); --shadow-lift: var(--sys-shadow-2);
+  --shadow-focus: 0 0 0 3px #ffffff, 0 0 0 5px var(--sys-action);
+  --color-primary: var(--sys-action); --color-primary-hover: var(--sys-action-hover); --color-primary-active: var(--sys-action-active);
+  --color-surface-secondary: var(--hr-ivory); --color-surface-tertiary: var(--hr-sage-100);
+  --color-heading: var(--sys-text); --color-body: #3c4f48; --color-muted: var(--sys-text-2);
+  --color-border: var(--sys-border); --color-accent: var(--sys-accent-ink);
+}
+
+/* ═══════════ Colour system v4 (Dec 2026): "Modern academic luxury" ═══════════
+   Midnight blue and royal green for trust and stage surfaces, sage for support, pearl and mist for
+   reading, bottle green for action, champagne for achievement and heritage. Contrast (WCAG 2.2):
+   text-primary on pearl 13.8:1 · text-secondary on pearl 6.1:1 · text-inverse on midnight 14.3:1 ·
+   champagne-light on midnight 10.5:1 · white on action-primary 7.9:1 · #0b1c26 on champagne 7.7:1 ·
+   aquamarine focus ring on midnight 9.0:1, on sage 6.4:1 (non-text 3:1 needed). */
+:root {
+  /* raw palette */
+  --cx-midnight-950: #0b1c26;
+  --cx-midnight-900: #0f2330;
+  --cx-midnight-800: #152d3a;
+  --cx-midnight-700: #1d3b4c;
+  --cx-royal-900: #0b3025;
+  --cx-royal-800: #0e3a2d;
+  --cx-bottle-700: #155c45;
+  --cx-bottle-800: #0f4a38;
+  --cx-bottle-600: #1a6b51;
+  --cx-sage-900: #1c3f3b;
+  --cx-sage-800: #244e49;
+  --cx-sage-500: #648c7b;
+  --cx-sage-300: #b8d2c2;
+  --cx-sage-150: #dbe7df;
+  --cx-mist: #eaf0eb;
+  --cx-pearl: #f5f1e7;
+  --cx-pearl-soft: #faf8f2;
+  --cx-champagne: #c8a96b;
+  --cx-champagne-light: #e4cf9f;
+  --cx-gold-ink: #77592a;
+  --cx-aquamarine: #55d6be;
+  --cx-coral: #ee987d; /* reserved: not used for text; available for one-off highlights */
+
+  /* semantic tokens */
+  --background-primary: var(--cx-pearl);
+  --background-secondary: var(--cx-mist);
+  --background-inverse: var(--cx-midnight-900);
+  --surface-primary: #ffffff;
+  --surface-secondary: var(--cx-pearl-soft);
+  --surface-elevated: #ffffff;
+  --surface-inverse: var(--cx-midnight-800);
+  --surface-inverse-elevated: var(--cx-midnight-700);
+  --brand-primary: var(--cx-bottle-700);
+  --brand-secondary: var(--cx-midnight-800);
+  --accent-gold: var(--cx-champagne);
+  --accent-gold-light: var(--cx-champagne-light);
+  --accent-gold-ink: var(--cx-gold-ink);
+  --accent-interactive: var(--cx-aquamarine);
+  --text-primary: #14262e;
+  --text-secondary: #4a5f5a;
+  --text-inverse: #f5f1e7;
+  --text-inverse-secondary: #c3d8cc;
+  --border-default: #d5ded7;
+  --border-strong: #a9bbb1;
+  --border-inverse: rgba(228, 207, 159, .22);
+  --border-interactive: var(--cx-bottle-700);
+  --focus-ring: var(--cx-bottle-700);
+  --focus-ring-inverse: var(--cx-aquamarine);
+  --action-primary: var(--cx-bottle-700);
+  --action-primary-hover: var(--cx-bottle-800);
+  --action-primary-active: var(--cx-royal-900);
+  --action-secondary: var(--cx-midnight-800);
+  --shadow-1: 0 1px 2px rgba(15, 35, 48, .06), 0 10px 24px -16px rgba(15, 35, 48, .3);
+  --shadow-2: 0 2px 6px rgba(15, 35, 48, .08), 0 26px 46px -24px rgba(15, 35, 48, .45);
+  --shadow-dark: 0 2px 4px rgba(0, 0, 0, .18), 0 30px 60px -30px rgba(0, 0, 0, .7);
+
+  /* v3 names re-pointed onto v4, so every existing component follows */
+  --hr-green-950: var(--cx-royal-900);
+  --hr-green-900: var(--cx-royal-900);
+  --hr-green-850: var(--cx-royal-800);
+  --hr-green-800: var(--cx-bottle-700);
+  --hr-green-700: var(--cx-bottle-700);
+  --hr-green-600: var(--cx-bottle-600);
+  --hr-green-200: var(--cx-sage-150);
+  --hr-green-100: var(--cx-mist);
+  --hr-sage-100: #eef2ec;
+  --hr-ivory: var(--cx-pearl);
+  --hr-ivory-deep: #ede6d6;
+  --hr-gold-200: var(--cx-champagne-light);
+  --hr-gold-400: var(--cx-champagne);
+  --hr-gold-700: var(--cx-gold-ink);
+  --sys-bg: var(--background-primary);
+  --sys-surface: var(--surface-primary);
+  --sys-action: var(--action-primary);
+  --sys-action-hover: var(--action-primary-hover);
+  --sys-action-active: var(--action-primary-active);
+  --sys-secondary-bd: var(--action-primary);
+  --sys-secondary-fg: var(--cx-royal-900);
+  --sys-text: var(--text-primary);
+  --sys-text-2: var(--text-secondary);
+  --sys-text-on-dark: var(--text-inverse);
+  --sys-text-on-dark-2: var(--text-inverse-secondary);
+  --sys-border: var(--border-default);
+  --sys-border-strong: var(--border-strong);
+  --sys-icon: var(--action-primary);
+  --sys-shadow-1: var(--shadow-1);
+  --sys-shadow-2: var(--shadow-2);
+  --ink-700: #34474a;
+  --color-body: #34474a;
+}
+
+/* ═══════════ Colour system v5 (Dec 2026): "The Career Journey" ═══════════
+   Adds the 3D scene's remaining colours and one reusable metallic champagne treatment. The scene's
+   materials (animations/three/journeyConfig.ts PALETTE) use the same values.
+   Metallic contrast: --metal-gold-ink #102f26 on the darkest gradient stop #c9a359 is 6.1:1, on the
+   lightest #fff0bc 12.7:1 (WCAG AA for normal text across the whole surface). */
+:root {
+  --hr-royal-green: var(--cx-royal-900);
+  --hr-midnight: var(--cx-midnight-800);
+  --hr-bottle-green: var(--cx-bottle-700);
+  --hr-dark-sage: var(--cx-sage-800);
+  --hr-malachite: #36836a;
+  --hr-sage: var(--cx-sage-500);
+  --hr-pale-sage: var(--cx-sage-300);
+  --hr-mist: var(--cx-mist);
+  --hr-pearl: var(--cx-pearl);
+  --hr-gold-deep: #a77b32;
+  --hr-gold: var(--cx-champagne);
+  --hr-gold-light: #ffe5a3;
+  --hr-gold-reflection: #fff1c9;
+  --hr-teal-light: #61d7c4;
+  --hr-cyan-light: #7bdcd9;
+
+  /* Brushed champagne metal: directional bands, a warm highlight, a fine darker edge, restrained inset light. */
+  --metal-gold-surface: linear-gradient(115deg, #cba75e 0%, #e7c77f 19%, #fff0bc 36%, #e8ca83 51%, #c9a359 72%, #f0d797 100%);
+  --metal-gold-brush: repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, rgba(120, 84, 24, .035) 1px 3px);
+  --metal-gold-border: #b38b45;
+  --metal-gold-ink: #102f26;
+  --metal-gold-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(108, 73, 20, .14), 0 2px 5px rgba(91, 66, 22, .12);
+  --metal-gold-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, .65), inset 0 -1px 0 rgba(108, 73, 20, .16), 0 8px 16px -8px rgba(91, 66, 22, .4);
+  --metal-gold-sheen: linear-gradient(105deg, transparent 0%, rgba(255, 250, 230, 0) 30%, rgba(255, 250, 230, .75) 50%, rgba(255, 250, 230, 0) 70%, transparent 100%);
+}
+
+/* ═══════════ Colour system v5 (Dec 2026): "The Unfolding Career Journey" ═══════════
+   Approved warm paper-ribbon direction. Kept unlayered here so it wins over v4; hero styles in ribbon.css. */
+:root {
+  /* Hero / brand palette measured from the approved design. */
+  --rh-ivory: #f9eedb;
+  --rh-cream: #fce6cb;
+  --rh-champagne: #fddab4;
+  --rh-peach: #fdcfa4;
+  --rh-apricot: #fcc497;
+  --rh-forest: #0a4630;
+  --rh-ink: #0e3524;
+  --rh-body: #1f3a2e;
+  --rh-emerald: #0a743d;
+  --rh-emerald-hover: #075f31;
+  --rh-sage: #648c7b;
+  --rh-rule: rgba(100, 140, 123, 0.55);
+  --rh-bronze: #a8764a;
+  --rh-bronze-light: #c0915f;
+
+  /* Palette v4 re-tuned: stage surfaces become forest green, reading surfaces warm ivory. */
+  --cx-midnight-950: #01261a;
+  --cx-midnight-900: #033224;
+  --cx-midnight-800: #0a3f2e;
+  --cx-midnight-700: #145140;
+  --cx-pearl: #fbf3e4;
+  --cx-pearl-soft: #fffaf0;
+  --cx-mist: #f4eddd;
+  --text-primary: #122f26;
+  --hr-ivory-deep: #efe3cc;
+}
+@media (min-width: 1500px) {
+  :root { --header-h: 84px; }
+}

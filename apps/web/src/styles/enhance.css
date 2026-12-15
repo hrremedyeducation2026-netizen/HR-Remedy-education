@@ -6,21 +6,18 @@
 
 /* ---------- 1. Palette ---------- */
 :root {
-  --c-brand: #064e3b;
-  --c-emerald: #00875f;
-  --c-forest: #073f35;
-  --c-gold: #f5b83d;
-  --c-gold-ink: #8a5a00; /* gold for text on light backgrounds (AA) */
-  --c-turq: #2dd4bf;
-  --c-mint: #effaf5;
-  --c-green-l: #dcfce7;
-  --c-sky: #e0f2fe;
-  --c-lav: #ede9fe;
-  --c-indigo-l: #e0e7ff;
-  --c-turq-l: #ccfbf1;
-  --c-peach: #ffedd5;
-  --c-ivory: #fff9ed;
-  --c-text: #172522;
+  /* Short aliases onto the brand system in tokens.css (emerald + champagne gold). */
+  --c-brand: var(--hr-green-900);
+  --c-emerald: var(--hr-green-700);
+  --c-forest: var(--hr-green-950);
+  --c-gold: var(--hr-gold-400);
+  --c-gold-soft: var(--hr-gold-200);
+  --c-gold-ink: var(--hr-gold-700); /* gold for text on light backgrounds (AA) */
+  --c-mint: var(--hr-green-100);
+  --c-green-l: var(--hr-green-200);
+  --c-sage: var(--hr-sage-100);
+  --c-ivory: var(--hr-ivory);
+  --c-text: var(--sys-text);
 
   /* --ink-900 and the --fam-* category colours live in tokens.css (unlayered, so they must be set there). */
 
@@ -28,51 +25,48 @@
   --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
 }
 
-/* ---------- 2. Section tones ----------
-   Homepage rhythm: soft tints alternate with deep brand bands. The 3D bridge is drawn *behind* the sections,
-   so each background's alpha sets how much of the journey shows through: most in the hero and open areas,
-   least behind dense reading. */
-.hero {
-  background:
-    radial-gradient(900px 520px at 80% 28%, rgba(45, 212, 191, .14), transparent 62%),
-    radial-gradient(760px 460px at 6% 92%, rgba(245, 184, 61, .14), transparent 62%),
-    linear-gradient(180deg, rgba(233, 248, 241, .5) 0%, rgba(244, 251, 248, .38) 58%, rgba(255, 255, 255, .5) 100%);
-}
-.lshow { background: linear-gradient(180deg, rgba(255, 249, 237, .78), rgba(255, 253, 247, .8)); border-color: #f1e4c6; }
-#explorer, .section#explorer { background: linear-gradient(180deg, rgba(239, 250, 245, .7), rgba(246, 252, 249, .74)); }
-[data-tone='sky'] { background: linear-gradient(180deg, rgba(234, 246, 254, .7), rgba(245, 251, 255, .74)); }
-[data-tone='green'] { background: linear-gradient(180deg, rgba(230, 248, 238, .7), rgba(243, 252, 246, .74)); }
-[data-tone='peach'] { background: linear-gradient(180deg, rgba(255, 243, 227, .8), rgba(255, 250, 242, .84)); }
-[data-tone='mint'] { background: linear-gradient(180deg, rgba(239, 250, 245, .8), rgba(247, 252, 250, .84)); }
-[data-tone='indigo'] { background: linear-gradient(180deg, rgba(238, 241, 255, .82), rgba(247, 248, 255, .86)); }
-.sq { background: linear-gradient(180deg, rgba(243, 240, 255, .72), rgba(250, 249, 255, .76)); }
-.experts { background: linear-gradient(180deg, rgba(255, 249, 237, .8), rgba(255, 253, 248, .84)); }
-.bridge2 { background: linear-gradient(180deg, rgba(6, 74, 53, .8), rgba(4, 52, 40, .84)); }
-.cta-band { background: linear-gradient(160deg, rgba(6, 98, 70, .9), rgba(4, 63, 53, .92)); }
+/* ---------- 2. Section surfaces ----------
+   Every band is opaque. The background sculpture (animations/three) is drawn above these colours but
+   below all content (.wrap is z-index 2, the canvas z-index 1), so it only shows in margins, gutters and
+   the padding between bands, never through cards, forms or text containers.
+   Rhythm: ivory → white → mint → ivory → deep green → sage → light green → deep green → ivory → … */
+.hero { background: linear-gradient(180deg, var(--hr-ivory) 0%, #f6f8f1 55%, var(--hr-green-100) 100%); }
+.hstats { background: var(--hr-green-100); }
+.lshow { background: var(--hr-white); border-color: var(--sys-border); }
+#explorer, .section#explorer { background: var(--hr-green-100); }
+[data-tone='sky'] { background: var(--hr-ivory); }
+[data-tone='green'] { background: var(--hr-green-200); }
+[data-tone='peach'] { background: linear-gradient(180deg, var(--hr-ivory), var(--hr-ivory-deep)); }
+[data-tone='mint'] { background: var(--hr-white); }
+[data-tone='indigo'] { background: var(--hr-sage-100); }
+[data-tone='ivory'] { background: var(--hr-ivory); }
+.sq { background: var(--hr-sage-100); }
+.experts { background: var(--hr-ivory); }
+.bridge2 { background: linear-gradient(180deg, var(--hr-green-900), var(--hr-green-950)); }
+.cta-band { background: linear-gradient(160deg, var(--hr-green-700) 0%, var(--hr-green-900) 70%); }
 
 /* Deep bands */
 [data-tone='deep'],
 [data-tone='dark'] {
-  color: #e6f2ec;
+  color: var(--sys-text-on-dark-2);
   background:
-    radial-gradient(1100px 480px at 88% -10%, rgba(245, 184, 61, .2), transparent 60%),
-    radial-gradient(900px 420px at 0% 110%, rgba(45, 212, 191, .16), transparent 60%),
-    linear-gradient(180deg, rgba(7, 63, 53, .8), rgba(4, 48, 42, .86));
+    radial-gradient(1100px 480px at 88% -10%, rgba(232, 188, 96, .12), transparent 60%),
+    linear-gradient(180deg, var(--hr-green-900), var(--hr-green-950));
 }
-[data-tone='deep'] { background: linear-gradient(110deg, rgba(6, 78, 59, .9), rgba(0, 135, 95, .86) 70%, rgba(11, 154, 115, .84)); }
+[data-tone='deep'] { background: linear-gradient(110deg, var(--hr-green-900), var(--hr-green-700)); }
 :is([data-tone='deep'], [data-tone='dark']) :is(h2, h3) { color: #fff; }
-:is([data-tone='deep'], [data-tone='dark']) .eyebrow { color: var(--c-gold); }
+:is([data-tone='deep'], [data-tone='dark']) .eyebrow { color: var(--hr-gold-200); }
 :is([data-tone='deep'], [data-tone='dark']) .section-head p,
 :is([data-tone='deep'], [data-tone='dark']) .wrap > p,
-:is([data-tone='deep'], [data-tone='dark']) .ready-band p { color: #d3e7dd; }
-[data-tone='deep'] .ready-band { color: var(--c-gold); }
-[data-tone='deep'] .ready-band .btn { --bg: var(--c-gold); --bd: var(--c-gold); --fg: var(--c-forest); --glow: rgba(245, 184, 61, .55); }
-[data-tone='deep'] .ready-band .btn:hover { --bg: #ffc95c; --bd: #ffc95c; }
+:is([data-tone='deep'], [data-tone='dark']) .ready-band p { color: var(--sys-text-on-dark-2); }
+[data-tone='deep'] .ready-band { color: var(--hr-gold-200); }
+[data-tone='deep'] .ready-band .btn { --bg: var(--hr-gold-400); --bd: var(--hr-gold-400); --fg: var(--hr-green-950); --glow: rgba(6, 47, 39, .45); }
+[data-tone='deep'] .ready-band .btn:hover { --bg: var(--hr-gold-200); --bd: var(--hr-gold-200); }
 [data-tone='dark'] .ssuccess figcaption { color: #fff; }
-[data-tone='dark'] .ssuccess img { border-color: rgba(245, 184, 61, .85); }
+[data-tone='dark'] .ssuccess img { border-color: var(--hr-gold-400); }
 [data-tone='dark'] .ssuccess ~ p, [data-tone='dark'] .xs.muted, [data-tone='dark'] .small.muted { color: #c2d8ce; }
-:is([data-tone='deep'], [data-tone='dark']) .btn-ghost { --fg: #fff; --bd: rgba(255, 255, 255, .75); --fill: var(--c-gold); --fill-fg: var(--c-forest); }
-:is([data-tone='deep'], [data-tone='dark']) a:not(.btn):not(.video-card *) { color: #a7f0d6; }
+:is([data-tone='deep'], [data-tone='dark']) .btn-ghost { --bg: transparent; --fg: #fff; --bd: rgba(255, 255, 255, .8); --fill: var(--hr-gold-400); --fill-fg: var(--hr-green-950); }
+:is([data-tone='deep'], [data-tone='dark']) a:not(.btn):not(.video-card *) { color: var(--hr-gold-200); }
 
 /* Eyebrows get a small accent rule so section starts read at a glance. */
 .section .eyebrow, .lshow .eyebrow { display: inline-flex; align-items: center; gap: 10px; }
@@ -80,14 +74,14 @@
 
 /* Hero headline accent: a slow emerald → gold shimmer on the "19+ years" phrase. */
 .hero .h-big {
-  background: linear-gradient(100deg, var(--c-brand) 0%, var(--c-emerald) 30%, #b7791f 50%, var(--c-emerald) 70%, var(--c-brand) 100%);
+  background: linear-gradient(100deg, var(--hr-green-900) 0%, var(--hr-green-700) 32%, #9a7428 50%, var(--hr-green-700) 68%, var(--hr-green-900) 100%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion='reduce']) .hero .h-big { animation: shimmer 7s linear 1.6s infinite; }
+  html:not([data-motion='reduce']) .hero .h-big { animation: shimmer 4.5s linear 1.6s 1; }
 }
 @keyframes shimmer { to { background-position: -220% 0; } }
 
@@ -101,36 +95,29 @@
 .spec-chips a { transition: background .25s, border-color .25s, color .25s, transform .3s var(--ease-spring); }
 .spec-chips a:hover { background: color-mix(in srgb, var(--fam) 12%, #fff); border-color: var(--fam); color: var(--fam); transform: translateY(-2px); }
 
-/* Student tools: each tool gets its own soft identity. */
-.tool-card { position: relative; background: var(--tc-bg, #fff); border-color: color-mix(in srgb, var(--tc, #00875f) 20%, var(--line)); transition: border-color .3s, box-shadow .35s; }
-.tool-card svg { color: var(--tc, var(--c-emerald)); }
-.tool-card:hover { border-color: var(--tc, var(--c-emerald)); box-shadow: 0 26px 44px -22px color-mix(in srgb, var(--tc, #00875f) 55%, transparent); }
-:is(.tool-card:nth-child(6n + 1), :nth-child(6n + 1) > .tool-card) { --tc: #047857; --tc-bg: #effaf5; }
-:is(.tool-card:nth-child(6n + 2), :nth-child(6n + 2) > .tool-card) { --tc: #0369a1; --tc-bg: #eef8ff; }
-:is(.tool-card:nth-child(6n + 3), :nth-child(6n + 3) > .tool-card) { --tc: #6d28d9; --tc-bg: #f5f2ff; }
-:is(.tool-card:nth-child(6n + 4), :nth-child(6n + 4) > .tool-card) { --tc: #9a4a07; --tc-bg: #fff5e8; }
-:is(.tool-card:nth-child(6n + 5), :nth-child(6n + 5) > .tool-card) { --tc: #4338ca; --tc-bg: #f0f3ff; }
-:is(.tool-card:nth-child(6n + 6), :nth-child(6n + 6) > .tool-card) { --tc: #0f766e; --tc-bg: #ecfdf8; }
-
-.sq-card { position: relative; background: #fff; border-color: #e2dcfb; transition: border-color .3s, box-shadow .35s; }
-.sq-card:hover { border-color: #7c3aed; box-shadow: 0 22px 40px -22px rgba(109, 40, 217, .5); }
-.sq-card svg { color: #6d28d9; }
+/* Student tools and student questions: solid white cards, emerald icons on a mint tile, gold top rule on hover. */
+.tool-card { position: relative; background: var(--sys-surface); border-color: var(--sys-border); box-shadow: var(--sys-shadow-1); transition: border-color .3s, box-shadow .35s; }
+.tool-card svg { color: var(--sys-icon); }
+.tool-card:hover { border-color: var(--hr-green-700); box-shadow: var(--sys-shadow-2); }
+.sq-card { position: relative; background: var(--sys-surface); border-color: var(--sys-border); box-shadow: var(--sys-shadow-1); transition: border-color .3s, box-shadow .35s; }
+.sq-card:hover { border-color: var(--hr-green-700); box-shadow: var(--sys-shadow-2); }
+.sq-card svg { color: var(--sys-icon); }
 
 /* ---------- 4. 3D card tilt (variables written by animations/interactions/tilt.ts) ---------- */
-html.tilt-on :is(.course-card, .tool-card, .sq-card, .xp-card, .video-card, .lstats > div, .tl-tile, .ach-card, .dir-card, .post-card, .trainer-card, .cg-card, .res-card, .event-card, .up-card, .paths li, .hero-proof > div, [data-tilt]) {
+html.tilt-on :is(.course-card, .tool-card, .sq-card, .xp-card, .video-card, .tl-tile, .ach-card, .dir-card, .post-card, .trainer-card, .cg-card, .res-card, .event-card, .up-card, .paths li, .hero-proof > div, [data-tilt]) {
   transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)) scale(var(--sc, 1));
   transition: transform .55s var(--ease-out), box-shadow .35s, border-color .3s, background-color .3s;
 }
 html.tilt-on .is-tilting {
-  --lift: -8px;
-  --sc: 1.02;
+  --lift: -6px;
+  --sc: 1;
   position: relative;
   z-index: 3;
   transition: transform .14s ease-out, box-shadow .35s, border-color .3s, background-color .3s;
 }
-html.tilt-on :is(.video-card, .lstats > div, .hero-proof > div, .paths li).is-tilting { --lift: -5px; --sc: 1.012; }
+html.tilt-on :is(.video-card, .hero-proof > div, .paths li).is-tilting { --lift: -4px; --sc: 1; }
 /* Moving light that follows the pointer. */
-html.tilt-on :is(.course-card, .tool-card, .sq-card, .xp-card, .tl-tile, .lstats > div, .video-card, [data-tilt])::after {
+html.tilt-on :is(.course-card, .tool-card, .sq-card, .xp-card, .tl-tile, .video-card, [data-tilt])::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -139,62 +126,67 @@ html.tilt-on :is(.course-card, .tool-card, .sq-card, .xp-card, .tl-tile, .lstats
   z-index: 4;
   opacity: 0;
   transition: opacity .35s;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .28), transparent 60%);
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .16), transparent 60%);
 }
 html.tilt-on .is-tilting::after { opacity: 1; }
 .xp-card, .tl-tile, .lstats > div, .video-card { position: relative; }
 
-/* ---------- 5. Buttons ---------- */
+/* ---------- 5. Buttons ----------
+   Primary: solid emerald, white text, soft shadow; hover lifts 2px, deepens, arrow moves.
+   Secondary: emerald outline on an opaque light surface; the fill wipes in on hover.
+   Gold: reserved for the single highest-priority action in a band (dark text, AA). No glow, no scale. */
 .btn {
-  --glow: color-mix(in srgb, var(--bg) 55%, transparent);
+  --glow: rgba(6, 47, 39, .35);
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  transition: background-color .25s, color .25s, border-color .25s, transform .35s var(--ease-spring), box-shadow .35s var(--ease-out);
+  box-shadow: 0 1px 2px rgba(6, 47, 39, .08), 0 6px 14px -10px var(--glow);
+  transition: background-color .25s, color .25s, border-color .25s, transform .28s var(--ease-out), box-shadow .28s var(--ease-out);
 }
-/* Primary: a richer emerald with depth. */
-.btn:not(:is(.btn-ghost, .btn-soft, .btn-light, .btn-onDark, .btn-gold)) { background-image: linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 55%); --glow: rgba(0, 135, 95, .5); }
-/* Highlight sweep. */
-.btn::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  z-index: -1;
-  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .38) 50%, transparent 70%);
-  transform: translateX(-130%);
-  pointer-events: none;
-}
+.btn:not(:is(.btn-ghost, .btn-soft, .btn-light, .btn-onDark, .btn-gold, .btn-danger)) { --bg: var(--sys-action); --bd: var(--sys-action); --fg: var(--sys-action-fg); }
+.btn:not(:is(.btn-ghost, .btn-soft, .btn-light, .btn-onDark, .btn-gold, .btn-danger)):hover { --bg: var(--sys-action-hover); --bd: var(--sys-action-hover); }
+.btn-ghost { --bg: var(--sys-surface); --fg: var(--sys-secondary-fg); --bd: var(--sys-secondary-bd); --fill: var(--sys-action); --fill-fg: #fff; }
+.btn-soft { --bg: var(--sys-surface); --fg: var(--sys-secondary-fg); --bd: var(--sys-border-strong); --fill: var(--hr-green-100); --fill-fg: var(--hr-green-900); }
+.btn-gold { --bg: var(--hr-gold-400); --bd: var(--hr-gold-400); --fg: var(--hr-green-950); }
+.btn-gold:hover { --bg: var(--hr-gold-200); --bd: var(--hr-gold-200); }
 /* Secondary fill (wipes in from the left). */
 .btn:is(.btn-ghost, .btn-soft, .btn-onDark)::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--fill, var(--c-emerald));
+  background: var(--fill, var(--sys-action));
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform .42s var(--ease-out);
+  transition: transform .4s var(--ease-out);
   pointer-events: none;
 }
-.btn-ghost:hover, .btn-onDark:hover { --bg: transparent; --fg: var(--fill-fg, #fff); --bd: var(--fill, var(--c-emerald)); }
-.btn-soft { --fill: var(--c-mint); }
-.btn-soft:hover { --bg: #fff; --fg: var(--c-brand); --bd: var(--c-emerald); }
-.btn .arr, .btn > svg:last-child { transition: transform .35s var(--ease-spring); }
+.btn-ghost:hover, .btn-onDark:hover { --fg: var(--fill-fg, #fff); --bd: var(--fill, var(--sys-action)); }
+.btn-soft:hover { --fg: var(--fill-fg); --bd: var(--sys-action); }
+.btn .arr, .btn > svg:last-child { transition: transform .3s var(--ease-out); }
 @media (hover: hover) {
   html:not([data-motion='reduce']) .btn:not([disabled]):not([aria-disabled='true']):hover {
-    transform: translateY(-3px) scale(1.025);
-    box-shadow: 0 14px 28px -12px var(--glow), 0 3px 8px -4px rgba(23, 37, 34, .18);
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(6, 47, 39, .08), 0 14px 24px -14px var(--glow);
   }
-  html:not([data-motion='reduce']) .btn:hover::after { transform: translateX(130%); transition: transform .75s var(--ease-out); }
   .btn:is(.btn-ghost, .btn-soft, .btn-onDark):hover::before { transform: scaleX(1); }
-  html:not([data-motion='reduce']) .btn:hover .arr, html:not([data-motion='reduce']) .btn:hover > svg:last-child { transform: translateX(5px); }
+  html:not([data-motion='reduce']) .btn:hover .arr, html:not([data-motion='reduce']) .btn:hover > svg:last-child { transform: translateX(4px); }
 }
-html:not([data-motion='reduce']) .btn:not([disabled]):active { transform: translateY(0) scale(.975); transition-duration: .1s; box-shadow: 0 4px 10px -6px var(--glow); }
-.btn:focus-visible { outline: 3px solid var(--c-gold); outline-offset: 3px; }
+html:not([data-motion='reduce']) .btn:not([disabled]):active { transform: translateY(0) scale(.985); transition-duration: .1s; box-shadow: 0 1px 2px rgba(6, 47, 39, .12); }
+.btn[disabled], .btn[aria-disabled='true'] { --bg: var(--sys-disabled-bg); --bd: var(--sys-disabled-bg); --fg: var(--sys-disabled-fg); opacity: 1; box-shadow: none; }
+.btn:focus-visible { outline: 3px solid var(--hr-green-900); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+
+/* Text links: clean animated underline. */
+#main .wrap p a:not(.btn), #main .wrap li > a.link-like, .link-u {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size .3s var(--ease-out), color .2s;
+}
+#main .wrap p a:not(.btn):hover, .link-u:hover { background-size: 100% 2px; }
 
 /* Text links with an arrow, icon buttons. */
 .icon-btn { transition: background-color .25s, color .25s, transform .3s var(--ease-spring); }
-@media (hover: hover) { html:not([data-motion='reduce']) .icon-btn:hover { transform: scale(1.08); } }
+
 .mega-more, .grow { transition: gap .3s var(--ease-out), color .25s; }
 .mega-more:hover, .course-card .cc-act .grow:hover { gap: 9px; }
 
@@ -282,29 +274,30 @@ html:not([data-motion='reduce']) .btn:not([disabled]):active { transform: transl
   width: 72px; height: 72px; border-radius: 50%;
   display: grid; place-items: center;
   color: var(--c-forest); background: var(--c-gold);
-  box-shadow: 0 0 0 8px rgba(245, 184, 61, .28), 0 14px 30px rgba(0, 0, 0, .35);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, .22), 0 14px 30px rgba(0, 0, 0, .35);
   transition: scale .4s var(--ease-spring), box-shadow .4s;
 }
 .vc-playbtn svg { margin-left: 4px; }
-.vc-tag { position: absolute; left: 14px; bottom: 12px; padding: 4px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700; color: #fff; background: rgba(4, 30, 25, .55); backdrop-filter: blur(4px); }
+.vc-tag { position: absolute; left: 14px; bottom: 12px; padding: 4px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700; color: #fff; background: rgba(4, 30, 25, .85); }
 .video-card figcaption { display: grid; gap: 2px; padding: 14px 16px 16px; }
 .video-card figcaption b { font-size: 1.02rem; color: var(--ink-900); }
 .video-card figcaption span { font-size: .82rem; color: var(--ink-500); }
-.vc-thumb:hover .vc-img, .vc-thumb:focus-visible .vc-img { scale: 1.06; }
-.vc-thumb:hover .vc-playbtn, .vc-thumb:focus-visible .vc-playbtn { scale: 1.12; box-shadow: 0 0 0 12px rgba(245, 184, 61, .3), 0 18px 36px rgba(0, 0, 0, .4); }
+.vc-thumb:hover .vc-img, .vc-thumb:focus-visible .vc-img { scale: 1.035; }
+.vc-thumb:hover .vc-playbtn, .vc-thumb:focus-visible .vc-playbtn { scale: 1.12; box-shadow: 0 0 0 9px rgba(255, 255, 255, .26), 0 18px 36px rgba(0, 0, 0, .4); }
 .vc-thumb:hover .vc-shade { opacity: .75; }
 .vc-thumb:focus-visible { outline: 3px solid var(--c-gold); outline-offset: -3px; }
 .video-card:hover { border-color: var(--c-gold); box-shadow: 0 30px 50px -26px rgba(23, 37, 34, .55); }
 .vc-dm { --vc: #6d28d9; } .vc-cr { --vc: #0369a1; } .vc-hr { --vc: #047857; }
-.vc-tag { background: color-mix(in srgb, var(--vc, #047857) 78%, transparent); }
-/* On the dark success band the cards become glass. */
-[data-tone='dark'] .video-card { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); box-shadow: 0 24px 48px -26px rgba(0, 0, 0, .7); }
+.vc-tag { background: var(--hr-green-900); }
+/* On the dark success band the cards are solid deep-green panels (no glass). */
+[data-tone='dark'] .video-card { background: var(--hr-green-900); border-color: rgba(255, 222, 160, .22); box-shadow: 0 24px 48px -26px rgba(0, 0, 0, .7); }
+[data-tone='dark'] .video-card:hover { border-color: var(--hr-gold-400); }
 [data-tone='dark'] .video-card figcaption b { color: #fff; }
-[data-tone='dark'] .video-card figcaption span { color: #b9d2c7; }
+[data-tone='dark'] .video-card figcaption span { color: #c2d8ce; }
 
 /* Video modal */
 .vmodal-wrap { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; }
-.vmodal-scrim { position: absolute; inset: 0; background: rgba(3, 18, 15, .82); backdrop-filter: blur(6px); animation: fade .25s ease both; }
+.vmodal-scrim { position: absolute; inset: 0; background: rgba(3, 18, 15, .9); animation: fade .25s ease both; }
 .vmodal { position: relative; width: min(92vw, 1050px); border-radius: 16px; overflow: hidden; background: #06110f; box-shadow: 0 40px 90px -20px rgba(0, 0, 0, .8); animation: vmodal-in .34s var(--ease-out) both; }
 .vmodal-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 18px; }
 .vmodal-h h2 { margin: 0; font: 600 1rem var(--font-body); color: #e6f2ec; }
@@ -329,7 +322,7 @@ html[data-motion='reduce'] .btn::after, html[data-motion='reduce'] .vc-thumb .vc
 html[data-motion='reduce'] .hero .h-big { animation: none; }
 
 /* ---------- Category landing: tools and related training ---------- */
-.cat-tools { background: linear-gradient(180deg, color-mix(in srgb, var(--fam) 6%, rgba(255, 255, 255, .7)), rgba(255, 255, 255, .75)); }
+.cat-tools { background: color-mix(in srgb, var(--fam) 5%, var(--hr-ivory)); }
 .cat-tool-list { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .cat-tool-list li { padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid color-mix(in srgb, var(--fam) 26%, var(--line)); color: var(--ink-900); font-weight: 500; box-shadow: 0 6px 18px -14px color-mix(in srgb, var(--fam) 70%, transparent); }
 .cat-related-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }

@@ -6,51 +6,82 @@ import gsap from 'gsap';
 import { Award as AwardIcon, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { DURATION } from '@/animations/config/motionTokens';
 import { prefersReduced } from '@/hooks/useReducedMotion';
-import { ACHIEVEMENTS, AWARD_AREAS, CERTIFICATIONS, HISTORY, SHOWCASE, STUDENT_SUCCESS } from '@/lib/proto/legacy-content';
-import { COMPANY } from '@/lib/proto/site';
+import { ACHIEVEMENTS, AWARD_AREAS, CERTIFICATIONS, HISTORY, STUDENT_SUCCESS } from '@/lib/proto/legacy-content';
+import { highlightStats } from '@/lib/proto/stats';
 import { Modal } from './ui';
 
-const COUNTS = SHOWCASE.counts;
+/** Counters and card entrances play once per visit: client-side navigation back to a page shows final values. */
+const PLAYED = new Set<string>();
 
-export function CountUp({ value, suffix = '' }: { value: number; suffix?: string }) {
+/**
+ * Number that counts up from zero once. The server renders the final value (readable without JavaScript and
+ * by crawlers); GSAP writes straight to the text node, so there is no React re-render per frame.
+ * Without `run`, it starts itself when scrolled into view; with `run`, the parent decides when.
+ */
+export function CountUp({
+  value,
+  suffix = '',
+  run,
+  delay = 0,
+  onceKey,
+  from = 0,
+}: {
+  value: number;
+  suffix?: string;
+  run?: boolean;
+  delay?: number;
+  onceKey?: string;
+  /** Start value. A year rolls up from a nearby year rather than from zero. */
+  from?: number;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const animated = useRef(false);
 
-  // The server renders the final value (readable without JavaScript and by crawlers). When the number
-  // scrolls into view GSAP counts up once, writing straight to the text node: no React re-render per frame.
   useEffect(() => {
     const el = ref.current;
     const node = el?.firstChild;
-    if (!el || !node || animated.current || prefersReduced() || !('IntersectionObserver' in window)) return;
+    if (!el || !node || animated.current || run === false || prefersReduced() || !('IntersectionObserver' in window)) return;
+    if (onceKey && PLAYED.has(onceKey) && !run) return;
     let tween: gsap.core.Tween | null = null;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting || animated.current) return;
-        animated.current = true;
-        io.disconnect();
-        const counter = { v: 0 };
-        tween = gsap.to(counter, {
-          v: value,
-          duration: DURATION.counter,
-          ease: 'power3.out',
-          onUpdate: () => {
-            node.nodeValue = `${Math.round(counter.v)}${suffix}`;
-          },
-          onComplete: () => {
-            node.nodeValue = `${value}${suffix}`;
-          },
-        });
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(el);
+    const play = () => {
+      animated.current = true;
+      if (onceKey) PLAYED.add(onceKey);
+      const counter = { v: from };
+      node.nodeValue = `${from}${suffix}`;
+      tween = gsap.to(counter, {
+        v: value,
+        delay,
+        duration: DURATION.counter,
+        ease: 'power3.out',
+        onUpdate: () => {
+          node.nodeValue = `${Math.round(counter.v)}${suffix}`;
+        },
+        onComplete: () => {
+          node.nodeValue = `${value}${suffix}`;
+        },
+      });
+    };
+    let io: IntersectionObserver | null = null;
+    if (run) play();
+    else {
+      io = new IntersectionObserver(
+        ([e]) => {
+          if (!e.isIntersecting || animated.current) return;
+          io?.disconnect();
+          play();
+        },
+        { threshold: 0.35 },
+      );
+      io.observe(el);
+    }
     return () => {
-      io.disconnect();
+      io?.disconnect();
       tween?.kill();
       node.nodeValue = `${value}${suffix}`;
     };
-  }, [value, suffix]);
+  }, [value, suffix, run, delay, onceKey, from]);
 
+  // Reserve the final width so counting never shifts the layout.
   const widthCh = `${String(value).length + suffix.length}ch`;
   return (
     <span ref={ref} aria-hidden="true" className="cu" style={{ display: 'inline-block', minWidth: widthCh, fontVariantNumeric: 'tabular-nums' }}>
@@ -59,51 +90,67 @@ export function CountUp({ value, suffix = '' }: { value: number; suffix?: string
   );
 }
 
-export function LegacyStatistics({ programmeCount = 42, categoryCount = 6 }: { programmeCount?: number; categoryCount?: number }) {
-  const years = new Date().getFullYear() - COMPANY.since;
-  const awards = ACHIEVEMENTS.awards;
-  const first = Math.min(...awards.map((a) => a.year));
-  const last = Math.max(...awards.map((a) => a.year));
-  const stats = [
-    { v: years, s: '+', label: 'years since HR Remedy India was founded', note: `Founded in ${COMPANY.since}, Pune` },
-    { v: COUNTS.clients, s: '', label: 'organisations listed as clients', note: 'From the client showcase on hrremedyindia.com' },
-    { v: COUNTS.alumni, s: '', label: 'organisations where learners have worked', note: 'From “Our Students are working with”' },
-    { v: awards.length, s: '', label: 'awards and recognitions listed', note: `${first}–${last}, as listed on the company website` },
-    { v: programmeCount, s: '', label: 'training programmes', note: `Across ${categoryCount} verified training areas` },
-  ];
+type StatsState = 'static' | 'armed' | 'in' | 'in-quick';
+
+/**
+ * The five green-and-gold statistics cards (values from lib/proto/stats.ts).
+ * Entrance (motion allowed, once per visit): cards rise in turn, each gold divider grows left to right,
+ * numbers count up from zero, notes settle. Already on screen at load: counters and dividers only.
+ */
+export function LegacyStatistics({ programmeCount = 42, categoryCount = 6, id = 'stats' }: { programmeCount?: number; categoryCount?: number; id?: string }) {
+  const stats = highlightStats({ programmeCount, categoryCount });
   const box = useRef<HTMLDListElement>(null);
-  const [inView, setInView] = useState(false);
+  const [state, setState] = useState<StatsState>('static');
 
   useEffect(() => {
     const el = box.current;
-    if (!el) return;
-    if (prefersReduced() || !('IntersectionObserver' in window)) {
-      const id = requestAnimationFrame(() => setInView(true));
-      return () => cancelAnimationFrame(id);
+    if (!el || PLAYED.has(id) || prefersReduced() || !('IntersectionObserver' in window)) return;
+    const onScreen = el.getBoundingClientRect().top < window.innerHeight * 0.92;
+    if (onScreen) {
+      const raf = requestAnimationFrame(() => {
+        PLAYED.add(id);
+        setState('in-quick');
+      });
+      return () => cancelAnimationFrame(raf);
     }
+    const raf = requestAnimationFrame(() => setState('armed'));
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
-          setInView(true);
-          io.disconnect();
-        }
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        PLAYED.add(id);
+        setState('in');
       },
-      { threshold: 0.25 },
+      { threshold: 0.2 },
     );
     io.observe(el);
-    return () => io.disconnect();
-  }, []);
+    // Keyboard users (or print) must never find hidden cards.
+    const reveal = () => {
+      io.disconnect();
+      PLAYED.add(id);
+      setState((s) => (s === 'armed' ? 'in' : s));
+    };
+    el.addEventListener('focusin', reveal);
+    window.addEventListener('beforeprint', reveal);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      el.removeEventListener('focusin', reveal);
+      window.removeEventListener('beforeprint', reveal);
+    };
+  }, [id]);
 
+  const counting = state === 'in' || state === 'in-quick';
   return (
-    <dl className={`lstats${inView ? ' in' : ''}`} ref={box}>
+    <dl className="lstats" data-state={state} ref={box}>
       {stats.map((x, i) => (
-        <div key={x.label} style={{ ['--i' as string]: i }}>
+        <div key={x.id} style={{ ['--i' as string]: i }}>
           <dt>{x.label}</dt>
           <dd className="lstat-n">
-            <CountUp value={x.v} suffix={x.s} />
+            <CountUp value={x.value} suffix={x.suffix} run={counting} delay={state === 'in' ? 0.15 + i * 0.1 : i * 0.08} />
             <span className="sr-only">
-              {x.v}
-              {x.s}
+              {x.value}
+              {x.suffix}
             </span>
           </dd>
           <dd className="lstat-note">{x.note}</dd>

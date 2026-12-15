@@ -3,7 +3,7 @@
 **Project Name:** `hr-remedy-education`  
 **Vercel Team / Account:** `n-abhishek-s-projects` (`n-abhishek-s`)  
 **Production Preview URL:** `https://hr-remedy-education.vercel.app`  
-**Latest Deployment ID:** `dpl_7wGFr8USTELAFM2FH2UpVzdCwG67` (2026-12-14, motion + 3D release, commit `9bc5a56`; previous `dpl_EHLtd8xJcezjqnsM7TWSTSFveAfG`)  
+**Latest Deployment:** `hr-remedy-education-e0vrv5sj8-n-abhishek-s-projects.vercel.app` (2026-12-15, v4: colour system v4, Career Continuum 3D scene in stage regions; previous `hr-remedy-education-nbyrefzei-n-abhishek-s-projects.vercel.app`). Verified live: 200, `X-Robots-Tag: noindex, nofollow`, robots `Disallow: /`, no console errors at 1440 and 390, WebGL live.  
 **Unrelated Projects Preserved:** `https://hr-remedy-final-prototype.vercel.app/` was NOT modified or overwritten.
 
 ---

@@ -152,7 +152,7 @@ export function ToolLogos({
               <div>
                 <dt>Skills associated</dt>
                 <dd>
-                  <ul className="chip-list">
+                  <ul className="chip-list" role="list">
                     {tool.skills.map((s) => (
                       <li key={s}>{s}</li>
                     ))}

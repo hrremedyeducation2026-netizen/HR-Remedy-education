@@ -9,6 +9,24 @@ export const PHONE_HREF = `tel:${BRAND.phoneE164}`;
 export const WHATSAPP_HREF = `https://wa.me/${BRAND.phoneE164.replace('+', '')}?text=${encodeURIComponent('Hello, I would like to know about practical training at HR Remedy India.')}`;
 export const MAIL_HREF = `mailto:${BRAND.email}`;
 
+/** Official YouTube channel (footer of hrremedyindia.com, verified 2026-12-15). */
+export const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@hrremedyindia2046';
+/** Official per-area testimonial playlists ("See More" links on hrremedyindia.com/hr-remedy-india-review/, verified 2026-12-15). */
+export const STUDENT_SUCCESS_PLAYLISTS = {
+  hr: 'https://www.youtube.com/playlist?list=PLAtQthWXKvxl54AUrDjsxkIKz8PCZF2e8',
+  cr: 'https://www.youtube.com/playlist?list=PLAtQthWXKvxnuw7GE58z8VHmU-hwPGWjs',
+} as const;
+
+const PLAYLIST_URL = /^https:\/\/www\.youtube\.com\/playlist\?list=[A-Za-z0-9_-]{10,}$/;
+/** A playlist URL, or null if the value is missing or not a YouTube playlist (never a channel, video or search page). */
+export const playlistUrl = (url: string | undefined | null) => (url && PLAYLIST_URL.test(url.trim()) ? url.trim() : null);
+/**
+ * One official playlist of all student success stories, for the homepage "View More Success Stories" CTA. No combined
+ * playlist is published yet, so this stays null and the CTA is not rendered until NEXT_PUBLIC_STUDENT_SUCCESS_PLAYLIST_URL
+ * is set to a verified playlist URL.
+ */
+export const studentSuccessPlaylistUrl = playlistUrl(process.env.NEXT_PUBLIC_STUDENT_SUCCESS_PLAYLIST_URL);
+
 export const photo = (name: string, size: 640 | 1200 = 1200) => `/media/photos/${name}-${size}.webp`;
 
 export interface NavItem {
@@ -19,11 +37,11 @@ export interface NavItem {
 
 export const PRIMARY_NAV: NavItem[] = [
   { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/about' },
   { label: 'Practical Training', href: '/training' },
   { label: 'Placements', href: '/placements' },
-  { label: 'Success Stories', href: '/student-success-stories' },
-  { label: 'Student Tools', href: '/free-student-tools' },
-  { label: 'About Us', href: '/about' },
+  { label: 'Student Success Stories', href: '/student-success-stories' },
+  { label: 'Free Student Tools', href: '/free-student-tools' },
   { label: 'Contact Us', href: '/contact' },
 ];
 

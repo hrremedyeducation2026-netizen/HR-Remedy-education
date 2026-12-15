@@ -1,0 +1,32 @@
+[
+ {
+  "id": "iso-9001",
+  "title": "ISO 9001:2015",
+  "mark": "/assets/legacy/certifications/iso-9001.webp",
+  "originalUrl": "https://www.hrremedyindia.com/wp-content/uploads/2025/01/iso.png",
+  "shownOn": "Header strip of the original Home page",
+  "status": "mark-only",
+  "publicLabel": "Shown on the current website · certificate pending verification",
+  "missing": "Certification body, certificate number, scope and validity not shown on the original site."
+ },
+ {
+  "id": "msme",
+  "title": "MSME (Ministry of MSME, Govt. of India)",
+  "mark": "/assets/legacy/certifications/msme.webp",
+  "originalUrl": "https://www.hrremedyindia.com/wp-content/uploads/2025/01/msme.png",
+  "shownOn": "Header strip of the original Home page",
+  "status": "mark-only",
+  "publicLabel": "Shown on the current website · certificate pending verification",
+  "missing": "Udyam registration number and category not shown on the original site."
+ },
+ {
+  "id": "skill-india",
+  "title": "Skill India",
+  "mark": "/assets/legacy/certifications/skill-india.webp",
+  "originalUrl": "https://www.hrremedyindia.com/wp-content/uploads/2025/01/skill.png",
+  "shownOn": "Header strip of the original Home page",
+  "status": "mark-only",
+  "publicLabel": "Shown on the current website · certificate pending verification",
+  "missing": "Nature of the association (partner, affiliate or scheme) not stated on the original site."
+ }
+]

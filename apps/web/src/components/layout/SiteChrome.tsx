@@ -48,14 +48,14 @@ const SEARCH_EXAMPLES = ['HR', 'Payroll', 'SEO', 'Clinical Research', 'Medical C
 
 const ABOUT_LINKS: [string, string][] = [
   ['About HR Remedy India', '/about'],
-  ['Leadership & our story', '/leadership'],
+  ['Leadership', '/leadership'],
+  ['Our Journey', '/leadership#our-journey'],
   ['Training Methodology', '/training-methodology'],
-  ['Our Industry Expert Trainers', '/industry-expert-trainers'],
-  ['Industry connections', '/industry-connections'],
-  ['Certifications & awards', '/certifications-and-awards'],
+  ['Industry Experts', '/industry-expert-trainers'],
+  ['Certifications and Awards', '/certifications-and-awards'],
+  ['Why HR Remedy India', '/about#why-hr-remedy-india'],
+  ['Industry Connections', '/industry-connections'],
   ['Gallery', '/gallery'],
-  ['Blog', '/blog'],
-  ['FAQs', '/faq'],
 ];
 
 function useOutside(ref: React.RefObject<HTMLElement | null>, on: boolean, close: () => void) {
@@ -320,7 +320,7 @@ function Row({ label, href, id, expanded, onToggle, onNavigate, level = 1 }: { l
       <Link href={href} onClick={onNavigate} className="m-row-link">
         {label}
       </Link>
-      <button type="button" className="m-row-caret" aria-expanded={expanded} aria-controls={id} aria-label={`${expanded ? 'Hide' : 'Show'} ${label} options`} onClick={onToggle}>
+      <button type="button" className="m-row-caret" aria-expanded={expanded} aria-controls={expanded ? id : undefined} aria-label={`${expanded ? 'Hide' : 'Show'} ${label} options`} onClick={onToggle}>
         <ChevronDown size={18} aria-hidden />
       </button>
     </div>
@@ -345,6 +345,18 @@ function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () 
         <Link href="/" onClick={onClose}>
           Home
         </Link>
+        <div>
+          <Row onNavigate={onClose} label="About Us" href="/about" id="msub-about" expanded={sub === 'about'} onToggle={() => setSub(sub === 'about' ? null : 'about')} />
+          {sub === 'about' && (
+            <div className="m-sub" id="msub-about">
+              {ABOUT_LINKS.map(([l, to]) => (
+                <Link key={to} href={to} onClick={onClose}>
+                  {l}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
         <div>
           <Row onNavigate={onClose} label="Practical Training" href="/training" id="msub-training" expanded={sub === 'training'} onToggle={() => setSub(sub === 'training' ? null : 'training')} />
           {sub === 'training' && (
@@ -383,18 +395,6 @@ function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () 
             </div>
           )}
         </div>
-        <div>
-          <Row onNavigate={onClose} label="About Us" href="/about" id="msub-about" expanded={sub === 'about'} onToggle={() => setSub(sub === 'about' ? null : 'about')} />
-          {sub === 'about' && (
-            <div className="m-sub" id="msub-about">
-              {ABOUT_LINKS.map(([l, to]) => (
-                <Link key={to} href={to} onClick={onClose}>
-                  {l}
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
         <Link href="/placements" onClick={onClose}>
           Placements
         </Link>
@@ -402,7 +402,7 @@ function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () 
           Student Success Stories
         </Link>
         <Link href="/free-student-tools" onClick={onClose}>
-          Free Tools for Student
+          Free Student Tools
         </Link>
         <Link href="/contact" onClick={onClose}>
           Contact Us
@@ -528,6 +528,26 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
     },
   });
 
+  // Header state: on the homepage it sits over the hero; once the page scrolls it becomes opaque warm ivory.
+  const isHome = pathname === '/';
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      setScrolled(window.scrollY > 8);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    raf = requestAnimationFrame(read);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`));
 
   return (
@@ -544,25 +564,28 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
       >
         Skip to main content
       </a>
-      <div className="strip">
-        <div className="wrap wrap-hdr">
-          <ul className="strip-contact" aria-label="Contact the training desk">
-            <li>
-              <a href={COMPANY.phoneHref}>
-                <Phone size={14} aria-hidden />
-                {COMPANY.phone}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${COMPANY.email}`}>
-                <Mail size={14} aria-hidden />
-                {COMPANY.email}
-              </a>
-            </li>
-          </ul>
+      {/* The approved homepage design has no contact strip; phone and email stay in the footer and mobile menu. */}
+      {!isHome && (
+        <div className="strip">
+          <div className="wrap wrap-hdr">
+            <ul className="strip-contact" aria-label="Contact the training desk">
+              <li>
+                <a href={COMPANY.phoneHref}>
+                  <Phone size={14} aria-hidden />
+                  {COMPANY.phone}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${COMPANY.email}`}>
+                  <Mail size={14} aria-hidden />
+                  {COMPANY.email}
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
-      <header className="hdr">
+      )}
+      <header className={`hdr${isHome ? ' hdr--home' : ''}${scrolled ? ' is-scrolled' : ''}`}>
         <div className="wrap wrap-hdr">
           <Link href="/" className="brand" aria-label={`${BRAND.siteName} – home`}>
             <Logo />
@@ -580,6 +603,32 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
                   Home
                 </Link>
               </li>
+              <li className="nav-dd" {...hoverProps('about')}>
+                <div className="nav-split">
+                  <Link className={`nav-link ${isActive('/about') ? 'active' : ''}`} href="/about">
+                    About Us
+                  </Link>
+                  <button
+                    type="button"
+                    className="nav-caret"
+                    aria-expanded={open === 'about'}
+                    aria-controls={open === 'about' ? 'dd-about' : undefined}
+                    aria-label="Show About Us menu"
+                    onClick={() => setOpen(open === 'about' ? null : 'about')}
+                  >
+                    <ChevronDown size={15} aria-hidden />
+                  </button>
+                </div>
+                {open === 'about' && (
+                  <div className="dd" id="dd-about">
+                    {ABOUT_LINKS.map(([l, to]) => (
+                      <Link key={to} href={to} onClick={() => setOpen(null)}>
+                        {l}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </li>
               <li className="nav-dd" {...hoverProps('courses')}>
                 <div className="nav-split">
                   <Link className={`nav-link ${isActive('/training') ? 'active' : ''}`} href="/training">
@@ -589,7 +638,7 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
                     type="button"
                     className="nav-caret"
                     aria-expanded={open === 'courses'}
-                    aria-controls="mega"
+                    aria-controls={open === 'courses' ? 'mega' : undefined}
                     aria-label="Show Practical Training menu"
                     onClick={() => setOpen(open === 'courses' ? null : 'courses')}
                   >
@@ -614,34 +663,8 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
               </li>
               <li>
                 <Link className={`nav-link ${isActive('/free-student-tools') ? 'active' : ''}`} href="/free-student-tools">
-                  Free Tools for Student
+                  Free Student Tools
                 </Link>
-              </li>
-              <li className="nav-dd" {...hoverProps('about')}>
-                <div className="nav-split">
-                  <Link className={`nav-link ${isActive('/about') ? 'active' : ''}`} href="/about">
-                    About Us
-                  </Link>
-                  <button
-                    type="button"
-                    className="nav-caret"
-                    aria-expanded={open === 'about'}
-                    aria-controls="dd-about"
-                    aria-label="Show About Us menu"
-                    onClick={() => setOpen(open === 'about' ? null : 'about')}
-                  >
-                    <ChevronDown size={15} aria-hidden />
-                  </button>
-                </div>
-                {open === 'about' && (
-                  <div className="dd" id="dd-about">
-                    {ABOUT_LINKS.map(([l, to]) => (
-                      <Link key={to} href={to} onClick={() => setOpen(null)}>
-                        {l}
-                      </Link>
-                    ))}
-                  </div>
-                )}
               </li>
               <li>
                 <Link className={`nav-link ${isActive('/contact') ? 'active' : ''}`} href="/contact">

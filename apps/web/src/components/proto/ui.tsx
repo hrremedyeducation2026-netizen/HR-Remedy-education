@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { AlertCircle, Info, Plus, X } from 'lucide-react';
+import { AlertCircle, Info, X } from 'lucide-react';
 import { PHOTOS } from '@/lib/proto/site';
 import { lockScroll } from '@/animations/lib/smoothScroll';
 
@@ -124,7 +124,7 @@ export function Accordion({
                   {numbered && <span className="num">{i + 1}</span>}
                   {it.title}
                 </span>
-                <Plus size={20} aria-hidden />
+                <span className="pm" aria-hidden="true" />
               </button>
             </h3>
             <div

@@ -42,6 +42,11 @@
 @import '../styles/system.css' layer(prototype);
 @import '../styles/motion.css' layer(motion);
 @import '../styles/enhance.css' layer(motion);
+@import '../styles/refine.css' layer(motion);
+@import '../styles/continuum.css' layer(motion);
+@import '../styles/journey.css' layer(motion);
+@import '../styles/ribbon.css' layer(motion);
+@import '../styles/finish.css' layer(motion);
 
 /* Portal, admin & article compatibility helpers (scoped so prototype classes never conflict) */
 @layer components {

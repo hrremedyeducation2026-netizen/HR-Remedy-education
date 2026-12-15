@@ -1,0 +1,293 @@
+/* ==========================================================================
+   "The Unfolding Career Journey" (Dec 2026, v5): the approved warm paper-ribbon direction.
+   Loaded last in @layer motion. Re-tunes the v4 palette from midnight blue to forest green and pearl to
+   warm ivory, then styles the homepage hero (.rh), its artwork (.cj) and the header that sits over it.
+   Contrast (WCAG 2.2): rh-ink on rh-ivory 12.9:1 · rh-body on rh-peach 10.4:1 · rh-forest on rh-ivory 9.6:1 ·
+   white on rh-emerald 5.8:1 · bronze gradient (#a8764a→#85592f) on rh-ivory ≥3.4:1 at its lightest stop (heading text only, 42px+).
+   ========================================================================== */
+
+/* ---------- Header: integrated with the hero, opaque warm ivory once the page scrolls ---------- */
+.hdr.hdr--home { background: transparent; border-bottom-color: transparent; box-shadow: none; }
+.hdr.is-scrolled { background: #fff8ea; border-bottom-color: rgba(10, 70, 48, 0.08); box-shadow: 0 10px 26px -22px rgba(10, 70, 48, 0.5); }
+.hdr { transition: background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s; }
+/* The approved header runs nearly edge to edge (logo ~68px in at 1774px). */
+@media (min-width: 1500px) { .hdr .wrap-hdr { width: min(2300px, 100% - 2 * clamp(12px, 3.8vw, 120px)); } }
+.hdr .hdr-cta { background: var(--rh-emerald); border-color: var(--rh-emerald); border-radius: 10px; }
+.hdr .hdr-cta:hover { background: var(--rh-emerald-hover); border-color: var(--rh-emerald-hover); }
+
+/* ---------- Hero ---------- */
+#main .rh {
+  /* Artwork box (1090x865, ratio 1.2601). Sized so the sculpture spans about the height of the copy, and capped by the
+     stage height. --art-solid is the share of the box above the tail tip (geometry.ts solidBottom / height). */
+  --art-ratio: 1.2601;
+  --art-solid: 0.9514;
+  --art-w: min(49.5vw, 1000px, calc(100vw - 700px), calc((100svh - var(--header-h) - 72px) * var(--art-ratio)));
+  /* Right margin; on very wide screens the sculpture moves in so copy and artwork read as one composition. */
+  --rh-m: max(clamp(12px, 2.2vw, 56px), calc((100vw - 2100px) / 2 + 56px));
+  /* Copy that must never meet the sculpture ends here (the heading may run into its open background). */
+  --rh-safe: calc(100vw - var(--art-w) - var(--rh-m) - var(--rh-pad) - 24px);
+  --rh-pad: clamp(20px, 5.8vw, 168px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  margin-top: calc(-1 * var(--header-h));
+  color: var(--rh-body);
+  background:
+    radial-gradient(ellipse 46% 62% at 92% 52%, rgba(252, 190, 140, 0.55), transparent 72%),
+    linear-gradient(100deg, #f9eedb 0%, #faebd5 30%, #fce4c8 47%, #fddab5 67%, #fdd0a6 100%);
+}
+/* A faint paper grain, kept below perception on most screens. */
+#main .rh::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The stage holds copy and artwork; the artwork is positioned against it. */
+.rh-stage { position: relative; padding-top: var(--header-h); }
+@media (min-width: 1100px) and (min-height: 600px) {
+  .rh-stage { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  /* While the journey is live, the stage stays put for a short runway of native scrolling, then moves on. */
+  .rh[data-fit]:has(.cj[data-live]) .rh-stage { position: sticky; top: 0; }
+  .rh[data-fit]:has(.cj[data-live]) .rh-runway { height: 65svh; }
+}
+
+.rh-wrap {
+  min-height: calc(var(--art-w) / var(--art-ratio));
+  display: flex;
+  align-items: center;
+  padding: clamp(24px, 4vh, 52px) var(--rh-pad) clamp(36px, 7vh, 100px);
+}
+.rh-copy { width: calc(100vw - var(--art-w) - var(--rh-pad) + 6vw); max-width: 920px; }
+@media (min-width: 1100px) {
+  .rh-lede { max-width: min(31.5em, var(--rh-safe)); }
+  .rh-ctas, .rh-facts { max-width: var(--rh-safe); }
+}
+/* Copy sits above the artwork; the artwork is positioned against the section, so .rh-copy stays unpositioned. */
+.rh-copy > :not(.rh-art) { position: relative; z-index: 2; }
+
+/* Heritage line: humanist sans name, bronze editorial date with a fine gold rule (motion in the Entrance block).
+   Contrast on the warmest hero peach (#f9dfc6): #07563b ≈6.7:1 · #875020 ≈5.0:1 · dot #8a6a3a ≈4.6:1. */
+.rh-brand { margin: 0 0 clamp(12px, 1.1vw, 18px); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.4em; row-gap: 2px; line-height: 1.35; }
+.rh-brand-name { font-family: var(--font-body); font-weight: 620; font-size: clamp(14px, 0.5vw + 9px, 17px); letter-spacing: 0.015em; color: #07563b; white-space: nowrap; }
+.rh-brand-dot { color: #8a6a3a; font-weight: 500; padding-left: 0.08em; }
+/* Below 360px the date wraps to its own line: drop the separator so no dot is left at a line end. */
+@media (max-width: 359px) { .rh-brand-name { white-space: normal; } .rh-brand-dot { display: none; } }
+.rh-brand-date { position: relative; display: inline-block; font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: clamp(17px, 0.45vw + 13px, 21px); letter-spacing: 0.005em; color: #875020; white-space: nowrap; padding-bottom: 3px; }
+.rh-brand-rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; overflow: hidden; border-radius: 2px; background: linear-gradient(90deg, #c99a4b, #e9c67c 55%, #b9873f); transform-origin: left center; }
+.rh-brand-glint { position: absolute; inset: -1px auto -1px 0; width: 40%; background: linear-gradient(90deg, rgba(255, 248, 224, 0), rgba(255, 248, 224, 0.95), rgba(255, 248, 224, 0)); opacity: 0; transform: translateX(-100%); }
+#main .rh-title {
+  margin: 0 0 clamp(18px, 2.5vw, 46px);
+  font-family: var(--font-display);
+  font-weight: 560;
+  font-size: clamp(42px, 4.75vw, 96px);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  color: var(--rh-forest);
+  text-wrap: balance;
+}
+.rh-gold {
+  color: var(--rh-bronze);
+  background: linear-gradient(180deg, var(--rh-bronze) 0%, #98683e 55%, #85592f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.rh-lede { margin: 0; max-width: 31.5em; font-size: clamp(16px, 1.13vw, 21px); line-height: 1.5; color: var(--rh-body); }
+
+.rh-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(22px, 2.3vw, 42px); }
+.rh .rh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: clamp(50px, 3.2vw, 58px);
+  padding: 0 clamp(20px, 1.6vw, 28px);
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(15px, 1.05vw, 19px);
+  text-decoration: none;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s, border-color 0.24s, box-shadow 0.24s, color 0.24s;
+}
+.rh .rh-btn--primary { background: var(--rh-emerald); color: #fff; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 14px -10px rgba(7, 70, 38, 0.7); }
+.rh .rh-btn--ghost { background: rgba(255, 250, 240, 0.35); color: var(--rh-forest); border-color: var(--rh-forest); }
+.rh .rh-btn .arr { transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) {
+  .rh .rh-btn--primary:hover { background: var(--rh-emerald-hover); transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 14px 24px -14px rgba(7, 70, 38, 0.75); }
+  .rh .rh-btn--primary:hover .arr { transform: translateX(4px); }
+  .rh .rh-btn--ghost:hover { background: rgba(100, 140, 123, 0.14); border-color: var(--rh-emerald-hover); transform: translateY(-2px); }
+}
+.rh .rh-btn:active { transform: scale(0.98); }
+.rh .rh-btn:focus-visible { outline: 3px solid var(--rh-forest); outline-offset: 3px; }
+
+/* Three paper panels (one list). Values #064a35 ≥8.2:1, copy #365344 ≥6.5:1 on the darkest panel stops. */
+.rh-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(10px, 1vw, 16px);
+  margin: clamp(26px, 2.8vw, 52px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rh-fact { display: flex; min-width: 0; }
+.rh-fact-card {
+  --fx-a: #fff3d9; --fx-b: #f6e4be; --fx-bd: #dfc58f;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* values align across the top, descriptions across the bottom */
+  gap: 6px;
+  width: 100%;
+  padding: clamp(13px, 1.05vw, 18px) clamp(13px, 1.1vw, 18px) 14px;
+  border: 1px solid var(--fx-bd);
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--fx-a), var(--fx-b));
+  box-shadow: 0 4px 12px rgba(77, 65, 34, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rh-fact--experts .rh-fact-card { --fx-a: #eef3e7; --fx-b: #dcead9; --fx-bd: #bcd4bc; }
+.rh-fact--mode .rh-fact-card { --fx-a: #fff1de; --fx-b: #f9dfc3; --fx-bd: #e7c5a1; }
+/* Fine reflection along the top edge (hover only). */
+.rh-fact-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 45%; height: 1.5px;
+  background: linear-gradient(90deg, rgba(255, 250, 232, 0), rgba(255, 250, 232, 0.95), rgba(255, 250, 232, 0));
+  opacity: 0;
+  transform: translateX(-110%);
+  transition: opacity 0.2s ease, transform 0s linear 0.2s;
+  pointer-events: none;
+}
+.rh-facts b { font-family: var(--font-display); font-weight: 600; font-size: clamp(28px, 1.2vw + 14px, 36px); line-height: 1.05; letter-spacing: -0.01em; color: #064a35; }
+.rh-fact--mode b { font-size: clamp(21px, 0.8vw + 12px, 28px); line-height: 1.12; padding-top: 0.12em; }
+.rh-facts span { font-size: clamp(14px, 0.25vw + 11px, 16px); line-height: 1.38; color: #365344; }
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-motion='reduce']) .rh-fact-card:hover {
+    transform: translateY(-3px);
+    border-color: #c8a461;
+    box-shadow: 0 10px 25px rgba(100, 76, 30, 0.11), 0 0 18px rgba(209, 171, 97, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+  html:not([data-motion='reduce']) .rh-fact-card:hover::after { opacity: 1; transform: translateX(250%); transition: opacity 0.15s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+@media (forced-colors: active) { .rh-fact-card { border-color: CanvasText; } .rh-fact-card::after, .rh-brand-glint { display: none; } }
+
+/* Artwork slot. Desktop: positioned against the copy block, right of it, so that the sculpture's lowest solid point
+   (the tail tip) sits level with the bottom of the quick facts wherever the copy lands. The box keeps the artwork's
+   own background margins on every side and fades its empty background out through its alpha channel (built by
+   scripts/career-journey/build-hero-art.py), so there is no box edge and the sculpture itself is never cut. */
+.rh-art {
+  position: absolute;
+  z-index: 1;
+  left: calc(100vw - var(--art-w) - var(--rh-m) - var(--rh-pad));
+  bottom: calc(-1 * (1 - var(--art-solid)) * var(--art-w) / var(--art-ratio));
+  width: var(--art-w);
+  aspect-ratio: 1090 / 865;
+  pointer-events: none;
+}
+@media (min-width: 1100px) {
+  .rh-copy { position: relative; }
+}
+
+@media (min-width: 1100px) {
+  .rh-line { display: block; }
+}
+
+/* Tablet and phone: heading, description, actions, then the sculpture at a meaningful size, then the facts. */
+@media (max-width: 1099px) {
+  .rh-wrap { display: block; min-height: 0; padding-top: clamp(20px, 4vw, 40px); padding-bottom: clamp(28px, 6vw, 56px); }
+  .rh-copy { width: auto; max-width: 760px; }
+  /* Full-bleed past the gutters so the professionals stay legible. */
+  .rh-art {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: calc(100% + 2 * var(--rh-pad));
+    margin: clamp(8px, 3vw, 24px) calc(-1 * var(--rh-pad)) 0;
+  }
+  .rh-facts { margin-top: clamp(4px, 2vw, 18px); }
+}
+@media (max-width: 1099px) and (min-width: 700px) {
+  .rh-copy { max-width: none; }
+  .rh-art { max-width: min(900px, 95svh); margin-inline: auto; }
+}
+@media (max-width: 599px) {
+  .rh-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .rh-fact--mode { grid-column: 1 / -1; }
+}
+@media (max-width: 299px) { .rh-facts { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Artwork layers ---------- */
+.cj, .cj-intro, .cj-camera, .cj-parallax { width: 100%; height: 100%; }
+.cj-parallax { position: relative; }
+.cj-img { display: block; width: 100%; height: auto; -webkit-user-select: none; user-select: none; }
+.cj-focus, .cj-gold, .cj-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cj-gold { mix-blend-mode: screen; }
+.cj-focus {
+  inset: 0 auto auto 0;
+  width: 56%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 246, 226, 0.6), rgba(255, 246, 226, 0.2) 55%, rgba(255, 246, 226, 0));
+  mix-blend-mode: soft-light;
+  opacity: 0;
+}
+.cj-gold { image-rendering: auto; }
+/* Compositor layers while the journey is live: camera and spotlight move by transform only. */
+.cj[data-live] :is(.cj-camera, .cj-focus) { will-change: transform; }
+.cj:not([data-live]) :is(.cj-gold, .cj-fx, .cj-focus) { visibility: hidden; }
+
+.cj-link, .cj-link-glow { fill: none; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.cj-link { stroke: #eef3ff; stroke-width: 1.5; }
+.cj-link-glow { stroke: #8fb2ff; stroke-width: 4.5; opacity: 0.35; }
+.cj-node { fill: #f4f8ff; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.cj-cloud { opacity: 0; }
+.cj-ecg-trail { fill: none; stroke: #ff8c6b; stroke-width: 4.5; opacity: 0.45; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.cj-ecg-pulse { fill: none; stroke: #fff4ec; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0.12 1.2; stroke-dashoffset: 0.12; opacity: 0; }
+.cj-belt { fill: none; stroke: #fffbea; stroke-width: 7; stroke-linecap: round; opacity: 0.85; stroke-dasharray: 0.16 1.2; stroke-dashoffset: 0.16; }
+.cj-rollers { opacity: 0; }
+.cj-roller { fill: none; stroke: #fffbe8; stroke-width: 2.4; stroke-linecap: round; }
+.cj-traj-shadow { fill: none; stroke: #5c3f14; stroke-width: 6; opacity: 0.3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.cj-traj-line { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.cj-arrow { fill: #e9ca85; stroke: #97662d; stroke-width: 0.8; opacity: 0; }
+.cj-dot { fill: #fff0be; stroke: #97662d; stroke-width: 1.2; opacity: 0; }
+
+/* ---------- Entrance (CSS only, under one second, never on reduced motion) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='reduce']) .rh-copy > :not(.rh-art, .rh-brand, .rh-facts) { animation: rh-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--d, 0) * 60ms); }
+  /* Brand line: readable on first paint (transform only), the date follows, the rule draws, one glint, < 900ms. */
+  html:not([data-motion='reduce']) .rh-brand-name { display: inline-block; animation: rh-settle 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  html:not([data-motion='reduce']) .rh-brand-date { animation: rh-settle 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+  html:not([data-motion='reduce']) .rh-brand-rule { animation: rh-rule 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+  html:not([data-motion='reduce']) .rh-brand-glint { animation: rh-glint 0.34s ease-in-out 0.54s both; }
+  /* Facts: one entrance, 70ms stagger; the hover transform belongs to the inner card. */
+  html:not([data-motion='reduce']) .rh-fact { animation: rh-fact-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(220ms + var(--i, 0) * 70ms); }
+  html:not([data-motion='reduce']) .cj-intro { animation: cj-settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+@keyframes rh-in { from { opacity: 0.01; transform: translateY(14px); } }
+@keyframes rh-settle { from { transform: translateY(4px); } }
+@keyframes rh-rule { from { transform: scaleX(0); } }
+@keyframes rh-glint { 0% { opacity: 0; transform: translateX(-100%); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateX(250%); } }
+@keyframes rh-fact-in { from { transform: translateY(10px) scale(0.985); } }
+@keyframes cj-settle { from { transform: scale(1.025); } }
+
+/* ---------- Supporting sections continue the warm direction ---------- */
+#main .hstats[data-surface] {
+  background:
+    radial-gradient(900px 420px at 80% 0%, rgba(228, 207, 159, 0.12), transparent 62%),
+    linear-gradient(180deg, #0a4a33 0%, var(--cx-royal-900) 100%);
+}
+#main .paths-band { padding-block: clamp(28px, 4vw, 48px); }
+#main .paths-band .paths { margin-top: 0; }
+
+/* Windows High Contrast: drop the gradient text fill so "19+ years" stays visible. */
+@media (forced-colors: active) { .rh-gold { background: none; -webkit-text-fill-color: currentColor; } }
+#main .paths-band .paths-q { font-family: var(--font-body); font-size: 1rem; line-height: 1.5; letter-spacing: 0; color: var(--text-primary); }

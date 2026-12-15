@@ -5,16 +5,21 @@ import { ProgrammeExplorerProto } from '@/components/home/ProgrammeExplorerProto
 import { MethodBridge } from '@/components/proto/Bridge';
 import { CareerPath } from '@/components/proto/CareerPath';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
-import { HeroBackdrop } from '@/components/proto/HeroBackdrop';
-import { CountUp, HeritageTimeline, LegacyStatistics, RecognitionGallery, StudentSuccess } from '@/components/proto/Legacy';
+import { AreaBreakdown } from '@/components/proto/AreaBreakdown';
+import { areaStats } from '@/lib/proto/stats';
+import { HeritageTimeline, LegacyStatistics, RecognitionGallery, StudentSuccess } from '@/components/proto/Legacy';
 import { IndustryLogoShowcase } from '@/components/proto/LogoShowcase';
 import { Directors, ExpertModel } from '@/components/proto/People';
 import { StudentQuestions } from '@/components/proto/StudentQuestions';
 import { ToolGrid } from '@/components/proto/ToolGrid';
-import { Accordion, Photo } from '@/components/proto/ui';
+import { Accordion } from '@/components/proto/ui';
 import { VideoCard } from '@/components/proto/VideoCard';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { AnimatedHeading } from '@/animations/components/AnimatedHeading';
+import { CareerJourney } from '@/components/career-journey/CareerJourney';
+import { SuccessStoriesCta } from '@/components/home/SuccessStoriesCta';
+import { PaperAccent } from '@/components/paper/PaperAccent';
+import { PlacementScene } from '@/components/placements/PlacementScene';
 import { getCatalogue } from '@/lib/data';
 import { GENERAL_FAQS, STUDENT_VIDEOS } from '@/lib/proto/content';
 import { SPECIALISATIONS } from '@/lib/proto/placements';
@@ -45,71 +50,90 @@ export default async function HomePage() {
     <>
       <JsonLd data={[organizationJsonLd(), websiteJsonLd(), localBusinessJsonLd()]} />
 
-      {/* 1. HERO */}
-      <section className="hero" data-scene="0">
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <span className="eyebrow hero-eyebrow">
-              {BRAND.siteName} · Since {BRAND.foundingYear}
-            </span>
-            <AnimatedHeading as="h1" trigger="load">
-              <span className="h-big">{heritageLabel()}</span> of practical learning, now in one place.
-            </AnimatedHeading>
-            <p className="lede">
-              Practical training taught by industry experts: Human Resources, digital marketing, finance, supply chain, healthcare, data, information
-              technology, AI, cloud and more. Learn the work, then practise it.
-            </p>
-            <div className="row hero-ctas">
-              <Link className="btn btn-lg" href="/training">
-                Explore Practical Training
-                <ArrowRight size={18} className="arr" aria-hidden />
-              </Link>
-              <Link className="btn btn-lg btn-ghost" href="/counselling">
-                Talk to a Counsellor
-              </Link>
-            </div>
-            <ul className="hero-proof" role="list">
-              <li>
-                <span>Practical training since</span>
-                <b>
-                  <CountUp value={BRAND.foundingYear} />
-                  <span className="sr-only">{BRAND.foundingYear}</span>
-                </b>
-              </li>
-              <li>
-                <span>Industry experts per programme</span>
-                <b>
-                  <CountUp value={10} />
-                  <span className="sr-only">10</span>
-                </b>
-              </li>
-              <li>
-                <span>Live sessions across India</span>
-                <b>Classroom &amp; online</b>
-              </li>
-            </ul>
-          </div>
-          <div className="hero-art">
-            <HeroBackdrop />
-            <Photo
-              name="learners-with-certificates"
-              eager
-              sizes="(max-width: 960px) 100vw, 560px"
-              className="hero-ph1"
-              caption="Learners with their certificates, HR Remedy India"
-            />
-            <Photo name="classroom-batch" eager sizes="(max-width: 960px) 60vw, 300px" className="hero-ph2" />
-            <div className="seal" role="img" aria-label={`Since ${BRAND.foundingYear}`}>
-              <i aria-hidden="true">Since</i>
-              <b aria-hidden="true">{BRAND.foundingYear}</b>
+      {/* 1. HERO: "The Unfolding Career Journey" (approved paper-ribbon design) */}
+      <section className="rh" aria-labelledby="hero-h">
+        {/* Desktop: the stage holds still over a short runway while the journey plays, then scrolls on. */}
+        <div className="rh-stage">
+          <div className="rh-wrap">
+            <div className="rh-copy">
+              <p className="rh-brand">
+                <span className="rh-brand-name">
+                  {BRAND.siteName}
+                  <span className="rh-brand-dot" aria-hidden="true"> ·</span>
+                </span>{' '}
+                <span className="rh-brand-date">
+                  Since {BRAND.foundingYear}
+                  <span className="rh-brand-rule" aria-hidden="true">
+                    <span className="rh-brand-glint" />
+                  </span>
+                </span>
+              </p>
+              <h1 id="hero-h" className="rh-title" style={{ ['--d' as string]: 1 }}>
+                <span className="rh-line">
+                  <span className="rh-gold">{heritageLabel()}</span> of
+                </span>{' '}
+                <span className="rh-line">practical learning,</span> <span className="rh-line">now in one place.</span>
+              </h1>
+              <p className="rh-lede" style={{ ['--d' as string]: 2 }}>
+                Practical training taught by industry experts: Human Resources, digital marketing, finance, supply chain, healthcare, data, information
+                technology, AI, cloud and more. Learn the work, then practise it.
+              </p>
+              <div className="rh-ctas" style={{ ['--d' as string]: 3 }}>
+                <Link className="rh-btn rh-btn--primary" href="/training">
+                  Explore Practical Training
+                  <ArrowRight size={18} className="arr" aria-hidden />
+                </Link>
+                <Link className="rh-btn rh-btn--ghost" href="/counselling">
+                  Talk to a Counsellor
+                </Link>
+              </div>
+              {/* Decorative sculpture (desktop: right of the copy; phones: between the actions and the facts). */}
+              <div className="rh-art">
+                <CareerJourney />
+              </div>
+              <ul className="rh-facts" role="list">
+                <li className="rh-fact rh-fact--year" style={{ ['--i' as string]: 0 }}>
+                  <div className="rh-fact-card">
+                    <span className="sr-only">Practical training since {BRAND.foundingYear}</span>
+                    <b aria-hidden="true">{BRAND.foundingYear}</b>
+                    <span aria-hidden="true">Practical training since</span>
+                  </div>
+                </li>
+                <li className="rh-fact rh-fact--experts" style={{ ['--i' as string]: 1 }}>
+                  <div className="rh-fact-card">
+                    <b>10</b>
+                    <span>Industry experts per programme</span>
+                  </div>
+                </li>
+                <li className="rh-fact rh-fact--mode" style={{ ['--i' as string]: 2 }}>
+                  <div className="rh-fact-card">
+                    <b>Classroom &amp; online</b>
+                    <span>Live sessions across India</span>
+                  </div>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
+        <div className="rh-runway" aria-hidden="true" />
+      </section>
 
-        {/* quick career question */}
+      {/* 2. STATISTICS (five green-and-gold cards; values from lib/proto/stats.ts) */}
+      <section className="hstats" aria-labelledby="hstats-h" data-surface="dark-royal">
+        <div className="wrap hstats-wrap">
+          <h2 id="hstats-h" className="sr-only">
+            HR Remedy India in numbers
+          </h2>
+          <LegacyStatistics id="home-stats" programmeCount={programmes.length} categoryCount={categories.length} />
+          <AreaBreakdown areas={areaStats(categories, programmes)} />
+        </div>
+      </section>
+
+      {/* Quick career question */}
+      <section className="paths-band" aria-labelledby="paths-h" data-surface="pearl">
         <div className="wrap">
           <div className="paths">
-            <p className="paths-q">What would you like to do next?</p>
+            <h2 id="paths-h" className="paths-q">What would you like to do next?</h2>
             <ul>
               {PATHS.map((p, i) => (
                 <li key={p.id} style={{ ['--i' as string]: i }}>
@@ -124,14 +148,18 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. INDUSTRY CONNECTIONS (DUAL LOGO MARQUEES) */}
-      <IndustryLogoShowcase />
+      {/* 3. INDUSTRY CONNECTIONS (DUAL LOGO MARQUEES) */}
+      <div data-surface="pearl">
+        <IndustryLogoShowcase />
+      </div>
 
       {/* 3. PRACTICAL TRAINING EXPLORER */}
-      <ProgrammeExplorerProto categories={categories} programmes={programmes} />
+      <div data-surface="mist">
+        <ProgrammeExplorerProto categories={categories} programmes={programmes} />
+      </div>
 
       {/* 4. FIND YOUR CAREER PATH */}
-      <section className="section cp-home" aria-labelledby="cp-home-h" data-scene="4" data-tone="sky">
+      <section className="section cp-home" aria-labelledby="cp-home-h" data-surface="dark-midnight">
         <div className="wrap cp-home-grid">
           <div>
             <span className="eyebrow">Find Your Career Path</span>
@@ -145,7 +173,7 @@ export default async function HomePage() {
       </section>
 
       {/* 5. INDUSTRY READINESS */}
-      <section className="section-tight band-paper" aria-labelledby="rd-h" data-scene="5" data-tone="deep">
+      <section className="section-tight rd-band" aria-labelledby="rd-h" data-surface="sage-light">
         <div className="wrap ready-band">
           <Gauge size={36} aria-hidden />
           <div>
@@ -154,18 +182,22 @@ export default async function HomePage() {
               Twelve quick questions, including real workplace scenarios. Get a readiness score across eight areas and know what to work on next.
             </p>
           </div>
-          <Link className="btn btn-lg" href="/free-student-tools/industry-readiness">
+          <Link className="btn btn-lg btn-ready" href="/free-student-tools/industry-readiness">
             Check My Industry Readiness
+            <ArrowRight size={18} className="arr" aria-hidden />
           </Link>
         </div>
       </section>
 
       {/* 6. QUESTIONS EVERY STUDENT HAS */}
-      <StudentQuestions />
+      <div data-surface="pearl">
+        <StudentQuestions />
+      </div>
 
       {/* 7. PLACEMENTS */}
-      <section className="section band-paper" aria-labelledby="pl-h" data-scene="6" data-tone="green">
-        <div className="wrap">
+      <section className="section pl-band" aria-labelledby="pl-h" data-surface="dark-midnight">
+        <div className="wrap pl-grid">
+          <div className="pl-copy">
           <div className="section-head">
             <div>
               <span className="eyebrow">Placements</span>
@@ -186,48 +218,57 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
-          <LegacyStatistics programmeCount={programmes.length} categoryCount={categories.length} />
-          <Link className="btn" href="/placements" style={{ marginTop: 20 }}>
+          <Link className="btn metal-gold" href="/placements" style={{ marginTop: 20 }}>
             Explore Placements
-            <ArrowRight size={16} className="arr" />
+            <ArrowRight size={16} className="arr" aria-hidden />
           </Link>
+          </div>
+          <PlacementScene className="pl-scene" />
         </div>
       </section>
 
       {/* 8. TRAINING METHODOLOGY BRIDGE */}
-      <MethodBridge />
+      <div data-surface="dark-royal">
+        <MethodBridge />
+      </div>
 
       {/* 9. INDUSTRY EXPERT TRAINERS + TOOLS & TECHNOLOGIES */}
-      <ExpertModel compact />
+      <div data-surface="pearl">
+        <ExpertModel compact />
+      </div>
 
       {/* 10. STUDENT SUCCESS STORIES */}
-      <section className="section band-paper" aria-labelledby="st-h" data-scene="8.2" data-tone="dark">
+      <section className="section st-band" aria-labelledby="st-h" data-surface="dark-emerald">
         <div className="wrap">
           <div className="section-head">
             <div>
               <span className="eyebrow">Student Success Stories</span>
               <AnimatedHeading id="st-h">Where learning has taken our students</AnimatedHeading>
             </div>
-            <p>
-              Video stories published on HR Remedy India’s website and YouTube channel. Videos load from YouTube only when you press play.
-            </p>
+            <div className="st-aside">
+              <PaperAccent variant="certificate" tone="dark" size={124} mobile className="st-accent" />
+              <p>
+                Video stories published on HR Remedy India’s website and YouTube channel. Videos load from YouTube only when you press play.
+              </p>
+            </div>
           </div>
           <div className="grid g3">
             {STUDENT_VIDEOS.slice(0, 3).map((v) => (
               <VideoCard key={v.id} v={v} />
             ))}
           </div>
+          <SuccessStoriesCta />
           <h3 style={{ marginTop: 32 }}>Students featured on our testimonials page</h3>
           <StudentSuccess />
           <Link href="/student-success-stories" className="btn btn-ghost">
             All Student Success Stories
-            <ArrowRight size={16} className="arr" />
+            <ArrowRight size={16} className="arr" aria-hidden />
           </Link>
         </div>
       </section>
 
       {/* 11. FREE STUDENT TOOLS */}
-      <section className="section" aria-labelledby="ft-h" data-scene="8.5" data-tone="sky">
+      <section className="section" aria-labelledby="ft-h" data-surface="mist">
         <div className="wrap">
           <div className="section-head">
             <div>
@@ -241,14 +282,17 @@ export default async function HomePage() {
       </section>
 
       {/* 12. CERTIFICATIONS & AWARDS */}
-      <section className="section band-paper" aria-labelledby="rec-h" data-scene="8.8" data-tone="peach">
+      <section className="section" aria-labelledby="rec-h" data-surface="pearl">
         <div className="wrap">
           <div className="section-head">
             <div>
               <span className="eyebrow">Certifications &amp; awards</span>
               <AnimatedHeading id="rec-h">Recognised for recruitment, training and HR work</AnimatedHeading>
             </div>
-            <p>Awards listed on HR Remedy India’s website from 2009 to 2024, most recent first.</p>
+            <div className="rec-aside">
+              <PaperAccent variant="trophy" size={120} mobile className="rec-accent" />
+              <p>Awards listed on HR Remedy India’s website from 2009 to 2024, most recent first.</p>
+            </div>
           </div>
           <RecognitionGallery limit={6} />
           <Link className="btn btn-soft" href="/certifications-and-awards" style={{ marginTop: 16 }}>
@@ -258,9 +302,9 @@ export default async function HomePage() {
       </section>
 
       {/* 13. HERITAGE + LEADERSHIP */}
-      <section className="section" aria-labelledby="her-h" data-scene="9" data-tone="mint">
+      <section className="section her-band" aria-labelledby="her-h" data-surface="dark-sage">
         <div className="wrap ach-grid2">
-          <Directors short headingLevel={3} />
+          <Directors short headingLevel={2} />
           <div>
             <span className="eyebrow">Our heritage</span>
             <AnimatedHeading id="her-h">Since {BRAND.foundingYear}: our journey through the years</AnimatedHeading>
@@ -277,7 +321,7 @@ export default async function HomePage() {
       </section>
 
       {/* 14. FAQ */}
-      <section className="section band-paper" aria-labelledby="faq-h" data-scene="9.5" data-tone="indigo">
+      <section className="section" aria-labelledby="faq-h" data-surface="mist">
         <div className="wrap faq-grid">
           <div>
             <span className="eyebrow">Questions</span>
@@ -288,13 +332,14 @@ export default async function HomePage() {
             <Link className="btn btn-soft" href="/faq">
               All FAQs
             </Link>
+            <PaperAccent variant="question" size={128} className="faq-accent" />
           </div>
           <Accordion items={GENERAL_FAQS.slice(0, 6).map((f) => ({ title: f.q, body: <p>{f.a}</p> }))} />
         </div>
       </section>
 
       {/* 15. COUNSELLING ENQUIRY */}
-      <section className="section cta-band" aria-labelledby="cta-h" data-scene="10">
+      <section className="section cta-band" aria-labelledby="cta-h" data-surface="dark-royal">
         <div className="wrap enquire-grid">
           <div>
             <AnimatedHeading id="cta-h">
@@ -306,6 +351,7 @@ export default async function HomePage() {
             <p className="small muted">
               Or call <a href={COMPANY.phoneHref}>{COMPANY.phone}</a> · <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
             </p>
+            <PaperAccent variant="envelope" tone="dark" size={164} className="cta-accent" />
           </div>
           <div className="card card-pad">
             <EnquiryForm compact source="Homepage counselling enquiry" programmes={programmes} categories={categories} />

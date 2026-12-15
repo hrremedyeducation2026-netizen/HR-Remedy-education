@@ -5,6 +5,7 @@ import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
 import { Accordion, Crumbs, Photo } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { PaperAccent, type PaperVariant } from '@/components/paper/PaperAccent';
 import { getCatalogue, getCategoryPage } from '@/lib/data';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { catById } from '@/lib/proto/site';
@@ -12,6 +13,22 @@ import { buildMetadata, itemListJsonLd } from '@/lib/seo';
 import { photo } from '@/lib/site';
 
 export const revalidate = 300;
+
+/** Miniature paper sculpture per training area (decorative; areas without a matching object show none). */
+const CAT_ACCENT: Partial<Record<string, PaperVariant>> = {
+  hr: 'resume',
+  dm: 'megaphone',
+  mkt: 'megaphone',
+  fin: 'spreadsheet',
+  cr: 'microscope',
+  pharma: 'microscope',
+  hcm: 'microscope',
+  scm: 'parcel',
+  ops: 'parcel',
+  ib: 'parcel',
+  ds: 'cloud',
+  ent: 'briefcase',
+};
 export const dynamicParams = true;
 
 export function generateStaticParams() {
@@ -47,6 +64,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
       <header className="cat-hero" style={{ background: protoCat.tint }}>
         <div className="wrap cat-hero-grid">
           <div>
+            {CAT_ACCENT[famId] && <PaperAccent variant={CAT_ACCENT[famId]} size={92} mobile className="cat-accent" />}
             <span className="eyebrow" style={{ color: protoCat.color }}>
               {protoCat.mood}
             </span>

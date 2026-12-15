@@ -107,7 +107,7 @@ function TechExplorer({ spec }: { spec: Specialisation }) {
             {t.skillGroups.map((g) => (
               <div key={g.name}>
                 <h4>{g.name}</h4>
-                <ul className="chip-list">
+                <ul className="chip-list" role="list">
                   {g.items.map((i) => (
                     <li key={i}>{i}</li>
                   ))}

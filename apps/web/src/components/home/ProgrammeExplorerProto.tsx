@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { PaperAccent } from '@/components/paper/PaperAccent';
 import { useMemo, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import type { TrainingCategory } from '@hrri/shared';
@@ -56,6 +57,7 @@ export function ProgrammeExplorerProto({
             </h2>
           </div>
           <div>
+            <PaperAccent variant="portfolio" size={146} className="pe-art" />
             <label htmlFor="pe-q" className="small" style={{ fontWeight: 600 }}>
               Search Practical Training
             </label>

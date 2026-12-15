@@ -25,73 +25,142 @@ providers/MotionProvider ScrollTrigger registration, Lenis, per-route reveals + 
 components/AnimatedHeading  server-rendered word split (aria-label carries the full phrase)
 components/MotionPreference footer "Reduce motion" toggle (+ head script applied before paint)
 reveal/scrollReveal.ts   initScrollReveals, initHeroParallax
-three/                   BackgroundLayer → BackgroundScene → BridgeJourney, scrollMapper,
-                         sceneData (11 scenes), StaticFallback (SVG bridge)
+three/                   BackgroundLayer → BackgroundScene → GrowthSculpture, scrollMapper,
+                         sceneData (11 poses), StaticFallback (SVG ribbons)
 interactions/tilt.ts     delegated 3D card tilt
 styles/motion.css        tokens, hero entrance keyframes, micro-interactions, .bg3d stacking
-styles/enhance.css       palette, section tones, cards, buttons, nav/mega, videos, modal
+styles/enhance.css       section surfaces, cards, buttons, nav/mega, videos, modal
+styles/refine.css        v3: sculpture layering, opaque header/menus, statistics cards, solid cards
 ```
 
-## Signature background: "A perfect bridge" (education → employment)
+## Signature background v4: "Career Continuum" (2026-12-15, replaces the v3 growth sculpture)
 
-Original scene in `three/BridgeJourney.tsx` (replaced the earlier knowledge network). Twin gold arches,
-emerald hangers, a translucent deck with teal edges, campus blocks on the left and corporate towers on
-the right, eleven milestone rings along the deck and a runner light. One fixed canvas (`.bg3d`,
-`pointer-events: none`, `aria-hidden`, **z-index 0, behind the sections**). Section backgrounds are
-translucent (`styles/enhance.css`, "Section tones"), so each band's alpha decides how much of the
-journey shows: most in the hero and open areas, least behind dense reading.
+Files in `src/animations/three/`:
+- `continuumConfig.ts`: 11 milestones (one per `data-scene`), palette, plate dimensions, quality tiers.
+- `plateGeometry.ts`: annular-sector slab, rewritten in place each frame.
+- `CareerContinuum.tsx`: instanced plates, champagne edge strips and pathway line, lights, camera on CatmullRom paths, scissored render.
+- `stageRegions.ts`: the screen rectangles the canvas may draw in.
+- `BackgroundScene.tsx`: scheduler, damping, watchdog.
+- `BackgroundLayer.tsx`: loading rules.
+- `ContinuumStill.tsx`: server-rendered SVG first frame and fallback.
 
-The scene coordinate `s` (0–10) comes from real section positions (`scrollMapper.ts`, `data-scene`
-markers win), so scrolling up reverses the camera exactly. No pinning, no added page height.
+How it behaves:
+- **Stages.** Sections opt in with `data-stage="full|edge"`.
+  - `full`: drawn inside the section.
+  - `edge`: drawn only in side gutters of at least 180px.
+  - `data-stage-anchor` ties the sculpture to an element (photos, card, video grid, or an empty `.c3d-region`), so it never sits behind copy.
+  - `data-stage-mobile` allows drawing on narrow screens, around the anchor only.
+- **Scroll.** `ScrollMapper` turns the scroll position into a scene coordinate. Poses blend between milestones: spiral ↔ straight run, separate, curl, spin and twist. Scroll velocity adds twist.
+- **Pointer.** Pointer parallax works on desktop and tablet only.
+- **Rendering.** Renders only while a stage is visible and something is moving; idles at 30 fps on desktop. The watchdog lowers the pixel ratio first, then falls back to the static still.
+- **Loading.** On desktop, three.js loads after `load` plus an idle callback (2.5 s timeout). On phones and tablets it waits for the first interaction.
+- **Fallbacks.** With reduced motion, no WebGL, a lost context, forced colours, or the static tier, the canvas is not mounted (or is hidden) and the hero keeps the SVG still.
 
-| s | Section | What happens |
+Surfaces: `data-surface` (dark-midnight/royal/emerald/sage, pearl, mist, sage-light) is styled in `src/styles/continuum.css`. The tokens are in the "Colour system v4" block of `tokens.css`.
+
+Verification scripts: `scripts/continuum-shots.mjs` (per-section shots; `PW_ARGS` for no-WebGL) and `scripts/continuum-scroll.mjs` (video, scroll strip, reverse flick, heap).
+
+## Previous signature background: "The evolution of professional growth" (v3, superseded)
+
+Replaced the bridge scene, which reproduced the interaction reference too literally, translucent sections
+let it show behind text, and its colours (turquoise, violet, amber) clashed with the brand.
+
+`three/GrowthSculpture.tsx`: one architectural sculpture. Seven layered emerald ribbons and one muted
+metallic-gold ribbon sweep up an S-shaped spine (a career rising), framed by fine champagne contour lines.
+Ribbons are custom `BufferGeometry` built along a `CatmullRomCurve3` with tapered ends and a controlled
+twist, shaded with `MeshStandardMaterial` (studio reflections from `RoomEnvironment` via PMREM, a cool key
+light and a warm rim). Depth comes from geometry and light; the ribbons are opaque.
+
+**Layering.** Section backgrounds are opaque. The fixed canvas (`.bg3d`) sits at z-index 1, above section
+colours and below all content (`#main .wrap, .wrap-narrow, .container-page, .crumbs` at z-index 2,
+`styles/refine.css`). The sculpture shows only in margins, gutters and the padding between bands, never
+through cards, forms, menus or text containers.
+
+**Scroll.** `scrollMapper.ts` maps real section positions to a scene coordinate `s` (data-scene markers),
+plus `t`, the overall page progress. Within a section the pose holds while it is being read and moves over
+the second half of the section. `t` drives a steady rotation and the ribbons' flow, so scrolling always
+visibly moves the form; scrolling up reverses it exactly. No pinning, no added page height.
+
+| s | Section | Pose |
 |---|---|---|
-| 0 | Hero | Arches draw in over 2.4 s; camera framed to the right of the copy (film offset) |
-| 1 | Statistics | Camera starts crossing; first milestone turns gold |
-| 2 | Industry logos | Deck in full view |
-| 3 | Training explorer | Six category-coloured branch paths grow out behind the deck |
-| 4 | Career path | Runner travels the deck; passed rings stay gold |
-| 5 | Readiness | Corporate towers begin to rise |
-| 6 | Placements | Towers complete (emerald / turquoise / gold) |
-| 7 | Methodology | Closest pass under the arches |
-| 8 | Success stories | Warmer, quieter layer around the videos |
-| 9 | Heritage timeline | Approach to the far bank |
-| 10 | Counselling / footer | End orb and ring; scene settles |
+| 0 | Hero | Rises behind the photographs on the right; the headline side stays clear |
+| 1 | Statistics | Horizontal sweep behind the solid card row (visible in the gaps only) |
+| 2 | Industry logos | Opens out to the right edge; logos stay clear |
+| 3 | Training explorer | Structured, near-parallel column on the left edge |
+| 4 | Career path | Bends and flows forward on the right |
+| 5–6 | Readiness, placements | Right, then the left edge |
+| 7 | Methodology | Stacked parallel layers (learning stages) |
+| 8 | Success stories | Smaller, warmer, at the edge; thumbnails dominate |
+| 9 | Heritage | Fine gold contours, slow, left |
+| 10 | Counselling / footer | Settles; fades out as the footer arrives |
 
-Pointer: desktop camera offset (±1.3 units). Inner pages get the whole bridge mapped over their
-sections at 45% strength (they have fewer tinted bands). Quality tiers: desktop 650 dust points,
-tube 220 segments, light trails, DPR ≤ 1.5; tablet 380 / 160 / 1.25; phone 220 / 120, narrow framing.
-A frame-time watchdog lowers DPR, then falls back to the static SVG bridge (`StaticFallback.tsx`).
-No WebGL, context loss, Save-Data, low memory/cores, 2G, or reduced motion → static SVG bridge.
-Rendering is on demand and stops when the tab is hidden or the scene is settled; all geometries and
-materials are disposed on unmount.
+Left/right changes leave through the near edge and re-enter on the far one (never across content).
+Phones: five ribbons, smaller, pushed to the edge, 38% strength. Tiers: desktop 7 ribbons / 180 segments /
+8 contours, DPR ≤ 1.5, 30 fps idle drift; tablet 6 / 130 / 6; phone 5 / 96 / 4. Geometry is recomputed
+only when the pose or flow changes; rendering is on demand. The frame-time watchdog, context-loss handling
+and static fallback rules are unchanged. `StaticFallback.tsx` draws the same ribbons in SVG at the right edge.
 
-Loading: desktop fetches the 3D chunk after `load` + idle. Phones and tablets wait for the first
-scroll, touch or key press. Portal, admin, checkout and auth routes get no background.
+## Homepage statistics (v3)
+
+Five green-and-gold cards directly below the hero (`.hstats`), the only statistics block on the homepage
+(removed from Placements). Values come from `lib/proto/stats.ts` (`highlightStats`), derived from verified
+data: years = current year − 2007, clients 65 and alumni employers 106 from the showcase counts (kept
+separate), 24 awards (2009–2024), programmes and areas from the catalogue. `tests/unit/home-stats.test.ts`
+locks the approved values. Entrance once per visit: cards rise (24 px, 750 ms, 100 ms stagger), gold rule
+grows left to right (550 ms), numbers count from zero (1.7 s, power3.out), notes settle. Final values are in
+the server HTML; reduced motion shows them immediately. Hover: 6 px lift, deeper shadow, gradient shift,
+thin gold edge. No tilt. Layout: 5 across (desktop/laptop), 3 + 2 (tablet), 2 + 1 (large phones), stacked
+horizontal cards (≤ 400 px).
+
+## The Career Journey scene (v5, 2026-12-15)
+
+Replaces the Career Continuum sculpture as the single shared background scene. Same infrastructure: `ScrollMapper` (scroll → continuous chapter index), `StageRegions` (scissor rectangles from `data-stage*`), and the demand-rendering scheduler in `BackgroundScene.tsx`. No GSAP ScrollTrigger: a second scroll source of truth would duplicate `ScrollMapper`, so the scene stays reversible by construction (pose = pure function of scroll position).
+
+| File | Role |
+|---|---|
+| `three/journeyConfig.ts` | `CHAPTERS` pose table (one per `data-scene`), `PALETTE`, `QUALITY` tiers (DPR ≤ 1.5 desktop, 1.25 tablet/mobile, no idle rendering) |
+| `three/journeyObjects.ts` | globe, graduation cap (damped tassel), laptop with three screens, books, bulb, growth chart, skill plates on an orbit, illuminated paths, foundation, blob shadows |
+| `three/journeyTextures.ts` | canvas textures: screens, keyboard, Lucide skill icons (ISC), glow, shadow |
+| `three/CareerJourney.tsx` | pose interpolation, CatmullRom camera, viewport-relative sizing, scissored render |
+| `three/JourneyStill.tsx` | server-rendered SVG of the same composition: reduced motion, no WebGL, before load |
+
+Chapters: hero (whole composition) → statistics (receded) → training explorer (laptop leads, dashboard screen) → career path (skill icons orbit, Excel grid screen) → placements (chart grows to full) → student success (cap prominent, warm rim light) → enquiry (gold path completes). The chart carries no data labels and no invented figures.
+
+While a video dialog is open, `VideoCard.tsx` sets `data-video-playing` on `<html>`; the scene fades to 40 % and holds still.
+
+Unused since v5 (safe to delete): `CareerContinuum.tsx`, `continuumConfig.ts`, `plateGeometry.ts`, `ContinuumStill.tsx`.
 
 ## Interaction layer (phase 2)
 
 - **Card tilt** (`interactions/tilt.ts`): one delegated pointer listener, started once by
   `MotionProvider`. Fine pointers only, never inside forms or dialogs, off for reduced motion. Writes
-  `--rx/--ry/--mx/--my` in rAF; CSS applies `perspective(1000px)`, ≤7° Y / ≤6° X, lift 8px, scale 1.02,
-  and a pointer-following highlight. Media/stat cards use a softer factor. Keyboard focus gets a lift.
-- **Buttons**: lift + scale on hover, press scale .975, moving arrow, coloured glow, highlight sweep
-  (primary) or colour fill (secondary); gold focus ring.
+  `--rx/--ry/--mx/--my` in rAF; CSS applies `perspective(1000px)`, ≤4° Y / ≤3° X, lift 6px, no scale,
+  and a faint pointer-following highlight. Statistics cards are excluded. Media/stat cards use a softer factor. Keyboard focus gets a lift.
+- **Buttons**: solid emerald primary (#08644C → #064536 on hover), 2 px lift, soft shadow, arrow moves 4 px,
+  press .985; secondary = emerald outline on an opaque surface with a fill wipe; gold only for the top action
+  in a deep band (dark text). No glow, no scale, no sweep. Gold focus ring.
 - **Navigation**: "Practical Training" and "About Us" are links with a separate chevron button
   (`aria-expanded`, `aria-controls`). Hover opens after 80 ms, closes after 220 ms; a hover bridge
   covers the gap. Mega menu categories are real links to `/training/<slug>`; hovering or focusing one
   previews all its programmes (no cap). Escape, outside click and navigation close it. Mobile: label
   navigates, chevron expands.
-- **Section entrances**: card groups swing in on their left edge (rotateY −24° → 0); hero copy tips
-  back into depth as you scroll away (rotateX 16°, z −140) and returns on scroll up; the heritage
+- **Section entrances**: card groups rise 24 px into place in a short stagger (no rotation); the hero copy
+  no longer tips back on scroll; the heritage
   timeline draws left-to-right with clip-path, then each milestone steps in.
 - **Student videos** (`components/proto/VideoCard.tsx`): root cause of the tiny thumbnails was the
   thumbnail button carrying `vc-play`, the 64 px play-circle class, so the image was squeezed into it.
   Now 16:9 cards, 3/2/1 per row, portrait thumbnails contained over a blurred backdrop, and a modal
   (min(92vw, 1050px), focus trap, Escape, scroll lock, focus restored). The YouTube iframe is created
   only after a click and removed on close, which stops playback.
-- **Colour**: palette and category identities in `styles/tokens.css` (`--fam-*`, which is unlayered
-  and therefore the only place they can be set) and `styles/enhance.css` (section tones, cards, nav).
+- **Colour** (v3): one emerald + champagne-gold system. Raw palette `--hr-*` and semantic tokens `--sys-*`
+  (background, surface, action, accent, text, border, icon, focus, disabled) in `styles/tokens.css`; the
+  prototype's older names are re-pointed onto them. Every section surface is opaque (ivory, white, mint,
+  sage, light green, deep green); sky, lavender, indigo and peach bands and the per-tool rainbow tints were
+  removed. Header, mega menu and dropdowns are solid white. Category colours remain only as small dots.
+- **Navigation order** (v3): Home, About Us, Practical Training, Placements, Student Success Stories, Free
+  Student Tools, Contact Us, Search, Talk to a Counsellor. About Us submenu: About, Leadership, Our Journey
+  (`/leadership#our-journey`), Training Methodology, Industry Experts, Certifications and Awards, Why HR Remedy
+  India (`/about#why-hr-remedy-india`), Industry Connections, Gallery.
 
 ## Page motion
 

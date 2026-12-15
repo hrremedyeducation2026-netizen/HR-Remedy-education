@@ -6,7 +6,6 @@ import { Footer } from '@/components/layout/Footer';
 import { ConsentAndAnalytics } from '@/components/layout/ConsentAndAnalytics';
 import { INDEXABLE, SITE_URL } from '@/lib/site';
 import { MotionProvider } from '@/animations/providers/MotionProvider';
-import { BackgroundLayer } from '@/animations/three/BackgroundLayer';
 import { MOTION_PREF_SCRIPT } from '@/animations/components/MotionPreference';
 import './globals.css';
 
@@ -34,7 +33,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preload" href="/assets/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
-        <BackgroundLayer />
         <Header />
         <main id="main" tabIndex={-1} style={{ outline: 'none' }}>
           {children}

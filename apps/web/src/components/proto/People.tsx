@@ -6,7 +6,8 @@ import { ArrowRight, BadgeCheck, Layers, Users } from 'lucide-react';
 import { EXPERTISE, skillsOf } from '@/lib/proto/expertise';
 import { HISTORY } from '@/lib/proto/legacy-content';
 import { STAGE_EXAMPLES } from '@/lib/proto/methodology';
-import { SPECIALISATIONS } from '@/lib/proto/placements';
+import { SPECIALISATIONS, skillItems } from '@/lib/proto/placements';
+import { SkillPill } from '@/components/ui/SkillPill';
 import { categoryHref } from '@/lib/proto/routes';
 import { CATEGORIES, catById } from '@/lib/proto/site';
 import { EXPERT_INTRO, TRAINER_PROFILE, experienceLabel } from '@/lib/proto/trainers';
@@ -79,9 +80,11 @@ export function ExpertModel({ headingLevel = 2, initial = 'hr', compact }: { hea
         </div>
         <div>
           <H4>Practical skills</H4>
-          <ul className="chip-list">
-            {(spec?.skills ?? []).slice(0, 10).map((d) => (
-              <li key={d}>{d}</li>
+          <ul className="chip-list" role="list">
+            {skillItems(spec, 10).map((k) => (
+              <SkillPill key={k.id}>
+                {k.label}
+              </SkillPill>
             ))}
           </ul>
         </div>
@@ -136,7 +139,7 @@ export function ExpertModel({ headingLevel = 2, initial = 'hr', compact }: { hea
                 <div>
                   <dt>Practical skills</dt>
                   <dd>
-                    <ul className="chip-list">
+                    <ul className="chip-list" role="list">
                       {skillsOf(m).map((s) => (
                         <li key={s}>{s}</li>
                       ))}
@@ -262,7 +265,7 @@ export function Leadership({ headingLevel = 2, short }: { headingLevel?: 2 | 3; 
         </figure>
         <div className="lead1-copy">
           <span className="eyebrow">Leadership</span>
-          <H id={`${uid}-h`}>Leadership behind HR Remedy India</H>
+          <H id={`${uid}-h`} className="lead1-h">Leadership behind HR Remedy India</H>
           <H3 className="lead1-name">
             Sachin Sir <span>· {F.name}</span>
           </H3>
@@ -314,7 +317,7 @@ export function TrainingDirector({ headingLevel = 2, short }: { headingLevel?: 2
           <H3 className="lead1-name">Shalini Ma’am</H3>
           <p className="lead1-role">Director of Training Business</p>
           <p>Responsible for the training business of HR Remedy India Education, with a focus on:</p>
-          <ul className="chip-list">
+          <ul className="chip-list" role="list">
             {TD_AREAS.map((a) => (
               <li key={a}>{a}</li>
             ))}

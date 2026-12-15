@@ -9,7 +9,7 @@ import { animate } from 'motion';
 import { BEZIER, DURATION } from '../config/motionTokens';
 import { isFinePointer, isMobileWidth } from '../config/device';
 import { setLenis } from '../lib/smoothScroll';
-import { initHeroParallax, initScrollReveals } from '../reveal/scrollReveal';
+import { initScrollReveals } from '../reveal/scrollReveal';
 import { initTilt } from '../interactions/tilt';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
@@ -72,7 +72,6 @@ export function MotionProvider() {
     const id = requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         cleanups = [initScrollReveals(main, { mobile: isMobileWidth() })];
-        if (!isMobileWidth()) cleanups.push(initHeroParallax(main));
         ScrollTrigger.refresh();
       }),
     );

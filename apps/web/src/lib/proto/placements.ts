@@ -10,6 +10,18 @@ export interface Specialisation {
   tech?: { short: string; pathways: { stage: string; roles: string }[]; skillGroups: { name: string; items: string[] }[]; projects: string[]; challenge: TechChallenge };
 }
 
+/** Stable id for a skill label: "Payroll in Excel" → "payroll-in-excel". */
+export const skillId = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+export interface SkillItem { id: string; label: string }
+/** A specialisation's skills as content items. Every skill is presented alike; none is highlighted. */
+export function skillItems(spec: Specialisation | undefined, limit = Infinity): SkillItem[] {
+  return (spec?.skills ?? []).slice(0, limit).map((label) => {
+    const id = skillId(label);
+    return { id, label };
+  });
+}
+
 export const SPECIALISATIONS: Specialisation[] = [
   { id: 'hr', slug: 'hr', label: 'Human Resources', roles: ['Human Resources Executive', 'Human Resources Generalist', 'Human Resources Recruiter', 'Talent Acquisition Executive', 'Payroll Executive', 'Human Resources Operations Executive', 'Human Resources Analyst', 'Human Resources Business Partner'],
     skills: ['Sourcing and screening', 'Payroll in Excel', 'Labour law basics', 'Human Resources documentation', 'Communication', 'Human Resources metrics'],

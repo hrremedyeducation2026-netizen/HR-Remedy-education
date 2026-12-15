@@ -1,0 +1,130 @@
+/* ==========================================================================
+   "The Career Journey" (Dec 2026, v5). Loaded after continuum.css in @layer motion.
+   1. Hero stage: the 3D education environment leads the hero's right column; the two approved photographs
+      sit in front of its foundation (they are content, z 2; the canvas is z 1 and never covers a face).
+   2. Decorative stage regions for the training, skills and enquiry chapters.
+   3. Metallic champagne treatment (featured skills, premium CTAs, achievement marks).
+   ========================================================================== */
+
+/* ---------- 1. Hero stage ---------- */
+#main .hero .hero-art { aspect-ratio: 1 / 1.04; min-height: 0; }
+#main .hero .hero-stage { position: absolute; inset: -7% -9% 31% -9%; z-index: 0; }
+#main .hero .hero-stage .c3d-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .4));
+}
+#main .hero .hero-ph1 { inset: auto auto 0 0; width: 56%; aspect-ratio: 4 / 3; height: auto; z-index: 2; }
+#main .hero .hero-ph2 { inset: auto 0 9% auto; width: 41%; aspect-ratio: 4 / 3; height: auto; z-index: 2; }
+#main .hero .hero-art .seal { left: -24px; right: auto; bottom: 3%; width: 96px; height: 96px; z-index: 3; }
+#main .hero .hero-ph1 figcaption { font-size: .8rem; }
+@media (max-width: 959px) {
+  /* continuum.css hides decorative regions on narrow screens; the hero stage stays (still + anchor). */
+  #main .hero .c3d-region.hero-stage { display: block; }
+  #main .hero .hero-art { aspect-ratio: 1 / 1.08; max-width: 560px; margin-inline: auto; }
+  #main .hero .hero-stage { inset: -2% -4% 36% -4%; }
+  #main .hero .hero-art .seal { width: 78px; height: 78px; left: auto; right: -6px; bottom: 0; }
+  #main .hero .hero-art .seal b { font-size: 1.25rem; }
+}
+
+/* ---------- 2. Chapter stages ---------- */
+/* Practical training: the gap above the search field, wide screens only. */
+#main .pe-art { display: none; }
+@media (min-width: 960px) { #main .pe-art { display: block; height: clamp(120px, 11vw, 170px); margin-bottom: 10px; } }
+/* Skills: the space under the career-path heading. */
+#main .cp-art { height: clamp(240px, 26vw, 380px); margin-top: 12px; }
+/* Student success: the space above the introduction, wide screens only. */
+#main .st-art { display: none; }
+@media (min-width: 960px) { #main .st-art { display: block; height: clamp(150px, 15vw, 220px); margin-bottom: 12px; } }
+#main .st-aside p { margin: 0; }
+/* Enquiry: visible on phones too (the closing composition), smaller. */
+@media (max-width: 959px) {
+  #main .cta-band .c3d-region.cta-art { display: block; height: 220px; margin-top: 8px; }
+}
+
+/* The still stands in for the live scene in the placements and enquiry regions (fallback modes only). */
+#main .c3d-region:is(.pl-art, .cta-art) { position: relative; }
+#main .c3d-region:is(.pl-art, .cta-art) .c3d-still { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .9s ease; }
+html.c3d-live #main .c3d-region .c3d-still { opacity: 0; }
+
+/* ---------- 3. Metallic champagne ---------- */
+/* Reusable: apply .metal-gold to an authorised highlight (featured skill, premium CTA, achievement mark). */
+.metal-gold {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--metal-gold-ink);
+  background: var(--metal-gold-brush), var(--metal-gold-surface);
+  border: 1px solid var(--metal-gold-border);
+  box-shadow: var(--metal-gold-shadow);
+}
+/* One reflection per intentional interaction (hover or keyboard focus), never looping. */
+.metal-gold::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background: var(--metal-gold-sheen);
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='reduce']) :is(a, button).metal-gold::after,
+  html:not([data-motion='reduce']) .metal-gold:is(a, button)::after { transition: background-position .55s cubic-bezier(.22, 1, .36, 1), opacity .2s ease; }
+  html:not([data-motion='reduce']) :is(a, button).metal-gold:is(:hover, :focus-visible)::after { opacity: 1; background-position: -30% 0; }
+}
+
+/* Skill pills (components/ui/SkillPill.tsx). Ordinary pills keep the coordinated neutral treatment. */
+.chip-list .skill-pill--featured,
+.skill-pill--featured {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--metal-gold-ink);
+  background: var(--metal-gold-brush), var(--metal-gold-surface);
+  border: 1px solid var(--metal-gold-border);
+  box-shadow: var(--metal-gold-shadow);
+  font-weight: 600;
+  border-radius: 999px;
+}
+/* A fixed warm highlight along the top edge: the "lit from above" cue of real brushed metal. */
+.skill-pill--featured::before {
+  content: '';
+  position: absolute;
+  inset: 0 8% auto;
+  height: 45%;
+  z-index: -1;
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(180deg, rgba(255, 249, 226, .55), rgba(255, 249, 226, 0));
+  pointer-events: none;
+}
+#main [data-surface^='dark'] .skill-pill--featured { color: var(--metal-gold-ink); }
+
+/* Premium CTAs: the single highest-priority action of the hero and of placements (class set in the markup). */
+#main .btn.metal-gold {
+  --bg: transparent;
+  --bd: var(--metal-gold-border);
+  --fg: var(--metal-gold-ink);
+  background: var(--metal-gold-brush), var(--metal-gold-surface);
+  color: var(--metal-gold-ink);
+  box-shadow: var(--metal-gold-shadow), 0 14px 26px -16px rgba(228, 207, 159, .55);
+}
+#main .btn.metal-gold:hover { --bg: transparent; --bd: #9c7836; box-shadow: var(--metal-gold-shadow-hover), 0 18px 30px -16px rgba(228, 207, 159, .65); }
+/* "Since 2007" seal: an achievement mark in the same metal. */
+#main .hero .hero-art .seal { background: var(--metal-gold-brush), var(--metal-gold-surface); color: var(--metal-gold-ink); border: 1px solid var(--metal-gold-border); }
+
+/* Primary emerald buttons: a subtle dimensional edge (light top, darker base). */
+.btn:not(:is(.btn-ghost, .btn-soft, .btn-light, .btn-onDark, .btn-gold, .btn-danger, .metal-gold)) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(0, 0, 0, .06));
+}
+
+@media (forced-colors: active) {
+  .metal-gold, .skill-pill--featured, #main .hero .hero-art .seal { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+  .metal-gold::after, .skill-pill--featured::before { display: none; }
+}

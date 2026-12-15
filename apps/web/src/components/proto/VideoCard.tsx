@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Play, X } from 'lucide-react';
 import { AREA_LABEL, type Video } from '@/lib/proto/content';
@@ -12,6 +12,12 @@ const PORTRAIT = new Set(['cr-5']);
 function VideoDialog({ v, label, onClose }: { v: Video; label: string; onClose: () => void }) {
   const ref = useTrap(true, onClose);
   const id = useId();
+  // While a video plays, the 3D background recedes and holds still (read by animations/three/BackgroundScene).
+  useEffect(() => {
+    const html = document.documentElement;
+    html.setAttribute('data-video-playing', '');
+    return () => html.removeAttribute('data-video-playing');
+  }, []);
   return createPortal(
     <div className="vmodal-wrap">
       <div className="vmodal-scrim" onClick={onClose} />

@@ -1,5 +1,23 @@
 # Performance Report
 
+## 2026-12-15: v4 redesign (Career Continuum), measured A/B on the same machine
+
+Lighthouse 12.8.2, local `next start`, webpack builds of `HEAD` (38d1dc8) and the v4 working tree,
+run alternately, two runs each. This machine measured noticeably slower today than on 2026-12-14, so compare
+the rows with each other, not with the older tables below.
+
+| Build | Desktop perf | Desktop TBT | Mobile perf | Mobile LCP | Mobile TBT | CLS |
+|---|---|---|---|---|---|---|
+| Baseline 38d1dc8 | 64 / 62 | 1.08 / 1.17 s | 40 / 42 | 6.7 s | 8.0 / 4.3 s | 0 |
+| v4 | 64 / 65 | 1.31 / 1.08 s | 38 / 42 | 6.9 s | 6.3 / 3.6 s | 0 |
+
+No measurable regression; mobile TBT is very noisy here. Desktop LCP stays at 1.3 s, CLS 0, accessibility 100,
+best practices 96. Targets not met (unchanged from before): mobile LCP ≤ 2.5 s, Lighthouse 90+. Desktop three.js
+now starts after `load` plus an idle callback with a 2.5 s timeout (phones and tablets: first interaction).
+An A/B under 4× CPU throttling showed the hero still SVG, its drop-shadow and the gradient headline cost nothing
+measurable.
+
+
 All numbers are measured, not estimated: Lighthouse 12.8.2, headless Chrome, local `next start`
 production server on Windows, 2026-12-14. Mobile uses Lighthouse's default simulated throttling (Moto G
 class, 4× CPU, slow 4G). Local runs vary by about ±5 points.

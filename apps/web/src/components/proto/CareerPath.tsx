@@ -99,8 +99,9 @@ export function CareerPath({
             Find My Practical Training
             <ArrowRight size={18} aria-hidden />
           </button>
-          <Link className="btn btn-lg btn-ghost" href="/free-student-tools/industry-readiness">
+          <Link className="btn btn-lg btn-ready" href="/free-student-tools/industry-readiness">
             Check My Industry Readiness
+            <ArrowRight size={18} className="arr" aria-hidden />
           </Link>
         </div>
         <p className="xs muted">Guidance for exploring options, not a scientific or psychometric assessment.</p>

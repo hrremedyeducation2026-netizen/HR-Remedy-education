@@ -42,7 +42,10 @@ export default async function AboutPage() {
           <Photo name="learners-office-group" eager caption sizes="(max-width: 960px) 100vw, 520px" />
         </div>
       </header>
-      <section className="section">
+      <section className="section anchor-target" id="why-hr-remedy-india" aria-labelledby="why-h">
+        <div className="wrap">
+          <h2 id="why-h" style={{ marginTop: 0 }}>Why HR Remedy India</h2>
+        </div>
         <div className="wrap grid g3 about-cards">
           {[
             [

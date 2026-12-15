@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npm",
+      "args": ["exec", "-w", "@hrri/web", "--yes", "--", "shadcn@latest", "mcp"]
+    }
+  }
+}

@@ -23,7 +23,7 @@ export const STAGGER = {
 
 /** Vertical travel (px) for reveals. Mobile uses the reduced set. */
 export const DISTANCE = {
-  desktop: { text: 28, card: 32, image: 24, eyebrow: 16 },
+  desktop: { text: 24, card: 24, image: 20, eyebrow: 14 },
   mobile: { text: 16, card: 18, image: 12, eyebrow: 10 },
 } as const;
 

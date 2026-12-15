@@ -1,0 +1,334 @@
+/* ==========================================================================
+   Colour, interaction and depth layer (Dec 2026, phase 2).
+   Loaded in @layer motion (after the prototype layer), so it refines the approved design without
+   editing the prototype files. Structure, typography and imagery are unchanged.
+   ========================================================================== */
+
+/* ---------- 1. Palette ---------- */
+:root {
+  /* Short aliases onto the brand system in tokens.css (emerald + champagne gold). */
+  --c-brand: var(--hr-green-900);
+  --c-emerald: var(--hr-green-700);
+  --c-forest: var(--hr-green-950);
+  --c-gold: var(--hr-gold-400);
+  --c-gold-soft: var(--hr-gold-200);
+  --c-gold-ink: var(--hr-gold-700); /* gold for text on light backgrounds (AA) */
+  --c-mint: var(--hr-green-100);
+  --c-green-l: var(--hr-green-200);
+  --c-sage: var(--hr-sage-100);
+  --c-ivory: var(--hr-ivory);
+  --c-text: var(--sys-text);
+
+  /* --ink-900 and the --fam-* category colours live in tokens.css (unlayered, so they must be set there). */
+
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+}
+
+/* ---------- 2. Section surfaces ----------
+   Every band is opaque. The background sculpture (animations/three) is drawn above these colours but
+   below all content (.wrap is z-index 2, the canvas z-index 1), so it only shows in margins, gutters and
+   the padding between bands, never through cards, forms or text containers.
+   Rhythm: ivory → white → mint → ivory → deep green → sage → light green → deep green → ivory → … */
+.hero { background: linear-gradient(180deg, var(--hr-ivory) 0%, #f6f8f1 55%, var(--hr-green-100) 100%); }
+.hstats { background: var(--hr-green-100); }
+.lshow { background: var(--hr-white); border-color: var(--sys-border); }
+#explorer, .section#explorer { background: var(--hr-green-100); }
+[data-tone='sky'] { background: var(--hr-ivory); }
+[data-tone='green'] { background: var(--hr-green-200); }
+[data-tone='peach'] { background: linear-gradient(180deg, var(--hr-ivory), var(--hr-ivory-deep)); }
+[data-tone='mint'] { background: var(--hr-white); }
+[data-tone='indigo'] { background: var(--hr-sage-100); }
+[data-tone='ivory'] { background: var(--hr-ivory); }
+.sq { background: var(--hr-sage-100); }
+.experts { background: var(--hr-ivory); }
+.bridge2 { background: linear-gradient(180deg, var(--hr-green-900), var(--hr-green-950)); }
+.cta-band { background: linear-gradient(160deg, var(--hr-green-700) 0%, var(--hr-green-900) 70%); }
+
+/* Deep bands */
+[data-tone='deep'],
+[data-tone='dark'] {
+  color: var(--sys-text-on-dark-2);
+  background:
+    radial-gradient(1100px 480px at 88% -10%, rgba(232, 188, 96, .12), transparent 60%),
+    linear-gradient(180deg, var(--hr-green-900), var(--hr-green-950));
+}
+[data-tone='deep'] { background: linear-gradient(110deg, var(--hr-green-900), var(--hr-green-700)); }
+:is([data-tone='deep'], [data-tone='dark']) :is(h2, h3) { color: #fff; }
+:is([data-tone='deep'], [data-tone='dark']) .eyebrow { color: var(--hr-gold-200); }
+:is([data-tone='deep'], [data-tone='dark']) .section-head p,
+:is([data-tone='deep'], [data-tone='dark']) .wrap > p,
+:is([data-tone='deep'], [data-tone='dark']) .ready-band p { color: var(--sys-text-on-dark-2); }
+[data-tone='deep'] .ready-band { color: var(--hr-gold-200); }
+[data-tone='deep'] .ready-band .btn { --bg: var(--hr-gold-400); --bd: var(--hr-gold-400); --fg: var(--hr-green-950); --glow: rgba(6, 47, 39, .45); }
+[data-tone='deep'] .ready-band .btn:hover { --bg: var(--hr-gold-200); --bd: var(--hr-gold-200); }
+[data-tone='dark'] .ssuccess figcaption { color: #fff; }
+[data-tone='dark'] .ssuccess img { border-color: var(--hr-gold-400); }
+[data-tone='dark'] .ssuccess ~ p, [data-tone='dark'] .xs.muted, [data-tone='dark'] .small.muted { color: #c2d8ce; }
+:is([data-tone='deep'], [data-tone='dark']) .btn-ghost { --bg: transparent; --fg: #fff; --bd: rgba(255, 255, 255, .8); --fill: var(--hr-gold-400); --fill-fg: var(--hr-green-950); }
+:is([data-tone='deep'], [data-tone='dark']) a:not(.btn):not(.video-card *) { color: var(--hr-gold-200); }
+
+/* Eyebrows get a small accent rule so section starts read at a glance. */
+.section .eyebrow, .lshow .eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+.section .eyebrow::before, .lshow .eyebrow::before { content: ''; width: 22px; height: 2px; border-radius: 2px; background: currentColor; opacity: .7; }
+
+/* Hero headline accent: a slow emerald → gold shimmer on the "19+ years" phrase. */
+.hero .h-big {
+  background: linear-gradient(100deg, var(--hr-green-900) 0%, var(--hr-green-700) 32%, #9a7428 50%, var(--hr-green-700) 68%, var(--hr-green-900) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='reduce']) .hero .h-big { animation: shimmer 4.5s linear 1.6s 1; }
+}
+@keyframes shimmer { to { background-position: -220% 0; } }
+
+/* ---------- 3. Category colour system on cards, badges and chips ---------- */
+.course-card { background: linear-gradient(180deg, color-mix(in srgb, var(--fam) 7%, #fff), #fff 62%); border-color: color-mix(in srgb, var(--fam) 18%, var(--line)); }
+.course-card .cc-top { height: 5px; background: linear-gradient(90deg, var(--fam), color-mix(in srgb, var(--fam) 55%, var(--c-gold))); }
+.course-card .cc-fam { align-self: flex-start; padding: 4px 10px 4px 8px; border-radius: 999px; background: color-mix(in srgb, var(--fam) 12%, #fff); color: var(--fam); }
+.course-card .cc-act { background: color-mix(in srgb, var(--fam) 5%, #fff); border-top-color: color-mix(in srgb, var(--fam) 14%, var(--line)); }
+.course-card .cc-act .grow { color: var(--fam); }
+.course-card:hover { border-color: var(--fam); box-shadow: 0 28px 48px -22px color-mix(in srgb, var(--fam) 55%, transparent), 0 2px 6px rgba(23, 37, 34, .06); }
+.spec-chips a { transition: background .25s, border-color .25s, color .25s, transform .3s var(--ease-spring); }
+.spec-chips a:hover { background: color-mix(in srgb, var(--fam) 12%, #fff); border-color: var(--fam); color: var(--fam); transform: translateY(-2px); }
+
+/* Student tools and student questions: solid white cards, emerald icons on a mint tile, gold top rule on hover. */
+.tool-card { position: relative; background: var(--sys-surface); border-color: var(--sys-border); box-shadow: var(--sys-shadow-1); transition: border-color .3s, box-shadow .35s; }
+.tool-card svg { color: var(--sys-icon); }
+.tool-card:hover { border-color: var(--hr-green-700); box-shadow: var(--sys-shadow-2); }
+.sq-card { position: relative; background: var(--sys-surface); border-color: var(--sys-border); box-shadow: var(--sys-shadow-1); transition: border-color .3s, box-shadow .35s; }
+.sq-card:hover { border-color: var(--hr-green-700); box-shadow: var(--sys-shadow-2); }
+.sq-card svg { color: var(--sys-icon); }
+
+/* ---------- 4. 3D card tilt (variables written by animations/interactions/tilt.ts) ---------- */
+html.tilt-on :is(.course-card, .tool-card, .sq-card, .xp-card, .video-card, .tl-tile, .ach-card, .dir-card, .post-card, .trainer-card, .cg-card, .res-card, .event-card, .up-card, .paths li, .hero-proof > div, [data-tilt]) {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)) scale(var(--sc, 1));
+  transition: transform .55s var(--ease-out), box-shadow .35s, border-color .3s, background-color .3s;
+}
+html.tilt-on .is-tilting {
+  --lift: -6px;
+  --sc: 1;
+  position: relative;
+  z-index: 3;
+  transition: transform .14s ease-out, box-shadow .35s, border-color .3s, background-color .3s;
+}
+html.tilt-on :is(.video-card, .hero-proof > div, .paths li).is-tilting { --lift: -4px; --sc: 1; }
+/* Moving light that follows the pointer. */
+html.tilt-on :is(.course-card, .tool-card, .sq-card, .xp-card, .tl-tile, .video-card, [data-tilt])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity .35s;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .16), transparent 60%);
+}
+html.tilt-on .is-tilting::after { opacity: 1; }
+.xp-card, .tl-tile, .lstats > div, .video-card { position: relative; }
+
+/* ---------- 5. Buttons ----------
+   Primary: solid emerald, white text, soft shadow; hover lifts 2px, deepens, arrow moves.
+   Secondary: emerald outline on an opaque light surface; the fill wipes in on hover.
+   Gold: reserved for the single highest-priority action in a band (dark text, AA). No glow, no scale. */
+.btn {
+  --glow: rgba(6, 47, 39, .35);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(6, 47, 39, .08), 0 6px 14px -10px var(--glow);
+  transition: background-color .25s, color .25s, border-color .25s, transform .28s var(--ease-out), box-shadow .28s var(--ease-out);
+}
+.btn:not(:is(.btn-ghost, .btn-soft, .btn-light, .btn-onDark, .btn-gold, .btn-danger)) { --bg: var(--sys-action); --bd: var(--sys-action); --fg: var(--sys-action-fg); }
+.btn:not(:is(.btn-ghost, .btn-soft, .btn-light, .btn-onDark, .btn-gold, .btn-danger)):hover { --bg: var(--sys-action-hover); --bd: var(--sys-action-hover); }
+.btn-ghost { --bg: var(--sys-surface); --fg: var(--sys-secondary-fg); --bd: var(--sys-secondary-bd); --fill: var(--sys-action); --fill-fg: #fff; }
+.btn-soft { --bg: var(--sys-surface); --fg: var(--sys-secondary-fg); --bd: var(--sys-border-strong); --fill: var(--hr-green-100); --fill-fg: var(--hr-green-900); }
+.btn-gold { --bg: var(--hr-gold-400); --bd: var(--hr-gold-400); --fg: var(--hr-green-950); }
+.btn-gold:hover { --bg: var(--hr-gold-200); --bd: var(--hr-gold-200); }
+/* Secondary fill (wipes in from the left). */
+.btn:is(.btn-ghost, .btn-soft, .btn-onDark)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fill, var(--sys-action));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .4s var(--ease-out);
+  pointer-events: none;
+}
+.btn-ghost:hover, .btn-onDark:hover { --fg: var(--fill-fg, #fff); --bd: var(--fill, var(--sys-action)); }
+.btn-soft:hover { --fg: var(--fill-fg); --bd: var(--sys-action); }
+.btn .arr, .btn > svg:last-child { transition: transform .3s var(--ease-out); }
+@media (hover: hover) {
+  html:not([data-motion='reduce']) .btn:not([disabled]):not([aria-disabled='true']):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(6, 47, 39, .08), 0 14px 24px -14px var(--glow);
+  }
+  .btn:is(.btn-ghost, .btn-soft, .btn-onDark):hover::before { transform: scaleX(1); }
+  html:not([data-motion='reduce']) .btn:hover .arr, html:not([data-motion='reduce']) .btn:hover > svg:last-child { transform: translateX(4px); }
+}
+html:not([data-motion='reduce']) .btn:not([disabled]):active { transform: translateY(0) scale(.985); transition-duration: .1s; box-shadow: 0 1px 2px rgba(6, 47, 39, .12); }
+.btn[disabled], .btn[aria-disabled='true'] { --bg: var(--sys-disabled-bg); --bd: var(--sys-disabled-bg); --fg: var(--sys-disabled-fg); opacity: 1; box-shadow: none; }
+.btn:focus-visible { outline: 3px solid var(--hr-green-900); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+
+/* Text links: clean animated underline. */
+#main .wrap p a:not(.btn), #main .wrap li > a.link-like, .link-u {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size .3s var(--ease-out), color .2s;
+}
+#main .wrap p a:not(.btn):hover, .link-u:hover { background-size: 100% 2px; }
+
+/* Text links with an arrow, icon buttons. */
+.icon-btn { transition: background-color .25s, color .25s, transform .3s var(--ease-spring); }
+
+.mega-more, .grow { transition: gap .3s var(--ease-out), color .25s; }
+.mega-more:hover, .course-card .cc-act .grow:hover { gap: 9px; }
+
+/* ---------- 6. Navigation & mega menu ---------- */
+/* .nav-dd keeps the prototype positioning context (the panel is placed relative to the header). */
+.nav-split { display: inline-flex; align-items: center; }
+.nav-split .nav-link { padding-right: 4px; }
+.nav-caret {
+  display: inline-grid; place-items: center; width: 28px; height: 36px; margin-left: -2px;
+  border: 0; border-radius: 8px; background: none; color: var(--ink-700); cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+.nav-caret svg { transition: transform .3s var(--ease-out); }
+.nav-caret:hover, .nav-caret[aria-expanded='true'] { background: var(--c-mint); color: var(--c-emerald); }
+.nav-caret[aria-expanded='true'] svg { transform: rotate(180deg); }
+.nav-dd:has(.nav-caret[aria-expanded='true']) > .nav-split > .nav-link::after { transform: scaleX(1); }
+.nav-link { transition: color .2s; }
+.nav-link:hover { color: var(--c-emerald); }
+/* Invisible bridge across the gap between trigger and panel, so moving down never closes it. */
+.mega::before, .dd::before { content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+/* The panel's left edge sits right of the trigger's centre: extend the bridge back under the trigger. */
+/* Anchor the panel under its trigger (not centred on it) so the pointer can move straight down into it. */
+.nav-dd .mega { left: -16px; transform: none; animation-name: dropL; }
+.mega::before { left: 0; }
+.mega { grid-template-columns: 270px minmax(0, 1fr) 250px; border-top: 3px solid var(--c-emerald); }
+.mega-cat { position: relative; width: 100%; transition: background-color .2s, color .2s, padding-left .25s var(--ease-out); }
+.mega-cat .fam-dot { flex: none; }
+.mega-cat-name { flex: 1; }
+.mega-cat-n { font-size: .74rem; font-weight: 700; min-width: 24px; padding: 2px 7px; border-radius: 999px; text-align: center; background: color-mix(in srgb, var(--fam, #00875f) 12%, #fff); color: var(--fam, var(--c-emerald)); }
+.mega-cat[data-active], .mega-cat:hover, .mega-cat:focus-visible { background: color-mix(in srgb, var(--fam, #00875f) 10%, #fff); color: var(--fam, var(--c-brand)); padding-left: 16px; }
+.mega-cat[data-active]::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--fam); }
+.mega-all { color: var(--c-emerald); font-weight: 600; margin-top: 6px; }
+.mega-progs { border-radius: 12px; padding: 14px 12px 12px; background: linear-gradient(180deg, color-mix(in srgb, var(--fam) 7%, #fff), #fff 70%); }
+.mega-progs-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 8px 10px; }
+.mega-progs-h a { font-weight: 700; color: var(--fam); text-decoration: none; }
+.mega-progs-h a:hover { text-decoration: underline; }
+.mega-progs-h span { font-size: .78rem; color: var(--ink-500); white-space: nowrap; }
+.mega-list { max-height: min(52vh, 420px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.mega-list a { position: relative; transition: background-color .2s, color .2s, padding-left .25s var(--ease-out); }
+.mega-list a:hover, .mega-list a:focus-visible { background: color-mix(in srgb, var(--fam) 11%, #fff); color: var(--fam); padding-left: 16px; }
+.mega-more { display: inline-flex; align-items: center; gap: 6px; margin: 10px 8px 0; font-weight: 700; font-size: .9rem; color: var(--fam); text-decoration: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='reduce']) .mega-list a { animation: mega-in .38s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 22ms); }
+}
+@keyframes mega-in { from { opacity: 0; translate: -8px 0; } }
+
+/* Mobile menu: label navigates, chevron expands. */
+.m-row { display: flex; align-items: stretch; gap: 4px; }
+.m-row-link { flex: 1; display: flex; align-items: center; min-height: 48px; }
+.m-row-caret { flex: none; width: 48px; min-height: 48px; display: grid; place-items: center; border: 0; border-radius: 10px; background: var(--c-mint); color: var(--c-emerald); cursor: pointer; }
+.m-row-caret svg { transition: transform .3s var(--ease-out); }
+.m-row-caret[aria-expanded='true'] svg { transform: rotate(180deg); }
+.m-row-2 .m-row-link { color: var(--fam, inherit); font-weight: 600; }
+.m-row-2 .m-row-caret { width: 44px; min-height: 44px; background: color-mix(in srgb, var(--fam, #00875f) 10%, #fff); color: var(--fam, var(--c-emerald)); }
+.m-sub-progs { margin: 2px 0 8px 6px; padding-left: 12px; border-left: 2px solid var(--fam, var(--c-emerald)); }
+
+/* ---------- 7. Student success videos ---------- */
+.video-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 36px -24px rgba(23, 37, 34, .45);
+}
+.vc-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #0b1f1a;
+  cursor: pointer;
+}
+.vc-thumb .vc-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--ease-out); }
+.vc-thumb.is-portrait .vc-img { object-fit: contain; }
+.vc-thumb .vc-blur { position: absolute; inset: -10%; width: 120%; height: 120%; object-fit: cover; filter: blur(18px) brightness(.6); }
+.vc-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 30, 25, 0) 45%, rgba(4, 30, 25, .62)); transition: opacity .35s; }
+.vc-playbtn {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: 72px; height: 72px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--c-forest); background: var(--c-gold);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, .22), 0 14px 30px rgba(0, 0, 0, .35);
+  transition: scale .4s var(--ease-spring), box-shadow .4s;
+}
+.vc-playbtn svg { margin-left: 4px; }
+.vc-tag { position: absolute; left: 14px; bottom: 12px; padding: 4px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700; color: #fff; background: rgba(4, 30, 25, .85); }
+.video-card figcaption { display: grid; gap: 2px; padding: 14px 16px 16px; }
+.video-card figcaption b { font-size: 1.02rem; color: var(--ink-900); }
+.video-card figcaption span { font-size: .82rem; color: var(--ink-500); }
+.vc-thumb:hover .vc-img, .vc-thumb:focus-visible .vc-img { scale: 1.035; }
+.vc-thumb:hover .vc-playbtn, .vc-thumb:focus-visible .vc-playbtn { scale: 1.12; box-shadow: 0 0 0 9px rgba(255, 255, 255, .26), 0 18px 36px rgba(0, 0, 0, .4); }
+.vc-thumb:hover .vc-shade { opacity: .75; }
+.vc-thumb:focus-visible { outline: 3px solid var(--c-gold); outline-offset: -3px; }
+.video-card:hover { border-color: var(--c-gold); box-shadow: 0 30px 50px -26px rgba(23, 37, 34, .55); }
+.vc-dm { --vc: #6d28d9; } .vc-cr { --vc: #0369a1; } .vc-hr { --vc: #047857; }
+.vc-tag { background: var(--hr-green-900); }
+/* On the dark success band the cards are solid deep-green panels (no glass). */
+[data-tone='dark'] .video-card { background: var(--hr-green-900); border-color: rgba(255, 222, 160, .22); box-shadow: 0 24px 48px -26px rgba(0, 0, 0, .7); }
+[data-tone='dark'] .video-card:hover { border-color: var(--hr-gold-400); }
+[data-tone='dark'] .video-card figcaption b { color: #fff; }
+[data-tone='dark'] .video-card figcaption span { color: #c2d8ce; }
+
+/* Video modal */
+.vmodal-wrap { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; }
+.vmodal-scrim { position: absolute; inset: 0; background: rgba(3, 18, 15, .9); animation: fade .25s ease both; }
+.vmodal { position: relative; width: min(92vw, 1050px); border-radius: 16px; overflow: hidden; background: #06110f; box-shadow: 0 40px 90px -20px rgba(0, 0, 0, .8); animation: vmodal-in .34s var(--ease-out) both; }
+.vmodal-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 18px; }
+.vmodal-h h2 { margin: 0; font: 600 1rem var(--font-body); color: #e6f2ec; }
+.vmodal-x { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: rgba(255, 255, 255, .08); color: #fff; cursor: pointer; transition: background-color .2s, transform .3s var(--ease-spring); }
+.vmodal-x:hover { background: rgba(255, 255, 255, .18); transform: rotate(90deg); }
+.vmodal-x:focus-visible { outline: 3px solid var(--c-gold); outline-offset: 2px; }
+.vmodal-frame { position: relative; aspect-ratio: 16 / 9; max-height: calc(100dvh - 110px); background: #000; }
+.vmodal-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@keyframes vmodal-in { from { opacity: 0; transform: scale(.94) translateY(12px); } }
+
+/* ---------- 8. Small section details ---------- */
+.htl-rail li::before { transition: background-color .4s, transform .4s var(--ease-spring); }
+.htl-rail li:hover::before { background: var(--c-gold); border-color: var(--c-gold); transform: scale(1.25); }
+.acc-item, .acc { transition: background-color .3s; }
+.field input:focus, .field select:focus, .field textarea:focus { box-shadow: 0 0 0 4px rgba(0, 135, 95, .16); border-color: var(--c-emerald); }
+
+/* ---------- 9. Reduced motion: keep colour, drop movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::after, .btn::before, .vc-thumb .vc-img, .vc-playbtn, .mega-list a { transition: none !important; animation: none !important; }
+}
+html[data-motion='reduce'] .btn::after, html[data-motion='reduce'] .vc-thumb .vc-img, html[data-motion='reduce'] .vc-playbtn { transition: none !important; }
+html[data-motion='reduce'] .hero .h-big { animation: none; }
+
+/* ---------- Category landing: tools and related training ---------- */
+.cat-tools { background: color-mix(in srgb, var(--fam) 5%, var(--hr-ivory)); }
+.cat-tool-list { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.cat-tool-list li { padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid color-mix(in srgb, var(--fam) 26%, var(--line)); color: var(--ink-900); font-weight: 500; box-shadow: 0 6px 18px -14px color-mix(in srgb, var(--fam) 70%, transparent); }
+.cat-related-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.cat-related-card { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 14px 18px; border-radius: 14px; background: var(--fam-t); color: var(--fam); font-weight: 700; text-decoration: none; border: 1px solid color-mix(in srgb, var(--fam) 22%, transparent); transition: transform .3s var(--ease-spring), box-shadow .3s var(--ease-out); }
+.cat-related-card > span:nth-child(2) { flex: 1; }
+.cat-related-card .fam-dot { background: var(--fam); }
+.cat-related-card > span:last-child { transition: transform .25s var(--ease-out); }
+.cat-related-card:hover, .cat-related-card:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 30px -18px var(--fam); }
+.cat-related-card:hover > span:last-child { transform: translateX(4px); }

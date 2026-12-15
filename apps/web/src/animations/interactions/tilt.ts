@@ -11,7 +11,6 @@ export const TILT_SELECTOR = [
   '.sq-card',
   '.xp-card',
   '.video-card',
-  '.lstats > div',
   '.tl-tile',
   '.ach-card',
   '.dir-card',
@@ -27,10 +26,10 @@ export const TILT_SELECTOR = [
 ].join(', ');
 
 /** Large media cards tilt less, so video and photos stay comfortable to look at. */
-const SOFT = '.video-card, .lstats > div, .hero-proof > div, .paths li';
+const SOFT = '.video-card, .hero-proof > div, .paths li';
 
-const MAX_Y = 7; // degrees, horizontal pointer → rotateY
-const MAX_X = 6; // degrees, vertical pointer → rotateX
+const MAX_Y = 4; // degrees, horizontal pointer → rotateY
+const MAX_X = 3; // degrees, vertical pointer → rotateX
 
 function reduced() {
   return document.documentElement.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches;

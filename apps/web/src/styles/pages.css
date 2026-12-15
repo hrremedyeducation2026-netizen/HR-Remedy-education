@@ -429,7 +429,8 @@
 }
 
 /* ── QA fixes ── */
-[class*="-grid"] > *, .feat > *, .two > *, .dash > *, .explorer-grid > *, .course-layout > * { min-width: 0; }
+/* Explicit list, not [class*="-grid"]: a substring match on `class` makes every class change anywhere (e.g. Lenis on <html> per scroll) restyle the whole subtree. */
+:is(.about-grid, .ach-grid, .ach-grid2, .area-grid, .auth-grid, .aw-grid, .cat-hero-grid, .cd-grid, .cg-grid, .checkout-grid, .contact-grid, .course-hero-grid, .cp-home-grid, .cta-grid, .disc-grid, .enquire-grid, .event-grid, .ex-grid, .explorer-grid, .faq-grid, .ftr-grid, .gal-grid, .hero-grid, .history-grid, .list-grid, .pl-grid, .post-grid, .slot-grid, .spec-grid, .sq-grid, .tl-grid, .tool-grid, .xm-grid, .xp-grid) > *, .feat > *, .two > *, .dash > *, .explorer-grid > *, .course-layout > * { min-width: 0; }
 .h-big { overflow-wrap: anywhere; }
 .facts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin: 0; }
 .facts > div { padding: 20px; border-top: 3px solid var(--green-600); background: var(--card); border-radius: 0 0 var(--radius-md) var(--radius-md); }

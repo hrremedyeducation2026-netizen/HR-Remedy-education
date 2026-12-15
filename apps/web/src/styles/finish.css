@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Finishing pass: FAQ accordions, student success CTA, paper accents.
+   Imported last in layer(motion). Colours are the approved warm palette; contrast (WCAG 2.2):
+   #123f32 on #f7efde 10.3:1 · #38574b on #f7efde 7.0:1 · #087543 icon on #f1e9d8 4.8:1 · #073e2d on #f5e5be 9.7:1.
+   ========================================================================== */
+
+/* ---------- FAQ accordions (components/proto/ui.tsx Accordion, components/ui/FaqList.tsx) ----------
+   No panel of their own: they sit on the section's surface, separated by fine rules. */
+#main .acc,
+.faq-list { border-top: 1px solid #d4d5bf; background: transparent; }
+#main .acc-item,
+.faq-list details { border-bottom: 1px solid #d4d5bf; background: transparent; transition: background-color 0.25s var(--ease); }
+#main .acc-item:has(.acc-btn:hover),
+.faq-list details:has(> summary:hover) { background: #f1e9d8; }
+#main .acc-item:has(.acc-btn[aria-expanded='true']),
+.faq-list details[open] { background: #f7efde; }
+
+#main .acc-btn,
+.faq-list summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-height: 56px;
+  padding: 24px 18px;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 1rem + 0.3vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: #123f32;
+  cursor: pointer;
+}
+.faq-list summary { list-style: none; }
+.faq-list summary::-webkit-details-marker { display: none; }
+#main .acc-btn > span:first-child,
+.faq-list summary > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+#main .acc-panel .inner,
+.faq-list .faq-a { padding: 0 18px 24px; color: #38574b; line-height: 1.65; max-width: 70ch; }
+.faq-list .faq-a p { margin: 0; }
+
+@media (max-width: 640px) {
+  #main .acc-btn,
+  .faq-list summary { padding: 19px 10px; gap: 14px; }
+  #main .acc-panel .inner,
+  .faq-list .faq-a { padding: 0 10px 20px; }
+}
+
+/* Plus → minus: two bars; the vertical one turns flat when the item opens. Aligned to the first line of the question. */
+.pm {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -1px;
+  border-radius: 50%;
+  color: #087543;
+  transition: background-color 0.22s var(--ease);
+}
+.pm::before,
+.pm::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 2px;
+  margin: -1px 0 0 -7px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+.pm::after { transform: rotate(90deg); }
+:is(.acc-btn, .faq-list summary):hover .pm { background: rgba(8, 117, 67, 0.09); }
+:is(.acc-btn[aria-expanded='true'], .faq-list details[open] > summary) .pm::after { transform: rotate(180deg); opacity: 0; }
+
+/* Height and opacity: about 340ms opening, 260ms closing. The answers stay in the HTML either way. */
+#main .acc-panel { transition: grid-template-rows 0.26s var(--ease); }
+#main .acc-panel.open { transition-duration: 0.34s; }
+#main .acc-panel > div { opacity: 0; transition: opacity 0.18s var(--ease), visibility 0s 0.26s; }
+#main .acc-panel.open > div { opacity: 1; transition: opacity 0.26s var(--ease) 0.06s, visibility 0s; }
+@supports (interpolate-size: allow-keywords) {
+  .faq-list { interpolate-size: allow-keywords; }
+  .faq-list details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: block-size 0.26s var(--ease), opacity 0.18s var(--ease), content-visibility 0.26s allow-discrete;
+  }
+  .faq-list details[open]::details-content { block-size: auto; opacity: 1; transition-duration: 0.34s, 0.26s, 0.34s; }
+  /* ::details-content is not matched by the global `*` reduced-motion rule. */
+  @media (prefers-reduced-motion: reduce) { .faq-list details::details-content { transition: none; } }
+  html[data-motion='reduce'] .faq-list details::details-content { transition: none; }
+}
+/* Questions are headings (jump-by-heading) that keep the summary's type. */
+.faq-list summary .faq-q { margin: 0; font: inherit; color: inherit; letter-spacing: inherit; }
+
+/* Deep surfaces keep the light reading panel (dark text needs it). */
+#main [data-surface^='dark'] .acc { background: var(--surface-primary); border-radius: 14px; overflow: hidden; border-top: 0; }
+#main [data-surface^='dark'] .acc-item { background: transparent; border-color: var(--border-default); }
+#main [data-surface^='dark'] .acc-btn:focus-visible { outline-offset: -3px; } /* .acc clips outside rings */
+
+/* ---------- Student success: "View More Success Stories" (components/home/SuccessStoriesCta.tsx) ---------- */
+.st-more { display: flex; justify-content: center; margin: clamp(32px, 3vw, 44px) 0 clamp(8px, 1.5vw, 20px); }
+#main .st-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 26px;
+  border: 1px solid #e5cb8e;
+  border-radius: 12px;
+  background: #f5e5be;
+  color: #073e2d;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset;
+  transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+#main .st-more-btn .st-yt { color: #073e2d; flex: none; }
+#main .st-more-btn .arr { transition: transform 0.25s var(--ease); }
+#main .st-more-btn:hover { transform: translateY(-2px); background: #f9eccd; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.45); }
+#main .st-more-btn:hover .arr { transform: translate(3px, -3px); }
+#main .st-more-btn:active { transform: translateY(0) scale(0.98); }
+#main .st-more-btn:focus-visible { outline-width: 3px; outline-offset: 3px; } /* colour: the site's inverse focus ring on dark surfaces */
+@media (max-width: 560px) { #main .st-more-btn { width: 100%; } }
+
+/* ---------- Miniature paper sculptures (components/paper/PaperAccent.tsx) ----------
+   Decorative only: aria-hidden, no pointer events, size reserved from the viewBox (no layout shift). Hidden below
+   560px unless the accent opts in, and wherever a layout would push it against copy. */
+.paper-accent { pointer-events: none; user-select: none; line-height: 0; }
+.paper-accent .pa-box { display: block; width: var(--pa-w, 132px); max-width: 100%; }
+.paper-accent .pa-svg { display: block; width: 100%; height: auto; overflow: visible; }
+@media (max-width: 559px) {
+  .paper-accent:not(.paper-accent--mobile) { display: none; }
+  .paper-accent--mobile .pa-box { width: max(44px, min(90px, calc(var(--pa-w, 132px) * 0.55))); }
+}
+@media (forced-colors: active) { .paper-accent { display: none; } }
+
+/* Practical Training explorer: right-aligned above the search field (replaces the empty 3D slot). */
+#main .pe-art.paper-accent { display: none; }
+@media (min-width: 960px) { #main .pe-art.paper-accent { display: flex; justify-content: flex-end; height: auto; margin: 0 0 6px; } }
+
+
+/* Student success: above the aside copy, clear of the video grid. */
+#main .st-aside { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+@media (min-width: 821px) { #main .st-aside .st-accent { align-self: flex-end; margin-bottom: -6px; } }
+
+/* Certifications & awards: trophy beside the intro line. */
+#main .rec-aside { display: flex; align-items: flex-end; gap: 20px; }
+#main .rec-aside p { flex: 1; }
+@media (max-width: 820px) { #main .rec-aside { align-items: center; gap: 14px; } }
+
+/* FAQ heading column and enquiry band: under the links/actions, never beside the accordion or form. */
+#main .faq-accent { margin-top: 28px; }
+@media (max-width: 959px) { #main .faq-accent { display: none; } }
+#main .cta-accent { margin-top: 28px; }
+@media (max-width: 959px) { #main .cta-accent { display: none; } }
+
+/* Training-area hero: small object above the eyebrow. */
+#main .cat-accent { margin: 0 0 10px -4px; }
+@media (min-width: 560px) and (max-width: 959px) { #main .cat-accent .pa-box { width: 72px; } }
+
+/* ---------- "Check My Industry Readiness" (.btn-ready: page.tsx readiness band, CareerPath tool) ----------
+   Root cause of the black hover: the shared variants. `.btn-ghost` on dark surfaces fills gold with a
+   --cx-midnight-950 (near-black) label (continuum.css), and `.btn:hover` drops to --sys-action-hover / --green-700,
+   near-black bottle green on these bands. This variant states every state itself, so no shared hover can win.
+   Contrast: white on #086b43 6.6:1 · #073e2d on the lightest champagne stop #fff0bd 11.4:1, on the darkest #c9a35e 6.0:1. */
+#main .btn.btn-ready {
+  --bg: #086b43; --bd: #237a52; --fg: #fff;
+  background: #086b43;
+  color: #fff;
+  border: 1px solid #237a52;
+  border-radius: 13px;
+  box-shadow: 0 4px 14px rgba(5, 83, 52, 0.16);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0s linear 0.13s; /* the label flips at the cross-fade midpoint, never mid-blend */
+}
+/* Champagne surface (cross-fades in) and the single reflection sweep, both behind the label. */
+#main .btn.btn-ready::before,
+#main .btn.btn-ready::after { content: ''; position: absolute; pointer-events: none; z-index: -1; }
+#main .btn.btn-ready::before {
+  inset: 0;
+  background: linear-gradient(115deg, #c9a35e 0%, #e7c77f 20%, #fff0bd 38%, #e8ca83 55%, #cba65e 75%, #f3dba2 100%);
+  opacity: 0;
+  transform: none;
+  transition: opacity 0.27s linear; /* linear: the label switch at 0.13s is the true midpoint */
+}
+#main .btn.btn-ready::after {
+  top: -20%; bottom: -20%; left: 0; width: 34%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 252, 238, 0.7) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(-140%) skewX(-18deg);
+  opacity: 0;
+  /* On leave: fade out first, then return to the start unseen (no visible rewind). */
+  transition: opacity 0.2s ease, transform 0s linear 0.2s;
+}
+#main .btn.btn-ready .arr { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+#main .btn.btn-ready svg { color: inherit; stroke: currentColor; }
+#main .btn.btn-ready:hover { color: #073e2d; border-color: #c9a35e; background: #086b43; text-decoration: none; }
+#main .btn.btn-ready:hover::before { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-motion='reduce']) #main .btn.btn-ready:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(183, 135, 48, 0.24), 0 0 20px rgba(226, 185, 92, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  html:not([data-motion='reduce']) #main .btn.btn-ready:hover .arr { transform: translateX(4px); }
+  html:not([data-motion='reduce']) #main .btn.btn-ready:hover::after {
+    opacity: 1;
+    transform: translateX(420%) skewX(-18deg);
+    transition: opacity 0.15s ease, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (hover: none) { #main .btn.btn-ready:hover { color: #fff; border-color: #237a52; } #main .btn.btn-ready:hover::before { opacity: 0; } }
+html:not([data-motion='reduce']) #main .btn.btn-ready:active { transform: scale(0.98); transition-duration: 0.1s; }
+#main .btn.btn-ready:focus-visible { outline: 3px solid #0a5a3a; outline-offset: 3px; box-shadow: 0 4px 14px rgba(5, 83, 52, 0.16); }
+@media (forced-colors: active) { #main .btn.btn-ready::before, #main .btn.btn-ready::after { display: none; } }
+html[data-motion='reduce'] #main .btn.btn-ready, html[data-motion='reduce'] #main .btn.btn-ready::before { transition: none; }
+
+/* ---------- Placements: workplace scene (components/placements/PlacementScene.tsx) ---------- */
+/* ~56/44 split; the scene is centred against the whole content block. */
+#main .pl-band .pl-grid { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
+#main .pz { width: min(100%, 580px); margin-inline: auto; pointer-events: none; }
+#main .pz-svg { display: block; width: 100%; height: auto; aspect-ratio: 600 / 520; overflow: visible; }
+/* Phones and tablets: heading and copy, then the scene, then the specialisations and the action. */
+@media (max-width: 959px) {
+  #main .pl-band .pl-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  #main .pl-band .pl-copy { display: contents; }
+  #main .pl-band .pl-copy > .section-head { order: 1; margin-bottom: 8px; }
+  #main .pl-band .pl-scene { order: 2; display: block; width: min(100%, 340px); margin: 0 auto 20px; }
+  #main .pl-band .pl-copy > .spec-chips { order: 3; }
+  #main .pl-band .pl-copy > .btn { order: 4; align-self: flex-start; }
+}
+@media (min-width: 560px) and (max-width: 959px) { #main .pl-band .pl-scene { width: min(100%, 460px); } }
+@media (forced-colors: active) { #main .pz { display: none; } }
+
+/* Specialisation links: calm family markers, champagne hover edge, 2px lift, visible focus. */
+#main .pl-band .spec-chips .fam-dot { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--fam) 45%, #e4cf9f); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18); }
+#main .pl-band .spec-chips a { transition: border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s; }
+#main .pl-band .spec-chips a:hover { background: var(--cx-midnight-700); color: var(--text-inverse); border-color: #e4cf9f; }
+@media (hover: hover) and (pointer: fine) { html:not([data-motion='reduce']) #main .pl-band .spec-chips a:hover { transform: translateY(-2px); } }
+#main .pl-band .spec-chips a:focus-visible { background: var(--cx-midnight-700); color: var(--text-inverse); border-color: #e4cf9f; outline-offset: 3px; }
+
+/* Explore Placements (metal gold): 3px lift, soft gold shadow; the sheen and 4px arrow shift come from journey/enhance. */
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-motion='reduce']) #main .pl-band .btn.metal-gold:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--metal-gold-shadow-hover), 0 8px 24px rgba(183, 135, 48, 0.28), 0 0 20px rgba(226, 185, 92, 0.2);
+  }
+}

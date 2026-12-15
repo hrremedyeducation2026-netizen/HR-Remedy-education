@@ -34,7 +34,7 @@ const GROUPS = [
 ].join(',');
 
 // Never touch these (own animation, interactive state, or overlays).
-const EXCLUDE = '.hero, .lmq, .lstats, .hero-proof, .modal, .drawer, .lb, [data-no-reveal], .reveal, [aria-hidden="true"], .mega, .dd';
+const EXCLUDE = '.hero, .rh, .lmq, .lstats, .hero-proof, .modal, .drawer, .lb, [data-no-reveal], .reveal, [aria-hidden="true"], .mega, .dd';
 
 const TEXT_BLOCKS = [
   '.section-head > p',
@@ -141,17 +141,8 @@ export function initScrollReveals(root: HTMLElement, opts: { mobile: boolean }):
       items.push(...claim(Array.from(g.children) as HTMLElement[]));
     }
     if (items.length) {
-      // Cards swing in on their left edge (a restrained version of a page-turn), small lists simply rise.
-      const flip = (el: HTMLElement) => !opts.mobile && el.offsetWidth > 180 && el.offsetHeight > 90;
-      gsap.set(items, {
-        y: d.card,
-        opacity: 0,
-        transition: 'none',
-        rotationY: (_i: number, el: HTMLElement) => (flip(el) ? -24 : 0),
-        rotationX: (_i: number, el: HTMLElement) => (flip(el) ? 6 : 0),
-        transformPerspective: 1000,
-        transformOrigin: '0% 50%',
-      });
+      // Cards rise into place in a short, natural stagger (no rotation: content stays square and readable).
+      gsap.set(items, { y: d.card, opacity: 0, transition: 'none' });
       ScrollTrigger.batch(items, {
         start: REVEAL_START,
         once: true,
@@ -159,13 +150,11 @@ export function initScrollReveals(root: HTMLElement, opts: { mobile: boolean }):
           gsap.to(batch, {
             y: 0,
             opacity: 1,
-            rotationY: 0,
-            rotationX: 0,
-            duration: DURATION.card * 1.25,
+            duration: DURATION.card * 1.15,
             ease: EASE.out,
             stagger: STAGGER.items,
             overwrite: true,
-            clearProps: 'transform,opacity,transition,transformOrigin',
+            clearProps: 'transform,opacity,transition',
           }),
       });
     }
@@ -224,43 +213,5 @@ export function initScrollReveals(root: HTMLElement, opts: { mobile: boolean }):
     root.removeEventListener('focusin', onFocus);
     window.removeEventListener('beforeprint', onPrint);
     ctx.revert();
-  };
-}
-
-/** Restrained parallax for the hero photo collage (desktop only). */
-export function initHeroParallax(root: HTMLElement): () => void {
-  const hero = root.querySelector<HTMLElement>('.hero');
-  if (!hero) return () => {};
-  let ctx: gsap.Context | null = null;
-  let cancelled = false;
-  // Wait for the CSS entrance (mo-* keyframes) to finish: GSAP folds any in-flight translate/scale/rotate
-  // into its own transform, which would freeze the photos and seal mid-entrance.
-  const entrance = hero
-    .getAnimations({ subtree: true })
-    .filter((a) => a instanceof CSSAnimation && a.animationName.startsWith('mo-'))
-    .map((a) => a.finished.catch(() => undefined));
-  Promise.all(entrance).then(() => {
-    if (cancelled) return;
-    ctx = gsap.context(() => {
-      const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 };
-      gsap.to('.hero-ph1', { y: -24, ease: 'none', scrollTrigger: st });
-      gsap.to('.hero-ph2', { y: -56, ease: 'none', scrollTrigger: st });
-      gsap.to('.seal', { y: -80, ease: 'none', scrollTrigger: st });
-      gsap.to('.hero-art .hb', { y: 36, ease: 'none', scrollTrigger: st });
-      // The hero copy tips back into depth as the visitor scrolls away (and returns when scrolling up).
-      gsap.to('.hero-copy', {
-        rotationX: 16,
-        z: -140,
-        opacity: 0.35,
-        transformPerspective: 1100,
-        transformOrigin: '50% 100%',
-        ease: 'none',
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom 15%', scrub: 0.5 },
-      });
-    }, hero);
-  });
-  return () => {
-    cancelled = true;
-    ctx?.revert();
   };
 }
