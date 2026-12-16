@@ -3,6 +3,9 @@ import { ContactClient } from '@/components/proto/PagesClient';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getCatalogue } from '@/lib/data';
 import { buildMetadata, localBusinessJsonLd } from '@/lib/seo';
+import { getPageCopy } from '@/lib/cms/visual/server';
+import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
+
 
 export const revalidate = 3600;
 export const metadata = buildMetadata({
@@ -12,11 +15,12 @@ export const metadata = buildMetadata({
 });
 
 export default async function ContactPage() {
-  const { programmes, categories } = await getCatalogue();
+  const [{ programmes, categories }, L] = await Promise.all([getCatalogue(), getPageCopy('contact')]);
   return (
     <>
       <JsonLd data={localBusinessJsonLd()} />
-      <ContactClient programmes={programmes} categories={categories} />
+      <ContactClient programmes={programmes} categories={categories} hero={L.copy.hero as never} />
+      <CmsExtraBlocks blocks={L.blocks} />
     </>
   );
 }

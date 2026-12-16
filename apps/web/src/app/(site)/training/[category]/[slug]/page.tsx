@@ -1,3 +1,4 @@
+import { CmsVideo } from '@/components/cms/CmsVideo';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Award, Clock, GraduationCap, Info, MonitorPlay } from 'lucide-react';
@@ -15,7 +16,10 @@ import { STAGES, STAGE_EXAMPLES } from '@/lib/proto/methodology';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { catById } from '@/lib/proto/site';
 import { buildMetadata, courseJsonLd } from '@/lib/seo';
-import { photo, PHONE_HREF } from '@/lib/site';
+import { photo as photoName, PHONE_HREF } from '@/lib/site';
+
+// Programme photos are a built-in photo name or, once replaced in the CMS, a media-library URL.
+const photo = (src: string) => (src.includes('/') ? src : photoName(src));
 import { redirectOrNotFound } from '@/lib/cms/redirects';
 
 export const revalidate = 300;
@@ -133,7 +137,7 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
               <CompareButton programmeKey={key} title={p.title} label />
             </div>
           </div>
-          <Photo name={p.image} eager caption sizes="(max-width: 960px) 100vw, 480px" className="course-photo" />
+          <Photo name={p.image} image={p.image.includes('/') ? { src: p.image, alt: p.title, decorative: false, caption: '', focalX: 50, focalY: 50 } : undefined} eager caption sizes="(max-width: 960px) 100vw, 480px" className="course-photo" />
         </div>
       </header>
 
@@ -213,6 +217,13 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
               </>
             )}
           </section>
+
+          {(p as { video?: { youtubeId?: string; title?: string; transcriptUrl?: string } | null }).video?.youtubeId ? (
+            <section id="programme-video" aria-labelledby="pv-h">
+              <h2 id="pv-h">{(p as any).video.title}</h2>
+              <CmsVideo id={(p as any).video.youtubeId} title={(p as any).video.title} transcriptUrl={(p as any).video.transcriptUrl || undefined} />
+            </section>
+          ) : null}
 
           <section id="curriculum" aria-labelledby="cu-h">
             <div className="row between">

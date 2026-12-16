@@ -1,3 +1,4 @@
+import { getSharedCopy } from '@/lib/cms/visual/server';
 import { STUDENT_TOOLS } from '@hrri/content';
 import { getArticles, getCatalogue } from '@/lib/data';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
@@ -63,5 +64,5 @@ export async function Header() {
     { type: 'page', title: 'Industry Expert Trainers', to: '/industry-expert-trainers', sub: 'Page' },
   ];
 
-  return <SiteHeaderClient categories={menu} searchDocs={searchDocs} />;
+  return <SiteHeaderClient categories={menu} searchDocs={searchDocs} copy={(await getSharedCopy('shared-header')).copy} />;
 }

@@ -33,6 +33,7 @@ import { CompanyLogo, IndustryLogoShowcase } from './LogoShowcase';
 import { LogoStrip } from './LogoStrip';
 import { EXPERT_COPY } from './People';
 import { ToolGrid } from './ToolGrid';
+import { fillTokens } from '@/lib/cms/visual/resolve';
 import { Accordion, Crumbs, DemoNote, Empty, Modal, PageHero, Photo, Tabs, Verify } from './ui';
 import { VideoCard } from './VideoCard';
 
@@ -193,11 +194,23 @@ function TechExplorer({ spec }: { spec: Specialisation }) {
   );
 }
 
+/** Page-heading copy from the visual CMS (lib/cms/visual/templates.ts). */
+export interface HeroCopy {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  tertiary?: { label: string; href: string };
+}
+
 export function PlacementsClient({
   initialArea,
   programmes,
   categories,
+  hero,
 }: {
+  hero: HeroCopy;
   initialArea?: string;
   programmes: ProgrammeView[];
   categories: { slug: string; name: string }[];
@@ -213,20 +226,26 @@ export function PlacementsClient({
     <>
       <Crumbs items={[{ label: 'Placements' }]} />
       <PageHero
-        eyebrow="Placements"
-        title="From practical training to your first role"
-        lede="HR Remedy India also runs a recruitment business, so learners get practical help preparing for work. Placement support is not a job guarantee."
+        eyebrow={hero.eyebrow}
+        title={hero.title}
+        lede={hero.lede}
       >
         <div className="row" style={{ marginTop: 20 }}>
-          <Link className="btn btn-lg" href="/free-student-tools/industry-readiness">
-            Check My Readiness
-          </Link>
-          <Link className="btn btn-lg btn-soft" href="/training">
-            Explore Practical Training
-          </Link>
-          <a className="btn btn-lg btn-ghost" href="#pl-form">
-            Talk to a Placement Counsellor
-          </a>
+          {hero.primary?.label && hero.primary.href ? (
+            <Link className="btn btn-lg" href={hero.primary.href}>
+              {hero.primary.label}
+            </Link>
+          ) : null}
+          {hero.secondary?.label && hero.secondary.href ? (
+            <Link className="btn btn-lg btn-soft" href={hero.secondary.href}>
+              {hero.secondary.label}
+            </Link>
+          ) : null}
+          {hero.tertiary?.label && hero.tertiary.href ? (
+            <a className="btn btn-lg btn-ghost" href={hero.tertiary.href}>
+              {hero.tertiary.label}
+            </a>
+          ) : null}
         </div>
       </PageHero>
       <section className="section-tight" aria-label="HR Remedy India in figures">
@@ -499,7 +518,7 @@ export function PlacementsClient({
 }
 
 /* ───────────────────────── Student Success Stories ───────────────────────── */
-export function StoriesClient() {
+export function StoriesClient({ hero }: { hero: HeroCopy }) {
   const name = useId();
   const [area, setArea] = useState<'all' | 'hr' | 'cr' | 'dm'>('all');
   const [kind, setKind] = useState<'all' | 'video' | 'pictured'>('all');
@@ -509,9 +528,9 @@ export function StoriesClient() {
     <>
       <Crumbs items={[{ label: 'Student Success Stories' }]} />
       <PageHero
-        eyebrow="Student Success Stories"
-        title="Student Success Stories"
-        lede={`${STUDENT_VIDEOS.length} video stories published by HR Remedy India, and students featured on its testimonials page.`}
+        eyebrow={hero.eyebrow}
+        title={hero.title}
+        lede={fillTokens(hero.lede, { videoCount: STUDENT_VIDEOS.length })}
       />
       <section className="section-tight" aria-labelledby="st-feat">
         <div className="wrap stories-feat">
@@ -591,7 +610,7 @@ export function StoriesClient() {
 }
 
 /* ───────────────────────── Training Methodology ───────────────────────── */
-export function MethodologyClient() {
+export function MethodologyClient({ hero }: { hero: HeroCopy }) {
   const uid = useId().replace(/:/g, '');
   const [stage, setStage] = useState(0);
   const [fam, setFam] = useState<FamilyId>('hr');
@@ -600,9 +619,9 @@ export function MethodologyClient() {
     <>
       <Crumbs items={[{ label: 'About Us', to: '/about' }, { label: 'Training Methodology' }]} />
       <PageHero
-        eyebrow="Training Methodology"
-        title="How practical training works"
-        lede="Eight stages take you from understanding a concept to doing the work confidently. Choose a stage and a training area to see an example."
+        eyebrow={hero.eyebrow}
+        title={hero.title}
+        lede={hero.lede}
       />
       <section className="section-tight" aria-labelledby={`${uid}-h`} style={{ ['--fam' as string]: cat.color }}>
         <div className="wrap">
@@ -779,7 +798,7 @@ function ZoomViewer({ doc, onClose }: { doc: Doc | null; onClose: () => void }) 
   );
 }
 
-export function CertsClient() {
+export function CertsClient({ hero }: { hero: HeroCopy }) {
   const name = useId();
   const [type, setType] = useState<string>('all');
   const [open, setOpen] = useState<Doc | null>(null);
@@ -789,9 +808,9 @@ export function CertsClient() {
     <>
       <Crumbs items={[{ label: 'About Us', to: '/about' }, { label: 'Certifications & awards' }]} />
       <PageHero
-        eyebrow="Certifications & awards"
-        title="Certifications, awards and recognition"
-        lede="Original award documents and registration marks from HR Remedy India’s website, and the certificate learners receive. Select any item to view and zoom."
+        eyebrow={hero.eyebrow}
+        title={hero.title}
+        lede={hero.lede}
       />
       <section className="section-tight" aria-labelledby="cg-h">
         <div className="wrap">
@@ -917,7 +936,7 @@ function CompanyDetailPanel({ c, onClose }: { c: Company | null; onClose: () => 
   );
 }
 
-export function IndustryClient({ initialQ = '', initialRel = 'all' }: { initialQ?: string; initialRel?: string }) {
+export function IndustryClient({ initialQ = '', initialRel = 'all', hero }: { initialQ?: string; initialRel?: string; hero: HeroCopy }) {
   const [q, setQ] = useState(initialQ);
   const [letter, setLetter] = useState('');
   const [ind, setInd] = useState('');
@@ -969,9 +988,9 @@ export function IndustryClient({ initialQ = '', initialRel = 'all' }: { initialQ
     <>
       <Crumbs items={[{ label: 'About us', to: '/about' }, { label: 'Industry connections' }]} />
       <PageHero
-        eyebrow="Our industry connections"
-        title="A legacy built across industries"
-        lede={`${COUNTS.all} organisations from HR Remedy India’s own website: ${COUNTS.clients} listed as clients, and ${COUNTS.alumni} named as places where learners have worked. Some organisations are on both lists.`}
+        eyebrow={hero.eyebrow}
+        title={hero.title}
+        lede={fillTokens(hero.lede, { orgCount: COUNTS.all, clientCount: COUNTS.clients, alumniCount: COUNTS.alumni })}
       />
       <section className="section-tight">
         <div className="wrap">
@@ -1149,7 +1168,9 @@ export function IndustryClient({ initialQ = '', initialRel = 'all' }: { initialQ
 export function ContactClient({
   programmes,
   categories,
+  hero,
 }: {
+  hero: HeroCopy;
   programmes: ProgrammeView[];
   categories: { slug: string; name: string }[];
 }) {
@@ -1165,7 +1186,7 @@ export function ContactClient({
   return (
     <>
       <Crumbs items={[{ label: 'Contact' }]} />
-      <PageHero eyebrow="Contact us" title="Talk to the training desk" lede="Call, email, visit our office or send an enquiry." />
+      <PageHero eyebrow={hero.eyebrow} title={hero.title} lede={hero.lede} />
       <section className="section-tight">
         <div className="wrap contact-grid">
           <div className="stack">

@@ -120,9 +120,24 @@ const config: NextConfig = {
     return [...legacy, ...(await loadRedirects())];
   },
   async headers() {
-    const h = [{ source: '/:path*', headers: securityHeaders }];
+    const h: { source: string; headers: { key: string; value: string }[]; has?: { type: 'cookie'; key: string }[] }[] = [{ source: '/:path*', headers: securityHeaders }];
     if (!indexable) h.push({ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] });
     h.push({ source: '/media/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }] });
+    // Staff draft previews only (Next draft-mode cookie): allow framing by this same origin so the CMS
+    // editor can show the real page. Every other response keeps frame-ancestors 'none' / DENY.
+    h.push({
+      source: '/((?!_next/|api/|admin/).*)',
+      has: [{ type: 'cookie', key: '__prerender_bypass' }],
+      headers: [
+        { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        { key: 'Content-Security-Policy', value: (securityHeaders.find((x) => x.key === 'Content-Security-Policy')!.value as string).replace("frame-ancestors 'none'", "frame-ancestors 'self'") },
+      ],
+    });
+    // The CMS editor itself may embed same-origin pages (its preview frame). Public pages keep the stricter frame-src.
+    h.push({
+      source: '/admin/cms/:path*',
+      headers: [{ key: 'Content-Security-Policy', value: (securityHeaders.find((x) => x.key === 'Content-Security-Policy')!.value as string).replace('frame-src ', "frame-src 'self' ") }],
+    });
     return h;
   },
 };

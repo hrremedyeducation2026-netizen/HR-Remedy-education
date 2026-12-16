@@ -7,6 +7,9 @@
 | [EMAILJS.md](EMAILJS.md) | template variable mapping and when email is sent |
 | [SCHEDULER.md](SCHEDULER.md) | Vercel schedule and optional pg_cron for the notification worker |
 | [ADMIN-GUIDE.md](ADMIN-GUIDE.md) | how staff use the admin |
+| [visual-cms/WEBSITE-BLUEPRINT.md](visual-cms/WEBSITE-BLUEPRINT.md) | the `/admin/cms` workspace: blueprint, visual editor, permissions |
+| [visual-cms/ROLLOUT.md](visual-cms/ROLLOUT.md) | visual CMS migration order, rollback, local proof, scale |
+| [visual-cms/CMS-COVERAGE.csv](visual-cms/CMS-COVERAGE.csv) | route, section and field coverage (`npm run cms:inventory`) |
 
 ## Status (2026-12-16)
 
@@ -34,16 +37,13 @@ client-bundle secret scan (clean), Playwright screenshots at desktop and mobile 
 reduced motion, accessibility review of admin and forms (serious findings fixed).
 
 ## Known limits
-- The `/about`, `/leadership`, `/training-methodology`, `/industry-connections`,
-  `/industry-expert-trainers`, `/placements` and `/gallery` pages, the contact layout copy, the policy
-  pages, `/grievance` and the free student tools still render from code. Their content isn't in the CMS yet.
-- Homepage section order is fixed; only the "paths" section can be hidden.
+- Visual CMS (2026-12-16, local only): every information page, tool, policy, the training index, home and the shared header/footer are now editable from `/admin/cms`; see WEBSITE-BLUEPRINT.md. Interactive explorers, forms, consent wording, fees/batches and tool logic remain code-controlled (listed per section in CMS-COVERAGE.csv).
 - After a failed submit, some simple admin forms (invite staff, add organisation, add redirect, add
   note) show the error but clear what was typed. The content editor and the public forms keep input.
 - Success-stories CTA stays hidden until a verified combined playlist URL is set in Site settings.
 
 ## Pending operations: need your approval
-1. Push migrations 0100–0600 to Supabase project `kfruedjtlailujooriyo` (`supabase db push`, after a dump).
+1. Push migrations 0100–0700 (0700 = visual CMS functions, see visual-cms/ROLLOUT.md) to Supabase project `kfruedjtlailujooriyo` (`supabase db push`, after a dump).
 2. In Supabase Auth, set the redirect URLs, turn off sign-up and enable TOTP (SETUP.md §2).
 3. Add the Vercel environment variables in SETUP.md §1 (`SUPABASE_SECRET_KEY` and `CRON_SECRET` are new secrets; you enter them).
 4. Create the first owner (FIRST-OWNER.md). You choose the email.

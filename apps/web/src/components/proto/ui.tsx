@@ -14,6 +14,7 @@ export function Photo({
   className,
   eager,
   style,
+  image,
 }: {
   name: string;
   sizes?: string;
@@ -21,22 +22,29 @@ export function Photo({
   className?: string;
   eager?: boolean;
   style?: CSSProperties;
+  /** Visual CMS image: a media-library URL (or another photo name) with alt text and focal point. */
+  image?: { src: string; alt: string; decorative: boolean; caption: string; focalX: number; focalY: number };
 }) {
-  const p = PHOTOS[name] ?? PHOTOS['classroom-batch'];
+  const named = image?.src && !image.src.includes('/') ? image.src : name;
+  const p = PHOTOS[named] ?? PHOTOS['classroom-batch'];
+  const url = image?.src?.includes('/') ? image.src : null;
+  const alt = image?.decorative ? '' : image?.alt || p.alt;
+  const cap = image?.caption || (typeof caption === 'string' ? caption : p.caption);
   return (
     <figure className={`ph ${className ?? ''}`} style={style}>
       <img
-        src={`/assets/images/${name}-1200.webp`}
-        srcSet={`/assets/images/${name}-640.webp 640w, /assets/images/${name}-1200.webp 1200w`}
+        src={url ?? `/assets/images/${named}-1200.webp`}
+        srcSet={url ? undefined : `/assets/images/${named}-640.webp 640w, /assets/images/${named}-1200.webp 1200w`}
         sizes={sizes}
-        alt={p.alt}
+        alt={alt}
+        style={image && (image.focalX !== 50 || image.focalY !== 50) ? { objectPosition: `${image.focalX}% ${image.focalY}%` } : undefined}
         width={1200}
         height={900}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         fetchPriority={eager ? 'high' : undefined}
       />
-      {caption && <figcaption>{typeof caption === 'string' ? caption : p.caption}</figcaption>}
+      {caption && <figcaption>{cap}</figcaption>}
     </figure>
   );
 }

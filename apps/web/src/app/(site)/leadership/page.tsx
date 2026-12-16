@@ -3,6 +3,8 @@ import { HeritageTimeline } from '@/components/proto/Legacy';
 import { Leadership, TrainingDirector } from '@/components/proto/People';
 import { Crumbs, PageHero } from '@/components/proto/ui';
 import { HISTORY } from '@/lib/proto/legacy-content';
+import { getPageCopy } from '@/lib/cms/visual/server';
+import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
@@ -11,14 +13,15 @@ export const metadata = buildMetadata({
   path: '/leadership',
 });
 
-export default function LeadershipPage() {
+export default async function LeadershipPage() {
+  const L = await getPageCopy('leadership');
   return (
     <>
       <Crumbs items={[{ label: 'About us', to: '/about' }, { label: 'Leadership & history' }]} />
       <PageHero
-        eyebrow="Company history & leadership"
-        title="Our journey through the years"
-        lede="How an HR consulting firm in Pune grew a practical training institute alongside its recruitment, payroll and HR services."
+        eyebrow={L.copy.hero.eyebrow}
+        title={L.copy.hero.title}
+        lede={L.copy.hero.lede}
       />
       <section className="section-tight anchor-target" id="our-journey" aria-label="Our journey">
         <div className="wrap history-grid">
@@ -54,6 +57,7 @@ export default function LeadershipPage() {
       <div className="band-paper">
         <TrainingDirector />
       </div>
+      <CmsExtraBlocks blocks={L.blocks} />
     </>
   );
 }

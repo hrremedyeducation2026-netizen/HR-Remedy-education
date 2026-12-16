@@ -18,7 +18,7 @@ const lines = (maxItems: number, maxLen = 400) => z.array(plain(maxLen)).max(max
 /** Internal path (/training/...) or https URL. */
 export const hrefSchema = plain(500).refine((v) => v === '' || /^\/[A-Za-z0-9/_\-#?=&.]*$/.test(v) || /^https:\/\/[^\s<>"]+$/.test(v), 'Use a site path like /training or a full https:// link.');
 // Existing photo names (e.g. "hr-office"), site image paths, or approved media-library URLs.
-const imageRef = plain(500).refine((v) => v === '' || /^[a-z0-9][a-z0-9-]{0,80}$/.test(v) || /^\/(media|assets)\/[A-Za-z0-9/_.-]+$/.test(v) || /^https:\/\/[^\s<>"]+$/.test(v), 'Use an image from the media library, an existing /media/ path or a photo name.');
+const imageRef = plain(500).refine((v) => v === '' || /^[a-z0-9][a-z0-9-]{0,80}$/.test(v) || /^\/(media|assets)\/[A-Za-z0-9/_.-]+$/.test(v) || /^https:\/\/[^\s<>"]+$/.test(v) || (process.env.NODE_ENV !== 'production' && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/storage\/v1\/object\/public\/[^\s<>"']+$/.test(v)), 'Use an image from the media library, an existing /media/ path or a photo name.');
 export const slugSchema = z.string().trim().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Use lowercase letters, numbers and single hyphens.').max(120);
 const sortOrder = z.coerce.number().int().min(-100000).max(100000).default(0);
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -89,6 +89,8 @@ export const programmeSchema = z.looseObject({
   officialUrl: hrefSchema.nullable().optional(),
   relatedSlugs: lines(12, 120),
   ctaHref: hrefSchema.optional().default(''),
+  // Optional programme video (visual CMS). Loads from YouTube only when a visitor presses play.
+  video: z.object({ youtubeId: z.union([youtubeId, z.literal('')]).default(''), title: plain(160).default(''), transcriptUrl: z.union([z.literal(''), z.string().regex(/^https:\/\/[^\s<>"']+$/)]).default('') }).nullable().optional(),
   seo: seoSchema,
 });
 
@@ -140,6 +142,10 @@ export const certificationSchema = z.object({ ...base, title: req(160, 'Title'),
 export const awardSchema = z.object({ ...base, title: req(200, 'Title'), year: plain(10).default(''), description: plain(800).default(''), image: imageRef.default(''), sourceUrl: hrefSchema.optional().default('') });
 export const metricSchema = z.object({ ...base, label: req(120, 'Label'), value: req(40, 'Value'), evidence: req(400, 'Evidence') });
 
+// Visual CMS layout (ordered sections + field overrides). Shape only here; every block and field is
+// validated against its template in lib/cms/visual/resolve.ts before saving.
+export const layoutSchema = z.object({ schema: z.literal(1), blocks: z.array(z.looseObject({ id: z.string().max(41), visible: z.boolean(), fields: z.record(z.string().max(60), z.unknown()) })).max(60) });
+
 // ── Pages: typed section blocks only ───────────────────────────────────────
 const cta = z.object({ label: plain(60).default(''), href: hrefSchema.default('') });
 export const SECTION_TYPES = ['hero', 'facts', 'enquiry', 'paths', 'text'] as const;
@@ -165,6 +171,7 @@ export const pageSchema = z.object({
   title: req(160, 'Title'),
   sections: z.array(sectionSchema).max(30).default([]),
   featuredProgrammes: lines(12, 120),
+  layout: layoutSchema.optional(),
   seo: seoSchema,
 });
 
@@ -173,6 +180,7 @@ export const settingSchema = z.object({
   ...base,
   name: req(80, 'Name'),
   values: z.record(z.string().max(60), z.union([plain(1000), z.boolean(), z.number()])).default({}),
+  layout: layoutSchema.optional(),
 });
 
 export const KIND_SCHEMAS = {

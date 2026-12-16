@@ -742,7 +742,17 @@ export type Database = {
         }
         Returns: string
       }
+      cms_delete_unpublished_entry: { Args: { p_entry_id: string }; Returns: Json }
       cms_duplicate_entry: { Args: { p_entry_id: string }; Returns: string }
+      cms_entry_dependencies: {
+        Args: { p_entry_id: string }
+        Returns: {
+          ref_id: string
+          ref_kind: Database["public"]["Enums"]["content_kind"] | null
+          ref_slug: string
+          reason: string
+        }[]
+      }
       cms_publish_entry: {
         Args: {
           p_entry_id: string

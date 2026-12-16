@@ -1,5 +1,8 @@
 import { IndustryClient } from '@/components/proto/PagesClient';
 import { buildMetadata } from '@/lib/seo';
+import { getPageCopy } from '@/lib/cms/visual/server';
+import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
+
 
 export const revalidate = 600;
 export const metadata = buildMetadata({
@@ -15,5 +18,11 @@ export default async function IndustryConnectionsPage({
 }) {
   const sp = await searchParams;
   const rel = sp.rel ?? (sp.type === 'historical_client' ? 'client' : sp.type === 'learner_employer' ? 'alumni-employer' : 'all');
-  return <IndustryClient initialQ={sp.q ?? ''} initialRel={rel} />;
+  const L = await getPageCopy('industry-connections');
+  return (
+    <>
+      <IndustryClient initialQ={sp.q ?? ''} initialRel={rel} hero={L.copy.hero as never} />
+      <CmsExtraBlocks blocks={L.blocks} />
+    </>
+  );
 }

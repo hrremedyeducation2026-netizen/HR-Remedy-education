@@ -1,3 +1,4 @@
+import { getSharedCopy } from '@/lib/cms/visual/server';
 import { getCatalogue } from '@/lib/data';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { catById } from '@/lib/proto/site';
@@ -14,5 +15,5 @@ export async function Footer() {
     programmes: [],
     total: 0,
   }));
-  return <SiteFooterClient categories={mapped} />;
+  return <SiteFooterClient categories={mapped} copy={(await getSharedCopy('shared-footer')).copy} />;
 }
