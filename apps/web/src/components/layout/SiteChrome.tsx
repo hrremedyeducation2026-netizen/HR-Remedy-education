@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { BRAND } from '@hrri/shared';
+import { IS_DEMO_MODE } from '@/config/app';
 import { Drawer, Logo } from '@/components/proto/ui';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { COMPANY, catById } from '@/lib/proto/site';
@@ -821,7 +822,7 @@ export function SiteFooterClient({ categories }: { categories: ChromeCategory[] 
             </div>
           </div>
           <div className="ftr-bottom">
-            <span>© {new Date().getFullYear()} HR Remedy India · Frontend demonstration build. Forms, payments and accounts are simulated.</span>
+            <span>© {new Date().getFullYear()} HR Remedy India{IS_DEMO_MODE ? ' · Frontend demonstration build. Forms, payments and accounts are simulated.' : ''}</span>
             <span className="row" style={{ gap: 16 }}>
               <Link href="/privacy-policy">Privacy</Link>
               <Link href="/terms">Terms</Link>

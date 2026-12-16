@@ -345,6 +345,7 @@ export function Field({
   error,
   hint,
   optional,
+  required,
   children,
   id,
 }: {
@@ -352,7 +353,9 @@ export function Field({
   error?: string;
   hint?: string;
   optional?: boolean;
-  children: (p: { id: string; 'aria-invalid'?: boolean; 'aria-describedby'?: string }) => ReactNode;
+  /** Marks the control aria-required and shows a visual asterisk that is not read aloud. */
+  required?: boolean;
+  children: (p: { id: string; 'aria-invalid'?: boolean; 'aria-describedby'?: string; 'aria-required'?: boolean }) => ReactNode;
   id?: string;
 }) {
   const gen = useId();
@@ -362,6 +365,7 @@ export function Field({
     <div className={`field ${error ? 'invalid' : ''}`}>
       <label htmlFor={fid}>
         {label}
+        {required && <span aria-hidden="true"> *</span>}
         {optional && <span className="opt"> (optional)</span>}
       </label>
       {hint && (
@@ -369,7 +373,7 @@ export function Field({
           {hint}
         </span>
       )}
-      {children({ id: fid, 'aria-invalid': error ? true : undefined, 'aria-describedby': desc })}
+      {children({ id: fid, 'aria-invalid': error ? true : undefined, 'aria-describedby': desc, 'aria-required': required || undefined })}
       {error && (
         <span className="err" id={`${fid}-e`}>
           <AlertCircle size={14} aria-hidden />

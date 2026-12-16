@@ -1,0 +1,392 @@
+import { z } from 'zod';
+
+/**
+ * CMS content model. Each kind has a server-side zod schema (the payload contract) and a
+ * list of editor fields. Content is plain text only: no HTML, scripts or CSS are accepted,
+ * and the public renderers output it as escaped text.
+ */
+
+const SCRIPTY = /<\s*(script|iframe|object|embed|style)|javascript:|\bon[a-z]+\s*=/i;
+const plain = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .refine((v) => !SCRIPTY.test(v), 'Plain text only: scripts, embeds, styles and event handlers are not allowed.');
+const req = (max: number, label = 'This field') => plain(max).min(1, `${label} is required.`);
+const lines = (maxItems: number, maxLen = 400) => z.array(plain(maxLen)).max(maxItems).default([]);
+/** Internal path (/training/...) or https URL. */
+export const hrefSchema = plain(500).refine((v) => v === '' || /^\/[A-Za-z0-9/_\-#?=&.]*$/.test(v) || /^https:\/\/[^\s<>"]+$/.test(v), 'Use a site path like /training or a full https:// link.');
+// Existing photo names (e.g. "hr-office"), site image paths, or approved media-library URLs.
+const imageRef = plain(500).refine((v) => v === '' || /^[a-z0-9][a-z0-9-]{0,80}$/.test(v) || /^\/(media|assets)\/[A-Za-z0-9/_.-]+$/.test(v) || /^https:\/\/[^\s<>"]+$/.test(v), 'Use an image from the media library, an existing /media/ path or a photo name.');
+export const slugSchema = z.string().trim().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Use lowercase letters, numbers and single hyphens.').max(120);
+const sortOrder = z.coerce.number().int().min(-100000).max(100000).default(0);
+const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+export const youtubeId = z.string().trim().regex(YOUTUBE_ID, 'Enter an 11-character YouTube video ID.');
+export const PLAYLIST_RE = /^https:\/\/www\.youtube\.com\/playlist\?list=[A-Za-z0-9_-]{10,}$/;
+
+export const seoSchema = z
+  .object({
+    title: plain(90).default(''),
+    description: plain(170).default(''),
+    h1: plain(140).default(''),
+    primaryKeyword: plain(80).default(''),
+    secondaryKeywords: lines(20, 80),
+    canonical: hrefSchema.optional().default(''),
+    ogImage: imageRef.optional().default(''),
+    noindex: z.boolean().default(false),
+  })
+  .default({ title: '', description: '', h1: '', primaryKeyword: '', secondaryKeywords: [], canonical: '', ogImage: '', noindex: false });
+
+const faq = z.object({ q: req(300, 'Question'), a: req(2000, 'Answer') });
+const career = z.object({ role: req(120, 'Role'), work: plain(600).default('') });
+const moduleOutline = z.object({ title: req(200, 'Module title'), items: lines(60, 300), hours: z.coerce.number().min(0).max(1000).optional() });
+const base = { slug: slugSchema, sortOrder, featured: z.boolean().default(false) };
+
+// Catalogue documents keep any additional imported fields (loose), but every known field is typed.
+export const categorySchema = z.looseObject({
+  ...base,
+  code: plain(40).default(''),
+  name: req(120, 'Name'),
+  shortName: plain(60).default(''),
+  intro: plain(1200).default(''),
+  description: plain(4000).default(''),
+  eligibility: plain(1500).default(''),
+  methods: lines(30),
+  careers: z.array(career).max(30).default([]),
+  faqs: z.array(faq).max(30).default([]),
+  image: imageRef.default(''),
+  accent: plain(30).default(''),
+  officialUrl: hrefSchema.nullable().optional(),
+  seo: seoSchema,
+});
+
+export const programmeSchema = z.looseObject({
+  ...base,
+  code: plain(40).default(''),
+  title: req(160, 'Title'),
+  shortTitle: plain(80).default(''),
+  summary: plain(600).default(''),
+  intro: lines(10, 2000),
+  learn: lines(40),
+  suits: lines(30),
+  practise: lines(40),
+  modules: z.array(moduleOutline).max(60).default([]),
+  tools: lines(60, 120),
+  projects: lines(40),
+  careers: z.array(career).max(30).default([]),
+  eligibility: plain(1500).default(''),
+  duration: plain(120).nullable().default(null),
+  modes: lines(5, 40),
+  delivery: plain(400).default(''),
+  certificate: plain(400).default(''),
+  // Only a verified fee may be published; leave empty to show "Request fee details".
+  fee: z.object({ amountInr: z.coerce.number().int().min(0).max(10_000_000), note: plain(200).optional() }).nullable().default(null),
+  faqs: z.array(faq).max(30).default([]),
+  keywords: lines(30, 80),
+  image: imageRef.default(''),
+  verification: plain(40).default('unverified'),
+  officialUrl: hrefSchema.nullable().optional(),
+  relatedSlugs: lines(12, 120),
+  ctaHref: hrefSchema.optional().default(''),
+  seo: seoSchema,
+});
+
+export const landingPageSchema = z.looseObject({
+  ...base,
+  path: z.string().trim().regex(/^\/[a-z0-9/-]+$/, 'Use a lowercase site path such as /training/hr/pune.'),
+  type: plain(40).default('location'),
+  intent: plain(40).default('commercial'),
+  location: plain(80).nullable().optional(),
+  programmeSlugs: lines(30, 120),
+  categorySlug: plain(120).optional(),
+  hero: z.object({ eyebrow: plain(120).default(''), lead: plain(800).default('') }),
+  sections: z.array(z.object({ heading: req(160, 'Heading'), body: lines(12, 2000), bullets: lines(30).optional() })).max(20).default([]),
+  faqs: z.array(faq).max(20).default([]),
+  seo: seoSchema,
+});
+
+export const articleSchema = z.looseObject({
+  ...base,
+  category: plain(80).default(''),
+  title: req(160, 'Title'),
+  excerpt: plain(400).default(''),
+  author: plain(120).default('HR Remedy India'),
+  publishedAt: plain(40).default(''),
+  readingMinutes: z.coerce.number().int().min(1).max(120).optional(),
+  relatedProgrammes: lines(10, 120),
+  body: z.array(z.object({ heading: plain(160).default(''), paragraphs: lines(20, 3000), bullets: lines(30).optional() })).max(40).default([]),
+  faqs: z.array(faq).max(20).default([]),
+  seo: seoSchema,
+});
+
+export const articleCategorySchema = z.object({ ...base, name: req(80, 'Name'), description: plain(400).default('') });
+export const faqSchema = z.object({ ...base, question: req(300, 'Question'), answer: req(2000, 'Answer'), group: z.enum(['home', 'general', 'placements', 'fees']).default('general') });
+export const testimonialSchema = z.object({ ...base, name: req(120, 'Name'), text: req(1500, 'Quote'), context: z.enum(['student', 'client']).default('student'), sourceUrl: hrefSchema.optional().default(''), approved: z.boolean().default(false) });
+export const successStorySchema = z.object({
+  ...base,
+  name: plain(120).default(''),
+  area: plain(40).default(''),
+  youtubeId: z.union([youtubeId, z.literal('')]).default(''),
+  poster: imageRef.default(''),
+  photo: imageRef.default(''),
+  course: plain(160).nullable().default(null),
+  role: plain(160).nullable().default(null),
+  employer: plain(160).nullable().default(null),
+  sourceUrl: hrefSchema.optional().default(''),
+});
+export const trainerSchema = z.object({ ...base, name: req(120, 'Name'), title: plain(160).default(''), specialisation: plain(200).default(''), bio: plain(2000).default(''), photo: imageRef.default(''), experienceYears: z.coerce.number().int().min(0).max(60).nullable().default(null) });
+export const certificationSchema = z.object({ ...base, title: req(160, 'Title'), publicLabel: plain(300).default(''), mark: imageRef.default(''), status: plain(40).default('mark-only'), sourceUrl: hrefSchema.optional().default('') });
+export const awardSchema = z.object({ ...base, title: req(200, 'Title'), year: plain(10).default(''), description: plain(800).default(''), image: imageRef.default(''), sourceUrl: hrefSchema.optional().default('') });
+export const metricSchema = z.object({ ...base, label: req(120, 'Label'), value: req(40, 'Value'), evidence: req(400, 'Evidence') });
+
+// ── Pages: typed section blocks only ───────────────────────────────────────
+const cta = z.object({ label: plain(60).default(''), href: hrefSchema.default('') });
+export const SECTION_TYPES = ['hero', 'facts', 'enquiry', 'paths', 'text'] as const;
+export const sectionSchema = z.discriminatedUnion('type', [
+  z.object({
+    type: z.literal('hero'),
+    visible: z.boolean().default(true),
+    // "{heritage}" in a heading line renders the gold "19+ years" label in the approved style.
+    headingLines: z.array(plain(80)).min(1).max(4),
+    lede: plain(600).default(''),
+    primaryCta: cta,
+    secondaryCta: cta,
+    animation: z.enum(['career-journey', 'none']).default('career-journey'),
+  }),
+  z.object({ type: z.literal('facts'), visible: z.boolean().default(true), items: z.array(z.object({ value: req(40, 'Value'), label: req(80, 'Label') })).length(3, 'The hero shows exactly three facts.') }),
+  z.object({ type: z.literal('paths'), visible: z.boolean().default(true), heading: plain(120).default('') }),
+  z.object({ type: z.literal('enquiry'), visible: z.boolean().default(true), heading: plain(160).default(''), emphasis: plain(80).default(''), lede: plain(600).default('') }),
+  z.object({ type: z.literal('text'), visible: z.boolean().default(true), heading: plain(160).default(''), paragraphs: lines(12, 3000) }),
+]);
+export const pageSchema = z.object({
+  ...base,
+  path: z.string().trim().regex(/^\/[a-z0-9/-]*$/, 'Use a lowercase site path such as /about.'),
+  title: req(160, 'Title'),
+  sections: z.array(sectionSchema).max(30).default([]),
+  featuredProgrammes: lines(12, 120),
+  seo: seoSchema,
+});
+
+// ── Settings ───────────────────────────────────────────────────────────────
+export const settingSchema = z.object({
+  ...base,
+  name: req(80, 'Name'),
+  values: z.record(z.string().max(60), z.union([plain(1000), z.boolean(), z.number()])).default({}),
+});
+
+export const KIND_SCHEMAS = {
+  page: pageSchema,
+  category: categorySchema,
+  programme: programmeSchema,
+  landing_page: landingPageSchema,
+  article: articleSchema,
+  article_category: articleCategorySchema,
+  faq: faqSchema,
+  testimonial: testimonialSchema,
+  success_story: successStorySchema,
+  trainer: trainerSchema,
+  certification: certificationSchema,
+  award: awardSchema,
+  metric: metricSchema,
+  setting: settingSchema,
+} as const;
+export type ContentKind = keyof typeof KIND_SCHEMAS;
+export const CONTENT_KINDS = Object.keys(KIND_SCHEMAS) as ContentKind[];
+export const isContentKind = (v: string): v is ContentKind => v in KIND_SCHEMAS;
+
+/** Validates a document for a kind. Returns field-level messages keyed by dot path. */
+export function validateDocument(kind: ContentKind, data: unknown): { ok: true; data: Record<string, unknown> } | { ok: false; errors: Record<string, string> } {
+  const r = KIND_SCHEMAS[kind].safeParse(data);
+  if (r.success) return { ok: true, data: r.data as Record<string, unknown> };
+  const errors: Record<string, string> = {};
+  for (const i of r.error.issues) {
+    const k = i.path.join('.') || '_';
+    if (!errors[k]) errors[k] = i.message;
+  }
+  return { ok: false, errors };
+}
+
+/** Pre-publish checks beyond shape: things that must be true before a page goes live. */
+export function publishBlockers(kind: ContentKind, d: Record<string, any>): string[] {
+  const out: string[] = [];
+  if (['category', 'programme', 'landing_page', 'article', 'page'].includes(kind)) {
+    if (!d.seo?.title) out.push('Add an SEO title.');
+    if (!d.seo?.description) out.push('Add a meta description.');
+  }
+  if (kind === 'programme') {
+    const text = JSON.stringify(d).toLowerCase();
+    if (/(100%|guaranteed?)\s*(job|placement)|placement\s*guarantee/.test(text)) out.push('Remove placement guarantees: only placement assistance may be described.');
+  }
+  if (kind === 'testimonial' && !d.approved) out.push('Mark the testimonial as approved by the person quoted before publishing.');
+  if (kind === 'setting' && d.slug === 'videos' && d.values?.playlistUrl && !PLAYLIST_RE.test(String(d.values.playlistUrl))) out.push('The playlist must be a https://www.youtube.com/playlist?list=… link.');
+  return out;
+}
+
+// ── Editor field definitions ───────────────────────────────────────────────
+export type FieldType = 'text' | 'textarea' | 'lines' | 'number' | 'bool' | 'select' | 'json' | 'href' | 'image';
+export interface FieldDef {
+  name: string;
+  label: string;
+  type: FieldType;
+  hint?: string;
+  options?: readonly string[];
+  wide?: boolean;
+}
+
+const SEO_FIELDS: FieldDef[] = [
+  { name: 'seo.title', label: 'SEO title', type: 'text', hint: '50–60 characters. Required to publish.' },
+  { name: 'seo.description', label: 'Meta description', type: 'textarea', hint: '140–160 characters. Required to publish.' },
+  { name: 'seo.h1', label: 'Page heading (H1)', type: 'text' },
+  { name: 'seo.primaryKeyword', label: 'Primary keyword', type: 'text', hint: 'One page owns each primary keyword. Conflicts show on the SEO screen.' },
+  { name: 'seo.secondaryKeywords', label: 'Related terms', type: 'lines', hint: 'One per line.' },
+  { name: 'seo.canonical', label: 'Canonical override', type: 'href', hint: 'Leave empty to use this page’s own URL.' },
+  { name: 'seo.ogImage', label: 'Social image', type: 'image' },
+  { name: 'seo.noindex', label: 'Hide from search engines (noindex)', type: 'bool' },
+];
+const BASE_FIELDS: FieldDef[] = [
+  { name: 'slug', label: 'Slug', type: 'text', hint: 'Lowercase words joined by hyphens. Changing it on a live page adds a redirect automatically.' },
+  { name: 'sortOrder', label: 'Display order', type: 'number', hint: 'Lower numbers show first. Independent of the URL.' },
+  { name: 'featured', label: 'Featured', type: 'bool' },
+];
+const JSON_HINT = 'Structured list. Edit carefully; the server checks the format before saving.';
+
+export const KIND_META: Record<ContentKind, { label: string; singular: string; group: 'Training' | 'Pages' | 'Content' | 'Settings'; titleField: string; fields: FieldDef[] }> = {
+  page: {
+    label: 'Pages',
+    singular: 'page',
+    group: 'Pages',
+    titleField: 'title',
+    fields: [{ name: 'title', label: 'Internal title', type: 'text' }, { name: 'path', label: 'URL path', type: 'text' }, ...BASE_FIELDS, { name: 'featuredProgrammes', label: 'Featured programme slugs', type: 'lines' }, { name: 'sections', label: 'Sections', type: 'json', wide: true, hint: `Allowed section types: ${SECTION_TYPES.join(', ')}. ${JSON_HINT}` }, ...SEO_FIELDS],
+  },
+  category: {
+    label: 'Training categories',
+    singular: 'category',
+    group: 'Training',
+    titleField: 'name',
+    fields: [{ name: 'name', label: 'Name', type: 'text' }, { name: 'shortName', label: 'Short name', type: 'text' }, { name: 'code', label: 'Code', type: 'text' }, ...BASE_FIELDS, { name: 'intro', label: 'Introduction', type: 'textarea', wide: true }, { name: 'description', label: 'Description', type: 'textarea', wide: true }, { name: 'eligibility', label: 'Eligibility', type: 'textarea' }, { name: 'methods', label: 'Training methods', type: 'lines' }, { name: 'image', label: 'Image', type: 'image' }, { name: 'careers', label: 'Careers [{ role, work }]', type: 'json', wide: true, hint: JSON_HINT }, { name: 'faqs', label: 'FAQs [{ q, a }]', type: 'json', wide: true, hint: JSON_HINT }, ...SEO_FIELDS],
+  },
+  programme: {
+    label: 'Programmes',
+    singular: 'programme',
+    group: 'Training',
+    titleField: 'title',
+    fields: [
+      { name: 'title', label: 'Title', type: 'text' },
+      { name: 'shortTitle', label: 'Short title', type: 'text' },
+      { name: 'code', label: 'Programme code', type: 'text' },
+      ...BASE_FIELDS,
+      { name: 'summary', label: 'Summary', type: 'textarea', wide: true },
+      { name: 'intro', label: 'Introduction paragraphs', type: 'lines', wide: true },
+      { name: 'learn', label: 'What you will learn', type: 'lines' },
+      { name: 'practise', label: 'Practical skills', type: 'lines' },
+      { name: 'suits', label: 'Who it suits', type: 'lines' },
+      { name: 'eligibility', label: 'Eligibility', type: 'textarea' },
+      { name: 'duration', label: 'Duration', type: 'text', hint: 'Leave empty if not confirmed.' },
+      { name: 'modes', label: 'Delivery modes', type: 'lines', hint: 'e.g. Classroom, Live online' },
+      { name: 'delivery', label: 'Delivery notes', type: 'textarea' },
+      { name: 'certificate', label: 'Certification', type: 'textarea' },
+      { name: 'tools', label: 'Tools', type: 'lines' },
+      { name: 'projects', label: 'Projects', type: 'lines' },
+      { name: 'relatedSlugs', label: 'Related training (slugs)', type: 'lines' },
+      { name: 'ctaHref', label: 'Enquiry button destination', type: 'href', hint: 'Default: the enquiry form on this page.' },
+      { name: 'image', label: 'Image', type: 'image' },
+      { name: 'modules', label: 'Modules [{ title, items[], hours? }]', type: 'json', wide: true, hint: JSON_HINT },
+      { name: 'careers', label: 'Careers [{ role, work }]', type: 'json', wide: true, hint: JSON_HINT },
+      { name: 'faqs', label: 'FAQs [{ q, a }]', type: 'json', wide: true, hint: JSON_HINT },
+      { name: 'fee', label: 'Verified fee { amountInr, note }', type: 'json', hint: 'Only a fee confirmed by management. Use null to show “Request fee details”.' },
+      ...SEO_FIELDS,
+    ],
+  },
+  landing_page: {
+    label: 'SEO landing pages',
+    singular: 'landing page',
+    group: 'Pages',
+    titleField: 'path',
+    fields: [{ name: 'path', label: 'URL path', type: 'text' }, ...BASE_FIELDS, { name: 'hero.eyebrow', label: 'Eyebrow', type: 'text' }, { name: 'hero.lead', label: 'Lead paragraph', type: 'textarea', wide: true }, { name: 'programmeSlugs', label: 'Programme slugs', type: 'lines' }, { name: 'sections', label: 'Sections [{ heading, body[], bullets[] }]', type: 'json', wide: true, hint: JSON_HINT }, { name: 'faqs', label: 'FAQs [{ q, a }]', type: 'json', wide: true, hint: JSON_HINT }, ...SEO_FIELDS],
+  },
+  article: {
+    label: 'Blog articles',
+    singular: 'article',
+    group: 'Content',
+    titleField: 'title',
+    fields: [{ name: 'title', label: 'Title', type: 'text' }, ...BASE_FIELDS, { name: 'category', label: 'Category', type: 'text' }, { name: 'author', label: 'Author', type: 'text' }, { name: 'publishedAt', label: 'Publication date (YYYY-MM-DD)', type: 'text' }, { name: 'excerpt', label: 'Excerpt', type: 'textarea', wide: true }, { name: 'relatedProgrammes', label: 'Related programme slugs', type: 'lines' }, { name: 'body', label: 'Body [{ heading, paragraphs[], bullets[] }]', type: 'json', wide: true, hint: JSON_HINT }, { name: 'faqs', label: 'FAQs [{ q, a }]', type: 'json', wide: true, hint: JSON_HINT }, ...SEO_FIELDS],
+  },
+  article_category: { label: 'Blog categories', singular: 'blog category', group: 'Content', titleField: 'name', fields: [{ name: 'name', label: 'Name', type: 'text' }, ...BASE_FIELDS, { name: 'description', label: 'Description', type: 'textarea' }] },
+  faq: { label: 'FAQs', singular: 'FAQ', group: 'Content', titleField: 'question', fields: [{ name: 'question', label: 'Question', type: 'text' }, { name: 'answer', label: 'Answer', type: 'textarea', wide: true }, { name: 'group', label: 'Shown on', type: 'select', options: ['home', 'general', 'placements', 'fees'] }, ...BASE_FIELDS] },
+  testimonial: { label: 'Testimonials', singular: 'testimonial', group: 'Content', titleField: 'name', fields: [{ name: 'name', label: 'Name', type: 'text' }, { name: 'text', label: 'Quote', type: 'textarea', wide: true }, { name: 'context', label: 'From', type: 'select', options: ['student', 'client'] }, { name: 'approved', label: 'Approved by the person quoted', type: 'bool' }, { name: 'sourceUrl', label: 'Source', type: 'href' }, ...BASE_FIELDS] },
+  success_story: { label: 'Student videos & stories', singular: 'student story', group: 'Content', titleField: 'name', fields: [{ name: 'name', label: 'Student name', type: 'text' }, { name: 'area', label: 'Area', type: 'select', options: ['hr', 'cr', 'dm', ''] }, { name: 'youtubeId', label: 'YouTube video ID', type: 'text', hint: '11 characters, e.g. JGflvEWEcFM. Videos load only when clicked.' }, { name: 'poster', label: 'Poster image', type: 'image' }, { name: 'photo', label: 'Photo', type: 'image' }, { name: 'course', label: 'Course', type: 'text' }, { name: 'role', label: 'Role', type: 'text' }, { name: 'employer', label: 'Employer', type: 'text' }, ...BASE_FIELDS] },
+  trainer: { label: 'Trainers', singular: 'trainer', group: 'Content', titleField: 'name', fields: [{ name: 'name', label: 'Name', type: 'text' }, { name: 'title', label: 'Title', type: 'text' }, { name: 'specialisation', label: 'Specialisation', type: 'text' }, { name: 'experienceYears', label: 'Years of experience', type: 'number' }, { name: 'bio', label: 'Biography', type: 'textarea', wide: true }, { name: 'photo', label: 'Photo', type: 'image' }, ...BASE_FIELDS] },
+  certification: { label: 'Certifications', singular: 'certification', group: 'Content', titleField: 'title', fields: [{ name: 'title', label: 'Title', type: 'text' }, { name: 'publicLabel', label: 'Public label', type: 'textarea' }, { name: 'mark', label: 'Mark image', type: 'image' }, { name: 'status', label: 'Status', type: 'text' }, ...BASE_FIELDS] },
+  award: { label: 'Awards', singular: 'award', group: 'Content', titleField: 'title', fields: [{ name: 'title', label: 'Title', type: 'text' }, { name: 'year', label: 'Year', type: 'text' }, { name: 'description', label: 'Description', type: 'textarea' }, { name: 'image', label: 'Image', type: 'image' }, ...BASE_FIELDS] },
+  metric: { label: 'Approved metrics', singular: 'metric', group: 'Content', titleField: 'label', fields: [{ name: 'label', label: 'Label', type: 'text' }, { name: 'value', label: 'Value', type: 'text' }, { name: 'evidence', label: 'Evidence / approval note', type: 'textarea', hint: 'Only publish figures with documented evidence.' }, ...BASE_FIELDS] },
+  setting: { label: 'Site settings', singular: 'setting', group: 'Settings', titleField: 'name', fields: [{ name: 'name', label: 'Name', type: 'text' }, { name: 'values', label: 'Values', type: 'json', wide: true, hint: 'Key → text. Provider secrets are never stored here.' }] },
+};
+
+export const docTitle = (kind: ContentKind, d: Record<string, any> | null | undefined) => String(d?.[KIND_META[kind].titleField] ?? d?.slug ?? 'Untitled');
+
+/** Public URL of a kind/document, for previews and cache invalidation. */
+export function publicPathFor(kind: ContentKind, d: Record<string, any>, parentSlug?: string | null): string | null {
+  switch (kind) {
+    case 'page':
+    case 'landing_page':
+      return d.path ?? null;
+    case 'category':
+      return `/training/${d.slug}`;
+    case 'programme':
+      return parentSlug ? `/training/${parentSlug}/${d.slug}` : null;
+    case 'article':
+      return `/blog/${d.slug}`;
+    default:
+      return null;
+  }
+}
+
+export const HOME_PAGE_DEFAULT = {
+  slug: 'home',
+  path: '/',
+  title: 'Homepage',
+  sortOrder: 0,
+  featured: false,
+  featuredProgrammes: [] as string[],
+  sections: [
+    {
+      type: 'hero' as const,
+      visible: true,
+      headingLines: ['{heritage} of', 'practical learning,', 'now in one place.'],
+      lede: 'Practical training taught by industry experts: Human Resources, digital marketing, finance, supply chain, healthcare, data, information technology, AI, cloud and more. Learn the work, then practise it.',
+      primaryCta: { label: 'Explore Practical Training', href: '/training' },
+      secondaryCta: { label: 'Talk to a Counsellor', href: '/counselling' },
+      animation: 'career-journey' as const,
+    },
+    {
+      type: 'facts' as const,
+      visible: true,
+      items: [
+        { value: '{foundingYear}', label: 'Practical training since' },
+        { value: '10', label: 'Industry experts per programme' },
+        { value: 'Classroom & online', label: 'Live sessions across India' },
+      ],
+    },
+    { type: 'paths' as const, visible: true, heading: 'What would you like to do next?' },
+    {
+      type: 'enquiry' as const,
+      visible: true,
+      heading: 'Not sure which training fits?',
+      emphasis: 'Ask a counsellor.',
+      lede: 'Tell us what you studied and what you want to do next. A counsellor will explain eligibility, the syllabus and the next batch.',
+    },
+  ],
+  // {siteName}, {heritage} and {foundingYear} are filled in when the page renders, so the copy never goes stale.
+  seo: {
+    title: '{siteName} – {heritage} of practical learning',
+    description: 'Practical training in HR, digital marketing, clinical research, pharmaceuticals, data science and entrepreneurship. HR Remedy India, active since {foundingYear}.',
+    h1: '',
+    primaryKeyword: 'practical training',
+    secondaryKeywords: [] as string[],
+    canonical: '',
+    ogImage: '',
+    noindex: false,
+  },
+};
+export type HomePageDoc = typeof HOME_PAGE_DEFAULT;

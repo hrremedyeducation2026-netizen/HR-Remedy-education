@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { ButtonLink } from '@/components/ui/Button';
 import { Section } from '@/components/ui/Section';
+import SiteLayout from './(site)/layout';
 
 export const metadata = { title: 'Page not found', robots: { index: false } };
 
 export default function NotFound() {
   return (
+    <SiteLayout>
     <Section>
       <div className="mx-auto max-w-xl text-center">
         <p className="eyebrow">404</p>
@@ -24,5 +26,6 @@ export default function NotFound() {
         </p>
       </div>
     </Section>
+    </SiteLayout>
   );
 }

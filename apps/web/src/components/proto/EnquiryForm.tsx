@@ -1,9 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Check, Mail, Wand2 } from 'lucide-react';
+import { IS_DEMO_MODE } from '@/config/app';
 import type { ProgrammeView } from '@/lib/data';
+import { CALLBACK_FROM_LABEL, createLeadSubmitter } from '@/lib/leads/client';
 import { COMPANY } from '@/lib/proto/site';
 import { protoActions, type EnquiryRecord } from '@/lib/proto/store';
 import { DemoNote, Field, Modal } from './ui';
@@ -84,6 +86,15 @@ export function EnquiryForm({
   const [done, setDone] = useState<EnquiryRecord | null>(null);
   const [preview, setPreview] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const [formError, setFormError] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const submitter = useRef<ReturnType<typeof createLeadSubmitter> | null>(null);
+  const uid = useId();
+  const live = !IS_DEMO_MODE;
+  // Start the clock when the form appears: the server refuses implausibly fast (automated) submissions.
+  useEffect(() => {
+    if (live) submitter.current ??= createLeadSubmitter();
+  }, [live]);
 
   const up = (k: keyof F) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const v = e.target.type === 'checkbox' ? (e.target as HTMLInputElement).checked : e.target.value;
@@ -104,7 +115,41 @@ export function EnquiryForm({
       return;
     }
     setBusy(true);
+    setFormError('');
     const prog = programmes.find((p) => p.code === f.courseId || p.slug === f.courseId);
+    if (live) {
+      submitter.current ??= createLeadSubmitter();
+      const r = await submitter.current.submit({
+        form: 'counsellor',
+        name: f.name.trim(),
+        mobile: f.phone,
+        email: f.email.trim() || undefined,
+        programme: f.courseId || undefined,
+        learningMode: f.mode || undefined,
+        city: f.city.trim() || undefined,
+        callbackTime: CALLBACK_FROM_LABEL[f.time],
+        message: f.message.trim() || undefined,
+        consent: f.consent,
+        sourceLabel: source,
+        website: honeypot || undefined,
+      });
+      setBusy(false);
+      if (!r.ok) {
+        const map: Record<string, keyof F> = { name: 'name', mobile: 'phone', email: 'email', programme: 'courseId', callbackTime: 'time', consent: 'consent' };
+        const fieldErrs: Partial<Record<keyof F, string>> = {};
+        for (const [k, m] of Object.entries(r.errors ?? {})) if (map[k]) fieldErrs[map[k]] = m;
+        setErr(fieldErrs);
+        setFormError(r.message);
+        const firstField = Object.keys(fieldErrs)[0];
+        if (firstField) (formRef.current?.querySelector(`[name="${firstField}"]`) as HTMLElement)?.focus();
+        return;
+      }
+      const rec = { ref: r.reference, name: f.name.trim(), phone: f.phone.replace(/\D/g, '').slice(-10), email: f.email, courseId: f.courseId, mode: f.mode, city: f.city, time: f.time, message: f.message, source } as unknown as EnquiryRecord;
+      submitter.current = createLeadSubmitter();
+      setDone(rec);
+      onDone?.(rec);
+      return;
+    }
     await new Promise((r) => setTimeout(r, 250));
     const enq = protoActions.submitEnquiry({
       name: f.name.trim(),
@@ -131,17 +176,25 @@ export function EnquiryForm({
         </div>
         <h3 style={{ textAlign: 'center' }}>Thank you, {done.name.split(' ')[0]}. Your enquiry is recorded.</h3>
         <p style={{ textAlign: 'center' }}>
-          Demonstration reference <b className="mono">{done.ref}</b>
+          {live ? 'Reference' : 'Demonstration reference'} <b className="mono">{done.ref}</b>
         </p>
+        {live ? (
+          <p style={{ textAlign: 'center' }}>
+            A counsellor will call {done.phone.replace(/(\d{5})(\d{5})/, '$1 $2')} in the {done.time.split(' (')[0].toLowerCase()}, India time. Please keep the reference if you contact us.
+          </p>
+        ) : (
         <DemoNote>
           Demo complete. Your enquiry has been validated. No information has been sent. In the live website a counsellor would call{' '}
           {done.phone.replace(/(\d{5})(\d{5})/, '$1 $2')} in the {done.time.split(' (')[0].toLowerCase()}.
         </DemoNote>
+        )}
         <div className="row" style={{ justifyContent: 'center', marginTop: 16 }}>
-          <button type="button" className="btn btn-soft btn-sm" onClick={() => setPreview(true)}>
-            <Mail size={16} />
-            Preview confirmation email
-          </button>
+          {!live && (
+            <button type="button" className="btn btn-soft btn-sm" onClick={() => setPreview(true)}>
+              <Mail size={16} />
+              Preview confirmation email
+            </button>
+          )}
           <Link className="btn btn-sm" href={prog ? `/training/${prog.categorySlug}/${prog.slug}` : '/training'}>
             Continue browsing
           </Link>
@@ -157,7 +210,7 @@ export function EnquiryForm({
         >
           Send another enquiry
         </button>
-        <Modal open={preview} onClose={() => setPreview(false)} title="Confirmation email preview" eyebrow="Simulation">
+        {!live && <Modal open={preview} onClose={() => setPreview(false)} title="Confirmation email preview" eyebrow="Simulation">
           <EmailPreview
             to={done.email}
             subject={`We received your enquiry – ${done.ref}`}
@@ -169,7 +222,7 @@ export function EnquiryForm({
               `Your reference number is ${done.ref}.`,
             ]}
           />
-        </Modal>
+        </Modal>}
       </div>
     );
   }
@@ -180,7 +233,7 @@ export function EnquiryForm({
         <p className="xs muted" style={{ margin: 0 }}>
           Fields marked with * are required.
         </p>
-        <button
+        {!live && <button
           type="button"
           className="link-btn small"
           onClick={() => {
@@ -199,13 +252,13 @@ export function EnquiryForm({
           }}
         >
           <Wand2 size={14} style={{ verticalAlign: -2 }} /> Use demo details
-        </button>
+        </button>}
       </div>
       <div className="two">
-        <Field label="Full name *" error={err.name}>
+        <Field label="Full name" required error={err.name}>
           {(p) => <input {...p} name="name" className="input" autoComplete="name" value={f.name} onChange={up('name')} />}
         </Field>
-        <Field label="Mobile number *" error={err.phone} hint="10 digits, India">
+        <Field label="Mobile number" required error={err.phone} hint="10 digits, India">
           {(p) => <input {...p} name="phone" className="input" inputMode="tel" autoComplete="tel-national" value={f.phone} onChange={up('phone')} />}
         </Field>
       </div>
@@ -248,20 +301,20 @@ export function EnquiryForm({
           </Field>
         </div>
       )}
-      <fieldset className="field" style={{ border: 0, padding: 0, margin: 0 }} aria-describedby={err.time ? 'time-e' : undefined}>
+      <fieldset className="field" style={{ border: 0, padding: 0, margin: 0 }} role="radiogroup" aria-required="true" aria-invalid={err.time ? true : undefined} aria-describedby={err.time ? `${uid}-time-e` : undefined}>
         <legend className="lbl" style={{ fontWeight: 600, fontSize: '.92rem', marginBottom: 6 }}>
-          Preferred callback time *
+          Preferred callback time<span aria-hidden="true"> *</span>
         </legend>
         <div className="row" style={{ gap: 8 }}>
           {TIMES.map((t) => (
             <label key={t} className="radio-card" style={{ flex: '1 1 160px', minHeight: 48, padding: '10px 12px', fontSize: '.9rem' }}>
-              <input type="radio" name="time" value={t} checked={f.time === t} onChange={up('time')} />
+              <input type="radio" name="time" value={t} checked={f.time === t} onChange={up('time')} aria-describedby={err.time ? `${uid}-time-e` : undefined} />
               {t}
             </label>
           ))}
         </div>
         {err.time && (
-          <span className="err" id="time-e">
+          <span className="err" id={`${uid}-time-e`}>
             {err.time}
           </span>
         )}
@@ -287,19 +340,38 @@ export function EnquiryForm({
             name="consent"
             checked={f.consent}
             onChange={up('consent')}
+            aria-required="true"
             aria-invalid={err.consent ? true : undefined}
-            aria-describedby={err.consent ? 'consent-e' : undefined}
+            aria-describedby={err.consent ? `${uid}-consent-e` : undefined}
           />
-          I am happy for HR Remedy India to contact me about training. *
+          I am happy for HR Remedy India to contact me about training.<span aria-hidden="true"> *</span>
         </label>
         {err.consent && (
-          <span className="err" id="consent-e">
+          <span className="err" id={`${uid}-consent-e`}>
             {err.consent}
           </span>
         )}
       </div>
-      <DemoNote>Demonstration form: details are checked in your browser and are not sent, stored on a server or shared.</DemoNote>
-      <button className="btn btn-lg" type="submit" disabled={busy}>
+      {/* Spam trap: hidden from people and assistive technology; bots that fill every field are rejected. */}
+      <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+        <label>
+          Leave this empty
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+        </label>
+      </div>
+      {live ? (
+        <p className="xs muted" style={{ margin: 0 }}>
+          We use these details only to call you back about training. See our <Link href="/privacy-policy">privacy policy</Link>.
+        </p>
+      ) : (
+        <DemoNote>Demonstration form: details are checked in your browser and are not sent, stored on a server or shared.</DemoNote>
+      )}
+      {formError ? (
+        <p className="err" role="alert" style={{ margin: 0 }}>
+          {formError}
+        </p>
+      ) : null}
+      <button className="btn btn-lg" type="submit" aria-disabled={busy || undefined}>
         {busy ? (
           <>
             <span className="spin" aria-hidden />

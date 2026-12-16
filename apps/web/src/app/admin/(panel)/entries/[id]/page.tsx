@@ -1,0 +1,148 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { EntryEditor } from '@/components/admin/EntryEditor';
+import { Badge, btn, ist, Notice, PageHeader } from '@/components/admin/ui';
+import { duplicateAction, restoreAction, rollbackAction, setStatusAction } from '@/lib/admin/actions/content';
+import { requireStaff, getStaff } from '@/lib/admin/auth';
+import { can } from '@/lib/admin/permissions';
+import { docTitle, isContentKind, KIND_META } from '@/lib/cms/kinds';
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const staff = await getStaff();
+  if (!staff || !/^[0-9a-f-]{36}$/.test(id)) return { title: 'Edit content' };
+  const { data } = await staff.db.from('content_entries').select('kind, content_drafts(data)').eq('id', id).maybeSingle();
+  const d = data as { kind: string; content_drafts: { data: Record<string, unknown> } | { data: Record<string, unknown> }[] } | null;
+  const draft = Array.isArray(d?.content_drafts) ? d?.content_drafts[0] : d?.content_drafts;
+  return { title: d && isContentKind(d.kind) && draft ? `Edit: ${docTitle(d.kind, draft.data)}` : 'Edit content' };
+}
+
+const HUB: Record<string, string> = { page: '/admin/pages', landing_page: '/admin/pages', category: '/admin/training', programme: '/admin/training', setting: '/admin/settings' };
+const DONE: Record<string, string> = { archived: 'Archived. It is no longer on the website.', unpublished: 'Unpublished. The page is no longer on the website; the draft is kept.', restored: 'Restored as a draft.', 'rolled-back': 'Rolled back and published the selected version.' };
+
+export default async function EntryPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ created?: string; done?: string; error?: string }> }) {
+  const staff = await requireStaff('content.view');
+  const { id } = await params;
+  const sp = await searchParams;
+  if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
+  const { data: e } = await staff.db.from('content_entries').select('id, kind, slug, path, status, parent_id, published_version, published_at, content_drafts(data, version, updated_at)').eq('id', id).maybeSingle();
+  if (!e || !isContentKind(e.kind)) notFound();
+  const draft = (e as any).content_drafts;
+  const d = (Array.isArray(draft) ? draft[0] : draft) as { data: Record<string, unknown>; version: number; updated_at: string };
+  const meta = KIND_META[e.kind];
+  const { data: revisions } = await staff.db.from('content_revisions').select('id, version, action, note, created_at, path').eq('entry_id', id).order('created_at', { ascending: false }).limit(20);
+  const canEdit = can(staff.roles, e.kind === 'setting' ? 'settings.edit' : 'content.edit') && e.status !== 'archived';
+  const canPublish = can(staff.roles, 'content.publish');
+  const hub = HUB[e.kind] ?? `/admin/content?kind=${e.kind}`;
+  const previewable = ['page', 'landing_page', 'category', 'programme', 'article'].includes(e.kind);
+
+  return (
+    <>
+      <PageHeader
+        title={docTitle(e.kind, d.data)}
+        crumbs={[
+          { href: '/admin', label: 'Dashboard' },
+          { href: hub, label: meta.label },
+        ]}
+        description={
+          <span className="flex flex-wrap items-center gap-2">
+            <Badge value={e.status} />
+            {e.status === 'published' && d.version !== e.published_version ? <Badge value="changes" label="unpublished changes" /> : null}
+            {e.path ? <span>Live URL: {e.status === 'published' ? <a className="underline" href={e.path} target="_blank" rel="noreferrer">{e.path}</a> : e.path}</span> : null}
+            {e.published_at ? <span>Published {ist(e.published_at)}</span> : null}
+          </span>
+        }
+        actions={
+          <>
+            {previewable && e.status !== 'archived' ? (
+              <a className={btn('secondary', 'sm')} href={`/admin/preview?id=${e.id}`} target="_blank" rel="noreferrer">
+                Preview draft
+              </a>
+            ) : null}
+            {can(staff.roles, 'content.edit') && e.kind !== 'setting' ? (
+              <form action={duplicateAction}>
+                <input type="hidden" name="id" value={e.id} />
+                <button className={btn('secondary', 'sm')} type="submit">
+                  Duplicate as draft
+                </button>
+              </form>
+            ) : null}
+          </>
+        }
+      />
+      <div className="mb-5 space-y-3">
+        {sp.created ? <Notice kind="success" role="status">Draft created. Nothing is live until it is published.</Notice> : null}
+        {sp.done && DONE[sp.done] ? <Notice kind="success" role="status">{DONE[sp.done]}</Notice> : null}
+        {sp.error ? <Notice kind="error" role="alert">{sp.error.slice(0, 300)}</Notice> : null}
+        {e.status === 'archived' ? <Notice kind="warning">This item is archived. Restore it to edit or publish it again.</Notice> : null}
+      </div>
+      <div className="grid gap-8 xl:grid-cols-[1fr_20rem]">
+        <EntryEditor mode="edit" id={e.id} kind={e.kind} fields={meta.fields} initial={d.data} version={d.version} canEdit={canEdit} canPublish={canPublish && e.status !== 'archived'} hasUnpublished={d.version !== e.published_version} />
+        <aside className="space-y-6" aria-label="Status and history">
+          {canPublish ? (
+            <div className="space-y-2 rounded-lg border border-line bg-white p-4">
+              <h2 className="font-sans text-base font-semibold leading-snug text-brand-950">Visibility</h2>
+              {e.status === 'published' ? (
+                <form action={setStatusAction}>
+                  <input type="hidden" name="id" value={e.id} />
+                  <input type="hidden" name="status" value="draft" />
+                  <button className={btn('secondary', 'sm')} type="submit">
+                    Unpublish
+                  </button>
+                </form>
+              ) : null}
+              {e.status !== 'archived' ? (
+                <form action={setStatusAction}>
+                  <input type="hidden" name="id" value={e.id} />
+                  <input type="hidden" name="status" value="archived" />
+                  <button className={btn('danger', 'sm')} type="submit">
+                    Archive
+                  </button>
+                </form>
+              ) : (
+                <form action={restoreAction}>
+                  <input type="hidden" name="id" value={e.id} />
+                  <button className={btn('secondary', 'sm')} type="submit">
+                    Restore as draft
+                  </button>
+                </form>
+              )}
+              <p className="text-xs text-ink-muted">Archiving keeps all versions. Nothing is deleted.</p>
+            </div>
+          ) : null}
+          <div className="rounded-lg border border-line bg-white p-4">
+            <h2 className="font-sans text-base font-semibold leading-snug text-brand-950">Published versions</h2>
+            {revisions?.length ? (
+              <ol className="mt-2 space-y-3 text-sm">
+                {revisions.map((r) => (
+                  <li key={r.id} className="border-b border-line pb-2 last:border-0">
+                    <p>
+                      Version {r.version} · {r.action} · {ist(r.created_at)}
+                    </p>
+                    {r.note ? <p className="text-ink-soft">{r.note}</p> : null}
+                    {canPublish && r.version !== e.published_version && e.status !== 'archived' ? (
+                      <form action={rollbackAction} className="mt-1">
+                        <input type="hidden" name="id" value={e.id} />
+                        <input type="hidden" name="revisionId" value={r.id} />
+                        <button type="submit" className={btn('ghost', 'sm')}>
+                          Roll back to version {r.version}
+                        </button>
+                      </form>
+                    ) : null}
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="mt-2 text-sm text-ink-muted">Not published yet.</p>
+            )}
+          </div>
+          <p className="text-sm">
+            <Link href={hub} className="underline">
+              Back to {meta.label.toLowerCase()}
+            </Link>
+          </p>
+        </aside>
+      </div>
+    </>
+  );
+}

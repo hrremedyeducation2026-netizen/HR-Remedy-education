@@ -26,7 +26,7 @@ interface Props {
 
 type Fields = 'fullName' | 'mobile' | 'email' | 'programme' | 'callbackTime' | 'mode' | 'message' | 'consent';
 const LABELS: Record<Fields, string> = { fullName: 'Full name', mobile: 'Mobile number', email: 'Email address', programme: 'Programme of interest', callbackTime: 'Best time to call', mode: 'Preferred mode', message: 'Message', consent: 'Consent' };
-const CALLBACK_LABELS: Record<(typeof CALLBACK_TIMES)[number], string> = { anytime: 'Any time', morning: 'Morning (10am–12pm)', afternoon: 'Afternoon (12–4pm)', evening: 'Evening (4–7pm)' };
+const CALLBACK_LABELS: Record<(typeof CALLBACK_TIMES)[number], string> = { anytime: 'Any time', morning: 'Morning (10 am–1 pm)', afternoon: 'Afternoon (1–4 pm)', evening: 'Evening (4–7 pm)' };
 
 /**
  * Enquiry / counselling / brochure form. Success is shown only after the API confirms the enquiry was saved.
@@ -184,7 +184,7 @@ export function EnquiryForm({ type = 'enquiry', programme, programmeId, programm
           Frontend preview mode: validates inputs locally without transmitting personal details.
         </p>
       )}
-      <div ref={summaryRef} tabIndex={-1} className="outline-none" aria-live="assertive">
+      <div ref={summaryRef} tabIndex={-1} className="outline-none">
         {errorList.length > 0 && (
           <div className={`rounded-xl border-2 p-4 ${dark ? 'border-gold-300 bg-white/10 text-white' : 'border-accent bg-orange-50 text-ink'}`}>
             <p className="flex items-center gap-2 font-semibold">

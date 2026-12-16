@@ -1,11 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { BRAND } from '@hrri/shared';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { ConsentAndAnalytics } from '@/components/layout/ConsentAndAnalytics';
 import { INDEXABLE, SITE_URL } from '@/lib/site';
-import { MotionProvider } from '@/animations/providers/MotionProvider';
 import { MOTION_PREF_SCRIPT } from '@/animations/components/MotionPreference';
 import './globals.css';
 
@@ -32,15 +28,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/assets/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
-      <body>
-        <Header />
-        <main id="main" tabIndex={-1} style={{ outline: 'none' }}>
-          {children}
-        </main>
-        <Footer />
-        <ConsentAndAnalytics />
-        <MotionProvider />
-      </body>
+      {/* Public chrome lives in app/(site)/layout.tsx; the staff CMS has its own layout under /admin. */}
+      <body>{children}</body>
     </html>
   );
 }

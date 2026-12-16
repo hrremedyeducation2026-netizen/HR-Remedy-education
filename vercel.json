@@ -3,5 +3,12 @@
   "framework": "nextjs",
   "installCommand": "npm install --no-audit --no-fund",
   "buildCommand": "npm run build -w @hrri/web",
-  "outputDirectory": "apps/web/.next"
+  "outputDirectory": "apps/web/.next",
+  "schedules": {
+    "notification-outbox": {
+      "schedule": "*/15 * * * *",
+      "path": "/api/cron/notifications",
+      "requestMethod": "POST"
+    }
+  }
 }

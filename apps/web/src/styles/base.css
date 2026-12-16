@@ -62,4 +62,6 @@ html[data-motion='reduce'] *, html[data-motion='reduce'] *::before, html[data-mo
 h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 html:has(.course-nav) { scroll-padding-top: calc(var(--header-h) + 72px); }
 @media (max-width: 960px) { html:has(.actionbar) { scroll-padding-bottom: 104px; } }
+/* Staff admin: no site header; keep focused fields clear of the sticky save / bulk-action bars (WCAG 2.4.11). */
+html:has(#admin-main) { scroll-padding-top: 16px; scroll-padding-bottom: 6rem; }
 html[data-motion='reduce'] { scroll-behavior: auto; }

@@ -8,6 +8,16 @@ loadEnvConfig(path.resolve(process.cwd(), '../..'), process.env.NODE_ENV !== 'pr
 
 const API_URL = process.env.API_URL ?? process.env.API_PUBLIC_URL ?? 'http://localhost:4000';
 const indexable = process.env.ALLOW_INDEXING === 'true';
+// Supabase is the data provider unless the legacy Express/MongoDB stack is explicitly selected.
+const useSupabase = process.env.DATABASE_PROVIDER !== 'mongodb';
+const SUPABASE_ORIGIN = (() => {
+  try {
+    const u = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? '');
+    return u.protocol === 'https:' || u.hostname === '127.0.0.1' || u.hostname === 'localhost' ? u.origin : '';
+  } catch {
+    return '';
+  }
+})();
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -22,9 +32,9 @@ const securityHeaders = [
       // Next.js inline bootstrap + GTM/GA4 + Razorpay checkout. No eval in production.
       `script-src 'self' 'unsafe-inline' ${process.env.NODE_ENV === 'development' ? "'unsafe-eval'" : ''} https://www.googletagmanager.com https://checkout.razorpay.com`,
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com",
+      `img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com ${SUPABASE_ORIGIN}`,
       "font-src 'self'",
-      "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://api.razorpay.com https://lumberjack.razorpay.com",
+      `connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://api.razorpay.com https://lumberjack.razorpay.com ${SUPABASE_ORIGIN}`,
       'frame-src https://api.razorpay.com https://checkout.razorpay.com https://www.youtube-nocookie.com',
       "object-src 'none'",
       "base-uri 'self'",
@@ -40,6 +50,20 @@ const isDemoMode =
     (!process.env.NEXT_PUBLIC_USE_LIVE_API || process.env.NEXT_PUBLIC_USE_LIVE_API !== 'true'));
 
 async function loadRedirects() {
+  if (useSupabase) {
+    // Active CMS redirects (read-only, publishable key, public rows only). Redirects added after the
+    // build are still honoured at request time by the dynamic routes (lib/cms/redirects.ts).
+    const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+    if (!SUPABASE_ORIGIN || !key || process.env.CMS_READ_SOURCE !== 'supabase') return [];
+    try {
+      const res = await fetch(`${SUPABASE_ORIGIN}/rest/v1/redirects?select=source_path,destination,status_code&active=eq.true&limit=5000`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(5000) });
+      if (!res.ok) return [];
+      const rows = (await res.json()) as { source_path: string; destination: string; status_code: number }[];
+      return rows.map((r) => ({ source: r.source_path, destination: r.destination, permanent: r.status_code === 301 || r.status_code === 308 }));
+    } catch {
+      return [];
+    }
+  }
   if (isDemoMode) return [];
   // CMS-managed redirects (fetched at build/start). The API may be unavailable during a static build.
   try {
@@ -61,12 +85,16 @@ const config: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [360, 480, 640, 768, 1024, 1280, 1600],
     imageSizes: [48, 64, 96, 128, 160, 256, 384],
-    remotePatterns: process.env.CDN_BASE_URL ? [new URL(`${process.env.CDN_BASE_URL.replace(/\/$/, '')}/**`)] : [],
+    remotePatterns: [
+      ...(process.env.CDN_BASE_URL ? [new URL(`${process.env.CDN_BASE_URL.replace(/\/$/, '')}/**`)] : []),
+      ...(SUPABASE_ORIGIN ? [new URL(`${SUPABASE_ORIGIN}/storage/v1/object/public/**`)] : []),
+    ],
     localPatterns: [{ pathname: '/media/**' }, { pathname: '/api/files/**' }],
   },
   experimental: { optimizePackageImports: ['gsap'] },
   async rewrites() {
-    if (isDemoMode) return { beforeFiles: [], afterFiles: [], fallback: [] };
+    // /api/* is served by this app's own route handlers when Supabase is the provider.
+    if (isDemoMode || useSupabase) return { beforeFiles: [], afterFiles: [], fallback: [] };
     return { beforeFiles: [], afterFiles: [{ source: '/api/:path*', destination: `${API_URL}/api/:path*` }], fallback: [] };
   },
   async redirects() {

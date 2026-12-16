@@ -17,6 +17,9 @@ import {
 } from '@hrri/content';
 import { resolveProgrammeRefs, type Article, type Faq, type LandingPage, type Programme, type TrainingCategory } from '@hrri/shared';
 import { IS_DEMO_MODE } from '@/config/app';
+import { HOME_PAGE_DEFAULT } from '@/lib/cms/kinds';
+import { cmsArticles, cmsCatalogue, cmsDocs, cmsLandingPages, cmsPage, cmsSetting, isDraftPreview } from '@/lib/cms/read';
+import { cmsReadSource } from '@/lib/server/config';
 import { API_URL } from './site';
 
 /**
@@ -46,7 +49,8 @@ const REVALIDATE = 300;
 
 /** Returns the data, `null` for a definite 404, or `undefined` when the API is unavailable (use fallback). */
 async function api<T>(path: string, tags: string[] = []): Promise<T | null | undefined> {
-  if (IS_DEMO_MODE) return undefined;
+  // The legacy Express API is only consulted when it is the configured provider.
+  if (IS_DEMO_MODE || process.env.DATABASE_PROVIDER !== 'mongodb') return undefined;
   try {
     const res = await fetch(`${API_URL}/api/public${path}`, { next: { revalidate: REVALIDATE, tags }, signal: AbortSignal.timeout(4000) });
     if (res.status === 404) return null;
@@ -59,7 +63,20 @@ async function api<T>(path: string, tags: string[] = []): Promise<T | null | und
 
 const published = <T extends { status: string }>(xs: T[]) => xs.filter((x) => x.status === 'published');
 
+/**
+ * After cutover (CMS_READ_SOURCE=supabase) the CMS is the only source: an unavailable CMS is an
+ * error, never a reason to resurrect unpublished repository content. Before cutover, repository
+ * content is the source and the CMS is not read.
+ */
+const fromCms = async () => cmsReadSource() === 'supabase' || (await isDraftPreview());
+async function cmsOrThrow<T>(p: Promise<T | null>): Promise<T> {
+  const v = await p;
+  if (v === null) throw new Error('CMS content is temporarily unavailable');
+  return v;
+}
+
 export async function getCatalogue(): Promise<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }> {
+  if (await fromCms()) return cmsOrThrow(cmsCatalogue());
   const r = await api<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }>('/catalogue', ['catalogue']);
   if (r?.categories?.length) return r;
   return { categories: published(CATEGORIES).sort((a, b) => a.order - b.order), programmes: published(PROGRAMMES) };
@@ -80,6 +97,11 @@ export async function getTrainingProgrammeBySlug(category: string, slug: string)
 }
 
 export async function getCategoryPage(slug: string): Promise<{ category: TrainingCategory; programmes: ProgrammeView[] } | null> {
+  if (await fromCms()) {
+    const c = await getCatalogue();
+    const category = c.categories.find((x) => x.slug === slug);
+    return category ? { category, programmes: c.programmes.filter((p) => p.categorySlug === slug) } : null;
+  }
   const r = await api<{ category: TrainingCategory; programmes: ProgrammeView[] }>(`/categories/${encodeURIComponent(slug)}`, ['catalogue']);
   if (r) return r;
   if (r === null) return null;
@@ -89,6 +111,11 @@ export async function getCategoryPage(slug: string): Promise<{ category: Trainin
 }
 
 export async function getProgrammePage(category: string, slug: string): Promise<{ programme: ProgrammeView; related: ProgrammeView[]; batches: BatchView[]; redirect?: string } | null> {
+  if (await fromCms()) {
+    const c = await getCatalogue();
+    const programme = c.programmes.find((p) => p.categorySlug === category && p.slug === slug);
+    return programme ? { programme, related: resolveProgrammeRefs(programme.relatedSlugs ?? [], category, c.programmes), batches: [] } : null;
+  }
   const r = await api<{ programme: ProgrammeView; related: ProgrammeView[]; batches: BatchView[]; redirect?: string }>(`/programmes/${encodeURIComponent(category)}/${encodeURIComponent(slug)}`, ['catalogue', 'batches']);
   if (r) return r;
   if (r === null) return null;
@@ -108,6 +135,7 @@ export async function getUpcomingBatches(): Promise<BatchView[]> {
 }
 
 export async function getLanding(path: string): Promise<LandingPage | null> {
+  if (await fromCms()) return (await cmsOrThrow(cmsLandingPages())).find((p) => p.path === path) ?? null;
   const r = await api<{ page: LandingPage }>(`/seo-page?path=${encodeURIComponent(path)}`, ['seo-pages']);
   if (r) return r.page;
   if (r === null) return null;
@@ -116,10 +144,12 @@ export async function getLanding(path: string): Promise<LandingPage | null> {
 }
 
 export async function getLandingPages(): Promise<LandingPage[]> {
+  if (await fromCms()) return cmsOrThrow(cmsLandingPages());
   return published(LANDING_PAGES);
 }
 
 export async function getArticles(): Promise<Article[]> {
+  if (await fromCms()) return (await cmsOrThrow(cmsArticles())).sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
   const r = await api<{ items: Article[] }>('/articles?limit=100', ['articles']);
   if (r?.items?.length) return r.items;
   return published(ARTICLES).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
@@ -130,6 +160,7 @@ export async function getBlogArticles(): Promise<Article[]> {
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
+  if (await fromCms()) return (await getArticles()).find((a) => a.slug === slug) ?? null;
   const r = await api<{ article: Article }>(`/articles/${encodeURIComponent(slug)}`, ['articles']);
   if (r) return r.article;
   if (r === null) return null;
@@ -191,6 +222,7 @@ export async function getStudentStories(): Promise<SuccessStory[]> {
 }
 
 export async function getHomeFaqs(): Promise<Faq[]> {
+  if (await fromCms()) return (await cmsOrThrow(cmsDocs('faq'))).filter((f) => f.group === 'home').map((f) => ({ q: f.question, a: f.answer }));
   const r = await api<{ items: { q: string; a: string }[] }>('/faqs?scope=home', ['faqs']);
   return r?.items?.length ? r.items : HOME_FAQS;
 }
@@ -204,6 +236,15 @@ export function getTrainingTools() {
 }
 
 export async function getSitemapData() {
+  if (await fromCms()) {
+    const [c, pages, articles] = await Promise.all([getCatalogue(), getLandingPages(), getArticles()]);
+    return {
+      categories: c.categories.filter((x) => !x.seo?.noindex).map((x) => ({ slug: x.slug, updatedAt: (x as any).updatedAt as string })),
+      programmes: c.programmes.filter((p) => !p.seo?.noindex).map((p) => ({ slug: p.slug, categorySlug: p.categorySlug, updatedAt: p.updatedAt })),
+      pages: pages.filter((p) => !p.seo?.noindex).map((p) => ({ path: p.path, updatedAt: p.updatedAt })),
+      articles: articles.filter((a) => !a.seo?.noindex).map((a) => ({ slug: a.slug, updatedAt: a.updatedAt })),
+    };
+  }
   const r = await api<{ categories: { slug: string; updatedAt: string }[]; programmes: { slug: string; categorySlug: string; updatedAt: string }[]; pages: { path: string; updatedAt: string }[]; articles: { slug: string; updatedAt: string }[] }>('/sitemap-data', ['catalogue', 'articles', 'seo-pages']);
   if (r?.programmes?.length) return r;
   return {
@@ -212,4 +253,30 @@ export async function getSitemapData() {
     pages: [],
     articles: published(ARTICLES).map((a) => ({ slug: a.slug, updatedAt: a.updatedAt })),
   };
+}
+
+export type HomePageDoc = typeof HOME_PAGE_DEFAULT;
+
+/**
+ * Homepage copy. Before the CMS cutover this is the repository default (identical to the current site);
+ * after it, the published CMS document. A missing published homepage after cutover is an error, never
+ * a silent fallback.
+ */
+export async function getHomePage(): Promise<HomePageDoc> {
+  if (!(await fromCms())) return HOME_PAGE_DEFAULT;
+  const doc = await cmsPage('/');
+  if (!doc) {
+    if (await isDraftPreview()) return HOME_PAGE_DEFAULT;
+    throw new Error('CMS homepage is not published');
+  }
+  return doc as HomePageDoc;
+}
+
+/** Student-video settings: the combined playlist link stays hidden until a verified URL is published. */
+export async function getVideoSettings(): Promise<{ playlistUrl?: string }> {
+  // Before cutover: undefined keeps the existing env-configured, validated link (lib/site.ts).
+  if (!(await fromCms())) return {};
+  const v = await cmsSetting('videos');
+  const url = typeof v?.playlistUrl === 'string' ? v.playlistUrl : '';
+  return { playlistUrl: /^https:\/\/www\.youtube\.com\/playlist\?list=[A-Za-z0-9_-]+$/.test(url) ? url : '' };
 }
