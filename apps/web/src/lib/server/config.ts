@@ -1,4 +1,5 @@
 import 'server-only';
+import { resolveSiteUrl } from '@/lib/site';
 
 /**
  * Server-side feature configuration. Each feature validates only the variables it needs,
@@ -87,7 +88,7 @@ export function emailConfig(): EmailConfig {
 export const cmsReadSource = (): 'supabase' | 'static' => (process.env.CMS_READ_SOURCE?.trim() === 'supabase' ? 'supabase' : 'static');
 
 export function siteOrigin(): string {
-  return (process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').trim().replace(/\/$/, '');
+  return resolveSiteUrl({ ...process.env, NEXT_PUBLIC_SITE_URL: process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL });
 }
 
 /** Development-only hint listing missing variable names. Production shows a generic message. */
