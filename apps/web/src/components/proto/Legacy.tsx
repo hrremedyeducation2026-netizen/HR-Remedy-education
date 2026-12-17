@@ -3,10 +3,12 @@
 import Link from 'next/link';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { Award as AwardIcon, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { Award as AwardIcon, ChevronLeft, ChevronRight } from 'lucide-react';
 import { DURATION } from '@/animations/config/motionTokens';
 import { prefersReduced } from '@/hooks/useReducedMotion';
-import { ACHIEVEMENTS, AWARD_AREAS, CERTIFICATIONS, HISTORY, STUDENT_SUCCESS } from '@/lib/proto/legacy-content';
+import { useSharedCopy, useSiteContent } from '@/components/cms/SiteContent';
+import { ACHIEVEMENTS, AWARD_AREAS, CERTIFICATIONS, STUDENT_SUCCESS } from '@/lib/proto/legacy-content';
+import { MILESTONES_COPY, RECOGNITION_COPY } from '@/lib/proto/shared-copy';
 import { highlightStats, type ClaimOverride } from '@/lib/proto/stats';
 import { Modal } from './ui';
 
@@ -163,7 +165,7 @@ export function LegacyStatistics({ programmeCount = 42, categoryCount = 6, id = 
 }
 
 export function HeritageTimeline({ variant = 'rail' }: { variant?: 'rail' | 'full' }) {
-  const ms = HISTORY.milestones;
+  const ms = useSharedCopy('milestones', MILESTONES_COPY).items;
   const rail = useRef<HTMLOListElement>(null);
   const [prog, setProg] = useState(0);
   const [atEnd, setAtEnd] = useState<[boolean, boolean]>([true, false]);
@@ -189,20 +191,20 @@ export function HeritageTimeline({ variant = 'rail' }: { variant?: 'rail' | 'ful
     const el = rail.current;
     if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: prefersReduced() ? 'auto' : 'smooth' });
   };
-  const status = (s: string) => (s === 'confirm' ? <span className="badge badge-verify">To confirm</span> : null);
+  const status = (confirm: boolean) => (confirm ? <span className="badge badge-verify">To confirm</span> : null);
 
   if (variant === 'full') {
     return (
       <ol className="htl-full">
         {ms.map((m) => (
-          <li key={m.year} id={`ms-${m.year}`} tabIndex={-1}>
+          <li key={`${m.year}-${m.title}`} id={`ms-${m.year}`} tabIndex={-1}>
             <span className="htl-year">{m.year}</span>
             <div>
               <h3>
-                {m.title} {status(m.status)}
+                {m.title} {status(m.confirm)}
               </h3>
               <p>{m.text}</p>
-              <p className="xs muted">Source: {m.source}</p>
+              {m.source && <p className="xs muted">Source: {m.source}</p>}
             </div>
           </li>
         ))}
@@ -224,11 +226,11 @@ export function HeritageTimeline({ variant = 'rail' }: { variant?: 'rail' | 'ful
       </div>
       <ol className="htl-rail" ref={rail} id={id} tabIndex={0} aria-label={`Company milestones ${ms[0].year} to ${ms[ms.length - 1].year}, scrollable`}>
         {ms.map((m) => (
-          <li key={m.year}>
+          <li key={`${m.year}-${m.title}`}>
             <span className="htl-year">{m.year}</span>
             <h3>{m.title}</h3>
             <p>{m.text}</p>
-            {status(m.status)}
+            {status(m.confirm)}
           </li>
         ))}
       </ol>
@@ -240,7 +242,10 @@ export function RecognitionGallery({ limit }: { limit?: number }) {
   const [area, setArea] = useState<string>('all');
   const [panel, setPanel] = useState<number | null>(null);
   const name = useId();
-  const list = useMemo(() => ACHIEVEMENTS.awards.filter((a) => area === 'all' || a.area === area), [area]);
+  const c = useSharedCopy('recognition', RECOGNITION_COPY);
+  const awards = useSiteContent()?.awards ?? ACHIEVEMENTS.awards;
+  const panels = c.panels.filter((p) => p.image.src);
+  const list = useMemo(() => awards.filter((a) => area === 'all' || a.area === area), [awards, area]);
   const shown = limit ? list.slice(0, limit) : list;
   return (
     <div className="recog">
@@ -270,29 +275,29 @@ export function RecognitionGallery({ limit }: { limit?: number }) {
         ))}
       </ul>
       <p className="xs muted">
-        {ACHIEVEMENTS.status} {limit && list.length > shown.length ? `Showing ${shown.length} of ${list.length}.` : ''}
+        {c.awardsNote} {limit && list.length > shown.length ? `Showing ${shown.length} of ${list.length}.` : ''}
       </p>
       <div className="row">
-        {ACHIEVEMENTS.panels.map((p, i) => (
-          <button key={p} type="button" className="btn btn-soft btn-sm" onClick={() => setPanel(i)}>
+        {panels.map((p, i) => (
+          <button key={p.image.src} type="button" className="btn btn-soft btn-sm" onClick={() => setPanel(i)}>
             <AwardIcon size={16} aria-hidden />
             View original award panel {i + 1}
           </button>
         ))}
         {limit && (
           <Link className="btn btn-ghost btn-sm" href="/certifications-and-awards">
-            All {ACHIEVEMENTS.awards.length} awards and certifications <span aria-hidden="true">→</span>
+            All {awards.length} awards and certifications <span aria-hidden="true">→</span>
           </Link>
         )}
       </div>
-      <Modal open={panel !== null} onClose={() => setPanel(null)} title={`Original awards panel ${panel !== null ? panel + 1 : ''} of 2`} eyebrow="From hrremedyindia.com" wide>
-        {panel !== null && (
+      <Modal open={panel !== null} onClose={() => setPanel(null)} title={`Original awards panel ${panel !== null ? panel + 1 : ''} of ${panels.length}`} eyebrow="From hrremedyindia.com" wide>
+        {panel !== null && panels[panel] && (
           <img
-            src={ACHIEVEMENTS.panels[panel]}
+            src={panels[panel].image.src}
             width={1080}
             height={1180}
             style={{ width: '100%', height: 'auto' }}
-            alt={`Awards panel ${panel + 1} from HR Remedy India’s website, listing ${panel === 0 ? 'awards 1 to 12' : 'awards 13 to 24'} shown in the list on this page.`}
+            alt={panels[panel].image.alt || `Original awards panel ${panel + 1}`}
           />
         )}
       </Modal>
@@ -301,35 +306,38 @@ export function RecognitionGallery({ limit }: { limit?: number }) {
 }
 
 export function CertificationsPanel() {
+  const c0 = useSharedCopy('recognition', RECOGNITION_COPY);
+  const certs = useSiteContent()?.certifications ?? CERTIFICATIONS;
   return (
     <div className="certs">
       <ul>
-        {CERTIFICATIONS.map((c) => (
+        {certs.map((c) => (
           <li key={c.id}>
-            <img src={c.mark} alt={`${c.title} – pending verification`} loading="lazy" decoding="async" height={64} style={{ height: 64, width: 'auto' }} />
+            {c.mark && <img src={c.mark} alt={`${c.title} mark`} loading="lazy" decoding="async" height={64} style={{ height: 64, width: 'auto' }} />}
             <div>
               <h3>{c.title}</h3>
               <p className="small">
                 <b>{c.publicLabel}</b>
               </p>
-              <p className="xs muted">{c.missing}</p>
+              {c.missing && <p className="xs muted">{c.missing}</p>}
             </div>
           </li>
         ))}
       </ul>
       <p className="xs muted">
-        These marks appear on the current website. A mark alone does not prove certification, so certificate numbers, issuers and validity dates must be
-        supplied before these are shown as confirmed.
+        {c0.certNote}
       </p>
     </div>
   );
 }
 
 export function StudentSuccess() {
+  const c = useSharedCopy('recognition', RECOGNITION_COPY);
+  const students = useSiteContent()?.students ?? STUDENT_SUCCESS;
   return (
     <div className="ssuccess">
       <ul>
-        {STUDENT_SUCCESS.map((s) => (
+        {students.map((s) => (
           <li key={s.id}>
             <figure>
               <img src={s.photo} width={s.w} height={s.h} alt="" loading="lazy" decoding="async" />
@@ -339,38 +347,8 @@ export function StudentSuccess() {
         ))}
       </ul>
       <p className="xs muted">
-        Students named and pictured on HR Remedy India’s testimonials page. Their training area, role and employer were not stated in text, so none are
-        shown here.
+        {c.studentsNote}
       </p>
     </div>
-  );
-}
-
-export function LeadershipSection({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
-  const f = HISTORY.founder;
-  const H = `h${headingLevel}` as 'h2' | 'h3';
-  return (
-    <figure className="leader paper">
-      <img src={f.photo} alt="" width={480} height={600} loading="lazy" decoding="async" />
-      <figcaption>
-        <span className="eyebrow">Leadership</span>
-        <H style={{ marginBottom: 2 }}>{f.name}</H>
-        <p className="small muted" style={{ marginTop: 0 }}>
-          {f.role}, HR Remedy India
-        </p>
-        <p>{f.summary}</p>
-        <p className="xs muted">
-          {f.note}{' '}
-          <a href={f.source} target="_blank" rel="noopener noreferrer">
-            Original About page
-            <ExternalLink size={12} aria-hidden />
-            <span className="sr-only"> (opens in new tab)</span>
-          </a>
-        </p>
-        <Link className="btn btn-ghost btn-sm" href="/leadership">
-          Read our story: how HR Remedy India began <span aria-hidden="true">→</span>
-        </Link>
-      </figcaption>
-    </figure>
   );
 }

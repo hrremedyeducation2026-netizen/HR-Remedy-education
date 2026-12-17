@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useId, useState } from 'react';
-import { BRIDGE_STEPS } from '@/lib/proto/methodology';
+import { useSharedCopy } from '@/components/cms/SiteContent';
+import { BRIDGE_COPY, splitPair } from '@/lib/proto/shared-copy';
 import { Tabs } from './ui';
 
 export function useMedia(q: string) {
@@ -21,20 +22,18 @@ export function MethodBridge({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
   const uid = useId().replace(/:/g, '');
   const narrow = useMedia('(max-width: 759px)');
   const H = `h${headingLevel}` as 'h2' | 'h3';
-  const st = BRIDGE_STEPS[i];
+  const c = useSharedCopy('bridge', BRIDGE_COPY);
+  const st = c.steps[i];
   const pts = [130, 330, 530, 730];
   return (
     <section className="section bridge2" aria-labelledby={`${uid}-h`}>
       <div className="wrap">
         <div className="bridge2-intro">
           <div>
-            <span className="eyebrow">Training methodology</span>
-            <H id={`${uid}-h`}>A perfect bridge from what you studied to the work you want.</H>
+            <span className="eyebrow">{c.eyebrow}</span>
+            <H id={`${uid}-h`}>{c.heading}</H>
           </div>
-          <p>
-            Every practical training programme follows the same four checkpoints, in the classroom or online. Choose a checkpoint to see what it looks
-            like in three different training areas.
-          </p>
+          <p>{c.intro}</p>
         </div>
 
         <div className="bridge2-art" aria-hidden="true">
@@ -47,10 +46,10 @@ export function MethodBridge({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
             <rect x="0" y="120" width="70" height="30" rx="6" className="b2-bank" />
             <rect x="790" y="120" width="70" height="30" rx="6" className="b2-bank" />
             <text x="0" y="182" className="b2-lbl">
-              What you studied
+              {c.from}
             </text>
             <text x="860" y="182" className="b2-lbl" textAnchor="end">
-              The work you want
+              {c.to}
             </text>
             {pts.map((x, k) => (
               <g key={k} className={k === i ? 'b2-pt on' : k < i ? 'b2-pt done' : 'b2-pt'}>
@@ -63,7 +62,7 @@ export function MethodBridge({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
           </svg>
           <svg className="b2-v" viewBox="0 0 120 440" focusable="false">
             <text x="60" y="16" textAnchor="middle" className="b2-lbl">
-              What you studied
+              {c.from}
             </text>
             <line x1="60" y1="28" x2="60" y2="412" className="b2-deck" />
             {[80, 170, 260, 350].map((y, k) => (
@@ -75,7 +74,7 @@ export function MethodBridge({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
               </g>
             ))}
             <text x="60" y="434" textAnchor="middle" className="b2-lbl">
-              The work you want
+              {c.to}
             </text>
           </svg>
         </div>
@@ -88,7 +87,7 @@ export function MethodBridge({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
             onChange={(v) => setI(Number(v))}
             orientation={narrow ? 'vertical' : 'horizontal'}
             className="b2-tabs"
-            tabs={BRIDGE_STEPS.map((s, k) => ({
+            tabs={c.steps.map((s, k) => ({
               id: String(k),
               describedBy: `${uid}-d${k}`,
               label: (
@@ -110,9 +109,9 @@ export function MethodBridge({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
               Checkpoint {i + 1}: {st.t}
             </h3>
             <ul className="b2-ex">
-              {st.ex.map(([area, text]) => (
-                <li key={area}>
-                  <b>{area}</b>
+              {st.examples.map(splitPair).map(([area, text], k) => (
+                <li key={k}>
+                  {area && <b>{area}</b>}
                   <span>{text}</span>
                 </li>
               ))}

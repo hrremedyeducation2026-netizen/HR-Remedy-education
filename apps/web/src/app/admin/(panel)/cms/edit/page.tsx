@@ -14,7 +14,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   return { title: `${t ? t.label : 'Edit page'} · Visual editor` };
 }
 
-export default async function CmsEditPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+export default async function CmsEditPage({ searchParams }: { searchParams: Promise<{ page?: string; section?: string }> }) {
   const staff = await requireStaff('content.view');
   const key = String((await searchParams).page ?? '').slice(0, 80);
   const k = await parsePageKey(staff.db, key);
@@ -36,7 +36,7 @@ export default async function CmsEditPage({ searchParams }: { searchParams: Prom
   const published = k.entryId ? snap.published : resolveDoc(k.t, null);
 
   // Entities preview through the existing draft-preview route; layout pages by template key.
-  const previewSrc = k.t.binding === 'entity' ? (k.entryId ? `/admin/preview?id=${k.entryId}` : null) : k.t.binding === 'shared' ? '/admin/preview?key=t:home' : `/admin/preview?key=t:${k.t.id}`;
+  const previewSrc = k.t.binding === 'entity' ? (k.entryId ? `/admin/preview?id=${k.entryId}` : null) : k.t.binding === 'shared' ? `/admin/preview?key=${k.t.preview ?? 't:home'}` : `/admin/preview?key=t:${k.t.id}`;
   const canEdit = can(staff.roles, k.t.binding === 'shared' ? 'settings.edit' : 'content.edit');
 
   return (
@@ -61,6 +61,7 @@ export default async function CmsEditPage({ searchParams }: { searchParams: Prom
         canEdit={canEdit}
         canPublish={can(staff.roles, 'content.publish')}
         sharedKeys={{ header: 't:shared-header', footer: 't:shared-footer' }}
+        section={String((await searchParams).section ?? '').slice(0, 60)}
       />
     </>
   );

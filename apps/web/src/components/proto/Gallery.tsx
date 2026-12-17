@@ -3,23 +3,31 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { PHOTOS } from '@/lib/proto/site';
 import { lockScroll } from '@/animations/lib/smoothScroll';
+import { PHOTOS } from '@/lib/proto/site';
+
+/** A photo from the site set (by name) or the media library (by address). */
+export interface GalleryPhoto {
+  image: { src: string; alt: string; caption: string; decorative?: boolean };
+}
+const url = (p: GalleryPhoto, size: 640 | 1200) => (/^[a-z0-9-]+$/.test(p.image.src) ? `/assets/images/${p.image.src}-${size}.webp` : p.image.src);
+const altOf = (p: GalleryPhoto) => p.image.alt || PHOTOS[p.image.src]?.alt || '';
+const nameOf = (p: GalleryPhoto) => p.image.caption || altOf(p) || 'Photo';
 
 export function Lightbox({
-  names,
+  photos,
   index,
   onClose,
   onIndex,
 }: {
-  names: string[];
+  photos: GalleryPhoto[];
   index: number;
   onClose: () => void;
   onIndex: (i: number) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const start = useRef<number | null>(null);
-  const n = names.length;
+  const n = photos.length;
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
     ref.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus();
@@ -51,13 +59,13 @@ export function Lightbox({
     };
   }, [index, n, onClose, onIndex]);
   if (typeof document === 'undefined') return null;
-  const p = PHOTOS[names[index]] ?? PHOTOS['classroom-batch'];
+  const p = photos[index];
   return createPortal(
     <div
       className="lb"
       role="dialog"
       aria-modal="true"
-      aria-label={`Photo ${index + 1} of ${n}: ${p.caption}`}
+      aria-label={`Photo ${index + 1} of ${n}: ${nameOf(p)}`}
       ref={ref}
       onPointerDown={(e) => {
         start.current = e.clientX;
@@ -77,9 +85,9 @@ export function Lightbox({
         <ChevronLeft size={28} />
       </button>
       <figure key={index}>
-        <img src={`/assets/images/${names[index]}-1200.webp`} alt={p.alt} width={1200} height={900} draggable={false} />
+        <img src={url(p, 1200)} alt={altOf(p)} width={1200} height={900} draggable={false} />
         <figcaption>
-          <span>{p.caption}</span>
+          <span>{p.image.caption}</span>
           <span>
             {index + 1} / {n}
           </span>
@@ -93,17 +101,18 @@ export function Lightbox({
   );
 }
 
-export function Gallery({ names, layout = 'grid' }: { names: string[]; layout?: 'grid' | 'mosaic' }) {
+export function Gallery({ photos: all, layout = 'grid' }: { photos: GalleryPhoto[]; layout?: 'grid' | 'mosaic' }) {
+  const photos = all.filter((p) => p.image.src);
   const [open, setOpen] = useState<number | null>(null);
   return (
     <>
       <ul className={`gallery ${layout}`}>
-        {names.map((n, i) => (
-          <li key={n}>
-            <button type="button" className="gal-btn" onClick={() => setOpen(i)} aria-label={`Open photo: ${PHOTOS[n]?.caption ?? n}`}>
+        {photos.map((p, i) => (
+          <li key={p.image.src}>
+            <button type="button" className="gal-btn" onClick={() => setOpen(i)} aria-label={`Open photo: ${nameOf(p)}`}>
               <img
-                src={`/assets/images/${n}-640.webp`}
-                srcSet={`/assets/images/${n}-640.webp 640w, /assets/images/${n}-1200.webp 1200w`}
+                src={url(p, 640)}
+                srcSet={url(p, 640) === url(p, 1200) ? undefined : `${url(p, 640)} 640w, ${url(p, 1200)} 1200w`}
                 sizes="(max-width: 640px) 100vw, 400px"
                 alt=""
                 width={640}
@@ -112,13 +121,13 @@ export function Gallery({ names, layout = 'grid' }: { names: string[]; layout?: 
                 decoding="async"
               />
               <span className="gal-cap" aria-hidden>
-                {PHOTOS[n]?.caption ?? n}
+                {nameOf(p)}
               </span>
             </button>
           </li>
         ))}
       </ul>
-      {open !== null && <Lightbox names={names} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />}
+      {open !== null && <Lightbox photos={photos} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />}
     </>
   );
 }

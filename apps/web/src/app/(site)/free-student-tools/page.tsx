@@ -6,13 +6,10 @@ import { Crumbs, PageHero } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getPageCopy } from '@/lib/cms/visual/server';
 import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
-import { buildMetadata, itemListJsonLd } from '@/lib/seo';
+import { itemListJsonLd } from '@/lib/seo';
+import { pageMetadata } from '@/lib/cms/visual/metadata';
 
-export const metadata = buildMetadata({
-  title: 'Free Career Tools for Students',
-  description: 'Free tools to plan your career: career path finder, industry readiness test, resume checker, mock interview practice, skill gap analyser and career roadmap.',
-  path: '/free-student-tools',
-});
+export const generateMetadata = () => pageMetadata('tools');
 
 const toolHref = (slug: string) => (slug === 'compare' || slug === 'saved' ? `/${slug}` : `/free-student-tools/${slug}`);
 
@@ -27,15 +24,11 @@ export default async function ToolsPage() {
         <div className="wrap">
           <ToolGrid />
           <div className="row" style={{ marginTop: 24 }}>
-            <Link href="/free-student-tools/career-path-finder" className="btn">
-              Career Path Finder <ArrowRight size={16} aria-hidden />
-            </Link>
-            <Link href="/compare" className="btn btn-soft">
-              Compare Practical Training
-            </Link>
-            <Link href="/saved" className="btn btn-soft">
-              Saved Programmes
-            </Link>
+            {(L.copy.grid.links as { label: string; href: string }[]).map((l, i) => (
+              <Link key={l.href} href={l.href} className={i ? 'btn btn-soft' : 'btn'}>
+                {l.label} {i ? null : <ArrowRight size={16} aria-hidden />}
+              </Link>
+            ))}
           </div>
         </div>
       </section>

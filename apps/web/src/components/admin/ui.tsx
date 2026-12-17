@@ -78,7 +78,7 @@ export function Badge({ value, label }: { value: string; label?: string }) {
 
 export function Table({ caption, head, children, empty }: { caption: string; head: ReactNode; children: ReactNode; empty?: ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-line bg-white">
+    <div className="overflow-x-auto rounded-lg border border-line bg-white focus-visible:outline-2 focus-visible:outline-gold-700" tabIndex={0} role="region" aria-label={caption}>
       <table className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-brand-50 text-xs text-brand-900">
@@ -132,7 +132,7 @@ export function Pagination({ page, pages, href }: { page: number; pages: number;
 }
 
 export function btn(variant: 'primary' | 'secondary' | 'gold' | 'danger' | 'ghost' = 'primary', size: 'sm' | 'md' = 'md') {
-  const base = 'inline-flex items-center justify-center gap-1.5 rounded-md font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-700 disabled:cursor-not-allowed disabled:opacity-60';
+  const base = 'inline-flex items-center justify-center gap-1.5 rounded-md font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-700 disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60';
   const sz = size === 'sm' ? 'min-h-9 px-3 text-sm' : 'min-h-11 px-4 text-[0.95rem]';
   const v = {
     primary: 'bg-brand-700 text-white hover:bg-brand-800',

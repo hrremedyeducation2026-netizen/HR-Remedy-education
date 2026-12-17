@@ -44,7 +44,17 @@ const abs = (path: string) => (path.startsWith('http') ? path : `${SITE_URL}${pa
 
 export const orgId = `${SITE_URL}/#organization`;
 
-export function organizationJsonLd() {
+interface ContactSeo {
+  phoneE164: string;
+  email: string;
+  street: string;
+  city: string;
+  postalCode: string;
+}
+const postal = (c?: ContactSeo) => ({ '@type': 'PostalAddress', streetAddress: c?.street ?? BRAND.address.street, addressLocality: c?.city ?? BRAND.address.locality, addressRegion: BRAND.address.region, postalCode: c?.postalCode ?? BRAND.address.postalCode, addressCountry: BRAND.address.country });
+
+/** `contact` carries the CMS contact details (getContact); without it the company record is used. */
+export function organizationJsonLd(contact?: ContactSeo) {
   return {
     '@context': 'https://schema.org',
     '@type': ['EducationalOrganization', 'Organization'],
@@ -54,10 +64,10 @@ export function organizationJsonLd() {
     url: SITE_URL,
     logo: abs(BRAND.logo.src),
     foundingDate: String(BRAND.foundingYear),
-    email: BRAND.email,
-    telephone: BRAND.phoneE164,
+    email: contact?.email ?? BRAND.email,
+    telephone: contact?.phoneE164 ?? BRAND.phoneE164,
     sameAs: [BRAND.officialWebsite, ...SOCIAL_SAME_AS],
-    address: { '@type': 'PostalAddress', streetAddress: BRAND.address.street, addressLocality: BRAND.address.locality, addressRegion: BRAND.address.region, postalCode: BRAND.address.postalCode, addressCountry: BRAND.address.country },
+    address: postal(contact),
   };
 }
 
@@ -74,7 +84,7 @@ export function websiteJsonLd() {
 }
 
 /** Pune training centre (the only verified location). */
-export function localBusinessJsonLd() {
+export function localBusinessJsonLd(contact?: ContactSeo) {
   return {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
@@ -82,9 +92,9 @@ export function localBusinessJsonLd() {
     name: `${BRAND.siteName} — Pune`,
     parentOrganization: { '@id': orgId },
     url: `${SITE_URL}/classroom-training`,
-    telephone: BRAND.phoneE164,
-    email: BRAND.email,
-    address: { '@type': 'PostalAddress', streetAddress: BRAND.address.street, addressLocality: BRAND.address.locality, addressRegion: BRAND.address.region, postalCode: BRAND.address.postalCode, addressCountry: BRAND.address.country },
+    telephone: contact?.phoneE164 ?? BRAND.phoneE164,
+    email: contact?.email ?? BRAND.email,
+    address: postal(contact),
   };
 }
 

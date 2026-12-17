@@ -1,20 +1,16 @@
 import { MethodologyClient } from '@/components/proto/PagesClient';
-import { buildMetadata } from '@/lib/seo';
+import { pageMetadata } from '@/lib/cms/visual/metadata';
 import { getPageCopy } from '@/lib/cms/visual/server';
 import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
 
 
-export const metadata = buildMetadata({
-  title: 'Training Methodology',
-  description: 'How HR Remedy India’s practical training works: eight stages from understanding the concept to workplace readiness.',
-  path: '/training-methodology',
-});
+export const generateMetadata = () => pageMetadata('methodology');
 
 export default async function TrainingMethodologyPage() {
   const L = await getPageCopy('methodology');
   return (
     <>
-      <MethodologyClient hero={L.copy.hero as never} />
+      <MethodologyClient copy={L.copy} />
       <CmsExtraBlocks blocks={L.blocks} />
     </>
   );

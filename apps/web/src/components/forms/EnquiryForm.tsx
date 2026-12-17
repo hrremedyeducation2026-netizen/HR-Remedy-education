@@ -7,7 +7,7 @@ import { IS_DEMO_MODE } from '@/config/app';
 import { track } from '@/lib/analytics';
 import { getAttribution } from '@/lib/attribution';
 import { ApiError, newIdempotencyKey } from '@/lib/client';
-import { PHONE_HREF } from '@/lib/site';
+import { ContactPhone } from '@/components/cms/SiteContent';
 import { submitEnquiry } from '@/services/enquiry';
 import { buttonClass } from '../ui/Button';
 import { IconCheck, IconInfo } from '../ui/icons';
@@ -144,17 +144,13 @@ export function EnquiryForm({ type = 'enquiry', programme, programmeId, programm
                 </>
               )}{' '}
               To reach our training desk directly, call{' '}
-              <a href={PHONE_HREF} className="font-semibold underline">
-                {BRAND.phoneDisplay}
-              </a>
+              <ContactPhone className="font-semibold underline" />
               .
             </>
           ) : (
             <>
               Your enquiry has been received successfully. Our training counsellor will contact you during your preferred callback time.{reference && <> Your enquiry reference: <strong>{reference}</strong>.</>} For anything urgent, call{' '}
-              <a href={PHONE_HREF} className="font-semibold underline">
-                {BRAND.phoneDisplay}
-              </a>
+              <ContactPhone className="font-semibold underline" />
               .
             </>
           )}
@@ -309,9 +305,7 @@ export function EnquiryForm({ type = 'enquiry', programme, programmeId, programm
         {status === 'error' && (
           <>
             {serverMessage} You can also call{' '}
-            <a href={PHONE_HREF} className="font-semibold underline">
-              {BRAND.phoneDisplay}
-            </a>
+            <ContactPhone className="font-semibold underline" />
             .
           </>
         )}

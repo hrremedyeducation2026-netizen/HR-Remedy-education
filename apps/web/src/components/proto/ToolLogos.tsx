@@ -1,22 +1,24 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { BarChart3, Boxes, CalendarRange, ClipboardList, Cloud, Code2, Database, FileSpreadsheet, FlaskConical, IndianRupee, LineChart, Search, Sheet, Users, Video, X, type LucideIcon } from 'lucide-react';
-import { FAMILY_TOOLS, SEMANTIC_ICON, SOFTWARE, type SemanticIcon, type SoftwareTool } from '@/lib/proto/software';
+import { useSharedCopy, useSiteContent } from '@/components/cms/SiteContent';
+import { TECH_COPY } from '@/lib/proto/shared-copy';
+import type { SemanticIcon } from '@/lib/proto/software';
+import { toolsFor, type ToolView } from '@/lib/proto/technology';
 import type { FamilyId } from '@/lib/proto/types';
-
-const set0 = (f: FamilyId) => [...FAMILY_TOOLS[f].named, ...FAMILY_TOOLS[f].common];
 
 const ICONS: Record<SemanticIcon, LucideIcon> = {
   sheet: Sheet, chart: BarChart3, meeting: Video, erp: Boxes, timeline: CalendarRange, cloud: Cloud, code: Code2, people: Users,
   payroll: IndianRupee, search: Search, ledger: FileSpreadsheet, stats: LineChart, form: ClipboardList, trial: FlaskConical, database: Database,
 };
 
-/** Official mark when licensed for use; otherwise a semantic icon (never generated initials). The name is always shown beside it. */
-function Mark({ t, big }: { t: SoftwareTool; big?: boolean }) {
+/** An uploaded logo, else the official mark when licensed for use; otherwise a semantic icon (never generated initials). The name is always shown beside it. */
+function Mark({ t, big }: { t: ToolView; big?: boolean }) {
   const s = big ? 48 : 40; // spec: 40–56px desktop; CSS scales tiles down to 32–44px on phones
-  if (!t.logo) {
-    const Icon = ICONS[SEMANTIC_ICON[t.id] ?? 'database'];
+  if (t.image) return <img className="tl-img" src={t.image.src} alt="" width={s} height={s} style={{ width: s, height: s, objectFit: 'contain' }} loading="lazy" decoding="async" />;
+  if (!t.mark) {
+    const Icon = ICONS[t.icon];
     return (
       <span className="tl-mono" style={{ width: s, height: s }} aria-hidden>
         <Icon size={Math.round(s * 0.62)} strokeWidth={1.75} />
@@ -24,18 +26,21 @@ function Mark({ t, big }: { t: SoftwareTool; big?: boolean }) {
     );
   }
   return (
-    <svg className="tl-svg" aria-hidden focusable="false" width={s} height={s} viewBox="0 0 24 24" fill={`#${t.logo.hex}`}>
-      <path d={t.logo.path} />
+    <svg className="tl-svg" aria-hidden focusable="false" width={s} height={s} viewBox="0 0 24 24" fill={`#${t.mark.hex}`}>
+      <path d={t.mark.path} />
     </svg>
   );
 }
 
 export function ToolLogos({
   fam,
+  slug,
   headingLevel = 3,
-  title = 'Tools & Technologies You’ll Explore',
+  title,
 }: {
   fam: FamilyId;
+  /** Programme slug: uses the programme’s own tool list when the technology library has one. */
+  slug?: string;
   headingLevel?: 3 | 4;
   title?: string;
 }) {
@@ -60,30 +65,33 @@ export function ToolLogos({
     focusNext.current = open;
     setOpen(null);
   };
-  const allIds = set0(fam);
+  const c = useSharedCopy('tech', TECH_COPY);
+  const override = useSiteContent()?.tech;
+  const set = useMemo(() => toolsFor(fam, slug, override), [fam, slug, override]);
+  const allIds = [...set.named, ...set.common].map((t) => t.id);
   const H = `h${headingLevel}` as 'h3' | 'h4';
   const Hs = `h${headingLevel + 1}` as 'h4' | 'h5';
-  const set = FAMILY_TOOLS[fam];
   const groups = [
-    { key: 'named', label: 'Named on HR Remedy India programme pages', ids: set.named },
-    { key: 'common', label: set.named.length ? 'Common industry tools' : 'Common industry tools for this area', ids: set.common },
-  ].filter((g) => g.ids.length);
+    { key: 'named', label: c.namedLabel, tools: set.named },
+    { key: 'common', label: set.named.length || c.commonLabel !== TECH_COPY.commonLabel ? c.commonLabel : 'Common industry tools for this area', tools: set.common },
+  ].filter((g) => g.tools.length);
   const total = set.named.length + set.common.length;
-  const tool = open ? SOFTWARE[open] : null;
+  const tool = open ? [...set.named, ...set.common].find((t) => t.id === open) : null;
   let shown = 0;
+  if (!total) return null;
 
   return (
     <div className="tl" aria-labelledby={`${uid}-h`} role="region">
       <div className="tl-head">
-        <H id={`${uid}-h`}>{title}</H>
-        <p className="small muted">Select a tool to see how it is used at work.</p>
+        <H id={`${uid}-h`}>{title ?? c.title}</H>
+        <p className="small muted">{c.help}</p>
       </div>
       {groups.map((g) => (
         <div key={g.key} className="tl-group">
           <Hs className="tl-glabel">{g.label}</Hs>
           <ul className="tl-grid" role="list">
-            {g.ids.map((id) => {
-              const t = SOFTWARE[id];
+            {g.tools.map((t) => {
+              const id = t.id;
               shown += 1;
               const hide = !all && shown > 12;
               return (
@@ -143,31 +151,36 @@ export function ToolLogos({
               </button>
             </div>
             <dl className="tl-dl">
-              <div>
-                <dt>Industry application</dt>
-                <dd>{tool.application}</dd>
-              </div>
-              <div>
-                <dt>Example practical activity</dt>
-                <dd>{tool.activity}</dd>
-              </div>
-              <div>
-                <dt>Skills associated</dt>
-                <dd>
-                  <ul className="chip-list" role="list">
-                    {tool.skills.map((s) => (
-                      <li key={s}>{s}</li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
+              {tool.application ? (
+                <div>
+                  <dt>Industry application</dt>
+                  <dd>{tool.application}</dd>
+                </div>
+              ) : null}
+              {tool.activity ? (
+                <div>
+                  <dt>Example practical activity</dt>
+                  <dd>{tool.activity}</dd>
+                </div>
+              ) : null}
+              {tool.skills.length ? (
+                <div>
+                  <dt>Skills associated</dt>
+                  <dd>
+                    <ul className="chip-list" role="list">
+                      {tool.skills.map((s) => (
+                        <li key={s}>{s}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ) : null}
             </dl>
           </div>
         )}
       </div>
       <p className="xs muted tl-note">
-        Logos are trademarks of their owners, shown only to identify software. They do not imply endorsement, partnership or official certification.
-        Tools listed as common industry tools are examples from the field; a counsellor confirms which tools each programme uses.
+        {c.note}
       </p>
     </div>
   );

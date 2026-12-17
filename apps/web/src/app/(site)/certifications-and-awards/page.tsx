@@ -1,20 +1,16 @@
 import { CertsClient } from '@/components/proto/PagesClient';
-import { buildMetadata } from '@/lib/seo';
+import { pageMetadata } from '@/lib/cms/visual/metadata';
 import { getPageCopy } from '@/lib/cms/visual/server';
 import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
 
 
-export const metadata = buildMetadata({
-  title: 'Certifications, Awards & Recognition',
-  description: 'Original award documents and registration marks from HR Remedy India’s website, and the completion certificate learners receive.',
-  path: '/certifications-and-awards',
-});
+export const generateMetadata = () => pageMetadata('certifications');
 
 export default async function CertificationsAndAwardsPage() {
   const L = await getPageCopy('certifications');
   return (
     <>
-      <CertsClient hero={L.copy.hero as never} />
+      <CertsClient copy={L.copy} />
       <CmsExtraBlocks blocks={L.blocks} />
     </>
   );

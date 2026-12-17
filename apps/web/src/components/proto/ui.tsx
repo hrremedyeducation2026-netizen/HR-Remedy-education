@@ -28,8 +28,9 @@ export function Photo({
   const named = image?.src && !image.src.includes('/') ? image.src : name;
   const p = PHOTOS[named] ?? PHOTOS['classroom-batch'];
   const url = image?.src?.includes('/') ? image.src : null;
-  const alt = image?.decorative ? '' : image?.alt || p.alt;
-  const cap = image?.caption || (typeof caption === 'string' ? caption : p.caption);
+  const alt = image?.decorative ? '' : image?.alt || (url ? '' : p.alt);
+  // An uploaded photo never borrows the caption of the photo it replaced.
+  const cap = image?.caption || (url ? '' : (typeof caption === 'string' ? caption : p.caption));
   return (
     <figure className={`ph ${className ?? ''}`} style={style}>
       <img
@@ -44,7 +45,7 @@ export function Photo({
         decoding="async"
         fetchPriority={eager ? 'high' : undefined}
       />
-      {caption && <figcaption>{cap}</figcaption>}
+      {caption && cap && <figcaption>{cap}</figcaption>}
     </figure>
   );
 }

@@ -10,14 +10,15 @@ import { IconCheck, IconMapPin, IconPhone } from '../ui/icons';
 import { Section, SectionHeading } from '../ui/Section';
 import type { ProgrammeView } from '@/lib/data';
 import { localBusinessJsonLd } from '@/lib/seo';
-import { PHONE_HREF } from '@/lib/site';
+import { getContact } from '@/lib/cms/site-content';
 
 /** Template for location and mode landing pages. Each page has its own copy from the CMS (no spun text). */
-export function LandingView({ page, programmes, crumbs }: { page: LandingPage; programmes: ProgrammeView[]; crumbs: { name: string; path: string }[] }) {
+export async function LandingView({ page, programmes, crumbs }: { page: LandingPage; programmes: ProgrammeView[]; crumbs: { name: string; path: string }[] }) {
   const isLocal = page.type === 'location' || page.path === '/classroom-training';
+  const contact = await getContact();
   return (
     <>
-      {isLocal && <JsonLd data={localBusinessJsonLd()} />}
+      {isLocal && <JsonLd data={localBusinessJsonLd(contact)} />}
       <section aria-labelledby="landing-title" className="bg-brand-900 text-white">
         <div className="container-page py-12 lg:py-16">
           <Breadcrumbs dark items={crumbs} />
@@ -30,13 +31,13 @@ export function LandingView({ page, programmes, crumbs }: { page: LandingPage; p
             <ButtonLink href="#enquire" variant="gold" size="lg">
               Talk to a Counsellor
             </ButtonLink>
-            <a href={PHONE_HREF} className="inline-flex h-12 items-center gap-2 rounded-full border border-white/30 px-6 font-semibold text-white hover:bg-white/10">
-              <IconPhone size={18} /> {BRAND.phoneDisplay}
+            <a href={contact.phoneHref} className="inline-flex h-12 items-center gap-2 rounded-full border border-white/30 px-6 font-semibold text-white hover:bg-white/10">
+              <IconPhone size={18} /> {contact.phone}
             </a>
           </div>
           {isLocal && (
             <p className="mt-6 flex items-start gap-2 text-sm text-white/80">
-              <IconMapPin size={18} className="mt-0.5 shrink-0" /> {BRAND.address.street}, {BRAND.address.locality} {BRAND.address.postalCode}
+              <IconMapPin size={18} className="mt-0.5 shrink-0" /> {contact.address}
             </p>
           )}
         </div>

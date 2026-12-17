@@ -5,19 +5,19 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { IconArrowRight } from '@/components/ui/icons';
 import { Section } from '@/components/ui/Section';
 import { getArticles } from '@/lib/data';
-import { buildMetadata, itemListJsonLd } from '@/lib/seo';
+import { itemListJsonLd } from '@/lib/seo';
+import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
+import { getPageCopy } from '@/lib/cms/visual/server';
+import { pageMetadata } from '@/lib/cms/visual/metadata';
 
 export const revalidate = 300;
-export const metadata = buildMetadata({
-  title: 'Career Guides and Practical Training Blog',
-  description: 'Practical career guides for HR, payroll, digital marketing, clinical research, pharmacovigilance and data roles — written by the HR Remedy India training desk.',
-  path: '/blog',
-});
+export const generateMetadata = () => pageMetadata('blog');
 
 const fmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
 export default async function Blog() {
-  const articles = await getArticles();
+  const [articles, L] = await Promise.all([getArticles(), getPageCopy('blog')]);
+  const hero = L.copy.hero;
   const catName = (slug: string) => BLOG_CATEGORIES.find((c) => c.slug === slug)?.name ?? slug;
   return (
     <>
@@ -25,8 +25,9 @@ export default async function Blog() {
       <div className="border-b border-line bg-tint">
         <div className="container-page py-12">
           <Breadcrumbs items={[{ name: 'Blog', path: '/blog' }]} />
-          <h1 className="mt-5 text-4xl sm:text-5xl">Career guides and practical advice</h1>
-          <p className="mt-4 max-w-2xl text-lg text-ink-soft">What the work actually involves, how to prepare for interviews, and how to choose the right training.</p>
+          {hero.eyebrow ? <p className="eyebrow mt-5">{hero.eyebrow}</p> : null}
+          <h1 className="mt-5 text-4xl sm:text-5xl">{hero.title}</h1>
+          {hero.lede ? <p className="mt-4 max-w-2xl text-lg text-ink-soft">{hero.lede}</p> : null}
         </div>
       </div>
       <Section>
@@ -52,6 +53,7 @@ export default async function Blog() {
           ))}
         </ul>
       </Section>
+      <CmsExtraBlocks blocks={L.blocks} />
     </>
   );
 }

@@ -17,13 +17,17 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import type { ProgrammeView } from '@/lib/data';
+import { useContact, useSharedCopy, useSiteContent } from '@/components/cms/SiteContent';
+import { useCompanies } from '@/components/cms/useCompanies';
+import { useFamily } from '@/components/cms/useFamily';
 import { AREA_LABEL, CLIENT_QUOTES, STUDENT_VIDEOS } from '@/lib/proto/content';
-import { COMPANIES, COUNTS, INDUSTRIES, REL_FILTERS, REL_LABEL, industryLabel, type Company } from '@/lib/proto/legacy';
+import { applySpecialisation } from '@/lib/proto/family-copy';
+import { EXPERTS_COPY } from '@/lib/proto/shared-copy';
+import { INDUSTRIES, REL_FILTERS, REL_LABEL, industryLabel, type Company } from '@/lib/proto/legacy';
 import { ACHIEVEMENTS, CERTIFICATIONS } from '@/lib/proto/legacy-content';
-import { STAGES, STAGE_EXAMPLES } from '@/lib/proto/methodology';
-import { SPECIALISATIONS, specBySlug, type Specialisation } from '@/lib/proto/placements';
+import { SPECIALISATIONS, type Specialisation } from '@/lib/proto/placements';
 import { categoryHref, FAMILY_TO_CAT_SLUG } from '@/lib/proto/routes';
-import { CATEGORIES, COMPANY, catById } from '@/lib/proto/site';
+import { CATEGORIES, catById } from '@/lib/proto/site';
 import { toast } from '@/lib/proto/store';
 import type { FamilyId } from '@/lib/proto/types';
 import { MethodBridge } from './Bridge';
@@ -31,10 +35,9 @@ import { EnquiryForm } from './EnquiryForm';
 import { LegacyStatistics, RecognitionGallery, StudentSuccess } from './Legacy';
 import { CompanyLogo, IndustryLogoShowcase } from './LogoShowcase';
 import { LogoStrip } from './LogoStrip';
-import { EXPERT_COPY } from './People';
 import { ToolGrid } from './ToolGrid';
 import { fillTokens } from '@/lib/cms/visual/resolve';
-import { WHATSAPP_HREF } from '@/lib/site';
+import type { ImageValue } from '@/lib/cms/visual/spec';
 import type { SocialAccount } from '@/lib/social';
 import { SocialLinks } from '@/components/layout/SocialLinks';
 import { SuccessStoriesCta } from '@/components/home/SuccessStoriesCta';
@@ -43,30 +46,18 @@ import { Accordion, Crumbs, DemoNote, Empty, Modal, PageHero, Photo, Tabs, Verif
 import { VideoCard } from './VideoCard';
 
 /* ───────────────────────── Placements ───────────────────────── */
-const PLACEMENT_FAQ = [
-  {
-    q: 'Does HR Remedy India guarantee a job?',
-    a: 'No. HR Remedy India supports learners with CV preparation, interview guidance and job references through its recruitment network. Outcomes depend on the learner, the employer and the job market.',
-  },
-  {
-    q: 'What placement support do I get?',
-    a: 'CV preparation, mock interviews, guidance on presenting your practical work, and references to suitable openings where they exist in the recruitment network.',
-  },
-  {
-    q: 'Do the companies shown recruit from a specific training area?',
-    a: 'No. The logos show organisations HR Remedy India listed as clients or as places where its learners have worked. They do not mean a company recruits for a particular training area.',
-  },
-  {
-    q: 'Can I get support if I am switching careers?',
-    a: 'Yes. Talk to a placement counsellor about your background and the roles you are aiming for.',
-  },
-  {
-    q: 'Where are placement statistics?',
-    a: 'Placement figures will be published only once HR Remedy India verifies them. Unverified percentages and salary packages are not shown.',
-  },
-];
+/** Section copy of a page from the visual CMS: copy[section][field] (defaults in lib/cms/visual/templates.ts). */
+export type PageFields = Record<string, Record<string, any>>;
+type LinkCopy = { label: string; href: string };
 
-function TechExplorer({ spec }: { spec: Specialisation }) {
+/** Placement information per training area, with the CMS wording applied. */
+function useSpecialisations(): Specialisation[] {
+  const copy = useSiteContent()?.copy;
+  return useMemo(() => SPECIALISATIONS.map((x) => applySpecialisation(x, copy?.[`fam-${x.id}`])), [copy]);
+}
+const useVideos = () => useSiteContent()?.videos ?? STUDENT_VIDEOS;
+
+function TechExplorer({ spec, support }: { spec: Specialisation; support: string[] }) {
   const t = spec.tech!;
   const uid = useId().replace(/:/g, '');
   const [tab, setTab] = useState('path');
@@ -188,10 +179,9 @@ function TechExplorer({ spec }: { spec: Specialisation }) {
         )}
         {tab === 'support' && (
           <ul className="tick-list">
-            <li>CV preparation focused on {spec.label} roles, with your projects presented clearly</li>
-            <li>Mock interviews on the topics employers ask about</li>
-            <li>Guidance on GitHub, portfolio and project presentation</li>
-            <li>References to suitable openings where they exist. Placement support is not a job guarantee.</li>
+            {support.map((x) => (
+              <li key={x}>{fillTokens(x, { area: spec.label })}</li>
+            ))}
           </ul>
         )}
       </div>
@@ -213,21 +203,30 @@ export function PlacementsClient({
   initialArea,
   programmes,
   categories,
-  hero,
+  copy: c,
+  shown,
   claims,
 }: {
-  hero: HeroCopy;
+  copy: PageFields;
+  /** Section ids that are visible. */
+  shown: string[];
   claims?: ClaimOverride[] | null;
   initialArea?: string;
   programmes: ProgrammeView[];
   categories: { slug: string; name: string }[];
 }) {
-  const [slug, setSlug] = useState(() => (initialArea && specBySlug(initialArea)?.slug) || SPECIALISATIONS[0].slug);
-  const spec = specBySlug(slug) ?? SPECIALISATIONS[0];
+  const hero = c.hero as HeroCopy;
+  const on = (id: string) => shown.includes(id);
+  const specs = useSpecialisations();
+  const videos = useVideos();
+  const quotes = useSiteContent()?.quotes ?? CLIENT_QUOTES;
+  const [slug, setSlug] = useState(() => (initialArea && SPECIALISATIONS.find((x) => x.slug === initialArea)?.slug) || SPECIALISATIONS[0].slug);
+  const spec = specs.find((x) => x.slug === slug) ?? specs[0];
+  const fill = (v: string) => fillTokens(v, { area: spec.label, industries: spec.industries.join(', ') });
   const cat = catById(spec.id);
   const catSlug = FAMILY_TO_CAT_SLUG[spec.id];
   const recProgs = catSlug ? programmes.filter((p) => p.categorySlug === catSlug).slice(0, 4) : [];
-  const vids = STUDENT_VIDEOS.filter((v) => v.area === spec.id);
+  const vids = videos.filter((v) => v.area === spec.id);
 
   return (
     <>
@@ -255,16 +254,18 @@ export function PlacementsClient({
           ) : null}
         </div>
       </PageHero>
-      <section className="section-tight" aria-label="HR Remedy India in figures">
+      {on('figures') && (
+        <section className="section-tight" aria-label="HR Remedy India in figures">
+          <div className="wrap">
+            <LegacyStatistics programmeCount={programmes.length} categoryCount={categories.length} claims={claims} />
+          </div>
+        </section>
+      )}
+      {on('logos') && <IndustryLogoShowcase />}
+      {on('where') && <section className="section-tight" aria-labelledby="pl-where">
         <div className="wrap">
-          <LegacyStatistics programmeCount={programmes.length} categoryCount={categories.length} claims={claims} />
-        </div>
-      </section>
-      <IndustryLogoShowcase />
-      <section className="section-tight" aria-labelledby="pl-where">
-        <div className="wrap">
-          <h2 id="pl-where">Where our learners have worked</h2>
-          <p className="muted">Organisations shown under “Our Students are working with” on HR Remedy India’s website.</p>
+          <h2 id="pl-where">{c.where.heading}</h2>
+          {c.where.text && <p className="muted">{c.where.text}</p>}
           <LogoStrip
             filter={(c) => c.relationships.includes('alumni-employer')}
             max={24}
@@ -272,14 +273,14 @@ export function PlacementsClient({
             to="/industry-connections?rel=alumni-employer"
           />
         </div>
-      </section>
-      <section className="section band-paper" aria-labelledby="pl-corp">
+      </section>}
+      {on('clients') && <section className="section band-paper" aria-labelledby="pl-corp">
         <div className="wrap">
-          <h2 id="pl-corp">Corporate relationships</h2>
-          <p className="muted">Organisations listed as clients of HR Remedy India’s recruitment and HR services, and what some of them said.</p>
+          <h2 id="pl-corp">{c.clients.heading}</h2>
+          {c.clients.text && <p className="muted">{c.clients.text}</p>}
           <LogoStrip filter={(c) => c.relationships.includes('client')} max={18} title="Listed clients" to="/industry-connections?rel=client" />
           <div className="grid g3" style={{ marginTop: 24 }}>
-            {CLIENT_QUOTES.slice(0, 3).map((q) => (
+            {quotes.slice(0, 3).map((q) => (
               <figure key={q.name} className="quote-card card card-pad">
                 <blockquote>“{q.text}”</blockquote>
                 <figcaption>
@@ -290,13 +291,13 @@ export function PlacementsClient({
             ))}
           </div>
         </div>
-      </section>
+      </section>}
       <section className="section" aria-labelledby="pl-spec-h" id="specialisations">
         <div className="wrap">
-          <h2 id="pl-spec-h">Placement support by specialisation</h2>
+          <h2 id="pl-spec-h">{c.support.heading}</h2>
           <nav aria-label="Placement specialisations" className="spec-nav">
             <ul>
-              {SPECIALISATIONS.map((s, i) => (
+              {specs.map((s, i) => (
                 <li key={s.slug}>
                   <button
                     type="button"
@@ -332,46 +333,54 @@ export function PlacementsClient({
               {spec.label} Placements
             </h2>
             <p className="muted" style={{ marginTop: -4 }}>
-              Career opportunities, skills and preparation for {spec.label} roles.
+              {fill(c.support.intro)}
             </p>
             <div className="spec-grid">
-              <div>
-                <h3>Example roles</h3>
-                <ul className="tick-list">
-                  {spec.roles.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3>Skills employers look for</h3>
-                <ul className="tick-list">
-                  {spec.skills.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3>Typical responsibilities</h3>
-                <ul className="tick-list">
-                  {spec.duties.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3>Common interview topics</h3>
-                <ul className="tick-list">
-                  {spec.interview.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
-              </div>
+              {spec.roles.length ? (
+                <div>
+                  <h3>{c.support.rolesHeading}</h3>
+                  <ul className="tick-list">
+                    {spec.roles.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {spec.skills.length ? (
+                <div>
+                  <h3>{c.support.skillsHeading}</h3>
+                  <ul className="tick-list">
+                    {spec.skills.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {spec.duties.length ? (
+                <div>
+                  <h3>{c.support.dutiesHeading}</h3>
+                  <ul className="tick-list">
+                    {spec.duties.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {spec.interview.length ? (
+                <div>
+                  <h3>{c.support.interviewHeading}</h3>
+                  <ul className="tick-list">
+                    {spec.interview.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </div>
-            {spec.tech && <TechExplorer key={spec.slug} spec={spec} />}
+            {spec.tech && <TechExplorer key={spec.slug} spec={spec} support={c.support.techSupport} />}
             {recProgs.length > 0 && (
               <>
-                <h3>Recommended practical training</h3>
+                <h3>{c.support.programmesHeading}</h3>
                 <ul className="spec-courses">
                   {recProgs.map((p) => (
                     <li key={p.slug}>
@@ -381,14 +390,13 @@ export function PlacementsClient({
                 </ul>
               </>
             )}
-            <h3>Support you receive</h3>
+            <h3>{c.support.supportHeading}</h3>
             <p>
-              CV preparation focused on {spec.label.toLowerCase()} roles, mock interviews on the topics above, guidance on presenting your practical
-              projects, and references to suitable openings where they exist.
+              {fillTokens(c.support.supportText, { area: spec.label.toLowerCase() })}
             </p>
             {vids.length > 0 && (
               <>
-                <h3>Student stories from {AREA_LABEL[spec.id as 'hr' | 'cr' | 'dm']}</h3>
+                <h3>Student stories from {AREA_LABEL[spec.id as 'hr' | 'cr' | 'dm'] ?? spec.label}</h3>
                 <div className="grid g3">
                   {vids.slice(0, 3).map((v) => (
                     <VideoCard key={v.id} v={v} />
@@ -396,16 +404,15 @@ export function PlacementsClient({
                 </div>
               </>
             )}
-            <h3>Organisations in related industries from our network</h3>
+            <h3>{c.support.orgsHeading}</h3>
             <p className="xs muted">
-              Selected by industry ({spec.industries.join(', ')}) from HR Remedy India’s listed clients and alumni employers. This does not mean these
-              organisations hire for {spec.label} or recruit from HR Remedy India.
+              {fill(c.support.orgsNote)}
             </p>
             <LogoStrip
               filter={(c) => spec.industries.includes(c.industry)}
               max={12}
               title={`Organisations in ${spec.industries.join(', ')}`}
-              to={`/industry-connections?q=${encodeURIComponent(spec.industries[0])}`}
+              to={`/industry-connections?q=${encodeURIComponent(spec.industries[0] ?? '')}`}
             />
             <div className="row" style={{ marginTop: 20 }}>
               {spec.tech ? (
@@ -432,9 +439,9 @@ export function PlacementsClient({
               )}
             </div>
           </article>
-          <h3 style={{ marginTop: 40 }}>Career opportunities across all areas</h3>
+          <h3 style={{ marginTop: 40 }}>{c.support.allHeading}</h3>
           <ul className="career-overview">
-            {SPECIALISATIONS.map((s) => (
+            {specs.map((s) => (
               <li key={s.slug} style={{ ['--fam' as string]: catById(s.id).color }}>
                 <b>{s.label}</b>
                 <span className="small">{s.roles.slice(0, 3).join(' · ')}</span>
@@ -443,17 +450,11 @@ export function PlacementsClient({
           </ul>
         </div>
       </section>
-      <section className="section band-paper" aria-labelledby="pl-prep">
+      {on('prepare') && <section className="section band-paper" aria-labelledby="pl-prep">
         <div className="wrap">
-          <h2 id="pl-prep">How we prepare you</h2>
+          <h2 id="pl-prep">{c.prepare.heading}</h2>
           <ol className="pathway">
-            {[
-              ['Practical skills', 'Complete projects with the formats used at work.'],
-              ['CV preparation', 'Present what you practised in a clear, role-focused CV.'],
-              ['Interview preparation', 'Mock interviews on the topics employers ask about.'],
-              ['Job references', 'Where suitable openings exist in the recruitment network.'],
-              ['Follow-up', 'Guidance as you apply.'],
-            ].map(([t, d], i) => (
+            {(c.prepare.steps as { title: string; text: string }[]).map(({ title: t, text: d }, i) => (
               <li key={t}>
                 <span className="pw-n">{i + 1}</span>
                 <h3>{t}</h3>
@@ -462,57 +463,61 @@ export function PlacementsClient({
             ))}
           </ol>
         </div>
-      </section>
-      <section className="section" aria-labelledby="pl-stories">
+      </section>}
+      {on('stories') && <section className="section" aria-labelledby="pl-stories">
         <div className="wrap">
-          <h2 id="pl-stories">Student success stories</h2>
+          <h2 id="pl-stories">{c.stories.heading}</h2>
           <div className="grid g3">
-            {STUDENT_VIDEOS.slice(0, 3).map((v) => (
+            {videos.slice(0, 3).map((v) => (
               <VideoCard key={v.id} v={v} />
             ))}
           </div>
-          <h3 style={{ marginTop: 28 }}>Students featured on our testimonials page</h3>
+          {c.stories.subheading && <h3 style={{ marginTop: 28 }}>{c.stories.subheading}</h3>}
           <StudentSuccess />
-          <Link className="btn btn-ghost" href="/student-success-stories">
-            All Student Success Stories
-            <ArrowRight size={16} aria-hidden />
-          </Link>
+          {c.stories.cta.label && c.stories.cta.href && (
+            <Link className="btn btn-ghost" href={c.stories.cta.href}>
+              {c.stories.cta.label}
+              <ArrowRight size={16} aria-hidden />
+            </Link>
+          )}
         </div>
-      </section>
-      <section className="section band-paper" aria-labelledby="pl-int">
+      </section>}
+      {on('interview') && <section className="section band-paper" aria-labelledby="pl-int">
         <div className="wrap">
-          <h2 id="pl-int">Interview preparation, a preview</h2>
-          <p>A sample question from each area. Practise full sets in the free Mock Interview tool.</p>
+          <h2 id="pl-int">{c.interview.heading}</h2>
+          {c.interview.text && <p>{c.interview.text}</p>}
           <ul className="int-demo">
-            {SPECIALISATIONS.map((s) => (
+            {specs.filter((s) => s.interview[0]).map((s) => (
               <li key={s.slug}>
                 <b>{s.label}</b>
-                <span>“{s.interview[0]}”: how would you explain this?</span>
+                <span>“{s.interview[0]}”: {c.interview.prompt}</span>
               </li>
             ))}
           </ul>
-          <Link className="btn" href="/free-student-tools/mock-interview">
-            Start a mock interview
-          </Link>
+          {c.interview.cta.label && c.interview.cta.href && (
+            <Link className="btn" href={c.interview.cta.href}>
+              {c.interview.cta.label}
+            </Link>
+          )}
         </div>
-      </section>
-      <section className="section" aria-labelledby="pl-tools">
+      </section>}
+      {on('tools') && <section className="section" aria-labelledby="pl-tools">
         <div className="wrap">
-          <h2 id="pl-tools">Free Student Tools</h2>
+          <h2 id="pl-tools">{c.tools.heading}</h2>
           <ToolGrid />
         </div>
-      </section>
-      <section className="section band-paper" aria-labelledby="pl-faq">
+      </section>}
+      {on('faq') && <section className="section band-paper" aria-labelledby="pl-faq">
         <div className="wrap-narrow">
-          <h2 id="pl-faq">Placement FAQs</h2>
-          <Accordion items={PLACEMENT_FAQ.map((f) => ({ title: f.q, body: <p>{f.a}</p> }))} />
+          <h2 id="pl-faq">{c.faq.heading}</h2>
+          <Accordion items={(c.faq.items as { q: string; a: string }[]).map((f) => ({ title: f.q, body: <p>{f.a}</p> }))} />
         </div>
-      </section>
+      </section>}
       <section className="section" aria-labelledby="pl-form-h" id="pl-form">
         <div className="wrap enquire-grid">
           <div>
-            <h2 id="pl-form-h">Placement counselling</h2>
-            <p className="lede">Tell us your background and the role you want. A counsellor will explain how placement support works for you.</p>
+            <h2 id="pl-form-h">{c.form.heading}</h2>
+            {c.form.lede && <p className="lede">{c.form.lede}</p>}
           </div>
           <div className="card card-pad">
             <EnquiryForm compact source={`Placements page – ${spec.label}`} programmes={programmes} categories={categories} />
@@ -524,33 +529,35 @@ export function PlacementsClient({
 }
 
 /* ───────────────────────── Student Success Stories ───────────────────────── */
-export function StoriesClient({ hero }: { hero: HeroCopy }) {
+export function StoriesClient({ copy: c }: { copy: PageFields }) {
+  const hero = c.hero as HeroCopy;
+  const videos = useVideos();
   const name = useId();
   const [area, setArea] = useState<'all' | 'hr' | 'cr' | 'dm'>('all');
   const [kind, setKind] = useState<'all' | 'video' | 'pictured'>('all');
-  const vids = STUDENT_VIDEOS.filter((v) => area === 'all' || v.area === area);
-  const featured = STUDENT_VIDEOS[0];
+  const vids = videos.filter((v) => area === 'all' || v.area === area);
+  const featured = videos[0];
   return (
     <>
       <Crumbs items={[{ label: 'Student Success Stories' }]} />
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}
-        lede={fillTokens(hero.lede, { videoCount: STUDENT_VIDEOS.length })}
+        lede={fillTokens(hero.lede, { videoCount: videos.length })}
       />
       <section className="section-tight" aria-labelledby="st-feat">
         <div className="wrap stories-feat">
           <div>
-            <span className="eyebrow">Featured story</span>
-            <h2 id="st-feat">Hear it from a learner</h2>
-            <p>Learners talk about their practical training and what came next, in their own words.</p>
+            {c.videos.eyebrow && <span className="eyebrow">{c.videos.eyebrow}</span>}
+            <h2 id="st-feat">{c.videos.heading}</h2>
+            {c.videos.text && <p>{c.videos.text}</p>}
           </div>
           <VideoCard v={featured} />
         </div>
       </section>
       <section className="section-tight" aria-labelledby="st-all">
         <div className="wrap">
-          <h2 id="st-all">All stories</h2>
+          <h2 id="st-all">{c.list.heading}</h2>
           <div className="row" style={{ gap: 24, alignItems: 'start' }}>
             <fieldset className="chip-radios">
               <legend className="small" style={{ fontWeight: 600 }}>
@@ -588,7 +595,7 @@ export function StoriesClient({ hero }: { hero: HeroCopy }) {
           </p>
           {kind !== 'pictured' && (
             <>
-              <h3>Video stories</h3>
+              <h3>{c.list.videosHeading}</h3>
               <div className="grid g3">
                 {vids.map((v) => (
                   <VideoCard key={v.id} v={v} />
@@ -598,16 +605,20 @@ export function StoriesClient({ hero }: { hero: HeroCopy }) {
           )}
           {kind !== 'video' && (
             <>
-              <h3 style={{ marginTop: 32 }}>Students featured on our testimonials page</h3>
+              <h3 style={{ marginTop: 32 }}>{c.list.studentsHeading}</h3>
               <StudentSuccess />
             </>
           )}
           <SuccessStoriesCta />
           <div className="paper card-pad" style={{ marginTop: 32 }}>
-            <h3 style={{ marginTop: 0 }}>Written stories</h3>
+            <h3 style={{ marginTop: 0 }}>{c.written.heading}</h3>
             <p className="small" style={{ margin: 0 }}>
-              Written stories will be added once learners approve their wording. None have been written on their behalf. Are you a past learner?{' '}
-              <Link href="/contact">Share your story with us</Link>.
+              {c.written.text}{' '}
+              {c.written.link.label && c.written.link.href && (
+                <>
+                  <Link href={c.written.link.href}>{c.written.link.label}</Link>.
+                </>
+              )}
             </p>
           </div>
         </div>
@@ -617,10 +628,14 @@ export function StoriesClient({ hero }: { hero: HeroCopy }) {
 }
 
 /* ───────────────────────── Training Methodology ───────────────────────── */
-export function MethodologyClient({ hero }: { hero: HeroCopy }) {
+export function MethodologyClient({ copy: c }: { copy: PageFields }) {
+  const hero = c.hero as HeroCopy;
+  const STAGES = c.stages.items as { t: string; d: string }[];
+  const experts = useSharedCopy('experts', EXPERTS_COPY);
   const uid = useId().replace(/:/g, '');
   const [stage, setStage] = useState(0);
   const [fam, setFam] = useState<FamilyId>('hr');
+  const examples = useFamily(fam).stages;
   const cat = catById(fam);
   return (
     <>
@@ -633,11 +648,11 @@ export function MethodologyClient({ hero }: { hero: HeroCopy }) {
       <section className="section-tight" aria-labelledby={`${uid}-h`} style={{ ['--fam' as string]: cat.color }}>
         <div className="wrap">
           <h2 id={`${uid}-h`} className="sr-only">
-            The eight stages
+            {c.stages.heading}
           </h2>
           <fieldset className="chip-radios">
             <legend className="small" style={{ fontWeight: 600 }}>
-              Show examples from
+              {c.stages.filterLabel}
             </legend>
             {CATEGORIES.map((c) => (
               <label key={c.id} className="chip-radio">
@@ -674,7 +689,7 @@ export function MethodologyClient({ hero }: { hero: HeroCopy }) {
               <p>{STAGES[stage].d}</p>
               <div className="m-example" style={{ background: cat.tint }}>
                 <h4>Example from {cat.name}</h4>
-                <p style={{ margin: 0 }}>{STAGE_EXAMPLES[fam][stage]}</p>
+                <p style={{ margin: 0 }}>{examples[stage]}</p>
               </div>
               <div className="row" style={{ marginTop: 16 }}>
                 <button type="button" className="btn btn-soft btn-sm" disabled={stage === 0} onClick={() => setStage(stage - 1)}>
@@ -691,13 +706,15 @@ export function MethodologyClient({ hero }: { hero: HeroCopy }) {
       <MethodBridge />
       <section className="section band-paper">
         <div className="wrap grid g2" style={{ alignItems: 'center' }}>
-          <Photo name="classroom-batch" caption />
+          <Photo name="classroom-batch" image={c.experts.photo} caption />
           <div>
-            <h2>Learn from industry experts</h2>
-            <p>{EXPERT_COPY}</p>
-            <Link className="btn" href="/industry-expert-trainers">
-              Our Industry Expert Trainers
-            </Link>
+            <h2>{c.experts.heading}</h2>
+            <p>{c.experts.text || experts.body}</p>
+            {c.experts.cta.label && c.experts.cta.href && (
+              <Link className="btn" href={c.experts.cta.href}>
+                {c.experts.cta.label}
+              </Link>
+            )}
           </div>
         </div>
       </section>
@@ -707,43 +724,6 @@ export function MethodologyClient({ hero }: { hero: HeroCopy }) {
 
 /* ───────────────────────── Certifications gallery + zoom viewer ───────────────────────── */
 type Doc = { id: string; type: 'award' | 'registration' | 'sample'; title: string; thumb: string; full: string; w: number; h: number; status: string; alt: string };
-const DOCS: Doc[] = [
-  {
-    id: 'aw1',
-    type: 'award',
-    title: 'Awards & recognition panel (part 1)',
-    thumb: '/assets/legacy/awards/award-doc-1-thumb.webp',
-    full: '/assets/legacy/awards/award-doc-1.webp',
-    w: 1400,
-    h: 1981,
-    status: 'Historical awards, 2010–2024, as published on hrremedyindia.com',
-    alt: 'Awards and recognitions panel from HR Remedy India’s website, part 1, listing awards with their logos and years.',
-  },
-  {
-    id: 'aw2',
-    type: 'award',
-    title: 'Awards & recognition panel (part 2)',
-    thumb: '/assets/legacy/awards/award-doc-2-thumb.webp',
-    full: '/assets/legacy/awards/award-doc-2.webp',
-    w: 1400,
-    h: 1981,
-    status: 'Historical awards, as published on hrremedyindia.com',
-    alt: 'Awards and recognitions panel from HR Remedy India’s website, part 2.',
-  },
-  ...CERTIFICATIONS.map(
-    (c): Doc => ({
-      id: c.id,
-      type: 'registration',
-      title: c.title,
-      thumb: c.mark,
-      full: c.mark,
-      w: 400,
-      h: 200,
-      status: `${c.publicLabel}. ${c.missing}`,
-      alt: `${c.title} mark as shown on HR Remedy India’s website`,
-    }),
-  ),
-];
 const CERT_TYPES = [
   ['all', 'All'],
   ['award', 'Awards'],
@@ -805,12 +785,23 @@ function ZoomViewer({ doc, onClose }: { doc: Doc | null; onClose: () => void }) 
   );
 }
 
-export function CertsClient({ hero }: { hero: HeroCopy }) {
+export function CertsClient({ copy: c }: { copy: PageFields }) {
+  const hero = c.hero as HeroCopy;
+  const content = useSiteContent();
+  const awards = content?.awards ?? ACHIEVEMENTS.awards;
+  const certs = content?.certifications ?? CERTIFICATIONS;
+  const documents = c.gallery.documents as { title: string; image: ImageValue; preview: ImageValue; status: string }[];
   const name = useId();
   const [type, setType] = useState<string>('all');
   const [open, setOpen] = useState<Doc | null>(null);
   const [cert, setCert] = useState(false);
-  const list = useMemo(() => DOCS.filter((d) => type === 'all' || d.type === type), [type]);
+  const list = useMemo(() => {
+    const docs: Doc[] = [
+      ...documents.filter((d) => d.image.src).map((d, i): Doc => ({ id: `aw${i + 1}`, type: 'award', title: d.title, thumb: d.preview.src || d.image.src, full: d.image.src, w: 1400, h: 1981, status: d.status, alt: d.image.alt || d.title })),
+      ...certs.filter((x) => x.mark).map((x): Doc => ({ id: x.id, type: 'registration', title: x.title, thumb: x.mark, full: x.mark, w: 400, h: 200, status: [x.publicLabel, x.missing].filter(Boolean).join('. '), alt: `${x.title} mark as shown on HR Remedy India’s website` })),
+    ];
+    return docs.filter((d) => type === 'all' || d.type === type);
+  }, [type, documents, certs]);
   return (
     <>
       <Crumbs items={[{ label: 'About Us', to: '/about' }, { label: 'Certifications & awards' }]} />
@@ -821,7 +812,7 @@ export function CertsClient({ hero }: { hero: HeroCopy }) {
       />
       <section className="section-tight" aria-labelledby="cg-h">
         <div className="wrap">
-          <h2 id="cg-h">Gallery</h2>
+          <h2 id="cg-h">{c.gallery.heading}</h2>
           <fieldset className="chip-radios">
             <legend className="small" style={{ fontWeight: 600 }}>
               Credential type
@@ -844,7 +835,7 @@ export function CertsClient({ hero }: { hero: HeroCopy }) {
                     <img src={d.thumb} alt="" loading="lazy" decoding="async" />
                   </span>
                   <span className="cg-t">{d.title}</span>
-                  <span className="xs muted">{d.type === 'award' ? 'Historical award document' : 'Mark only, pending verification'}</span>
+                  <span className="xs muted">{d.type === 'award' ? c.gallery.awardLabel : c.gallery.markLabel}</span>
                   <span className="sr-only">: view and zoom</span>
                 </button>
               </li>
@@ -861,16 +852,12 @@ export function CertsClient({ hero }: { hero: HeroCopy }) {
               </li>
             )}
           </ul>
-          <DemoNote>
-            Award documents are reproduced exactly as published; none have been recreated or edited. Awards are historical and are shown with their
-            year. Registration marks are shown as they appear on the website; certificate numbers and validity must be supplied before they are
-            presented as current.
-          </DemoNote>
+          {c.gallery.note && <DemoNote>{c.gallery.note}</DemoNote>}
         </div>
       </section>
       <section className="section band-paper" aria-labelledby="aw-h">
         <div className="wrap">
-          <h2 id="aw-h">All {ACHIEVEMENTS.awards.length} awards, by year</h2>
+          <h2 id="aw-h">{fillTokens(c.awards.heading, { awardCount: awards.length })}</h2>
           <RecognitionGallery />
         </div>
       </section>
@@ -896,7 +883,7 @@ const IND_PAGE = 36;
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const firstLetter = (c: Company) => c.name.replace(/^[^A-Za-z]+/, '').charAt(0).toUpperCase();
 
-function CompanyDetailPanel({ c, onClose }: { c: Company | null; onClose: () => void }) {
+function CompanyDetailPanel({ c, note, onClose }: { c: Company | null; note: string; onClose: () => void }) {
   return (
     <Modal open={!!c} onClose={onClose} title={c?.name ?? ''} eyebrow={c ? industryLabel(c.industry) : ''}>
       {c && (
@@ -914,14 +901,18 @@ function CompanyDetailPanel({ c, onClose }: { c: Company | null; onClose: () => 
               </li>
             ))}
           </ul>
-          <h3 className="small" style={{ fontFamily: 'var(--font-body)', fontWeight: 600 }}>
-            Evidence
-          </h3>
-          <ul className="small">
-            {c.evidence.map((e) => (
-              <li key={e}>{e}</li>
-            ))}
-          </ul>
+          {c.evidence.length > 0 && (
+            <>
+              <h3 className="small" style={{ fontFamily: 'var(--font-body)', fontWeight: 600 }}>
+                Evidence
+              </h3>
+              <ul className="small">
+                {c.evidence.map((e) => (
+                  <li key={e}>{e}</li>
+                ))}
+              </ul>
+            </>
+          )}
           {c.notes.length > 0 && (
             <ul className="xs muted">
               {c.notes.map((n) => (
@@ -929,21 +920,25 @@ function CompanyDetailPanel({ c, onClose }: { c: Company | null; onClose: () => 
               ))}
             </ul>
           )}
-          <p className="xs muted">
-            The type of service and whether the relationship is current are not stated on the original site. Management confirmation is pending.
-          </p>
-          <a className="small" href={c.originalUrl} target="_blank" rel="noopener noreferrer">
-            Original logo file
-            <ExternalLink size={12} aria-hidden />
-            <span className="sr-only"> (opens in new tab)</span>
-          </a>
+          {note && <p className="xs muted">{note}</p>}
+          {c.originalUrl && (
+            <a className="small" href={c.originalUrl} target="_blank" rel="noopener noreferrer">
+              Original logo file
+              <ExternalLink size={12} aria-hidden />
+              <span className="sr-only"> (opens in new tab)</span>
+            </a>
+          )}
         </div>
       )}
     </Modal>
   );
 }
 
-export function IndustryClient({ initialQ = '', initialRel = 'all', hero }: { initialQ?: string; initialRel?: string; hero: HeroCopy }) {
+export function IndustryClient({ initialQ = '', initialRel = 'all', copy }: { initialQ?: string; initialRel?: string; copy: PageFields }) {
+  const hero = copy.hero as HeroCopy;
+  const d = copy.directory;
+  const { companies, counts } = useCompanies();
+  const industries = useMemo(() => [...INDUSTRIES, ...new Set(companies.map((c) => c.industry).filter((i) => !INDUSTRIES.includes(i)))], [companies]);
   const [q, setQ] = useState(initialQ);
   const [letter, setLetter] = useState('');
   const [ind, setInd] = useState('');
@@ -957,13 +952,13 @@ export function IndustryClient({ initialQ = '', initialRel = 'all', hero }: { in
 
   const base = useMemo(() => {
     const t = q.trim().toLowerCase();
-    return COMPANIES.filter(
+    return companies.filter(
       (c) =>
         (!t || c.name.toLowerCase().includes(t) || c.industry.toLowerCase().includes(t)) &&
         (!ind || c.industry === ind) &&
         (rel === 'all' || c.relationships.includes(rel as Company['relationships'][number])),
     ).sort((a, b) => a.name.localeCompare(b.name));
-  }, [q, ind, rel]);
+  }, [q, ind, rel, companies]);
 
   const letters = useMemo(() => new Set(base.map(firstLetter)), [base]);
   const list = letter ? base.filter((c) => firstLetter(c) === letter) : base;
@@ -997,14 +992,14 @@ export function IndustryClient({ initialQ = '', initialRel = 'all', hero }: { in
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}
-        lede={fillTokens(hero.lede, { orgCount: COUNTS.all, clientCount: COUNTS.clients, alumniCount: COUNTS.alumni })}
+        lede={fillTokens(hero.lede, { orgCount: counts.all, clientCount: counts.clients, alumniCount: counts.alumni })}
       />
       <section className="section-tight">
         <div className="wrap">
           <div className="cd-filters">
             <div role="search" className="cd-search">
               <label htmlFor="cd-q" className="small" style={{ fontWeight: 600 }}>
-                Search by company name
+                {d.searchLabel}
               </label>
               <div style={{ position: 'relative', marginTop: 6 }}>
                 <Search size={18} style={{ position: 'absolute', left: 14, top: 15, color: 'var(--ink-500)' }} aria-hidden />
@@ -1014,7 +1009,7 @@ export function IndustryClient({ initialQ = '', initialRel = 'all', hero }: { in
                   type="search"
                   className="input"
                   style={{ paddingLeft: 42 }}
-                  placeholder="e.g. Infosys, bank, pharma"
+                  placeholder={d.placeholder}
                   value={q}
                   onChange={(e) => {
                     setQ(e.target.value);
@@ -1039,9 +1034,9 @@ export function IndustryClient({ initialQ = '', initialRel = 'all', hero }: { in
                 }}
               >
                 <option value="">All industries</option>
-                {INDUSTRIES.map((i) => (
+                {industries.map((i) => (
                   <option key={i} value={i}>
-                    {industryLabel(i)} ({COMPANIES.filter((c) => c.industry === i).length})
+                    {industryLabel(i)} ({companies.filter((c) => c.industry === i).length})
                   </option>
                 ))}
               </select>
@@ -1147,26 +1142,25 @@ export function IndustryClient({ initialQ = '', initialRel = 'all', hero }: { in
           ) : null}
 
           <div className="cd-note paper">
-            <h2 style={{ fontSize: '1.3rem' }}>How these relationships are described</h2>
+            <h2 style={{ fontSize: '1.3rem' }}>{copy.notes.heading}</h2>
             <ul className="small">
-              <li>
-                <b>Listed client</b>: shown under “We are serving our clients from 19+ years” on HR Remedy India’s website. The site does not say
-                which service each client used, or whether the relationship is current.
-              </li>
-              <li>
-                <b>Learners worked here</b>: shown under “Our Students are working with” on the original Home page. It does not mean the company
-                recruits from any particular practical training programme.
-              </li>
-              <li>Company names and logos belong to their owners. Showing them does not imply endorsement, partnership or guaranteed employment.</li>
-              <li>Some logos are from older brand identities and are kept as they appeared on the original site.</li>
+              {(copy.notes.items as { term: string; text: string }[]).map((n, i) => (
+                <li key={i}>
+                  {n.term && <b>{n.term}</b>}
+                  {n.term && ': '}
+                  {n.text}
+                </li>
+              ))}
             </ul>
-            <Link href="/placements" className="btn btn-ghost btn-sm">
-              How placement assistance works
-            </Link>
+            {copy.notes.cta.label && copy.notes.cta.href && (
+              <Link href={copy.notes.cta.href} className="btn btn-ghost btn-sm">
+                {copy.notes.cta.label}
+              </Link>
+            )}
           </div>
         </div>
       </section>
-      <CompanyDetailPanel c={open} onClose={() => setOpen(null)} />
+      <CompanyDetailPanel c={open} note={d.detailNote} onClose={() => setOpen(null)} />
     </>
   );
 }
@@ -1175,14 +1169,17 @@ export function IndustryClient({ initialQ = '', initialRel = 'all', hero }: { in
 export function ContactClient({
   programmes,
   categories,
-  hero,
+  copy: c,
   social = [],
 }: {
-  hero: HeroCopy;
+  copy: PageFields;
   social?: SocialAccount[];
   programmes: ProgrammeView[];
   categories: { slug: string; name: string }[];
 }) {
+  const hero = c.hero as HeroCopy;
+  const d = c.details;
+  const contact = useContact();
   const copy = async (t: string) => {
     try {
       await navigator.clipboard.writeText(t);
@@ -1201,30 +1198,30 @@ export function ContactClient({
             <div className="card card-pad contact-card">
               <Phone size={20} aria-hidden />
               <div>
-                <h2>Phone</h2>
-                <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>
+                <h2>{d.phoneHeading}</h2>
+                <a href={contact.phoneHref}>{contact.phone}</a>
               </div>
-              <button type="button" className="icon-btn" onClick={() => copy(COMPANY.phone)} aria-label="Copy phone number">
+              <button type="button" className="icon-btn" onClick={() => copy(contact.phone)} aria-label="Copy phone number">
                 <Copy size={16} />
               </button>
             </div>
             <div className="card card-pad contact-card">
               <Mail size={20} aria-hidden />
               <div>
-                <h2>Email</h2>
-                <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+                <h2>{d.emailHeading}</h2>
+                <a href={contact.mailHref}>{contact.email}</a>
               </div>
-              <button type="button" className="icon-btn" onClick={() => copy(COMPANY.email)} aria-label="Copy email address">
+              <button type="button" className="icon-btn" onClick={() => copy(contact.email)} aria-label="Copy email address">
                 <Copy size={16} />
               </button>
             </div>
             <div className="card card-pad contact-card">
               <MapPin size={20} aria-hidden />
               <div>
-                <h2>Location</h2>
-                <p style={{ margin: 0 }}>{COMPANY.address}</p>
+                <h2>{d.addressHeading}</h2>
+                <p style={{ margin: 0 }}>{contact.address}</p>
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(COMPANY.mapQuery)}`}
+                  href={contact.mapHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="small"
@@ -1235,45 +1232,47 @@ export function ContactClient({
                 </a>
               </div>
             </div>
-            <div className="card card-pad contact-card">
-              <Clock size={20} aria-hidden />
-              <div>
-                <h2>Hours</h2>
-                <p style={{ margin: 0 }}>
-                  Monday to Saturday <Verify>Confirm hours</Verify>
-                </p>
+            {contact.hours && (
+              <div className="card card-pad contact-card">
+                <Clock size={20} aria-hidden />
+                <div>
+                  <h2>{d.hoursHeading}</h2>
+                  <p style={{ margin: 0 }}>
+                    {contact.hours} {!contact.hoursConfirmed && <Verify>Confirm hours</Verify>}
+                  </p>
+                </div>
               </div>
-            </div>
-            <a className="btn btn-soft" href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+            )}
+            <a className="btn btn-soft" href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">
               <MessageCircle size={18} aria-hidden />
-              Message us on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
+              {d.whatsappLabel}<span className="sr-only"> (opens in a new tab)</span>
             </a>
             {social.length ? (
               <div className="card card-pad contact-card">
                 <div>
-                  <h2>Follow us</h2>
+                  <h2>{d.socialHeading}</h2>
                   <SocialLinks accounts={social} className="contact-social" />
                 </div>
               </div>
             ) : null}
           </div>
           <div className="card card-pad">
-            <h2 style={{ fontSize: '1.4rem' }}>Send an enquiry</h2>
+            <h2 style={{ fontSize: '1.4rem' }}>{d.formHeading}</h2>
             <EnquiryForm source="Contact page" programmes={programmes} categories={categories} />
           </div>
         </div>
       </section>
       <section className="section band-paper">
         <div className="wrap">
-          <h2>Our office</h2>
+          <h2>{c.office.heading}</h2>
           <div className="map-card">
             <MapPin size={28} aria-hidden />
             <p>
-              <b>3rd Floor, Unity Commercial</b>
+              <b>{contact.street.split(', ').slice(0, 2).join(', ')}</b>
               <br />
-              Main Road, Baner, Pune 411045
+              {[...contact.street.split(', ').slice(2), `${contact.city} ${contact.postalCode}`].join(', ')}
             </p>
-            <p className="xs muted">An interactive map is not embedded in the preview to avoid loading third-party trackers. The link above opens Google Maps.</p>
+            {c.office.note && <p className="xs muted">{c.office.note}</p>}
           </div>
         </div>
       </section>

@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
-import { ArrowRight, Compass, Gauge, Headphones, MessagesSquare, Repeat, Search, TrendingUp } from 'lucide-react';
+import { ArrowRight, Compass, Gauge, Headphones, MessagesSquare, Repeat, Search, TrendingUp, type LucideIcon } from 'lucide-react';
 import { BRAND, heritageLabel } from '@hrri/shared';
-import { ProgrammeExplorerProto } from '@/components/home/ProgrammeExplorerProto';
+import { ProgrammeExplorerProto, type ExplorerCopy } from '@/components/home/ProgrammeExplorerProto';
 import { MethodBridge } from '@/components/proto/Bridge';
 import { CareerPath } from '@/components/proto/CareerPath';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
@@ -23,39 +23,28 @@ import { SuccessStoriesCta } from '@/components/home/SuccessStoriesCta';
 import { PaperAccent } from '@/components/paper/PaperAccent';
 import { PlacementScene } from '@/components/placements/PlacementScene';
 import { getCatalogue, getHomePage, getVideoSettings } from '@/lib/data';
-import { GENERAL_FAQS, STUDENT_VIDEOS } from '@/lib/proto/content';
+import { getContact, getGeneralFaqs, getSiteContent, getStudentVideos } from '@/lib/cms/site-content';
+import { applySpecialisation } from '@/lib/proto/family-copy';
 import { SPECIALISATIONS } from '@/lib/proto/placements';
-import { COMPANY, catById } from '@/lib/proto/site';
+import { catById } from '@/lib/proto/site';
 import { buildMetadata, localBusinessJsonLd, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 import { HOME_PAGE_DEFAULT } from '@/lib/cms/kinds';
+import { ContactEmail, ContactPhone } from '@/components/cms/SiteContent';
 import { getPageCopy } from '@/lib/cms/visual/server';
 import { CmsBlock } from '@/components/cms/CmsBlocks';
 
 export const revalidate = 300;
 
-const fill = (v: string) => v.replace('{siteName}', BRAND.siteName).replace('{heritage}', heritageLabel()).replace('{foundingYear}', String(BRAND.foundingYear));
-
 export async function generateMetadata() {
-  const { seo } = await getHomePage();
-  return buildMetadata({
-    title: fill(seo?.title || HOME_PAGE_DEFAULT.seo.title),
-    description: fill(seo?.description || HOME_PAGE_DEFAULT.seo.description),
-    path: '/',
-    noindex: seo?.noindex,
-  });
+  const home = await getHomePage();
+  const { seo } = (await getPageCopy('home', {}, home === HOME_PAGE_DEFAULT ? null : (home as Record<string, unknown>))).copy;
+  return buildMetadata({ title: seo.title, description: seo.description, path: '/', noindex: home.seo?.noindex });
 }
 
-const PATHS = [
-  { id: 'start', icon: Compass, label: 'Start My Career', to: '/free-student-tools/career-path-finder?goal=start' },
-  { id: 'change', icon: Repeat, label: 'Switch My Career', to: '/free-student-tools/career-path-finder?goal=change' },
-  { id: 'upskill', icon: TrendingUp, label: 'Upgrade My Skills', to: '/free-student-tools/career-path-finder?goal=upskill' },
-  { id: 'find', icon: Search, label: 'Find the Right Practical Training', to: '/training' },
-  { id: 'interview', icon: MessagesSquare, label: 'Prepare for Interviews', to: '/free-student-tools/mock-interview' },
-  { id: 'talk', icon: Headphones, label: 'Speak to a Career Counsellor', to: '/counselling' },
-];
+const PATH_ICONS: Record<string, LucideIcon> = { start: Compass, change: Repeat, upskill: TrendingUp, find: Search, interview: MessagesSquare, talk: Headphones };
 
 export default async function HomePage() {
-  const [{ categories, programmes }, home, videos, claims] = await Promise.all([getCatalogue(), getHomePage(), getVideoSettings(), getClaims()]);
+  const [{ categories, programmes }, home, videos, claims, content, stories, faqs, contact] = await Promise.all([getCatalogue(), getHomePage(), getVideoSettings(), getClaims(), getSiteContent(), getStudentVideos(), getGeneralFaqs(), getContact()]);
   // Before the CMS cutover getHomePage() is the repository default, so the copy below is the current approved copy.
   const L = await getPageCopy('home', {}, home === HOME_PAGE_DEFAULT ? null : (home as Record<string, unknown>));
   const c = L.copy;
@@ -161,7 +150,7 @@ export default async function HomePage() {
       <section className="hstats" aria-labelledby="hstats-h" data-surface="dark-royal">
         <div className="wrap hstats-wrap">
           <h2 id="hstats-h" className="sr-only">
-            HR Remedy India in numbers
+            {c.stats.heading}
           </h2>
           <LegacyStatistics id="home-stats" programmeCount={programmes.length} categoryCount={categories.length} claims={claims} />
           <AreaBreakdown areas={areaStats(categories, programmes)} />
@@ -175,14 +164,17 @@ export default async function HomePage() {
           <div className="paths">
             <h2 id="paths-h" className="paths-q">{c.paths.heading}</h2>
             <ul>
-              {PATHS.map((p, i) => (
-                <li key={p.id} style={{ ['--i' as string]: i }}>
-                  <Link href={p.to}>
-                    <p.icon size={18} aria-hidden />
-                    {p.label}
-                  </Link>
-                </li>
-              ))}
+              {(c.paths.links as { icon: string; link: { label: string; href: string } }[]).map((p, i) => {
+                const Icon = PATH_ICONS[p.icon] ?? ArrowRight;
+                return (
+                  <li key={p.link.href + p.link.label} style={{ ['--i' as string]: i }}>
+                    <Link href={p.link.href || '/training'}>
+                      <Icon size={18} aria-hidden />
+                      {p.link.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
@@ -197,7 +189,7 @@ export default async function HomePage() {
     explorer: () => (
       /* 3. PRACTICAL TRAINING EXPLORER */
       <div data-surface="mist">
-        <ProgrammeExplorerProto categories={categories} programmes={programmes} />
+        <ProgrammeExplorerProto categories={categories} programmes={programmes} copy={c.explorer as ExplorerCopy} />
       </div>
     ),
     'career-path': () => (
@@ -250,7 +242,7 @@ export default async function HomePage() {
             {c.placements.lede ? <p>{c.placements.lede}</p> : null}
           </div>
           <ul className="spec-chips">
-            {SPECIALISATIONS.map((s) => (
+            {SPECIALISATIONS.map((s) => applySpecialisation(s, content?.copy[`fam-${s.id}`])).map((s) => (
               <li key={s.slug}>
                 <Link href={`/placements?area=${s.slug}`} style={{ ['--fam' as string]: catById(s.id).color }}>
                   <span className="fam-dot" />
@@ -297,7 +289,7 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="grid g3">
-            {STUDENT_VIDEOS.slice(0, 3).map((v) => (
+            {stories.slice(0, 3).map((v) => (
               <VideoCard key={v.id} v={v} />
             ))}
           </div>
@@ -377,9 +369,11 @@ export default async function HomePage() {
           <div>
             {c.faq.eyebrow ? <span className="eyebrow">{c.faq.eyebrow}</span> : null}
             <AnimatedHeading id="faq-h">{c.faq.heading}</AnimatedHeading>
-            <p className="muted">
-              Can’t find your answer? <Link href="/contact">Contact the training desk</Link>.
-            </p>
+            {c.faq.helpLink.label && c.faq.helpLink.href ? (
+              <p className="muted">
+                {c.faq.helpText} <Link href={c.faq.helpLink.href}>{c.faq.helpLink.label}</Link>.
+              </p>
+            ) : null}
             {c.faq.cta.label && c.faq.cta.href ? (
               <Link className="btn btn-soft" href={c.faq.cta.href}>
                 {c.faq.cta.label}
@@ -387,7 +381,7 @@ export default async function HomePage() {
             ) : null}
             <PaperAccent variant="question" size={128} className="faq-accent" />
           </div>
-          <Accordion items={GENERAL_FAQS.slice(0, 6).map((f) => ({ title: f.q, body: <p>{f.a}</p> }))} />
+          <Accordion items={faqs.slice(0, 6).map((f) => ({ title: f.q, body: <p>{f.a}</p> }))} />
         </div>
       </section>
     ),
@@ -401,7 +395,7 @@ export default async function HomePage() {
             </AnimatedHeading>
             {c.enquiry.lede ? <p className="lede">{c.enquiry.lede}</p> : null}
             <p className="small muted">
-              Or call <a href={COMPANY.phoneHref}>{COMPANY.phone}</a> · <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+              {c.enquiry.callLabel} <ContactPhone /> · <ContactEmail />
             </p>
             <PaperAccent variant="envelope" tone="dark" size={164} className="cta-accent" />
           </div>
@@ -415,7 +409,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <JsonLd data={[organizationJsonLd(), websiteJsonLd(), localBusinessJsonLd()]} />
+      <JsonLd data={[organizationJsonLd(contact), websiteJsonLd(), localBusinessJsonLd(contact)]} />
       {/* Sections render in the order and visibility set in the CMS (code order before the cutover). */}
       {L.visible.map((b) => <Fragment key={b.id}>{b.type ? <CmsBlock block={b} /> : SECTIONS[b.id]?.()}</Fragment>)}
     </>

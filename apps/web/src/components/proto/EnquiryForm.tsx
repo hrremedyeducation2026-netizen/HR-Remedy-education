@@ -6,7 +6,7 @@ import { Check, Mail, Wand2 } from 'lucide-react';
 import { IS_DEMO_MODE } from '@/config/app';
 import type { ProgrammeView } from '@/lib/data';
 import { CALLBACK_FROM_LABEL, createLeadSubmitter } from '@/lib/leads/client';
-import { COMPANY } from '@/lib/proto/site';
+import { useContact } from '@/components/cms/SiteContent';
 import { protoActions, type EnquiryRecord } from '@/lib/proto/store';
 import { DemoNote, Field, Modal } from './ui';
 
@@ -31,6 +31,7 @@ export function validateEnquiry(f: Partial<F>, need: (keyof F)[]) {
 }
 
 export function EmailPreview({ to, subject, lines }: { to: string; subject: string; lines: string[] }) {
+  const contact = useContact();
   return (
     <div className="email-preview" aria-label="Simulated confirmation email preview">
       <div className="ep-h">
@@ -42,7 +43,7 @@ export function EmailPreview({ to, subject, lines }: { to: string; subject: stri
       <dl className="ep-meta">
         <div>
           <dt>From</dt>
-          <dd>{COMPANY.email}</dd>
+          <dd>{contact.email}</dd>
         </div>
         <div>
           <dt>To</dt>
@@ -58,7 +59,7 @@ export function EmailPreview({ to, subject, lines }: { to: string; subject: stri
           <p key={i}>{l}</p>
         ))}
         <p className="xs muted">
-          HR Remedy India Education · {COMPANY.phone}
+          HR Remedy India Education · {contact.phone}
         </p>
       </div>
     </div>

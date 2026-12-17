@@ -1,31 +1,41 @@
-import Link from 'next/link';
-import { ArrowRight, ClipboardCheck, FileText, Gauge, Map as MapIcon, Mic, Target } from 'lucide-react';
+'use client';
 
-export const TOOLS = [
-  { to: '/free-student-tools/industry-readiness', t: 'Industry Readiness Assessment', d: 'Scenario questions and a readiness score.', I: Gauge },
-  { to: '/free-student-tools/resume-checker', t: 'Resume Readiness Checker', d: 'Check structure and content, privately in your browser.', I: FileText },
-  { to: '/free-student-tools/mock-interview', t: 'Mock Interview', d: 'Practise questions for 14 career areas, including IT, AI and cloud.', I: Mic },
-  { to: '/free-student-tools/skill-gap', t: 'Skill Gap Analyser', d: 'See which skills to build for a role.', I: Target },
-  { to: '/free-student-tools/career-roadmap', t: 'Career Roadmap Generator', d: 'An illustrative step-by-step plan.', I: MapIcon },
-  { to: '/free-student-tools/workplace-challenge', t: 'Can You Handle a Real Workplace Task?', d: 'Short challenges from real jobs.', I: ClipboardCheck },
-];
+import Link from 'next/link';
+import { ArrowRight, ClipboardCheck, Compass, FileText, Gauge, Map as MapIcon, Mic, Target, type LucideIcon } from 'lucide-react';
+import { useSharedCopy } from '@/components/cms/SiteContent';
+import { TOOL_CARDS_COPY } from '@/lib/proto/shared-copy';
+
+const ICONS: Record<string, LucideIcon> = {
+  'career-path-finder': Compass,
+  'industry-readiness': Gauge,
+  'resume-checker': FileText,
+  'mock-interview': Mic,
+  'skill-gap': Target,
+  'career-roadmap': MapIcon,
+  'workplace-challenge': ClipboardCheck,
+};
 
 export function ToolGrid({ headingLevel = 3 }: { headingLevel?: 3 | 4 }) {
+  const { items } = useSharedCopy('tool-cards', TOOL_CARDS_COPY);
   const H = `h${headingLevel}` as 'h3' | 'h4';
   return (
     <ul className="tool-grid">
-      {TOOLS.map(({ to, t, d, I }) => (
-        <li key={to}>
-          <Link href={to} className="tool-card">
-            <I size={22} aria-hidden />
-            <H>{t}</H>
-            <span className="small muted">{d}</span>
-            <span className="tc-go" aria-hidden>
-              Open <ArrowRight size={14} />
-            </span>
-          </Link>
-        </li>
-      ))}
+      {items.map(({ slug, title, text }) => {
+        // A card can only open a tool that exists; an unknown address is not rendered as a broken link.
+        const I = ICONS[slug];
+        return I ? (
+          <li key={slug}>
+            <Link href={`/free-student-tools/${slug}`} className="tool-card">
+              <I size={22} aria-hidden />
+              <H>{title}</H>
+              <span className="small muted">{text}</span>
+              <span className="tc-go" aria-hidden>
+                Open <ArrowRight size={14} />
+              </span>
+            </Link>
+          </li>
+        ) : null;
+      })}
     </ul>
   );
 }

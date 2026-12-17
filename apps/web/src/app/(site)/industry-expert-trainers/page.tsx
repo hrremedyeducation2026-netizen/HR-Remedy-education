@@ -4,13 +4,9 @@ import type { FamilyId } from '@/lib/proto/types';
 import { CATEGORIES } from '@/lib/proto/site';
 import { getPageCopy } from '@/lib/cms/visual/server';
 import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
-import { buildMetadata } from '@/lib/seo';
+import { pageMetadata } from '@/lib/cms/visual/metadata';
 
-export const metadata = buildMetadata({
-  title: 'Our Industry Expert Trainers',
-  description: 'Every HR Remedy India practical training programme brings together industry professionals across ten areas of expertise.',
-  path: '/industry-expert-trainers',
-});
+export const generateMetadata = () => pageMetadata('experts');
 
 export default async function IndustryExpertTrainersPage({ searchParams }: { searchParams: Promise<{ area?: string }> }) {
   const sp = await searchParams;
@@ -29,12 +25,8 @@ export default async function IndustryExpertTrainersPage({ searchParams }: { sea
       <ExpertModel initial={initial} />
       <section className="section-tight band-paper">
         <div className="wrap grid g3">
-          {[
-            ['Practitioners, not only teachers', 'Experts work in the areas they teach, so examples come from current workplace practice.'],
-            ['Ten areas, one programme', 'Each programme covers ten areas of expertise, so you see how the whole function works.'],
-            ['Feedback on your work', 'Experts review your assignments and projects and show you how to improve them.'],
-          ].map(([t, d]) => (
-            <div key={t} className="card card-pad">
+          {(L.copy.why.cards as { title: string; text: string }[]).map(({ title: t, text: d }, i) => (
+            <div key={i} className="card card-pad">
               <h2 style={{ fontSize: '1.2rem' }}>{t}</h2>
               <p className="small" style={{ margin: 0 }}>
                 {d}
