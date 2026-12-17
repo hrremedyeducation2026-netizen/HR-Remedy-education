@@ -14,7 +14,7 @@ export const CATEGORIES: TrainingCategory[] = [
   {
     slug: 'hr',
     code: 'hr',
-    name: 'Practical HR Training',
+    name: 'HR Practical Training',
     shortName: 'Human Resources',
     intro: 'Recruitment, payroll, statutory compliance, analytics and the everyday work of an HR team, practised on the formats HR teams actually use.',
     description:
@@ -34,7 +34,7 @@ export const CATEGORIES: TrainingCategory[] = [
     order: 1,
     officialUrl: `${OFFICIAL}hr-training-courses-in-pune/`,
     seo: {
-      title: 'Practical HR Training & Certification | HR Remedy India',
+      title: 'HR Practical Training & Certification | HR Remedy India',
       description:
         'Practical HR training since 2007: HR generalist, payroll, HR analytics, HR audit and HRBP certification. Classroom in Pune or live online. Talk to a counsellor.',
       h1: 'Practical HR training in Pune and online',
@@ -51,7 +51,7 @@ export const CATEGORIES: TrainingCategory[] = [
   {
     slug: 'digital-marketing',
     code: 'dm',
-    name: 'Practical Digital Marketing Training',
+    name: 'Digital Marketing Practical Training',
     shortName: 'Digital Marketing',
     intro: 'SEO, social media, Google and Meta ads, analytics and AI tools, learned by planning and running real campaign formats.',
     description:
@@ -70,7 +70,7 @@ export const CATEGORIES: TrainingCategory[] = [
     order: 2,
     officialUrl: `${OFFICIAL}digital-marketing/`,
     seo: {
-      title: 'Practical Digital Marketing Training with AI | HR Remedy',
+      title: 'Digital Marketing Practical Training with AI | HR Remedy',
       description:
         'Practical digital marketing training with AI tools: SEO, Google Ads, Meta Ads, social media and analytics. Classroom in Pune or live online with live projects.',
       h1: 'Practical digital marketing training with AI',
@@ -86,7 +86,7 @@ export const CATEGORIES: TrainingCategory[] = [
   {
     slug: 'clinical-research',
     code: 'cr',
-    name: 'Practical Clinical Research Training',
+    name: 'Clinical Research Practical Training',
     shortName: 'Clinical Research',
     intro: 'Clinical trials, data management, drug safety, medical coding, regulatory affairs and medical writing, explained in the order a medicine reaches patients.',
     description:
@@ -121,7 +121,7 @@ export const CATEGORIES: TrainingCategory[] = [
   {
     slug: 'pharmaceutical',
     code: 'pharma',
-    name: 'Practical Pharmaceutical Training',
+    name: 'Pharmaceutical Practical Training',
     shortName: 'Pharmaceutical',
     intro: 'Pharma sales and marketing, brand management, quality control and assurance, and manufacturing, for pharmacy and science graduates.',
     description:
@@ -155,7 +155,7 @@ export const CATEGORIES: TrainingCategory[] = [
   {
     slug: 'data-science',
     code: 'ds',
-    name: 'Practical Data Science Training',
+    name: 'Data Science & AI Practical Training',
     shortName: 'Data Science & AI',
     intro: 'Python, data analytics, machine learning, deep learning and generative AI, practised on projects with real datasets.',
     description:
@@ -190,7 +190,7 @@ export const CATEGORIES: TrainingCategory[] = [
   {
     slug: 'entrepreneurship',
     code: 'ent',
-    name: 'Entrepreneurship Development Training',
+    name: 'Entrepreneurship Practical Training',
     shortName: 'Entrepreneurship',
     intro: 'Turn an idea into a business plan: business models, finance, legal setup, funding, marketing, operations and a business simulation.',
     description:
@@ -208,7 +208,7 @@ export const CATEGORIES: TrainingCategory[] = [
     order: 6,
     officialUrl: `${OFFICIAL}entrepreneurship-development-program/`,
     seo: {
-      title: 'Entrepreneurship Development Training | HR Remedy India',
+      title: 'Entrepreneurship Practical Training | HR Remedy India',
       description:
         'A practical entrepreneurship development programme: business models, finance, legal setup, funding, marketing and a team business simulation. Pune or online.',
       h1: 'Entrepreneurship development training',
@@ -227,15 +227,15 @@ export const CATEGORIES: TrainingCategory[] = [
 /** Families that appear only in the prototype. Drafts until management confirms availability. */
 function proposedFamilies(): TrainingCategory[] {
   const list: [string, string, string, string, string][] = [
-    ['finance', 'fin', 'Practical Finance Training', 'Finance', 'Accounting, financial statements, budgeting, GST and financial modelling, practised in Excel on realistic business data.'],
-    ['supply-chain-management', 'scm', 'Practical Supply Chain Management Training', 'Supply Chain', 'Procurement, inventory, warehousing, logistics and planning, practised on realistic sample data.'],
-    ['marketing', 'mkt', 'Practical Marketing Training', 'Marketing', 'Market research, positioning, campaigns and sales planning behind every brand, online and offline.'],
-    ['operations-management', 'ops', 'Practical Operations Management Training', 'Operations', 'Process, quality, planning and productivity for service and manufacturing operations.'],
-    ['healthcare-management', 'hcm', 'Practical Healthcare Management Training', 'Healthcare Management', 'Hospital operations, patient services, quality and healthcare administration.'],
-    ['international-business', 'ib', 'Practical International Business Training', 'International Business', 'Export-import documentation, trade finance, logistics and global market entry.'],
-    ['information-technology', 'it', 'Practical Information Technology Training', 'Information Technology', 'Programming, databases, web development and IT support skills for entry-level IT roles.'],
-    ['artificial-intelligence', 'ai', 'Practical Artificial Intelligence Technology Training', 'AI Technology', 'Applied AI: machine learning, large language models, retrieval and automation workflows.'],
-    ['cloud-technology', 'cloud', 'Practical Cloud Technology Training', 'Cloud Technology', 'Linux, networking, containers, CI/CD, infrastructure as code and monitoring.'],
+    ['finance', 'fin', 'Finance Practical Training', 'Finance', 'Accounting, financial statements, budgeting, GST and financial modelling, practised in Excel on realistic business data.'],
+    ['supply-chain-management', 'scm', 'Supply Chain Management Practical Training', 'Supply Chain', 'Procurement, inventory, warehousing, logistics and planning, practised on realistic sample data.'],
+    ['marketing', 'mkt', 'Marketing Practical Training', 'Marketing', 'Market research, positioning, campaigns and sales planning behind every brand, online and offline.'],
+    ['operations-management', 'ops', 'Operations Management Practical Training', 'Operations', 'Process, quality, planning and productivity for service and manufacturing operations.'],
+    ['healthcare-management', 'hcm', 'Healthcare Management Practical Training', 'Healthcare Management', 'Hospital operations, patient services, quality and healthcare administration.'],
+    ['international-business', 'ib', 'International Business Practical Training', 'International Business', 'Export-import documentation, trade finance, logistics and global market entry.'],
+    ['information-technology', 'it', 'Information Technology Practical Training', 'Information Technology', 'Programming, databases, web development and IT support skills for entry-level IT roles.'],
+    ['artificial-intelligence', 'ai', 'Artificial Intelligence Technology Practical Training', 'AI Technology', 'Applied AI: machine learning, large language models, retrieval and automation workflows.'],
+    ['cloud-technology', 'cloud', 'Cloud Technology Practical Training', 'Cloud Technology', 'Linux, networking, containers, CI/CD, infrastructure as code and monitoring.'],
   ];
   return list.map(([slug, code, name, shortName, intro], i) => ({
     slug,

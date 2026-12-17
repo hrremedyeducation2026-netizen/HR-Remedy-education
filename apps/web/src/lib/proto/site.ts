@@ -26,7 +26,7 @@ export interface CategoryInfo {
 // They describe typical entry roles, not promised outcomes.
 export const CATEGORIES: CategoryInfo[] = [
   {
-    id: 'hr', slug: 'human-resources', name: 'Practical HR Training', short: 'Human Resources', color: 'var(--fam-hr)', tint: 'var(--fam-hr-t)',
+    id: 'hr', slug: 'human-resources', name: 'HR Practical Training', short: 'Human Resources', color: 'var(--fam-hr)', tint: 'var(--fam-hr-t)',
     intro: 'Recruitment, payroll, compliance, analytics and the everyday work of an HR team, practised on the formats HR teams use.',
     mood: 'People-focused and practical', photo: 'classroom-batch',
     careers: [
@@ -40,7 +40,7 @@ export const CATEGORIES: CategoryInfo[] = [
     resources: ['HR Generalist syllabus', 'Payroll practice activity'],
   },
   {
-    id: 'dm', slug: 'digital-marketing', name: 'Practical Digital Marketing Training', short: 'Digital Marketing', color: 'var(--fam-dm)', tint: 'var(--fam-dm-t)',
+    id: 'dm', slug: 'digital-marketing', name: 'Digital Marketing Practical Training', short: 'Digital Marketing', color: 'var(--fam-dm)', tint: 'var(--fam-dm-t)',
     intro: 'SEO, social media, ads and analytics, with AI tools used along the way. Learn by running real campaign formats.',
     mood: 'Energetic and contemporary', photo: 'learners-office-group',
     careers: [
@@ -54,7 +54,7 @@ export const CATEGORIES: CategoryInfo[] = [
     resources: ['AI in Digital Marketing programme page'],
   },
   {
-    id: 'cr', slug: 'clinical-research', name: 'Practical Clinical Research Training', short: 'Clinical Research', color: 'var(--fam-cr)', tint: 'var(--fam-cr-t)',
+    id: 'cr', slug: 'clinical-research', name: 'Clinical Research Practical Training', short: 'Clinical Research', color: 'var(--fam-cr)', tint: 'var(--fam-cr-t)',
     intro: 'Trials, data management, drug safety, medical coding and regulatory work, explained in the order a medicine reaches patients.',
     mood: 'Clear, structured and trustworthy', photo: 'learners-with-certificates',
     careers: [
@@ -68,7 +68,7 @@ export const CATEGORIES: CategoryInfo[] = [
     resources: ['After Pharmacy, What Next? webinar'],
   },
   {
-    id: 'pharma', slug: 'pharmaceutical-training', name: 'Practical Pharmaceutical Training', short: 'Pharma', color: 'var(--fam-pharma)', tint: 'var(--fam-pharma-t)',
+    id: 'pharma', slug: 'pharmaceutical-training', name: 'Pharmaceutical Practical Training', short: 'Pharma', color: 'var(--fam-pharma)', tint: 'var(--fam-pharma-t)',
     intro: 'Sales, brand management, quality and manufacturing in the pharmaceutical industry, from raw materials to finished medicines.',
     mood: 'Professional and academic', photo: 'workshop-venue-group',
     careers: [
@@ -82,7 +82,7 @@ export const CATEGORIES: CategoryInfo[] = [
     resources: ['After Pharmacy, What Next? webinar'],
   },
   {
-    id: 'ds', slug: 'data-science', name: 'Practical Data Science Training', short: 'Data Science', color: 'var(--fam-ds)', tint: 'var(--fam-ds-t)',
+    id: 'ds', slug: 'data-science', name: 'Data Science & AI Practical Training', short: 'Data Science', color: 'var(--fam-ds)', tint: 'var(--fam-ds-t)',
     intro: 'Python, machine learning, AI and turning data into clear charts that help people decide.',
     mood: 'Analytical and hands-on', photo: 'batch-group-office',
     careers: [
