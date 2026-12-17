@@ -52,7 +52,8 @@ with changed as (
 )
 insert into public.content_revisions (entry_id, version, data, action, slug, path, note)
 select id, published_version, published, 'import', slug, path, 'Training display name standardised'
-  from changed;
+  from changed
+on conflict (entry_id, version) do nothing;
 
 update public.content_drafts d
    set data = jsonb_set(d.data, array[n.field], to_jsonb(n.new_value)),
@@ -67,7 +68,7 @@ insert into _seo values
   ('Practical HR Training & Certification | HR Remedy India', 'HR Practical Training & Certification | HR Remedy India'),
   ('Practical Digital Marketing Training with AI | HR Remedy', 'Digital Marketing Practical Training with AI | HR Remedy'),
   ('Entrepreneurship Development Training | HR Remedy India', 'Entrepreneurship Practical Training | HR Remedy India');
-update public.content_entries e set published = jsonb_set(e.published, '{seo,title}', to_jsonb(s.new_value)), updated_at = now()
+update public.content_entries e set published = jsonb_set(e.published, '{seo,title}', to_jsonb(s.new_value)), published_version = coalesce(e.published_version, 0) + 1, updated_at = now()
   from _seo s where e.kind = 'category' and e.published #>> '{seo,title}' = s.old_value;
-update public.content_drafts d set data = jsonb_set(d.data, '{seo,title}', to_jsonb(s.new_value)), updated_at = now()
+update public.content_drafts d set data = jsonb_set(d.data, '{seo,title}', to_jsonb(s.new_value)), version = d.version + 1, updated_at = now()
   from _seo s where d.data #>> '{seo,title}' = s.old_value;
