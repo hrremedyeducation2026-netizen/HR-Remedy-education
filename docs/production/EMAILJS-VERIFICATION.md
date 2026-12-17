@@ -6,7 +6,7 @@
 |---|---|
 | All public forms use one server workflow | PASS (code review) |
 | No simulation in a production build | PASS (code review and production-like local build) |
-| Template parameters match the code | PASS (unit tests) |
+| Template parameters match the handover fields | PASS (unit tests; staff uses `phone`, not `mobile`) |
 | Real email sent from production | PENDING: needs the release, then an approved test |
 | EmailJS dashboard field mapping | NOT VERIFIED: no dashboard access |
 
@@ -22,7 +22,7 @@ The enquiry form (`components/proto/EnquiryForm.tsx`) is used on the homepage, C
 2. **Spam:** honeypot field `website`, plus a per-client rate limit (`rate_limited` response).
 3. **One transaction (`submit_lead`):** reference `HRE-…`, the lead row and one outbox row per email, keyed by an idempotency key so a double submit creates nothing new.
 4. **Send:** the server sends at once, within a bounded time.
-   - Staff email goes to `training@hrremedyindia.com`, or `EMAIL_ADMIN_RECIPIENTS` if it holds exactly one valid address.
+   - Staff email always goes to `training@hrremedyindia.com`; the destination is fixed server-side.
    - The learner email is sent only if the learner gave a valid email and consent.
 5. **Status per email:** `pending` → `processing` (leased; `claim_notifications` prevents two workers sending the same row) → `sent` / `failed` (retried with backoff) / `uncertain` (timeout without an answer, never retried automatically) / `suppressed` (non-production).
 6. **Pacing:** sends are spaced at least 1.1 s apart for the EmailJS rate limit. Logs keep contact details out.
@@ -43,7 +43,7 @@ The enquiry form (`components/proto/EnquiryForm.tsx`) is used on the homepage, C
 | From Name | `{{from_name}}` | `{{from_name}}` |
 | From Email | the authenticated service address (default) | same |
 
-- **Staff body variables:** `reference`, `name`, `mobile` (10 digits), `email`, `programme`, `learning_mode`, `city`, `callback_time`, `message`, `time` (IST), `source`, `consent`.
+- **Staff body variables:** `reference`, `name`, `phone` (10 digits), `email`, `programme`, `learning_mode`, `city`, `callback_time`, `message`, `time` (IST), `source`, `consent`.
 - **Learner body variables:** `name`, `programme`, `callback_time`, `time`, `reference`.
 - Empty optional values are sent as empty strings.
 - Also confirm: Account → Security → "Allow EmailJS API for non-browser applications" is on. Server sends fail without it.

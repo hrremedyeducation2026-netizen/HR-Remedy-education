@@ -22,8 +22,8 @@ fields. Only the field values change; the template body stays as it is.
 
 What the server sends:
 
-- Staff `to_email` is `training@hrremedyindia.com`. `EMAIL_ADMIN_RECIPIENTS` overrides it only when
-  it holds one valid address.
+- Staff `to_email` is always `training@hrremedyindia.com`. The destination is fixed in server code;
+  neither the browser nor an environment override can change it.
 - Staff `reply_to` is the learner's email when it is valid, otherwise empty. Staff can then reply to
   the learner directly.
 - Staff `subject` is `New Training Enquiry | <programme> | <name> | <reference>`.
@@ -35,7 +35,7 @@ What the server sends:
 ## Variables (Production only)
 
 `EMAIL_PROVIDER=emailjs` plus `EMAILJS_SERVICE_ID`, `EMAILJS_PUBLIC_KEY`, `EMAILJS_PRIVATE_KEY`,
-`EMAILJS_TEMPLATE_STAFF`, `EMAILJS_TEMPLATE_STUDENT`. Optional: `EMAIL_ADMIN_RECIPIENTS`.
+`EMAILJS_TEMPLATE_STAFF`, `EMAILJS_TEMPLATE_STUDENT`.
 `APP_ENV` is no longer needed. A deployment counts as production when Vercel sets
 `VERCEL_ENV=production`. Set every value as a Production-only variable. `EMAILJS_PRIVATE_KEY` must
 never have a `NEXT_PUBLIC_` prefix.
@@ -56,7 +56,7 @@ When email is sent:
 | Template variable | Content |
 |---|---|
 | `{{name}}` | full name, trimmed |
-| `{{mobile}}` | ten digits (stored as +91…). The template's call link adds +91 |
+| `{{phone}}` | ten digits (stored as +91…). The template's call link adds +91 |
 | `{{email}}` | email or empty |
 | `{{programme}}` | programme name, or "Not sure yet – help me choose" |
 | `{{learning_mode}}` | Classroom / Live online, or "No preference" |

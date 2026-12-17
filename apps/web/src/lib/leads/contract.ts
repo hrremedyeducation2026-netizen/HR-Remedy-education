@@ -215,29 +215,23 @@ export interface StoredLeadForEmail {
  * Parameters for the corrected EMAILJS_TEMPLATE_STAFF template (agreed mapping).
  * Values are plain text: EmailJS escapes {{var}} output, and nothing here is pre-rendered HTML.
  * Optional values are empty strings, never the literal "undefined" or "null".
- * `mobile` is ten digits because the template's call link already adds +91.
+ * `phone` is ten digits because the template's call link already adds +91.
  */
 /** The confirmed training desk. Staff alerts always go here; the browser can never choose a recipient. */
 export const STAFF_RECIPIENT = 'training@hrremedyindia.com';
 export const FROM_NAME = 'HR Remedy India Education';
 const EMAIL_OK = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/;
-/** Server-only destination: EMAIL_ADMIN_RECIPIENTS when it is one valid address, else the training desk. */
-export function staffRecipient(env: Record<string, string | undefined> = process.env): string {
-  const v = env.EMAIL_ADMIN_RECIPIENTS?.trim();
-  return v && EMAIL_OK.test(v) ? v : STAFF_RECIPIENT;
-}
-
-export function staffTemplateParams(l: StoredLeadForEmail, to: string = staffRecipient()): Record<string, string> {
+export function staffTemplateParams(l: StoredLeadForEmail): Record<string, string> {
   const programme = l.programme_label || NOT_SURE_PROGRAMME;
   return {
-    to_email: to,
+    to_email: STAFF_RECIPIENT,
     from_name: FROM_NAME,
     reply_to: l.email && EMAIL_OK.test(l.email) ? l.email : '',
     // One line only: the subject becomes a mail header, so line breaks are removed.
     subject: `New Training Enquiry | ${programme} | ${l.full_name} | ${l.reference}`.replace(/[\r\n]+/g, ' '),
     reference: l.reference,
     name: l.full_name,
-    mobile: tenDigitMobile(l.mobile_e164),
+    phone: tenDigitMobile(l.mobile_e164),
     email: l.email ?? '',
     programme: l.programme_label || NOT_SURE_PROGRAMME,
     learning_mode: l.learning_mode ?? NO_PREFERENCE,

@@ -17,7 +17,6 @@ The owner reports these values are configured. This audit could not read the val
 | `ADMIN_PANEL_ENABLED` | Turns on `/admin` | `true` |
 | `EMAIL_PROVIDER` | Selects EmailJS | `emailjs` |
 | `EMAILJS_SERVICE_ID`, `EMAILJS_PUBLIC_KEY`, `EMAILJS_PRIVATE_KEY`, `EMAILJS_TEMPLATE_STAFF`, `EMAILJS_TEMPLATE_STUDENT` | EmailJS REST send | Private key is secret. Templates `template_dyh4i6g` (staff) and `template_52rbsl8` (learner) |
-| `EMAIL_ADMIN_RECIPIENTS` | Staff recipient override (one address only) | `training@hrremedyindia.com` |
 | `CRON_SECRET` | Bearer token for `/api/cron/notifications` (Vercel Schedule every 15 minutes) | random, 32+ characters |
 
 ## Optional
