@@ -48,3 +48,7 @@ Found in the crawl (pages carrying each type): `Course` 42, `BreadcrumbList` 37,
 ## Sitemap scale
 
 `app/sitemap.ts` produces one file and removes duplicate URLs. One file holds up to 50,000 URLs. When the site approaches that, switch to `generateSitemaps()`, which Next.js serves as `/sitemap/<id>.xml` with an index (a comment in the file marks where). Drafts are excluded because the sitemap lists only published records, and publishing or unpublishing revalidates it.
+
+## Live recheck (2026-12-17)
+
+Unauthenticated GETs confirmed `robots.txt` and `sitemap.xml` return 200, but the production body still has `Host: http://localhost:3000` and `Sitemap: http://localhost:3000/sitemap.xml`; all 79 sitemap `<loc>` entries use localhost. The Google verification path returns 200. The six routes listed above return 200 on production; specifically, live `/upcoming-batches` has not received the candidate's 308 redirect. The candidate's local production-like build produces 84 canonical `https://www.hrremedy-india.com/` sitemap URLs and no localhost references. PR #1 remains unmerged and has no reviews, so the candidate has not fixed production yet.

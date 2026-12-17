@@ -10,7 +10,7 @@
 | Pushed to GitHub | PASS |
 | Vercel preview build | PASS (GitHub check "Vercel: Deployment has completed") |
 | Preview verified in a browser | BLOCKED: the preview is behind Vercel SSO, and this machine has no Vercel access |
-| Production database migrations | PENDING approval. The CLI account gets 403 on the project, so an owner must run them (see DATABASE-MIGRATION-REPORT.md) |
+| Production database migrations | PASS (owner-confirmed: all nine listed migrations applied and versions match; no rerun needed) |
 | Merged and deployed to production | PENDING approval |
 | Verified on the live website | PENDING. Live is still old `main`, with localhost robots, sitemap and canonicals, and the demo-era email gate |
 
@@ -35,6 +35,7 @@
   - email sends in production without `APP_ENV`;
   - a missing `EMAIL_PROVIDER` keeps events pending instead of suppressing them;
   - the templates get `to_email`, `reply_to`, `subject`, `from_name`, `reference` and `source`;
+  - staff routing is fixed to `training@hrremedyindia.com` and the staff phone template variable is `phone`;
   - the subject is single-line;
   - the success message is the approved one.
 - **SEO:**
@@ -72,3 +73,19 @@
   - no Lighthouse or Core Web Vitals measurement in this session.
 - **Security:** reviewed in code only. Admin pages call `requireStaff(permission)` on the server and RLS policies are in the migrations, but their integration tests could not run.
 - **Leftovers on disk:** the modified screenshots in `docs/visual-audit/final/` are not committed, and the ignored leftovers of `apps/.web-verify` (node_modules, build output) are still on disk.
+
+## Codex verification update (2026-12-17)
+
+| Check | Result |
+|---|---|
+| GitHub PR #1 | OPEN at `c452dd36a3f6742d0bbceec288bcb7379cd81fb5`; Vercel checks pass on this head; no reviews are recorded. Merge remains blocked by the handover's review condition. |
+| Production deployment | NOT DEPLOYED from this candidate. The latest Vercel preview deployment completed; preview access is protected. |
+| Live robots and sitemap | FAILED: `robots.txt` advertises `http://localhost:3000`; sitemap is valid XML with 79 URLs and every `<loc>` uses localhost. |
+| Google verification | HTTP 200; response body length 53. Exact local comparison was unavailable because the verification asset is not in this checkout. |
+| Live routes | `/placements`, `/leadership`, `/training-methodology`, `/industry-expert-trainers`, `/certifications-and-awards`, and `/upcoming-batches` all return 200. The candidate build redirects `/upcoming-batches` with 308 to `/counselling`. |
+| Apex redirect | HTTPS apex path and query reach the matching HTTPS `www` URL. |
+| Local checks | typecheck PASS; lint PASS; unit tests PASS (206 passed, 18 skipped); production-like build PASS (117 pages; 84 sitemap URLs); CMS inventory PASS (52 routes, zero unclassified). |
+| EmailJS | No production delivery verified. Code now fixes the staff recipient and uses the required `phone` template field. EmailJS and cron values are blank in local env files; Vercel values remain owner-reported and unreadable here. |
+| CMS | 72/121 editable, 18 partial, 31 code-controlled; technology library remains read-only. Device-size previews, click-to-select and section duplication remain outstanding. |
+
+Do not merge until a review is recorded and the latest head checks pass. After deployment, verify robots, sitemap, redirects, and EmailJS in production before Search Console submission or any live enquiry test.

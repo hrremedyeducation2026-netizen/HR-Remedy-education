@@ -44,3 +44,5 @@ Most of these are not hard-coded text. They are lists filled from CMS records th
   - section duplication.
 
   The editor has section ordering, visibility, add, draft, preview, publish, unpublish, version history, restore and conflict detection.
+
+The inventory check was rerun on 2026-12-17: 52 public route files, 23 classified in the visual CMS, 29 intentionally utility/legacy/private, zero unclassified; 121 sections (72 editable, 18 partial, 31 code-controlled). This confirms source classification, not public saved-change coverage for the remaining code-controlled sections.
