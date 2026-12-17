@@ -12,6 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const statics = ['/', '/training', '/online-training', '/classroom-training', '/blog', '/free-student-tools', '/about', '/contact', '/counselling', '/faq', '/industry-connections', '/student-success-stories', '/placements', '/training-methodology', '/industry-expert-trainers', '/certifications-and-awards', '/leadership'];
   const tools = STUDENT_TOOLS.filter((t) => !['compare', 'saved'].includes(t.slug)).map((t) => `/free-student-tools/${t.slug}`);
   const pagePaths = new Set(d.pages.map((p) => p.path));
+  const seen = new Set<string>();
+  // shortcut: one sitemap file; switch to generateSitemaps() partitions before ~45,000 URLs (limit 50,000 / 50 MB).
   return [
     ...statics.filter((p) => !pagePaths.has(p)).map((p) => u(p, undefined, p === '/' ? 1 : 0.7)),
     ...tools.map((p) => u(p, undefined, 0.5)),
@@ -20,5 +22,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...d.pages.map((p) => u(p.path, p.updatedAt, 0.7)),
     ...(d.pages.length ? [] : d.categories.map((c) => u(`/training/${c.slug}/pune`, c.updatedAt, 0.7))),
     ...d.articles.map((a) => u(`/blog/${a.slug}`, a.updatedAt, 0.6)),
-  ];
+  ].filter((e) => !seen.has(e.url) && Boolean(seen.add(e.url)));
 }

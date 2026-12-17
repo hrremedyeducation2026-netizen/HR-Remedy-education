@@ -28,6 +28,6 @@ export async function publishDue(now = new Date()) {
   const update = { $set: { status: 'published', publishedAt: now } };
   const results = await Promise.all([Article, SeoPage, TrainingProgram, TrainingCategory, Batch].map((M: any) => M.updateMany(filter, update)));
   const count = results.reduce((a, r) => a + (r.modifiedCount ?? 0), 0);
-  if (count) await requestRevalidation(['/', '/training', '/blog', '/upcoming-batches', '/sitemap.xml'], ['catalogue', 'articles', 'seo-pages']);
+  if (count) await requestRevalidation(['/', '/training', '/blog', '/sitemap.xml'], ['catalogue', 'articles', 'seo-pages']);
   return count;
 }

@@ -31,8 +31,8 @@ export function StudentOverview() {
         {data.enrollments.length === 0 ? (
           <p className="mt-3 text-ink-soft">
             You are not enrolled yet.{' '}
-            <Link href="/upcoming-batches" className="text-brand-700 underline">
-              See upcoming batches
+            <Link href="/counselling" className="text-brand-700 underline">
+              Ask a counsellor about the next batch
             </Link>
             .
           </p>

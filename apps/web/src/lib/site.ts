@@ -8,8 +8,10 @@ export const PRODUCTION_ORIGIN = 'https://www.hrremedy-india.com';
  */
 export function resolveSiteUrl(env: Record<string, string | undefined> = process.env): string {
   const v = (env.NEXT_PUBLIC_SITE_URL || env.SITE_URL || '').trim().replace(/\/$/, '');
-  const local = !v || /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)(:|\/|$)/i.test(v);
-  if (local && (env.VERCEL_ENV === 'production' || env.ALLOW_INDEXING === 'true')) return PRODUCTION_ORIGIN;
+  const local = !v || /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])(:|\/|$)/i.test(v);
+  const production = env.VERCEL_ENV === 'production' || env.ALLOW_INDEXING === 'true';
+  // Production canonicals must be HTTPS and never a Vercel preview host (*.vercel.app) or a local address.
+  if (production && (local || !/^https:\/\//i.test(v) || /\.vercel\.app(:|\/|$)/i.test(v))) return PRODUCTION_ORIGIN;
   return v || 'http://localhost:3000';
 }
 
