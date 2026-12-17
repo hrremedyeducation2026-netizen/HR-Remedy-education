@@ -1,6 +1,14 @@
 import { POLICIES, STUDENT_TOOLS } from '@hrri/content';
+import { HISTORY } from '../../proto/legacy-content';
+import { AWARD_DOCUMENTS } from '../../proto/award-documents';
+import { STAGES } from '../../proto/methodology';
+import { PLACEMENT_FAQ } from '../../proto/placement-faq';
+import { PHOTOS } from '../../proto/site';
 import { SOCIAL_DEFAULTS } from '../../social';
-import type { FieldSpec, LinkValue, SectionSpec, TemplateSpec } from './spec';
+import { HOME_PAGE_DEFAULT } from '../kinds';
+import { area, image, items, lines, link, linkItems, text } from './builders';
+import { SHARED_TEMPLATES } from './shared-templates';
+import type { FieldSpec, SectionSpec, TemplateSpec } from './spec';
 
 /**
  * The website manifest: every public template, its sections in rendering order and every field
@@ -8,16 +16,6 @@ import type { FieldSpec, LinkValue, SectionSpec, TemplateSpec } from './spec';
  * defaults (through lib/cms/visual/server.ts), so the code holds one copy of each string.
  * The blueprint, the editor, the coverage report and the tests all read this file.
  */
-
-// ── Field builders ─────────────────────────────────────────────────────────
-const text = (id: string, label: string, def: string, max: number, extra: Partial<FieldSpec> = {}): FieldSpec => ({ id, label, type: 'text', default: def, max, ...extra });
-const area = (id: string, label: string, def: string, max: number, extra: Partial<FieldSpec> = {}): FieldSpec => ({ id, label, type: 'textarea', default: def, max, ...extra });
-const lines = (id: string, label: string, def: string[], max: number, extra: Partial<FieldSpec> = {}): FieldSpec => ({ id, label, type: 'lines', default: def, max, ...extra });
-const link = (id: string, label: string, def: LinkValue, extra: Partial<FieldSpec> = {}): FieldSpec => ({ id, label, type: 'link', default: def, ...extra });
-const image = (id: string, label: string, src: string, alt = '', extra: Partial<FieldSpec> = {}): FieldSpec => ({ id, label, type: 'image', default: { src, alt, decorative: false, caption: '', focalX: 50, focalY: 50 }, ...extra });
-const items = (id: string, label: string, itemLabel: string, itemFields: FieldSpec[], def: Record<string, unknown>[], max: number, extra: Partial<FieldSpec> = {}): FieldSpec => ({ id, label, type: 'items', itemLabel, itemFields, default: def, max, ...extra });
-const linkItems = (id: string, label: string, def: [string, string][], max = 20) =>
-  items(id, label, 'link', [text('label', 'Label', '', 60, { required: true }), text('href', 'Destination', '', 300, { required: true, hint: 'A site path like /about or a full https:// link.' })], def.map(([l, h]) => ({ label: l, href: h })), max);
 
 const heroFields = (eyebrow: string, title: string, lede: string, titleMax = 90): FieldSpec[] => [
   text('eyebrow', 'Label above the heading', eyebrow, 60),
@@ -35,6 +33,24 @@ const pageHero = (component: string, eyebrow: string, title: string, lede: strin
   fields: [...heroFields(eyebrow, title, lede), ...extra],
 });
 const code = (id: string, label: string, kind: string, component: string, selector: string, codeNote: string, optional = false): SectionSpec => ({ id, label, kind, component, selector, control: 'code', fields: [], codeNote, optional });
+
+/** A page section whose content is edited once in a shared template: only its place and visibility belong to the page. */
+const reused = (id: string, label: string, kind: string, component: string, selector: string, editIn: string, codeNote: string, optional = false): SectionSpec => ({ id, label, kind, component, selector, control: 'editable', fields: [], editIn, codeNote, optional });
+export const SEO_TITLE_MAX = 90;
+export const SEO_DESCRIPTION_MAX = 170;
+/** Title and description shown by search engines. Never rendered on the page itself. */
+const seoSection = (title: string, description: string): SectionSpec => ({
+  id: 'seo',
+  label: 'Search appearance (SEO)',
+  kind: 'SEO',
+  component: 'lib/seo.ts',
+  selector: 'h1',
+  control: 'editable',
+  fields: [
+    text('title', 'Page title', title, SEO_TITLE_MAX, { required: true, hint: 'Shown in search results and browser tabs. About 50 to 60 characters, including the site name added after it, show in full.' }),
+    area('description', 'Description', description, SEO_DESCRIPTION_MAX, { required: true, hint: 'One or two sentences for search results. About 150 characters show in full.' }),
+  ],
+});
 
 const SHARED_HEADER: SectionSpec = { id: 'site-header', label: 'Header and navigation', kind: 'Shared', component: 'components/layout/SiteChrome.tsx', selector: 'header.hdr', control: 'partial', fields: [], shared: 'header' };
 const SHARED_FOOTER: SectionSpec = { id: 'site-footer', label: 'Footer', kind: 'Shared', component: 'components/layout/SiteChrome.tsx', selector: 'footer.ftr', control: 'partial', fields: [], shared: 'footer' };
@@ -78,10 +94,35 @@ const home: TemplateSpec = {
         ], 3, { min: 3, hint: 'The hero layout shows exactly three facts.' }),
       ],
     },
-    { id: 'stats', label: 'Statistics', kind: 'Statistics', component: 'components/proto/Legacy.tsx', selector: 'section.hstats', control: 'partial', optional: true, fields: [], codeNote: 'Edit each figure, its wording, order and visibility in Claims & statistics (/admin/content?kind=metric). Computed figures are counted from published programmes and the verified statistics file; a typed figure shows only when marked verified with evidence.' },
-    { id: 'paths', label: 'Quick career choices', kind: 'Links', component: H, selector: 'section.paths-band', control: 'partial', optional: true, codeNote: 'The six choices and their icons link to the career tools.', fields: [text('heading', 'Question', 'What would you like to do next?', 120)] },
-    code('logos', 'Industry connections (logo rows)', 'Logos', 'components/proto/LogoShowcase.tsx', '[data-surface="pearl"]:has(.logo-show), .logo-show', 'Logos come from the organisations list (Organisations screen).', true),
-    code('explorer', 'Practical training explorer', 'Training', 'components/home/ProgrammeExplorerProto.tsx', '[data-surface="mist"]:has(.pex), .pex', 'Lists published categories and programmes (Training screen).', true),
+    { id: 'stats', label: 'Statistics', kind: 'Statistics', component: 'components/proto/Legacy.tsx', selector: 'section.hstats', control: 'partial', optional: true, fields: [text('heading', 'Heading for screen readers', 'HR Remedy India in numbers', 90, { required: true })], codeNote: 'Edit each figure, its wording, order and visibility in Claims & statistics (/admin/content?kind=metric). Computed figures are counted from published programmes and the verified statistics file; a typed figure shows only when marked verified with evidence.' },
+    { id: 'paths', label: 'Quick career choices', kind: 'Links', component: H, selector: 'section.paths-band', control: 'editable', optional: true, fields: [text('heading', 'Question', 'What would you like to do next?', 120, { required: true }), items('links', 'Choices', 'choice', [link('link', 'Link', { label: '', href: '' }, { required: true }), text('icon', 'Icon', 'find', 12, { hint: 'One of: start, change, upskill, find, interview, talk.' })], [
+      { link: { label: 'Start My Career', href: '/free-student-tools/career-path-finder?goal=start' }, icon: 'start' },
+      { link: { label: 'Switch My Career', href: '/free-student-tools/career-path-finder?goal=change' }, icon: 'change' },
+      { link: { label: 'Upgrade My Skills', href: '/free-student-tools/career-path-finder?goal=upskill' }, icon: 'upskill' },
+      { link: { label: 'Find the Right Practical Training', href: '/training' }, icon: 'find' },
+      { link: { label: 'Prepare for Interviews', href: '/free-student-tools/mock-interview' }, icon: 'interview' },
+      { link: { label: 'Speak to a Career Counsellor', href: '/counselling' }, icon: 'talk' },
+    ], 8, { min: 1 })] },
+    reused('logos', 'Industry connections (logo rows)', 'Logos', 'components/proto/LogoShowcase.tsx', 'section.lshow', 't:shared-sections', 'The wording and logos are used on several pages.', true),
+    {
+      id: 'explorer',
+      label: 'Practical training explorer',
+      kind: 'Training',
+      component: 'components/home/ProgrammeExplorerProto.tsx',
+      selector: '#explorer',
+      control: 'partial',
+      optional: true,
+      codeNote: 'Lists published categories and programmes (Training screen).',
+      fields: [
+        text('eyebrow', 'Label', 'Practical Training explorer', 60),
+        text('heading', 'Heading', '{programmeCount} practical training programmes across {categoryCount} training areas', 120, { required: true, hint: '{programmeCount} and {categoryCount} are counted from published records.' }),
+        text('searchLabel', 'Search label', 'Search Practical Training', 60, { required: true }),
+        text('placeholder', 'Search example', 'e.g. payroll, SEO, medical coding', 60),
+        text('featured', 'First tab', 'Featured', 30, { required: true }),
+        text('all', 'Main button', 'Explore All Practical Training', 50, { required: true }),
+        link('compare', 'Second button', { label: 'Compare Practical Training', href: '/compare' }),
+      ],
+    },
     {
       id: 'career-path',
       label: 'Find your career path',
@@ -103,7 +144,7 @@ const home: TemplateSpec = {
       optional: true,
       fields: [text('heading', 'Heading', 'Are you industry-ready?', 90, { required: true }), area('lede', 'Text', 'Twelve quick questions, including real workplace scenarios. Get a readiness score across eight areas and know what to work on next.', 260), link('cta', 'Button', { label: 'Check My Industry Readiness', href: '/free-student-tools/industry-readiness' }, { required: true })],
     },
-    code('questions', 'Questions every student has', 'Q&A', 'components/proto/StudentQuestions.tsx', '[data-surface="pearl"]:has(.sq), .sq', 'Answers are written in the component; move them to FAQs to edit.', true),
+    reused('questions', 'Questions every student has', 'Q&A', 'components/proto/StudentQuestions.tsx', 'section.sq', 't:shared-sections', 'Questions, answers and links.', true),
     {
       id: 'placements',
       label: 'Placements',
@@ -112,11 +153,11 @@ const home: TemplateSpec = {
       selector: 'section.pl-band',
       control: 'partial',
       optional: true,
-      codeNote: 'Specialisation chips and the 3D scene are developer-managed.',
+      codeNote: 'The 3D scene is developer-managed. Specialisation names are edited in Expert trainers and training areas.',
       fields: [text('eyebrow', 'Label', 'Placements', 60), text('heading', 'Heading', 'Placement support for every specialisation', 90, { required: true }), area('lede', 'Text', 'CV preparation, interview practice and job references through HR Remedy India’s recruitment network. Placement support is not a job guarantee.', 300, { hint: 'Keep “not a job guarantee”: placement guarantees may not be published.' }), link('cta', 'Button', { label: 'Explore Placements', href: '/placements' })],
     },
-    code('method', 'Training methodology bridge', 'Diagram', 'components/proto/Bridge.tsx', '[data-surface="dark-royal"]:has(.bridge), .bridge', 'Stage diagram and its animation.', true),
-    code('experts', 'Industry expert trainers and tools', 'People', 'components/proto/People.tsx', '[data-surface="pearl"]:has(.xm), .xm', 'Trainer profiles come from the Trainers list.', true),
+    reused('method', 'Training methodology bridge', 'Diagram', 'components/proto/Bridge.tsx', 'section.bridge2', 't:shared-sections', 'Headings, checkpoints and examples.', true),
+    reused('experts', 'Industry expert trainers and tools', 'People', 'components/proto/People.tsx', 'section.experts', 't:shared-expertise', 'Profiles, modules and skills for every training area. Tools and logos are in the Technology library.', true),
     {
       id: 'stories',
       label: 'Student success stories',
@@ -136,7 +177,7 @@ const home: TemplateSpec = {
       selector: 'section[aria-labelledby="ft-h"]',
       control: 'partial',
       optional: true,
-      codeNote: 'Tool cards are listed from the tools catalogue.',
+      editIn: 't:shared-sections', codeNote: 'The tool cards are used on several pages.',
       fields: [text('eyebrow', 'Label', 'Plan your next step', 60), text('heading', 'Heading', 'Free Student Tools', 90, { required: true }), area('lede', 'Text', 'Plan your next step with six free tools. No sign-up; everything runs in your browser and nothing is sent.', 260)],
     },
     {
@@ -147,7 +188,7 @@ const home: TemplateSpec = {
       selector: 'section[aria-labelledby="rec-h"]',
       control: 'partial',
       optional: true,
-      codeNote: 'Award images come from the awards list.',
+      editIn: 't:shared-people', codeNote: 'Awards are edited in the awards list; the note and award panels are shared.',
       fields: [text('eyebrow', 'Label', 'Certifications & awards', 60), text('heading', 'Heading', 'Recognised for recruitment, training and HR work', 90, { required: true }), area('lede', 'Text', 'Awards listed on HR Remedy India’s website from 2009 to 2024, most recent first.', 240), link('cta', 'Button', { label: 'View the certifications gallery', href: '/certifications-and-awards' })],
     },
     {
@@ -158,7 +199,7 @@ const home: TemplateSpec = {
       selector: 'section.her-band',
       control: 'partial',
       optional: true,
-      codeNote: 'Director profiles and timeline milestones are in code (lib/proto/legacy.ts).',
+      editIn: 't:shared-people', codeNote: 'The founder profile and milestones are used on several pages.',
       fields: [text('eyebrow', 'Label', 'Our heritage', 60), text('heading', 'Heading', 'Since {foundingYear}: our journey through the years', 90, { required: true }), area('lede', 'Text', 'From a Pune job consultancy to a practical training institute. Milestones come from the “Our History” graphic and About page on the company website.', 300), link('cta', 'Link', { label: 'The full timeline', href: '/leadership' })],
     },
     {
@@ -169,8 +210,8 @@ const home: TemplateSpec = {
       selector: 'section[aria-labelledby="faq-h"]',
       control: 'partial',
       optional: true,
-      codeNote: 'The six questions come from the general FAQ list.',
-      fields: [text('eyebrow', 'Label', 'Questions', 60), text('heading', 'Heading', 'Frequently asked', 90, { required: true }), link('cta', 'Button', { label: 'All FAQs', href: '/faq' })],
+      codeNote: 'The first six questions of the “general” group in the FAQs list.',
+      fields: [text('eyebrow', 'Label', 'Questions', 60), text('heading', 'Heading', 'Frequently asked', 90, { required: true }), text('helpText', 'Help text', 'Can’t find your answer?', 90), link('helpLink', 'Help link', { label: 'Contact the training desk', href: '/contact' }), link('cta', 'Button', { label: 'All FAQs', href: '/faq' })],
     },
     {
       id: 'enquiry',
@@ -181,8 +222,9 @@ const home: TemplateSpec = {
       control: 'partial',
       optional: true,
       codeNote: 'Form fields, consent wording, validation and delivery are application-controlled.',
-      fields: [text('heading', 'Heading', 'Not sure which training fits?', 160, { required: true }), text('emphasis', 'Emphasised ending', 'Ask a counsellor.', 80), area('lede', 'Text', 'Tell us what you studied and what you want to do next. A counsellor will explain eligibility, the syllabus and the next batch.', 600)],
+      fields: [text('heading', 'Heading', 'Not sure which training fits?', 160, { required: true }), text('emphasis', 'Emphasised ending', 'Ask a counsellor.', 80), area('lede', 'Text', 'Tell us what you studied and what you want to do next. A counsellor will explain eligibility, the syllabus and the next batch.', 600), text('callLabel', 'Text before the phone number', 'Or call', 40)],
     },
+    seoSection(HOME_PAGE_DEFAULT.seo.title, HOME_PAGE_DEFAULT.seo.description),
   ]),
 };
 
@@ -263,8 +305,9 @@ const about: TemplateSpec = {
       codeNote: 'The statistic cards are counted from published records.',
       fields: [text('heading', 'Heading', '19+ years in numbers', 90, { required: true }), link('primary', 'First button', { label: 'Explore our industry connections', href: '/industry-connections' }), link('secondary', 'Second button', { label: 'Awards & recognition', href: '/certifications-and-awards' })],
     },
-    code('leadership', 'Leadership', 'People', 'components/proto/People.tsx', '.leaders, section:has(.leaders)', 'Director profiles are in code (components/proto/People.tsx).', true),
-    code('director', 'Training director', 'People', 'components/proto/People.tsx', '.band-paper:has(.director), .director', 'Profile text is in code (components/proto/People.tsx).', true),
+    reused('leadership', 'Founder profile', 'People', 'components/proto/People.tsx', 'section.lead1', 't:shared-people', 'Name, role, photo and text.', true),
+    reused('director', 'Training director', 'People', 'components/proto/People.tsx', 'section.lead2', 't:shared-people', 'Name, role, photo and focus areas.', true),
+    seoSection('About HR Remedy India', 'HR Remedy India Pvt Ltd: HR consulting, recruitment, payroll outsourcing and practical training since {foundingYear}.'),
   ]),
 };
 
@@ -279,27 +322,148 @@ const simple = (id: string, label: string, route: string, component: string, her
   addable: ['text', 'callout', 'cta'],
   seo,
   tokens,
-  sections: withChrome([pageHero(component, ...hero, extraHero), ...rest, { id: 'extra', label: 'Added sections', kind: 'Slot', component: 'components/cms/CmsBlocks.tsx', selector: '[data-cms-slot="extra"]', control: 'editable', fields: [], codeNote: 'Sections added in the CMS appear here, after the page content.' }]),
-  note: 'The page heading copy is editable. Interactive content below it is application-controlled, so its order is fixed.',
+  sections: withChrome([pageHero(component, ...hero, extraHero), ...rest, { id: 'extra', label: 'Added sections', kind: 'Slot', component: 'components/cms/CmsBlocks.tsx', selector: '[data-cms-slot="extra"]', control: 'editable', fields: [], codeNote: 'Sections added in the CMS appear here, after the page content.' }, seoSection(seo.title, seo.description)]),
+  note: 'The order of the built-in sections is fixed. Sections you add appear after them.',
 });
 
 const information: TemplateSpec[] = [
   about,
-  simple('leadership', 'Leadership and our journey', '/leadership', 'app/(site)/leadership/page.tsx', ['Company history & leadership', 'Our journey through the years', 'How an HR consulting firm in Pune grew a practical training institute alongside its recruitment, payroll and HR services.'], [code('timeline', 'Timeline and directors', 'Timeline', 'components/proto/Legacy.tsx', '#our-journey', 'Milestones and profiles are in code.')], { title: 'Leadership & Our Story', description: 'code-controlled' }),
-  simple('methodology', 'Training methodology', '/training-methodology', PC, ['Training Methodology', 'How practical training works', 'Eight stages take you from understanding a concept to doing the work confidently. Choose a stage and a training area to see an example.'], [code('stages', 'Eight stages explorer', 'Interactive', PC, '.chip-radios', 'Interactive stage explorer (lib/proto/methodology.ts).')], { title: 'Training Methodology', description: 'How HR Remedy India’s practical training works: eight stages from understanding the concept to workplace readiness.' }),
-  simple('industry-connections', 'Industry connections', '/industry-connections', PC, ['Our industry connections', 'A legacy built across industries', '{orgCount} organisations from HR Remedy India’s own website: {clientCount} listed as clients, and {alumniCount} named as places where learners have worked. Some organisations are on both lists.'], [code('directory', 'Organisation directory', 'Directory', PC, '.cd-filters', 'Searchable list from the organisations data.')], { title: 'Industry Connections', description: 'code-controlled' }, [], ['{orgCount}', '{clientCount}', '{alumniCount}']),
-  simple('experts', 'Industry expert trainers', '/industry-expert-trainers', 'app/(site)/industry-expert-trainers/page.tsx', ['Our Industry Expert Trainers', 'Experts for every practical skill', 'Each practical training programme is supported by 10 industry experts, each specialising in the skills they teach.'], [code('specialisations', 'Trainer specialisations', 'People', 'components/proto/People.tsx', 'section.band-paper', 'From the expertise data (lib/proto/expertise.ts).')], { title: 'Industry Expert Trainers', description: 'code-controlled' }),
-  simple('placements', 'Placements', '/placements', PC, ['Placements', 'From practical training to your first role', 'HR Remedy India also runs a recruitment business, so learners get practical help preparing for work. Placement support is not a job guarantee.'], [code('support', 'Placement support by specialisation', 'Interactive', PC, '[aria-label="HR Remedy India in figures"]', 'Specialisation explorer, figures and the placement form are application-controlled.')], { title: 'Placements & Career Support', description: 'code-controlled' }, [link('primary', 'Main button', { label: 'Check My Readiness', href: '/free-student-tools/industry-readiness' }), link('secondary', 'Second button', { label: 'Explore Practical Training', href: '/training' }), link('tertiary', 'Third button', { label: 'Talk to a Placement Counsellor', href: '#pl-form' })]),
-  simple('gallery', 'Gallery', '/gallery', 'app/(site)/gallery/page.tsx', ['Gallery', 'Life at HR Remedy India', 'Batches, classrooms, certificates and celebrations. Use arrow keys or swipe in the viewer.'], [code('photos', 'Photo viewer', 'Gallery', 'components/proto/Gallery.tsx', '.section-tight:has(.gal), .gal', 'Photos from the site photo set (lib/proto/site.ts).')], { title: 'Gallery — Life at HR Remedy India', description: 'Batches, classrooms, certificates and celebrations at HR Remedy India Education.' }),
-  simple('contact', 'Contact and location', '/contact', PC, ['Contact us', 'Talk to the training desk', 'Call, email, visit our office or send an enquiry.'], [code('details', 'Contact details, map and enquiry form', 'Form', PC, '.contact-grid', 'Phone, email and address come from the company record; the form is application-controlled.')], { title: 'Contact & Location', description: 'code-controlled' }),
-  simple('counselling', 'Counselling', '/counselling', 'app/(site)/counselling/page.tsx', ['Free counselling', 'Talk to a counsellor', 'A free, no-obligation call to help you choose. Counsellors explain programmes honestly — including when one is not the right fit.'], [code('form', 'Counselling form', 'Form', 'components/proto/EnquiryForm.tsx', 'section.section-tight', 'Fields, consent and delivery are application-controlled.')], { title: 'Free Career Counselling', description: 'code-controlled' }),
-  simple('certifications', 'Certifications and awards', '/certifications-and-awards', PC, ['Certifications & awards', 'Certifications, awards and recognition', 'Original award documents and registration marks from HR Remedy India’s website, and the certificate learners receive. Select any item to view and zoom.'], [code('gallery', 'Documents gallery', 'Gallery', PC, 'section[aria-labelledby="cg-h"]', 'Documents from the certifications data.')], { title: 'Certifications & Awards', description: 'code-controlled' }),
-  simple('stories', 'Student success stories', '/student-success-stories', PC, ['Student Success Stories', 'Student Success Stories', '{videoCount} video stories published by HR Remedy India, and students featured on its testimonials page.'], [code('videos', 'Featured story and video list', 'Videos', PC, 'section[aria-labelledby="st-feat"]', 'Videos from Student videos & stories.')], { title: 'Student Success Stories', description: 'code-controlled' }, [], ['{videoCount}']),
+  simple('leadership', 'Leadership and our journey', '/leadership', 'app/(site)/leadership/page.tsx', ['Company history & leadership', 'Our journey through the years', 'How an HR consulting firm in Pune grew a practical training institute alongside its recruitment, payroll and HR services.'], [
+    {
+      id: 'timeline',
+      label: 'History graphic and notes',
+      kind: 'Timeline',
+      component: 'app/(site)/leadership/page.tsx',
+      selector: '#our-journey',
+      control: 'editable',
+      editIn: 't:shared-people',
+      codeNote: 'The milestones are used on several pages.',
+      fields: [
+        image('graphic', 'History graphic', HISTORY.graphic, 'HR Remedy India’s original “Our History” graphic: milestones from 2008 to 2025, matching the timeline on this page.', { default: { src: HISTORY.graphic, alt: 'HR Remedy India’s original “Our History” graphic: milestones from 2008 to 2025, matching the timeline on this page.', decorative: false, caption: 'The original “Our History” graphic from hrremedyindia.com.', focalX: 50, focalY: 50 } }),
+        text('confirmHeading', 'Notes heading', 'Points for management to confirm', 90, { required: true }),
+        lines('confirm', 'Notes', HISTORY.conflicts, 12, { hint: 'One note per line. Remove all lines to hide this box from the page.' }),
+      ],
+    },
+    reused('profiles', 'Founder and training director', 'People', 'components/proto/People.tsx', 'section.lead1', 't:shared-people', 'Names, roles, photos and text.'),
+  ], { title: 'Leadership & Our Journey Since 2007', description: 'HR Remedy India\'s milestones from {foundingYear} to 2025 and leadership behind {siteName}.' }),
+  simple('methodology', 'Training methodology', '/training-methodology', PC, ['Training Methodology', 'How practical training works', 'Eight stages take you from understanding a concept to doing the work confidently. Choose a stage and a training area to see an example.'], [
+    { id: 'stages', label: 'Eight stages', kind: 'Interactive', component: PC, selector: '.ex-grid', control: 'partial', editIn: 't:shared-expertise', codeNote: 'The explorer always has eight stages. The example for each training area is edited in Expert trainers and training areas.', fields: [
+      text('heading', 'Heading for screen readers', 'The eight stages', 90, { required: true }),
+      text('filterLabel', 'Filter label', 'Show examples from', 60, { required: true }),
+      items('items', 'Stages', 'stage', [text('t', 'Title', '', 60, { required: true }), area('d', 'Description', '', 240)], STAGES.map((s) => ({ ...s })), 8, { min: 8, hint: 'Also listed on programme pages.' }),
+    ] },
+    reused('bridge', 'Training methodology bridge', 'Diagram', 'components/proto/Bridge.tsx', 'section.bridge2', 't:shared-sections', 'Headings, checkpoints and examples.'),
+    { id: 'experts', label: 'Learn from industry experts', kind: 'Split', component: PC, selector: 'section.band-paper:has(.grid.g2)', control: 'editable', fields: [
+      text('heading', 'Heading', 'Learn from industry experts', 90, { required: true }),
+      area('text', 'Text', '', 600, { hint: 'Leave empty to use the introduction from Expert trainers and training areas.' }),
+      link('cta', 'Button', { label: 'Our Industry Expert Trainers', href: '/industry-expert-trainers' }),
+      image('photo', 'Photo', 'classroom-batch', '', { hint: 'Leave the alternative text empty to use the photo library’s description.' }),
+    ] },
+  ], { title: 'Training Methodology', description: 'How HR Remedy India’s practical training works: eight stages from understanding the concept to workplace readiness.' }),
+  simple('industry-connections', 'Industry connections', '/industry-connections', PC, ['Our industry connections', 'A legacy built across industries', '{orgCount} organisations from HR Remedy India’s own website: {clientCount} listed as clients, and {alumniCount} named as places where learners have worked. Some organisations are on both lists.'], [
+    { id: 'directory', label: 'Organisation directory', kind: 'Directory', component: PC, selector: '.cd-filters', control: 'partial', editIn: 't:shared-sections', codeNote: 'Add or hide organisations in Reusable sections. Search and filters are application logic.', fields: [
+      text('searchLabel', 'Search label', 'Search by company name', 60, { required: true }),
+      text('placeholder', 'Search example', 'e.g. Infosys, bank, pharma', 60),
+      area('detailNote', 'Note in the organisation details', 'The type of service and whether the relationship is current are not stated on the original site. Management confirmation is pending.', 300),
+    ] },
+    { id: 'notes', label: 'How relationships are described', kind: 'Text', component: PC, selector: '.cd-note', control: 'editable', fields: [
+      text('heading', 'Heading', 'How these relationships are described', 90, { required: true }),
+      items('items', 'Notes', 'note', [text('term', 'Term', '', 60), area('text', 'Text', '', 400, { required: true })], [
+        { term: 'Listed client', text: 'shown under “We are serving our clients from 19+ years” on HR Remedy India’s website. The site does not say which service each client used, or whether the relationship is current.' },
+        { term: 'Learners worked here', text: 'shown under “Our Students are working with” on the original Home page. It does not mean the company recruits from any particular practical training programme.' },
+        { term: '', text: 'Company names and logos belong to their owners. Showing them does not imply endorsement, partnership or guaranteed employment.' },
+        { term: '', text: 'Some logos are from older brand identities and are kept as they appeared on the original site.' },
+      ], 10),
+      link('cta', 'Button', { label: 'How placement assistance works', href: '/placements' }),
+    ] },
+  ], { title: 'Industry Connections — Organisations We Have Worked With', description: 'Searchable directory of organisations listed as clients on HR Remedy India’s website and organisations where its learners have worked.' }, [], ['{orgCount}', '{clientCount}', '{alumniCount}']),
+  simple('experts', 'Industry expert trainers', '/industry-expert-trainers', 'app/(site)/industry-expert-trainers/page.tsx', ['Our Industry Expert Trainers', 'Experts for every practical skill', 'Each practical training programme is supported by 10 industry experts, each specialising in the skills they teach.'], [
+    reused('specialisations', 'Expert profiles and modules', 'People', 'components/proto/People.tsx', 'section.experts', 't:shared-expertise', 'Profiles, modules and skills for every training area. Tools and logos are in the Technology library.'),
+    { id: 'why', label: 'Why learn from experts', kind: 'Cards', component: 'app/(site)/industry-expert-trainers/page.tsx', selector: 'section.section-tight.band-paper', control: 'editable', fields: [items('cards', 'Cards', 'card', [text('title', 'Title', '', 70, { required: true }), area('text', 'Text', '', 240)], [
+      { title: 'Practitioners, not only teachers', text: 'Experts work in the areas they teach, so examples come from current workplace practice.' },
+      { title: 'Ten areas, one programme', text: 'Each programme covers ten areas of expertise, so you see how the whole function works.' },
+      { title: 'Feedback on your work', text: 'Experts review your assignments and projects and show you how to improve them.' },
+    ], 6)] },
+  ], { title: 'Our Industry Expert Trainers', description: 'Every HR Remedy India practical training programme brings together industry professionals across ten areas of expertise.' }),
+  simple('placements', 'Placements', '/placements', PC, ['Placements', 'From practical training to your first role', 'HR Remedy India also runs a recruitment business, so learners get practical help preparing for work. Placement support is not a job guarantee.'], [
+    { id: 'figures', label: 'Statistics', kind: 'Statistics', component: 'components/proto/Legacy.tsx', selector: '[aria-label="HR Remedy India in figures"]', control: 'partial', optional: true, codeNote: 'Edit the figures in Claims & statistics.', fields: [] },
+    reused('logos', 'Industry connections (logo rows)', 'Logos', 'components/proto/LogoShowcase.tsx', 'section.lshow', 't:shared-sections', 'The wording and logos are used on several pages.', true),
+    { id: 'where', label: 'Where learners have worked', kind: 'Logos', component: PC, selector: 'section[aria-labelledby="pl-where"]', control: 'editable', optional: true, fields: [text('heading', 'Heading', 'Where our learners have worked', 90, { required: true }), area('text', 'Text', 'Organisations shown under “Our Students are working with” on HR Remedy India’s website.', 240)] },
+    { id: 'clients', label: 'Corporate relationships', kind: 'Logos', component: PC, selector: 'section[aria-labelledby="pl-corp"]', control: 'partial', optional: true, codeNote: 'The quotes are the first three client testimonials in the Testimonials list.', fields: [text('heading', 'Heading', 'Corporate relationships', 90, { required: true }), area('text', 'Text', 'Organisations listed as clients of HR Remedy India’s recruitment and HR services, and what some of them said.', 240)] },
+    { id: 'support', label: 'Placement support by specialisation', kind: 'Interactive', component: PC, selector: '#specialisations', control: 'partial', editIn: 't:shared-expertise', codeNote: 'Roles, skills, duties and interview topics are edited per training area. The scored workplace challenge is application logic.', fields: [
+      text('heading', 'Heading', 'Placement support by specialisation', 90, { required: true }),
+      text('intro', 'Text under the specialisation', 'Career opportunities, skills and preparation for {area} roles.', 160, { hint: '{area} shows the chosen specialisation.' }),
+      text('rolesHeading', 'Roles heading', 'Example roles', 60, { required: true }),
+      text('skillsHeading', 'Skills heading', 'Skills employers look for', 60, { required: true }),
+      text('dutiesHeading', 'Duties heading', 'Typical responsibilities', 60, { required: true }),
+      text('interviewHeading', 'Interview heading', 'Common interview topics', 60, { required: true }),
+      text('programmesHeading', 'Programmes heading', 'Recommended practical training', 60, { required: true }),
+      text('supportHeading', 'Support heading', 'Support you receive', 60, { required: true }),
+      area('supportText', 'Support text', 'CV preparation focused on {area} roles, mock interviews on the topics above, guidance on presenting your practical projects, and references to suitable openings where they exist.', 400),
+      lines('techSupport', 'Support for IT, AI and cloud', ['CV preparation focused on {area} roles, with your projects presented clearly', 'Mock interviews on the topics employers ask about', 'Guidance on GitHub, portfolio and project presentation', 'References to suitable openings where they exist. Placement support is not a job guarantee.'], 8),
+      text('orgsHeading', 'Organisations heading', 'Organisations in related industries from our network', 90, { required: true }),
+      area('orgsNote', 'Organisations note', 'Selected by industry ({industries}) from HR Remedy India’s listed clients and alumni employers. This does not mean these organisations hire for {area} or recruit from HR Remedy India.', 400),
+      text('allHeading', 'Overview heading', 'Career opportunities across all areas', 90, { required: true }),
+    ] },
+    { id: 'prepare', label: 'How we prepare you', kind: 'Steps', component: PC, selector: 'section[aria-labelledby="pl-prep"]', control: 'editable', optional: true, fields: [text('heading', 'Heading', 'How we prepare you', 90, { required: true }), items('steps', 'Steps', 'step', [text('title', 'Title', '', 60, { required: true }), area('text', 'Text', '', 200)], [
+      { title: 'Practical skills', text: 'Complete projects with the formats used at work.' },
+      { title: 'CV preparation', text: 'Present what you practised in a clear, role-focused CV.' },
+      { title: 'Interview preparation', text: 'Mock interviews on the topics employers ask about.' },
+      { title: 'Job references', text: 'Where suitable openings exist in the recruitment network.' },
+      { title: 'Follow-up', text: 'Guidance as you apply.' },
+    ], 8, { min: 1 })] },
+    { id: 'stories', label: 'Student success stories', kind: 'Videos', component: PC, selector: 'section[aria-labelledby="pl-stories"]', control: 'partial', optional: true, codeNote: 'Videos and student photos come from Student videos & stories.', fields: [text('heading', 'Heading', 'Student success stories', 90, { required: true }), text('subheading', 'Second heading', 'Students featured on our testimonials page', 90), link('cta', 'Button', { label: 'All Student Success Stories', href: '/student-success-stories' })] },
+    { id: 'interview', label: 'Interview preparation', kind: 'Text', component: PC, selector: 'section[aria-labelledby="pl-int"]', control: 'editable', optional: true, fields: [text('heading', 'Heading', 'Interview preparation, a preview', 90, { required: true }), area('text', 'Text', 'A sample question from each area. Practise full sets in the free Mock Interview tool.', 240), text('prompt', 'Text after each topic', 'how would you explain this?', 60), link('cta', 'Button', { label: 'Start a mock interview', href: '/free-student-tools/mock-interview' })] },
+    { id: 'tools', label: 'Free student tools', kind: 'Cards', component: PC, selector: 'section[aria-labelledby="pl-tools"]', control: 'editable', optional: true, editIn: 't:shared-sections', codeNote: 'The tool cards are used on several pages.', fields: [text('heading', 'Heading', 'Free Student Tools', 90, { required: true })] },
+    { id: 'faq', label: 'Placement questions', kind: 'FAQ', component: PC, selector: 'section[aria-labelledby="pl-faq"]', control: 'editable', optional: true, fields: [text('heading', 'Heading', 'Placement FAQs', 90, { required: true }), items('items', 'Questions', 'question', [text('q', 'Question', '', 300, { required: true }), area('a', 'Answer', '', 2000, { required: true })], PLACEMENT_FAQ, 20, { min: 1, hint: 'Do not promise jobs, percentages or salaries.' })] },
+    { id: 'form', label: 'Placement counselling form', kind: 'Form', component: PC, selector: '#pl-form', control: 'partial', codeNote: 'Form fields, consent wording, validation and delivery are application-controlled.', fields: [text('heading', 'Heading', 'Placement counselling', 90, { required: true }), area('lede', 'Text', 'Tell us your background and the role you want. A counsellor will explain how placement support works for you.', 300)] },
+  ], { title: 'Placements & Career Support', description: 'Placement assistance built on {heritage} of recruitment work at {siteName}: CV preparation, mock interviews, and job openings shared with learners.' }, [link('primary', 'Main button', { label: 'Check My Readiness', href: '/free-student-tools/industry-readiness' }), link('secondary', 'Second button', { label: 'Explore Practical Training', href: '/training' }), link('tertiary', 'Third button', { label: 'Talk to a Placement Counsellor', href: '#pl-form' })]),
+  simple('gallery', 'Gallery', '/gallery', 'app/(site)/gallery/page.tsx', ['Gallery', 'Life at HR Remedy India', 'Batches, classrooms, certificates and celebrations. Use arrow keys or swipe in the viewer.'], [{ id: 'photos', label: 'Photos', kind: 'Gallery', component: 'components/proto/Gallery.tsx', selector: 'ul.gallery', control: 'editable', fields: [items('photos', 'Photos', 'photo', [image('image', 'Photo', '')], Object.entries(PHOTOS).map(([src, p]) => ({ image: { src, alt: p.alt, decorative: false, caption: p.caption, focalX: 50, focalY: 50 } })), 60, { min: 1, hint: 'Publish photos of learners only with their permission.' })] }], { title: 'Gallery — Life at HR Remedy India', description: 'Batches, classrooms, certificates and celebrations at HR Remedy India Education.' }),
+  simple('contact', 'Contact and location', '/contact', PC, ['Contact us', 'Talk to the training desk', 'Call, email, visit our office or send an enquiry.'], [
+    { id: 'details', label: 'Contact cards and enquiry form', kind: 'Form', component: PC, selector: '.contact-grid', control: 'partial', editIn: 't:shared-contact', codeNote: 'The phone, email, address and hours are used on every page. Form fields, consent and delivery are application-controlled.', fields: [
+      text('phoneHeading', 'Phone heading', 'Phone', 40, { required: true }),
+      text('emailHeading', 'Email heading', 'Email', 40, { required: true }),
+      text('addressHeading', 'Address heading', 'Location', 40, { required: true }),
+      text('hoursHeading', 'Hours heading', 'Hours', 40, { required: true }),
+      text('whatsappLabel', 'WhatsApp button', 'Message us on WhatsApp', 50, { required: true }),
+      text('socialHeading', 'Social heading', 'Follow us', 40, { required: true }),
+      text('formHeading', 'Form heading', 'Send an enquiry', 60, { required: true }),
+    ] },
+    { id: 'office', label: 'Our office', kind: 'Text', component: PC, selector: 'section.band-paper:has(.map-card)', control: 'editable', editIn: 't:shared-contact', fields: [text('heading', 'Heading', 'Our office', 60, { required: true }), area('note', 'Note', 'An interactive map is not embedded in the preview to avoid loading third-party trackers. The link above opens Google Maps.', 300)] },
+  ], { title: 'Contact & Location', description: 'Contact HR Remedy India Education: call {phone}, email {email} or visit the training centre in Baner, Pune.' }),
+  simple('counselling', 'Counselling', '/counselling', 'app/(site)/counselling/page.tsx', ['Free counselling', 'Talk to a counsellor', 'A free, no-obligation call to help you choose. Counsellors explain programmes honestly — including when one is not the right fit.'], [
+    { id: 'form', label: 'What the call covers and the form', kind: 'Form', component: 'app/(site)/counselling/page.tsx', selector: '.enquire-grid', control: 'partial', codeNote: 'Form fields, consent wording, validation and delivery are application-controlled.', fields: [
+      text('coverHeading', 'Heading', 'On the call we will cover', 90, { required: true }),
+      lines('cover', 'Points', ['Your background, current role and goal', 'Which programme and mode fit, and why', 'Next batch dates, fees and payment options', 'What placement assistance includes (and what it does not)'], 10),
+      text('callLabel', 'Text before the phone number', 'Prefer to call now?', 60),
+      text('formHeading', 'Form heading', 'Request a call back', 60, { required: true }),
+    ] },
+  ], { title: 'Free Career Counselling for Practical Training', description: 'Book a free call with a counsellor to choose the right practical training programme for your background and goal — HR, digital marketing, clinical research and more.' }),
+  simple('certifications', 'Certifications and awards', '/certifications-and-awards', PC, ['Certifications & awards', 'Certifications, awards and recognition', 'Original award documents and registration marks from HR Remedy India’s website, and the certificate learners receive. Select any item to view and zoom.'], [
+    { id: 'gallery', label: 'Documents gallery', kind: 'Gallery', component: PC, selector: 'section[aria-labelledby="cg-h"]', control: 'partial', codeNote: 'Registration marks come from the Certifications list. The sample learner certificate is a fixed illustration.', fields: [
+      text('heading', 'Heading', 'Gallery', 60, { required: true }),
+      items('documents', 'Award documents', 'document', [text('title', 'Title', '', 100, { required: true }), image('image', 'Document', ''), image('preview', 'Small preview', '', '', { hint: 'Optional. Without it, the document itself is shown small.' }), text('status', 'Status', '', 160)], AWARD_DOCUMENTS, 24),
+      text('awardLabel', 'Label on award documents', 'Historical award document', 60),
+      text('markLabel', 'Label on registration marks', 'Mark only, pending verification', 60),
+      area('note', 'Note', 'Award documents are reproduced exactly as published; none have been recreated or edited. Awards are historical and are shown with their year. Registration marks are shown as they appear on the website; certificate numbers and validity must be supplied before they are presented as current.', 600),
+    ] },
+    { id: 'awards', label: 'Awards by year', kind: 'List', component: 'components/proto/Legacy.tsx', selector: 'section[aria-labelledby="aw-h"]', control: 'partial', editIn: 't:shared-people', codeNote: 'Awards are edited in the Awards list. The note and original panels are shared.', fields: [text('heading', 'Heading', 'All {awardCount} awards, by year', 90, { required: true, hint: '{awardCount} shows the number of published awards.' })] },
+  ], { title: 'Certifications, Awards & Recognition', description: 'Original award documents and registration marks from HR Remedy India’s website, and the completion certificate learners receive.' }),
+  simple('stories', 'Student success stories', '/student-success-stories', PC, ['Student Success Stories', 'Student Success Stories', '{videoCount} video stories published by HR Remedy India, and students featured on its testimonials page.'], [
+    { id: 'videos', label: 'Featured story', kind: 'Videos', component: PC, selector: 'section[aria-labelledby="st-feat"]', control: 'partial', codeNote: 'Shows the first video of Student videos & stories. Change the order there to feature another one.', fields: [text('eyebrow', 'Label', 'Featured story', 60), text('heading', 'Heading', 'Hear it from a learner', 90, { required: true }), area('text', 'Text', 'Learners talk about their practical training and what came next, in their own words.', 240)] },
+    { id: 'list', label: 'All stories', kind: 'Videos', component: PC, selector: 'section[aria-labelledby="st-all"]', control: 'partial', codeNote: 'Videos and student photos come from Student videos & stories.', fields: [text('heading', 'Heading', 'All stories', 90, { required: true }), text('videosHeading', 'Videos heading', 'Video stories', 90, { required: true }), text('studentsHeading', 'Photos heading', 'Students featured on our testimonials page', 90, { required: true })] },
+    { id: 'written', label: 'Written stories note', kind: 'Text', component: PC, selector: 'section[aria-labelledby="st-all"] .paper', control: 'editable', fields: [text('heading', 'Heading', 'Written stories', 90, { required: true }), area('text', 'Text', 'Written stories will be added once learners approve their wording. None have been written on their behalf. Are you a past learner?', 400), link('link', 'Link', { label: 'Share your story with us', href: '/contact' })] },
+  ], { title: 'Student Success Stories', description: 'Video stories from HR Remedy India learners and students featured on its testimonials page.' }, [], ['{videoCount}']),
+  simple('blog', 'Blog index', '/blog', 'app/(site)/blog/page.tsx', ['', 'Career guides and practical advice', 'What the work actually involves, how to prepare for interviews, and how to choose the right training.'], [{ id: 'articles', label: 'Articles', kind: 'List', component: 'app/(site)/blog/page.tsx', selector: 'main ul.grid', control: 'partial', codeNote: 'Lists published articles (Articles screen).', fields: [] }], { title: 'Career Guides and Practical Training Blog', description: 'Practical career guides for HR, payroll, digital marketing, clinical research, pharmacovigilance and data roles — written by the HR Remedy India training desk.' }),
+  simple('faq', 'FAQs', '/faq', 'app/(site)/faq/page.tsx', ['', 'Frequently asked questions', ''], [{ id: 'list', label: 'Questions', kind: 'FAQ', component: 'app/(site)/faq/page.tsx', selector: 'main h2', control: 'partial', codeNote: 'General questions come from the “home” group in the FAQs list, the others from each training category.', fields: [text('generalHeading', 'First heading', 'General', 60, { required: true }), text('helpText', 'Help text', 'Did not find your answer?', 90), link('helpLink', 'Help button', { label: 'Ask a counsellor', href: '/counselling' }, { required: true })] }], { title: 'Frequently Asked Questions about Practical Training', description: 'Answers about practical training at HR Remedy India Education: who teaches, modes, fees, placement assistance, certificates and eligibility.' }),
 ];
 
 // ── Training ───────────────────────────────────────────────────────────────
-const trainingIndex = simple('training', 'All practical training', '/training', 'app/(site)/training/page.tsx', ['Explore Practical Training', 'All Practical Training', '{programmeCount} practical training programmes across {categoryCount} training areas. Browse by area, compare programmes, or ask a counsellor to help you choose.'], [code('categories', 'Categories and programmes', 'Training', 'app/(site)/training/page.tsx', 'section[aria-labelledby$="-title"]', 'Listed from published categories and programmes.')], { title: 'All Practical Training', description: 'code-controlled' }, [], ['{programmeCount}', '{categoryCount}']);
+const trainingIndex = simple('training', 'All practical training', '/training', 'app/(site)/training/page.tsx', ['Explore Practical Training', 'All Practical Training', '{programmeCount} practical training programmes across {categoryCount} training areas. Browse by area, compare programmes, or ask a counsellor to help you choose.'], [{ id: 'categories', label: 'Categories and programmes', kind: 'Training', component: 'app/(site)/training/page.tsx', selector: 'section[aria-labelledby$="-title"]', control: 'partial', codeNote: 'Listed from published categories and programmes (Training screen).', fields: [text('overviewLink', 'Category link', '{category} overview', 60, { required: true, hint: '{category} shows the category name.' }), text('heading', 'Second heading', 'Practical Training Categories', 90, { required: true })] }], { title: 'All Practical Training Programmes', description: 'Browse every {siteName} practical training programme across human resources, digital marketing, clinical research, pharmaceutical, data science and entrepreneurship.' }, [], ['{programmeCount}', '{categoryCount}']);
 trainingIndex.group = 'training';
+
+/** Search values kept inside a structured record. */
+const entitySeo: SectionSpec = { id: 'seo', label: 'Search appearance (SEO)', kind: 'SEO', component: 'lib/seo.ts', selector: 'h1', control: 'editable', fields: [text('seo.title', 'Page title', '', SEO_TITLE_MAX, { required: true, hint: 'Shown in search results and browser tabs.' }), area('seo.description', 'Description', '', SEO_DESCRIPTION_MAX, { required: true, hint: 'One or two sentences for search results.' })] };
 
 const P = 'app/(site)/training/[category]/[slug]/page.tsx';
 const programme: TemplateSpec = {
@@ -318,13 +482,14 @@ const programme: TemplateSpec = {
     { id: 'overview', label: 'Overview', kind: 'Text', component: P, selector: '#overview', control: 'editable', fields: [lines('intro', 'Introduction paragraphs', [], 10), lines('learn', 'You will learn to', [], 40), lines('suits', 'Who should enrol', [], 30), text('duration', 'Training duration', '', 120, { hint: 'Leave empty if not confirmed.' }), area('eligibility', 'Eligibility', '', 1500), area('certificate', 'Certificate', '', 400)] },
     { id: 'curriculum', label: 'Curriculum', kind: 'Modules', component: P, selector: '#curriculum', control: 'editable', fields: [items('modules', 'Modules', 'module', [text('title', 'Module title', '', 200, { required: true }), lines('items', 'Topics', [], 60)], [], 60)] },
     { id: 'skills', label: 'Skills and practical work', kind: 'Lists', component: P, selector: '#skills', control: 'editable', fields: [lines('practise', 'Practical skills', [], 40), lines('tools', 'Tools', [], 60), lines('projects', 'Projects', [], 40)] },
-    code('method', 'Training methodology', 'Diagram', P, '#method', 'Shared methodology diagram.'),
-    code('experts', 'Expert trainers', 'People', P, '#experts', 'From the expertise data.'),
+    reused('method', 'Training methodology', 'List', P, '#method', 't:shared-expertise', 'Examples come from the training area, stage names from the Training methodology page and the heading from Programme and category page wording.'),
+    reused('experts', 'Expert trainers', 'People', P, '#experts', 't:shared-expertise', 'Module names come from the training area, the heading from Programme and category page wording.'),
     { id: 'careers', label: 'Career information', kind: 'Cards', component: P, selector: '#careers', control: 'editable', fields: [items('careers', 'Roles', 'role', [text('role', 'Role', '', 120, { required: true }), area('work', 'What the work involves', '', 600)], [], 30)] },
-    code('batches', 'Batches and fees', 'Pricing', P, '#batches', 'Verified fees are edited in the Training editor; batch and payment logic is application-controlled.'),
+    { ...reused('batches', 'Batches and fees', 'Pricing', P, '#batches', 't:shared-training', 'The wording is shared by all programmes. Verified fees are edited in the Training editor; payment logic is application-controlled.'), control: 'partial' },
     { id: 'faq', label: 'Questions', kind: 'FAQ', component: P, selector: '#faq', control: 'editable', fields: [items('faqs', 'Questions', 'question', [text('q', 'Question', '', 300, { required: true }), area('a', 'Answer', '', 2000, { required: true })], [], 30)] },
-    code('enquire', 'Enquiry form', 'Form', 'components/proto/EnquiryForm.tsx', '#enquire', 'Application-controlled.'),
+    { ...reused('enquire', 'Enquiry form', 'Form', 'components/proto/EnquiryForm.tsx', '#enquire', 't:shared-training', 'The heading and text are shared by all programmes. Form fields, consent and delivery are application-controlled.'), control: 'partial' },
     { id: 'related', label: 'You may also consider', kind: 'Cards', component: P, selector: 'section.band-paper:last-of-type', control: 'editable', optional: true, fields: [lines('relatedSlugs', 'Related programme slugs', [], 12, { hint: 'Programme slugs, one per line.' })] },
+    entitySeo,
   ]),
 };
 const category: TemplateSpec = {
@@ -337,10 +502,13 @@ const category: TemplateSpec = {
   reorderable: false,
   addable: [],
   sections: withChrome([
-    { id: 'hero', label: 'Category heading', kind: 'Hero', component: 'app/(site)/training/[category]/page.tsx', selector: '.page-hero, header', control: 'editable', heading: true, fields: [text('name', 'Name (H1)', '', 120, { required: true }), area('intro', 'Introduction', '', 1200)] },
-    { id: 'about', label: 'About this area', kind: 'Text', component: 'app/(site)/training/[category]/page.tsx', selector: 'main section:nth-of-type(2)', control: 'editable', fields: [area('description', 'Description', '', 4000), area('eligibility', 'Eligibility', '', 1500)] },
-    code('programmes', 'Programmes in this category', 'Cards', 'app/(site)/training/[category]/page.tsx', '.grid', 'Listed from published programmes.'),
+    { id: 'hero', label: 'Category heading', kind: 'Hero', component: 'app/(site)/training/[category]/page.tsx', selector: '.page-hero, header', control: 'editable', heading: true, fields: [text('name', 'Name', '', 120, { required: true, hint: 'Used in menus and breadcrumbs, and as the page heading unless a separate heading is set.' }), text('seo.h1', 'Page heading (H1)', '', 140, { hint: 'Optional. Leave empty to use the name.' }), area('intro', 'Introduction', '', 1200)] },
+    { id: 'about', label: 'About this area', kind: 'Text', component: 'app/(site)/training/[category]/page.tsx', selector: '#eligibility', control: 'editable', fields: [area('description', 'Description', '', 4000), area('eligibility', 'Eligibility', '', 1500)] },
+    { ...reused('programmes', 'Programmes in this category', 'Cards', 'app/(site)/training/[category]/page.tsx', '#programmes', 't:shared-training', 'Lists published programmes (Training screen). The headings are shared by all categories.'), control: 'partial' },
+    { id: 'careers', label: 'Where this can lead', kind: 'Cards', component: 'app/(site)/training/[category]/page.tsx', selector: '#careers', control: 'editable', fields: [items('careers', 'Roles', 'role', [text('role', 'Role', '', 120, { required: true }), area('work', 'What the work involves', '', 600)], [], 30)] },
+    { id: 'methods', label: 'Training methods', kind: 'List', component: 'app/(site)/training/[category]/page.tsx', selector: '#methods', control: 'editable', fields: [lines('methods', 'Methods', [], 20)] },
     { id: 'faq', label: 'Questions', kind: 'FAQ', component: 'app/(site)/training/[category]/page.tsx', selector: '#faq, section:has(details)', control: 'editable', fields: [items('faqs', 'Questions', 'question', [text('q', 'Question', '', 300, { required: true }), area('a', 'Answer', '', 2000, { required: true })], [], 30)] },
+    entitySeo,
   ]),
 };
 const article: TemplateSpec = {
@@ -356,13 +524,14 @@ const article: TemplateSpec = {
     { id: 'hero', label: 'Article heading', kind: 'Hero', component: 'app/(site)/blog/[slug]/page.tsx', selector: 'article header, h1', control: 'editable', heading: true, fields: [text('title', 'Title (H1)', '', 160, { required: true }), area('excerpt', 'Excerpt', '', 400), text('author', 'Author', '', 120)] },
     { id: 'body', label: 'Article body', kind: 'Text', component: 'app/(site)/blog/[slug]/page.tsx', selector: 'article', control: 'editable', fields: [items('body', 'Sections', 'section', [text('heading', 'Heading', '', 160), lines('paragraphs', 'Paragraphs', [], 20), lines('bullets', 'Bullet points', [], 30)], [], 40)] },
     { id: 'faq', label: 'Questions', kind: 'FAQ', component: 'app/(site)/blog/[slug]/page.tsx', selector: 'section:has(details)', control: 'editable', optional: true, fields: [items('faqs', 'Questions', 'question', [text('q', 'Question', '', 300, { required: true }), area('a', 'Answer', '', 2000, { required: true })], [], 20)] },
+    entitySeo,
   ]),
 };
 
 // ── Tools ──────────────────────────────────────────────────────────────────
 const TOOL_PAGE = 'app/(site)/free-student-tools/[tool]/page.tsx';
 const TOOL_DISCLAIMER = 'This tool is a self-reflection aid, not a psychometric or scientific assessment. Your answers stay in your browser.';
-const toolsIndex = simple('tools', 'Free student tools', '/free-student-tools', 'app/(site)/free-student-tools/page.tsx', ['Free Student Tools', 'Plan your next step privately', 'Practical self-assessment tools. Everything runs in your browser, needs no sign-up, and stores nothing on a server.'], [code('grid', 'Tool cards', 'Cards', 'components/proto/ToolGrid.tsx', '.section-tight', 'Listed from the tools catalogue.')], { title: 'Free Career Tools for Students', description: 'code-controlled' });
+const toolsIndex = simple('tools', 'Free student tools', '/free-student-tools', 'app/(site)/free-student-tools/page.tsx', ['Free Student Tools', 'Plan your next step privately', 'Practical self-assessment tools. Everything runs in your browser, needs no sign-up, and stores nothing on a server.'], [{ id: 'grid', label: 'Tool cards and links', kind: 'Cards', component: 'components/proto/ToolGrid.tsx', selector: '.tool-grid', control: 'editable', editIn: 't:shared-sections', codeNote: 'The tool cards are used on several pages.', fields: [linkItems('links', 'Links under the cards', [['Career Path Finder', '/free-student-tools/career-path-finder'], ['Compare Practical Training', '/compare'], ['Saved Programmes', '/saved']], 6)] }], { title: 'Free Career Tools for Students', description: 'Free tools to plan your career: career path finder, industry readiness test, resume checker, mock interview practice, skill gap analyser and career roadmap.' });
 toolsIndex.group = 'tools';
 const IN_APP_TOOLS = new Set(['career-path-finder', 'industry-readiness', 'resume-checker', 'mock-interview', 'skill-gap', 'career-roadmap', 'workplace-challenge']);
 const tools: TemplateSpec[] = STUDENT_TOOLS.filter((t) => IN_APP_TOOLS.has(t.slug)).map((t) => ({
@@ -379,6 +548,7 @@ const tools: TemplateSpec[] = STUDENT_TOOLS.filter((t) => IN_APP_TOOLS.has(t.slu
     { id: 'intro', label: 'Tool introduction', kind: 'Hero', component: TOOL_PAGE, selector: 'h1', control: 'editable', heading: true, fields: [text('title', 'Heading (H1)', t.title, 90, { required: true }), area('blurb', 'Introduction', t.blurb, 300)] },
     code('tool', 'Interactive tool', 'Tool', `components/tools/*`, 'h1 ~ div', 'Questions, scoring and results are application logic.'),
     { id: 'notice', label: 'Notice', kind: 'Text', component: TOOL_PAGE, selector: 'p.text-ink-muted', control: 'editable', fields: [area('text', 'Notice', TOOL_DISCLAIMER, 300, { required: true, hint: 'Keep the statement that this is not a scientific assessment and that answers stay in the browser.' })] },
+    seoSection(`${t.title} — Free Student Tool`, t.blurb),
   ]),
 }));
 
@@ -404,6 +574,7 @@ const policies: TemplateSpec[] = POLICIES.map((p) => ({
       control: 'editable',
       fields: [items('sections', 'Clauses', 'clause', [text('heading', 'Heading', '', 160, { required: true }), lines('paragraphs', 'Paragraphs', [], 20)], p.sections.map((s) => ({ heading: s.heading, paragraphs: [...s.paragraphs] })), 40, { min: 1, hint: 'Publishing replaces the legal wording on the live page. Check it with management first.' })],
     },
+    seoSection(p.title, p.description),
   ]),
 }));
 
@@ -546,7 +717,7 @@ const footer: TemplateSpec = {
   ],
 };
 
-export const TEMPLATES: TemplateSpec[] = [home, header, footer, trainingIndex, category, programme, ...information, toolsIndex, ...tools, article, ...policies];
+export const TEMPLATES: TemplateSpec[] = [home, header, footer, ...SHARED_TEMPLATES, trainingIndex, category, programme, ...information, toolsIndex, ...tools, article, ...policies];
 export const TEMPLATE_BY_ID: Record<string, TemplateSpec> = Object.fromEntries(TEMPLATES.map((t) => [t.id, t]));
 export const templateForRoute = (route: string) => TEMPLATES.find((t) => t.binding === 'layout' && t.route === route) ?? null;
 export const entityTemplate = (kind: string) => TEMPLATES.find((t) => t.binding === 'entity' && t.entityKind === kind) ?? null;
@@ -558,11 +729,9 @@ export const sharedSlug = (t: TemplateSpec) => t.id; // 'shared-header' | 'share
  * reason: utility (code-controlled page), private (staff or account area), legacy (dormant, kept out of navigation).
  */
 export const OTHER_ROUTES: { route: string; label: string; status: 'utility' | 'private' | 'legacy'; reason: string }[] = [
-  { route: '/blog', label: 'Blog index', status: 'utility', reason: 'Lists published articles; heading copy is in code.' },
-  { route: '/faq', label: 'FAQs', status: 'utility', reason: 'Lists published FAQs (FAQs screen).' },
-  { route: '/classroom-training', label: 'Classroom training', status: 'utility', reason: 'Landing-style page rendered from the landing pages data.' },
-  { route: '/online-training', label: 'Online training', status: 'utility', reason: 'Landing-style page rendered from the landing pages data.' },
-  { route: '/practical-training/[slug]', label: 'Practical training landing pages', status: 'utility', reason: 'Edited as SEO landing pages (Pages screen).' },
+  { route: '/classroom-training', label: 'Classroom training', status: 'utility', reason: 'Edited as an SEO landing page (SEO landing pages in this list), in the form editor.' },
+  { route: '/online-training', label: 'Online training', status: 'utility', reason: 'Edited as an SEO landing page (SEO landing pages in this list), in the form editor.' },
+  { route: '/practical-training/[slug]', label: 'Practical training landing pages', status: 'utility', reason: 'Old address: redirects to the programme page.' },
   { route: '/search', label: 'Search results', status: 'utility', reason: 'Application page; noindex.' },
   { route: '/compare', label: 'Compare programmes', status: 'utility', reason: 'Application page using saved selections in the browser.' },
   { route: '/saved', label: 'Saved programmes', status: 'utility', reason: 'Application page using the browser’s storage.' },

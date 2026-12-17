@@ -27,6 +27,7 @@ const LEGACY: Record<string, (doc: Record<string, any>) => Record<string, Record
     if (paths) out.paths = { heading: paths.heading };
     const enq = s('enquiry');
     if (enq) out.enquiry = { heading: enq.heading, emphasis: enq.emphasis, lede: enq.lede };
+    if (doc.seo && !storedLayout(doc)?.blocks.some((b) => b.id === 'seo')) out.seo = { title: doc.seo.title || undefined, description: doc.seo.description || undefined };
     for (const k of Object.keys(out)) for (const f of Object.keys(out[k])) if (out[k][f] === undefined) delete out[k][f];
     return out;
   },
@@ -50,7 +51,7 @@ export interface PageCopy {
   shown: (id: string) => boolean;
 }
 
-function fillDeep(v: unknown, vars: Record<string, string | number>): any {
+export function fillDeep(v: unknown, vars: Record<string, string | number>): any {
   if (typeof v === 'string') return fillTokens(v, vars);
   if (Array.isArray(v)) return v.map((x) => fillDeep(x, vars));
   if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fillDeep(x, vars)]));
@@ -72,8 +73,8 @@ export async function getPageCopy(templateId: string, vars: Record<string, strin
   return toCopy(resolveDoc(t, doc), vars);
 }
 
-/** Shared header/footer copy (a `setting` entry per shared template). */
-export async function getSharedCopy(templateId: 'shared-header' | 'shared-footer'): Promise<PageCopy> {
+/** Copy of a shared template (a `setting` entry per template). */
+export async function getSharedCopy(templateId: string): Promise<PageCopy> {
   const t = TEMPLATE_BY_ID[templateId];
   let doc: Record<string, any> | null = null;
   if (await fromCms()) {

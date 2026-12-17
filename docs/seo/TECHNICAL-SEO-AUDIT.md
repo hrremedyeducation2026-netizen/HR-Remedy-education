@@ -2,19 +2,21 @@
 
 **Tool:** `scripts/seo/audit.ts`, a repeatable GET-only crawler. Raw output is in `docs/seo-audit/data/<source>/`.
 
-## Live production (`https://www.hrremedy-india.com`, still on old `main`)
+## Live production after PR #1 (`https://www.hrremedy-india.com`, commit fa98a23, checked 2026-12-17)
 
 | Check | Result |
 |---|---|
-| `/robots.txt` | 200 text/plain. **FAILED:** `Host: http://localhost:3000` and `Sitemap: http://localhost:3000/sitemap.xml` |
-| `/sitemap.xml` | 200 application/xml, 79 URLs. **FAILED:** every `<loc>` is `http://localhost:3000/…`, and the 5 pages below are missing |
-| Canonical and og:url (e.g. `/counselling`) | **FAILED:** `http://localhost:3000/counselling` |
-| `/googlede3553f73dfe7877.html` | 200, unchanged |
-| `https://hrremedy-india.com/` | 308 to `https://www.hrremedy-india.com/` (PASS) |
-| `http://www.hrremedy-india.com/` | 308 to https www (PASS) |
-| `/upcoming-batches` | 200 (old page). Branch: 308 to `/counselling` |
+| `/robots.txt` | 200. Sitemap line is `https://www.hrremedy-india.com/sitemap.xml`. PASS |
+| `/sitemap.xml` | 200, 84 URLs on the production origin. PASS |
+| Crawl | 181 pages, all 200. 0 broken internal links, 0 canonical mismatches, 0 JSON-LD parse errors. PASS |
+| Titles and descriptions | 0 duplicates across 91 canonical pages. 135 titles over 60 characters and 71 descriptions over 160 remain |
+| `noindex` | 8 pages, by design |
+| `/googlede3553f73dfe7877.html` | 200 |
+| `/upcoming-batches` | 308 to `/counselling`. PASS |
+| Search Console submission and indexing | NOT VERIFIED (no access) |
+| External links | NOT VERIFIED |
 
-This is why Search Console rejects the sitemap: its URLs are outside the property.
+Before this release the live robots, sitemap and canonicals used `http://localhost:3000`, which is why Search Console rejected the sitemap.
 
 ## Branch `feature/visual-cms-site-audit` (production-like local build, `VERCEL_ENV=production`)
 

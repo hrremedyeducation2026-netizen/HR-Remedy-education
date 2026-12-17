@@ -15,6 +15,8 @@ export interface FieldProps {
   path: string;
   errors: Errors;
   disabled?: boolean;
+  /** Lists move their items' errors along when items are moved, added or removed. */
+  onErrors?: (e: Errors) => void;
   onPickImage?: (apply: (v: { url: string; alt: string }) => void) => void;
 }
 
@@ -89,9 +91,12 @@ export function Field(p: FieldProps) {
     }
     case 'bool':
       return (
-        <label className="flex items-center gap-2 text-sm font-semibold">
-          <input type="checkbox" checked={!!value} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /> {spec.label}
-        </label>
+        <div className="space-y-1">
+          <label className="flex items-center gap-2 text-sm font-semibold">
+            <input type="checkbox" checked={!!value} disabled={disabled} aria-describedby={describedBy(id, spec.hint)} onChange={(e) => onChange(e.target.checked)} /> {spec.label}
+          </label>
+          {spec.hint ? <p id={`${id}-hint`} className="text-xs text-ink-muted">{spec.hint}</p> : null}
+        </div>
       );
     case 'link':
       return <LinkInput {...p} error={error} />;
@@ -145,7 +150,7 @@ function ImageInput({ spec, value, onChange, disabled, error, onPickImage }: Fie
   const v = (value ?? { src: '', alt: '', decorative: false, caption: '', focalX: 50, focalY: 50 }) as ImageValue;
   const url = v.src ? (v.src.includes('/') ? v.src : `/assets/images/${v.src}-640.webp`) : '';
   return (
-    <fieldset className="space-y-2 rounded-md border border-line p-3">
+    <fieldset className="space-y-2 rounded-md border border-line p-3" aria-describedby={spec.hint ? `${id}-hint` : undefined}>
       <legend className="px-1 text-sm font-semibold">{spec.label}</legend>
       {url ? (
         <div className="grid grid-cols-3 gap-2" aria-label="Crop preview at common screen shapes" role="group">
@@ -161,7 +166,7 @@ function ImageInput({ spec, value, onChange, disabled, error, onPickImage }: Fie
       )}
       <p className="text-xs text-ink-muted">Current: {v.src || 'none'}</p>
       {onPickImage ? (
-        <button type="button" className={btn('secondary', 'sm')} disabled={disabled} onClick={() => onPickImage((m) => onChange({ ...v, src: m.url, alt: v.alt || m.alt }))}>
+        <button type="button" className={btn('secondary', 'sm')} disabled={disabled} onClick={() => onPickImage((m) => onChange({ ...v, src: m.url, alt: m.alt, caption: '' }))}>
           <ImageIcon size={16} aria-hidden /> Choose from media library
         </button>
       ) : null}
@@ -235,9 +240,10 @@ function VideoInput({ spec, value, onChange, disabled, error }: FieldProps & { e
   );
 }
 
-function ItemsInput({ spec, value, onChange, path, errors, disabled, error, onPickImage }: FieldProps & { error?: string }) {
+function ItemsInput({ spec, value, onChange, path, errors, disabled, error, onErrors, onPickImage }: FieldProps & { error?: string }) {
   const list = Array.isArray(value) ? (value as Record<string, unknown>[]) : [];
   const [announce, setAnnounce] = useState('');
+  const [added, setAdded] = useState<number | null>(null);
   const sub = spec.itemFields ?? [];
   const blank = () => Object.fromEntries(sub.map((f) => [f.id, JSON.parse(JSON.stringify(f.default))]));
   // Stable keys that follow each item through moves, so focus stays on the item that moved.
@@ -246,6 +252,17 @@ function ItemsInput({ spec, value, onChange, path, errors, disabled, error, onPi
   if (ids.length !== list.length) setIds(list.map((_, i) => ids[i] ?? Math.max(-1, ...ids) + 1 + i)); // list replaced from outside
   const keyOf = (n: number) => `${id}-${n}`;
   const set = (next: Record<string, unknown>[], msg: string, nextIds: number[], focus?: { key: number; dir: 'up' | 'down' }) => {
+    if (Object.keys(errors).some((k) => k.startsWith(`${path}.`)))
+      onErrors?.(
+        Object.fromEntries(
+          Object.entries(errors).flatMap(([k, v]) => {
+            const m = k.startsWith(`${path}.`) ? /^(\d+)(.*)$/.exec(k.slice(path.length + 1)) : null;
+            if (!m) return [[k, v]];
+            const to = nextIds.indexOf(ids[Number(m[1])]);
+            return to < 0 ? [] : [[`${path}.${to}${m[2]}`, v]];
+          }),
+        ),
+      );
     setIds(nextIds);
     onChange(next);
     setAnnounce(msg);
@@ -259,9 +276,33 @@ function ItemsInput({ spec, value, onChange, path, errors, disabled, error, onPi
   const swap = <T,>(a: T[], i: number, j: number) => a.map((x, k) => (k === i ? a[j] : k === j ? a[i] : x));
   const fresh = () => Math.max(-1, ...ids) + 1;
   const name = spec.itemLabel ?? 'item';
+  const full = spec.max !== undefined && list.length >= spec.max;
+  const least = list.length <= (spec.min ?? 0);
+  // The removed button had focus: move to the item that took its place, or to the Add button.
+  const remove = (i: number) => {
+    const rest = ids.filter((_, j) => j !== i);
+    set(list.filter((_, j) => j !== i), `${name} ${i + 1} removed, ${list.length - 1} left`, rest);
+    const next = rest[Math.min(i, rest.length - 1)];
+    window.setTimeout(() => (next === undefined ? document.getElementById(`${id}-add`) : document.querySelector<HTMLElement>(`[data-item-key="${CSS.escape(keyOf(next))}"] summary`))?.focus(), 0);
+  };
   const fixed = spec.min !== undefined && spec.min === spec.max;
+  // Long lists are folded; an item with an error, or one just added, is open.
+  const title = (item: Record<string, unknown>) => {
+    for (const f of sub) {
+      const v = item[f.id];
+      if (f.type === 'text' && typeof v === 'string' && v.trim() && f.id !== 'id') return v;
+      if (f.type === 'link' && (v as { label?: string })?.label) return (v as { label: string }).label;
+    }
+    for (const f of sub) {
+      const v = item[f.id];
+      const img = f.type === 'image' ? (v as ImageValue | undefined) : undefined;
+      const s = img ? img.caption || img.alt || img.src : f.type === 'textarea' ? v : f.type === 'lines' && Array.isArray(v) ? v.find((x) => String(x).trim()) : '';
+      if (typeof s === 'string' && s.trim()) return s;
+    }
+    return 'Not filled in yet';
+  };
   return (
-    <fieldset className="space-y-2 rounded-md border border-line p-3">
+    <fieldset className="space-y-2 rounded-md border border-line p-3" aria-describedby={spec.hint ? `${id}-hint` : undefined}>
       <legend className="px-1 text-sm font-semibold">
         {spec.label} <span className="font-normal text-ink-muted">({list.length}{spec.max ? ` of up to ${spec.max}` : ''})</span>
       </legend>
@@ -285,26 +326,38 @@ function ItemsInput({ spec, value, onChange, path, errors, disabled, error, onPi
                 </button>
                 {!fixed ? (
                   <>
-                    <button type="button" className={btn('ghost', 'sm')} disabled={disabled || (spec.max !== undefined && list.length >= spec.max)} aria-label={`Duplicate ${name} ${i + 1}`} onClick={() => set([...list.slice(0, i + 1), JSON.parse(JSON.stringify(item)), ...list.slice(i + 1)], `${name} duplicated`, [...ids.slice(0, i + 1), fresh(), ...ids.slice(i + 1)])}>
+                    <button type="button" className={btn('ghost', 'sm')} disabled={disabled} aria-disabled={full} aria-label={`Duplicate ${name} ${i + 1}`} onClick={() => !full && set([...list.slice(0, i + 1), JSON.parse(JSON.stringify(item)), ...list.slice(i + 1)], `${name} ${i + 1} duplicated as ${i + 2}`, [...ids.slice(0, i + 1), (setAdded(fresh()), fresh()), ...ids.slice(i + 1)])}>
                       <Copy size={14} aria-hidden />
                     </button>
-                    <button type="button" className={btn('ghost', 'sm')} disabled={disabled || list.length <= (spec.min ?? 0)} aria-label={`Remove ${name} ${i + 1}`} onClick={() => set(list.filter((_, j) => j !== i), `${name} ${i + 1} removed`, ids.filter((_, j) => j !== i))}>
+                    <button type="button" className={btn('ghost', 'sm')} disabled={disabled} aria-disabled={least} aria-label={`Remove ${name} ${i + 1}`} onClick={() => !least && remove(i)}>
                       <Trash2 size={14} aria-hidden />
                     </button>
                   </>
                 ) : null}
               </span>
             </div>
-            <div className="space-y-2">
+            <details open={list.length <= 4 || ids[i] === added || Object.keys(errors).some((k) => k.startsWith(`${path}.${i}.`)) || undefined}>
+              <summary className="cursor-pointer rounded text-sm text-ink focus-visible:outline-2 focus-visible:outline-gold-700">
+                <span className="sr-only">
+                  {name} {i + 1}:{' '}
+                </span>
+                {title(item).slice(0, 80)}
+              </summary>
+              <div className="mt-2 space-y-2">
               {sub.map((f) => (
-                <Field key={f.id} spec={f} value={item[f.id]} path={`${path}.${i}.${f.id}`} errors={errors} disabled={disabled} onPickImage={onPickImage} onChange={(v) => onChange(list.map((x, j) => (j === i ? { ...x, [f.id]: v } : x)))} />
+                <Field key={f.id} spec={f} value={item[f.id]} path={`${path}.${i}.${f.id}`} errors={errors} disabled={disabled} onErrors={onErrors} onPickImage={onPickImage} onChange={(v) => onChange(list.map((x, j) => (j === i ? { ...x, [f.id]: v } : x)))} />
               ))}
-            </div>
+              </div>
+            </details>
           </li>
         ))}
       </ol>
       {!fixed ? (
-        <button type="button" className={btn('secondary', 'sm')} disabled={disabled || (spec.max !== undefined && list.length >= spec.max)} onClick={() => set([...list, blank()], `${name} added`, [...ids, fresh()])}>
+        <button type="button" id={`${id}-add`} className={btn('secondary', 'sm')} disabled={disabled} aria-disabled={full} onClick={() => {
+          if (full) return;
+          setAdded(fresh());
+          set([...list, blank()], `${name} ${list.length + 1} added`, [...ids, fresh()]);
+        }}>
           <Plus size={14} aria-hidden /> Add {name}
         </button>
       ) : null}

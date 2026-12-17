@@ -3,32 +3,33 @@
 import Link from 'next/link';
 import { useEffect, useId, useState } from 'react';
 import { ArrowRight, BadgeCheck, Layers, Users } from 'lucide-react';
-import { EXPERTISE, skillsOf } from '@/lib/proto/expertise';
-import { HISTORY } from '@/lib/proto/legacy-content';
-import { STAGE_EXAMPLES } from '@/lib/proto/methodology';
-import { SPECIALISATIONS, skillItems } from '@/lib/proto/placements';
+import { useSharedCopy } from '@/components/cms/SiteContent';
+import { useFamily } from '@/components/cms/useFamily';
+import { skillId } from '@/lib/proto/placements';
+import { DIRECTOR_COPY, EXPERTS_COPY, FOUNDER_COPY } from '@/lib/proto/shared-copy';
+import { photo as photoPath } from '@/lib/site';
 import { SkillPill } from '@/components/ui/SkillPill';
 import { categoryHref } from '@/lib/proto/routes';
 import { CATEGORIES, catById } from '@/lib/proto/site';
-import { EXPERT_INTRO, TRAINER_PROFILE, experienceLabel } from '@/lib/proto/trainers';
 import type { FamilyId } from '@/lib/proto/types';
 import { useMedia } from './Bridge';
 import { ToolLogos } from './ToolLogos';
 import { Tabs } from './ui';
 
-export const EXPERT_COPY = EXPERT_INTRO.body;
-
 const ORDER: FamilyId[] = ['hr', 'dm', 'fin', 'scm', 'mkt', 'ops', 'hcm', 'ib', 'cr', 'pharma', 'it', 'ai', 'cloud', 'ds', 'ent'];
 const FAMS = ORDER.map((id) => CATEGORIES.find((c) => c.id === id)!).filter(Boolean);
 
 export function ExpertHighlights({ fam }: { fam: FamilyId }) {
-  const exp = experienceLabel(fam);
+  const c = useSharedCopy('experts', EXPERTS_COPY);
+  const { experience } = useFamily(fam);
+  // A range is shown only once management has confirmed it (the field is empty until then).
+  const exp = experience ? { big: `${experience} Years`, small: 'Relevant industry experience' } : { big: 'Experienced', small: 'Industry professionals' };
   return (
     <ul className="xh" role="list">
       <li>
         <Users size={20} aria-hidden />
-        <b>10 Industry Experts</b>
-        <span>Per practical training programme</span>
+        <b>{c.countTitle}</b>
+        <span>{c.countText}</span>
       </li>
       <li>
         <BadgeCheck size={20} aria-hidden />
@@ -37,14 +38,14 @@ export function ExpertHighlights({ fam }: { fam: FamilyId }) {
       </li>
       <li>
         <Layers size={20} aria-hidden />
-        <b>Specialised Module Experts</b>
-        <span>Dedicated expertise across practical skills</span>
+        <b>{c.modulesTitle}</b>
+        <span>{c.modulesText}</span>
       </li>
     </ul>
   );
 }
 
-export function ExpertModel({ headingLevel = 2, initial = 'hr', compact }: { headingLevel?: 2 | 3; initial?: FamilyId; compact?: boolean }) {
+export function ExpertModel({ headingLevel = 2, initial = 'hr', compact, slug }: { headingLevel?: 2 | 3; initial?: FamilyId; compact?: boolean; slug?: string }) {
   const uid = useId().replace(/:/g, '');
   const [fam, setFam] = useState<FamilyId>(initial);
   const [mod, setMod] = useState(0);
@@ -58,22 +59,22 @@ export function ExpertModel({ headingLevel = 2, initial = 'hr', compact }: { hea
   const H3 = (headingLevel === 2 ? 'h3' : 'h4') as 'h3' | 'h4';
   const H4 = (headingLevel === 2 ? 'h4' : 'h5') as 'h4' | 'h5';
   const cat = catById(fam);
-  const prof = TRAINER_PROFILE[fam];
-  const mods = EXPERTISE[fam];
-  const spec = SPECIALISATIONS.find((s) => s.id === fam);
+  const c = useSharedCopy('experts', EXPERTS_COPY);
+  const prof = useFamily(fam);
+  const mods = prof.modules;
   const m = mods[Math.min(mod, mods.length - 1)];
-  const acts = STAGE_EXAMPLES[fam];
+  const acts = prof.stages;
 
   const panel = (
     <div className="xp-panel" key={fam}>
-      <p className="xp-kicker">{spec?.label ?? cat.short}</p>
+      <p className="xp-kicker">{prof.label || cat.short}</p>
       <H3 className="xp-title">{prof.heading}</H3>
       <p className="xp-body">{prof.body}</p>
       <div className="xp-cols">
         <div>
           <H4>Professional responsibilities</H4>
           <ul className="tick-list">
-            {(spec?.duties ?? []).map((d) => (
+            {prof.duties.map((d) => (
               <li key={d}>{d}</li>
             ))}
           </ul>
@@ -81,17 +82,15 @@ export function ExpertModel({ headingLevel = 2, initial = 'hr', compact }: { hea
         <div>
           <H4>Practical skills</H4>
           <ul className="chip-list" role="list">
-            {skillItems(spec, 10).map((k) => (
-              <SkillPill key={k.id}>
-                {k.label}
-              </SkillPill>
+            {prof.skills.slice(0, 10).map((k) => (
+              <SkillPill key={skillId(k)}>{k}</SkillPill>
             ))}
           </ul>
         </div>
         <div>
           <H4>Practical learning activities</H4>
           <ul className="tick-list">
-            {[acts[2], acts[3], acts[4]].map((d) => (
+            {[acts[2], acts[3], acts[4]].filter(Boolean).map((d) => (
               <li key={d}>{d}</li>
             ))}
           </ul>
@@ -99,11 +98,11 @@ export function ExpertModel({ headingLevel = 2, initial = 'hr', compact }: { hea
       </div>
       {!compact && (
         <div className="xm">
-          <H4 className="xm-h">{EXPERT_INTRO.modulesHeading}</H4>
-          <p className="small muted xm-lede">{EXPERT_INTRO.modulesBody}</p>
+          <H4 className="xm-h">{c.modulesHeading}</H4>
+          <p className="small muted xm-lede">{c.modulesBody}</p>
           <div className="xm-grid">
             <Tabs
-              label={`Specialised training modules in ${spec?.label ?? cat.short}`}
+              label={`Specialised training modules in ${prof.label || cat.short}`}
               idPrefix={`${uid}-m-`}
               orientation="vertical"
               className="xm-list"
@@ -128,42 +127,54 @@ export function ExpertModel({ headingLevel = 2, initial = 'hr', compact }: { hea
               </p>
               <p className="xm-dt">{m.t}</p>
               <dl className="xm-dl">
-                <div>
-                  <dt>Professional expertise</dt>
-                  <dd>{m.apply}</dd>
-                </div>
-                <div>
-                  <dt>What students practise</dt>
-                  <dd>{m.learn}</dd>
-                </div>
-                <div>
-                  <dt>Practical skills</dt>
-                  <dd>
-                    <ul className="chip-list" role="list">
-                      {skillsOf(m).map((s) => (
-                        <li key={s}>{s}</li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Practical activities</dt>
-                  <dd>
-                    <ul className="tick-list">
-                      {(m.activities ?? [m.activity]).map((s) => (
-                        <li key={s}>{s}</li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Tools used</dt>
-                  <dd>{m.tools}</dd>
-                </div>
-                <div>
-                  <dt>Career relevance</dt>
-                  <dd>{m.career}</dd>
-                </div>
+                {m.apply ? (
+                  <div>
+                    <dt>Professional expertise</dt>
+                    <dd>{m.apply}</dd>
+                  </div>
+                ) : null}
+                {m.learn ? (
+                  <div>
+                    <dt>What students practise</dt>
+                    <dd>{m.learn}</dd>
+                  </div>
+                ) : null}
+                {m.skills.length ? (
+                  <div>
+                    <dt>Practical skills</dt>
+                    <dd>
+                      <ul className="chip-list" role="list">
+                        {m.skills.map((s) => (
+                          <li key={s}>{s}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                ) : null}
+                {m.activities.length ? (
+                  <div>
+                    <dt>Practical activities</dt>
+                    <dd>
+                      <ul className="tick-list">
+                        {m.activities.map((s) => (
+                          <li key={s}>{s}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                ) : null}
+                {m.tools ? (
+                  <div>
+                    <dt>Tools used</dt>
+                    <dd>{m.tools}</dd>
+                  </div>
+                ) : null}
+                {m.career ? (
+                  <div>
+                    <dt>Career relevance</dt>
+                    <dd>{m.career}</dd>
+                  </div>
+                ) : null}
               </dl>
             </div>
           </div>
@@ -174,7 +185,7 @@ export function ExpertModel({ headingLevel = 2, initial = 'hr', compact }: { hea
           <b>Specialised training modules:</b> {mods.map((e) => e.t).join(' · ')}
         </p>
       )}
-      <ToolLogos key={fam} fam={fam} headingLevel={(headingLevel + 2) as 4} />
+      <ToolLogos key={fam} fam={fam} slug={slug} headingLevel={(headingLevel + 2) as 4} />
       <div className="row xp-actions">
         <Link className="btn" href={`/counselling?area=${fam}`}>
           Enquire about {cat.short} training
@@ -198,10 +209,10 @@ export function ExpertModel({ headingLevel = 2, initial = 'hr', compact }: { hea
       <div className="wrap">
         <div className="experts-head">
           <div>
-            <span className="eyebrow">Our Industry Expert Trainers</span>
-            <H id={`${uid}-h`}>{EXPERT_INTRO.heading}</H>
+            <span className="eyebrow">{c.eyebrow}</span>
+            <H id={`${uid}-h`}>{c.heading}</H>
           </div>
-          <p>{EXPERT_INTRO.body}</p>
+          <p>{c.body}</p>
         </div>
         <ExpertHighlights fam={fam} />
         {narrow ? (
@@ -243,17 +254,18 @@ export function ExpertModel({ headingLevel = 2, initial = 'hr', compact }: { hea
           </div>
         )}
         <p className="xs muted" style={{ marginTop: 16 }}>
-          Expertise areas describe the kind of professionals who support each programme. Individual trainer names, photographs and personal credentials
-          are not published. Experience ranges are shown only where management has confirmed them.
+          {c.note}
         </p>
       </div>
     </section>
   );
 }
 
-const F = HISTORY.founder;
+/** A library image URL, or a named site photo. */
+const src = (v: string) => (/^[a-z0-9-]+$/.test(v) ? photoPath(v) : v);
 
 export function Leadership({ headingLevel = 2, short }: { headingLevel?: 2 | 3; short?: boolean }) {
+  const F = useSharedCopy('founder', FOUNDER_COPY);
   const uid = useId().replace(/:/g, '');
   const H = `h${headingLevel}` as 'h2' | 'h3';
   const H3 = (headingLevel === 2 ? 'h3' : 'h4') as 'h3' | 'h4';
@@ -261,31 +273,36 @@ export function Leadership({ headingLevel = 2, short }: { headingLevel?: 2 | 3; 
     <section className={short ? 'lead1 short' : 'section lead1'} aria-labelledby={`${uid}-h`}>
       <div className={short ? 'lead1-in' : 'wrap lead1-in'}>
         <figure className="lead1-ph">
-          <img src={F.photo} alt={`${F.name}, ${F.role}, HR Remedy India`} width={480} height={600} loading="lazy" decoding="async" />
+          <img src={src(F.photo.src || FOUNDER_COPY.photo.src)} alt={F.photo.decorative ? '' : F.photo.alt || `${F.name}, ${F.role}, HR Remedy India`} style={{ objectPosition: `${F.photo.focalX}% ${F.photo.focalY}%` }} width={480} height={600} loading="lazy" decoding="async" />
         </figure>
         <div className="lead1-copy">
-          <span className="eyebrow">Leadership</span>
-          <H id={`${uid}-h`} className="lead1-h">Leadership behind HR Remedy India</H>
+          <span className="eyebrow">{F.eyebrow}</span>
+          <H id={`${uid}-h`} className="lead1-h">{F.heading}</H>
           <H3 className="lead1-name">
-            Sachin Sir <span>· {F.name}</span>
+            {F.knownAs ? (
+              <>
+                {F.knownAs} <span>· {F.name}</span>
+              </>
+            ) : (
+              F.name
+            )}
           </H3>
           <p className="lead1-role">{F.role}, HR Remedy India</p>
           <p>{F.summary}</p>
           {!short && (
             <>
-              <p>
-                Under his leadership, HR Remedy India has grown since 2007 from an HR consulting and recruitment firm in Pune into a company that also
-                trains students and professionals in the practical work it does every day.
-              </p>
-              <blockquote className="lead1-vision">
-                <span className="xs">Company vision, as condensed from the original About page</span>To emerge as a global leader in HR consulting,
-                training and outsourcing, renowned for innovation and excellence.
-              </blockquote>
-              <p className="xs muted">{F.note} An approved personal leadership message has not been supplied, so none is shown.</p>
+              {F.growth && <p>{F.growth}</p>}
+              {F.vision && (
+                <blockquote className="lead1-vision">
+                  <span className="xs">{F.visionLabel}</span>
+                  {F.vision}
+                </blockquote>
+              )}
+              {F.note && <p className="xs muted">{F.note}</p>}
             </>
           )}
           <Link className="btn btn-ghost btn-sm" href={short ? '/leadership' : '/about'}>
-            {short ? 'About our leadership' : 'Read our story'}
+            {short ? F.shortButton : F.button}
             <ArrowRight size={16} className="arr" aria-hidden />
           </Link>
         </div>
@@ -294,17 +311,8 @@ export function Leadership({ headingLevel = 2, short }: { headingLevel?: 2 | 3; 
   );
 }
 
-const TD_AREAS = [
-  'Training strategy',
-  'Practical training development',
-  'Training quality',
-  'Industry expert coordination',
-  'Student development',
-  'Career readiness',
-  'Learning methodology',
-];
-
 export function TrainingDirector({ headingLevel = 2, short }: { headingLevel?: 2 | 3; short?: boolean }) {
+  const D = useSharedCopy('director', DIRECTOR_COPY);
   const uid = useId().replace(/:/g, '');
   const H = `h${headingLevel}` as 'h2' | 'h3';
   const H3 = (headingLevel === 2 ? 'h3' : 'h4') as 'h3' | 'h4';
@@ -312,22 +320,28 @@ export function TrainingDirector({ headingLevel = 2, short }: { headingLevel?: 2
     <section className={short ? 'lead2 short' : 'section lead2'} aria-labelledby={`${uid}-h`}>
       <div className={short ? 'lead2-in' : 'wrap lead2-in'}>
         <div className="lead2-copy">
-          <span className="eyebrow">Director of Training Business</span>
-          <H id={`${uid}-h`}>Leading practical training at HR Remedy India Education</H>
-          <H3 className="lead1-name">Shalini Ma’am</H3>
-          <p className="lead1-role">Director of Training Business</p>
-          <p>Responsible for the training business of HR Remedy India Education, with a focus on:</p>
+          <span className="eyebrow">{D.eyebrow}</span>
+          <H id={`${uid}-h`}>{D.heading}</H>
+          <H3 className="lead1-name">{D.name}</H3>
+          <p className="lead1-role">{D.role}</p>
+          <p>{D.intro}</p>
           <ul className="chip-list" role="list">
-            {TD_AREAS.map((a) => (
+            {D.areas.map((a) => (
               <li key={a}>{a}</li>
             ))}
           </ul>
-          <p className="xs muted">Full name, approved photograph and the exact scope of responsibilities are awaiting management confirmation.</p>
+          {D.note && <p className="xs muted">{D.note}</p>}
         </div>
-        <div className="lead2-ph" aria-hidden="true">
-          <span>S</span>
-          <small>Photograph to be supplied</small>
-        </div>
+        {D.photo.src ? (
+          <figure className="lead1-ph">
+            <img src={src(D.photo.src)} alt={D.photo.decorative ? '' : D.photo.alt || `${D.name}, ${D.role}`} width={480} height={600} loading="lazy" decoding="async" style={{ objectPosition: `${D.photo.focalX}% ${D.photo.focalY}%` }} />
+          </figure>
+        ) : (
+          <div className="lead2-ph" aria-hidden="true">
+            <span>{D.initial}</span>
+            <small>{D.photoNote}</small>
+          </div>
+        )}
       </div>
     </section>
   );

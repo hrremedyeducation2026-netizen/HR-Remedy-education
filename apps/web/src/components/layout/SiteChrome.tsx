@@ -23,7 +23,8 @@ import { SOCIAL_DEFAULTS, safeSocial } from '@/lib/social';
 import { SocialLinks } from './SocialLinks';
 import { Drawer, Logo } from '@/components/proto/ui';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
-import { COMPANY, catById } from '@/lib/proto/site';
+import { catById } from '@/lib/proto/site';
+import { useContact } from '@/components/cms/SiteContent';
 import { onToast, useProtoStore, type Toast } from '@/lib/proto/store';
 import { MotionPreference } from '@/animations/components/MotionPreference';
 
@@ -331,6 +332,7 @@ function Row({ label, href, id, expanded, onToggle, onNavigate, level = 1 }: { l
 }
 
 function MobileMenu({ open, onClose, categories, copy }: { open: boolean; onClose: () => void; categories: ChromeCategory[]; copy: ChromeCopy }) {
+  const contact = useContact();
   const n = copy.nav;
   const aboutLinks = copy['about-menu'].links as NavLink[];
   const [sub, setSub] = useState<string | null>(null);
@@ -415,15 +417,15 @@ function MobileMenu({ open, onClose, categories, copy }: { open: boolean; onClos
       </nav>
       <div style={{ marginTop: 20 }} className="small">
         <p style={{ margin: '0 0 6px' }}>
-          <a href={COMPANY.phoneHref} className="m-contact">
+          <a href={contact.phoneHref} className="m-contact">
             <Phone size={16} aria-hidden />
-            {COMPANY.phone}
+            {contact.phone}
           </a>
         </p>
         <p style={{ margin: 0 }}>
-          <a href={`mailto:${COMPANY.email}`} className="m-contact">
+          <a href={contact.mailHref} className="m-contact">
             <Mail size={16} aria-hidden />
-            {COMPANY.email}
+            {contact.email}
           </a>
         </p>
       </div>
@@ -482,6 +484,7 @@ export const normalisePath = (p: string | null) => {
 };
 
 export function SiteHeaderClient({ categories, searchDocs, copy }: { categories: ChromeCategory[]; searchDocs: SearchEntry[]; copy: ChromeCopy }) {
+  const contact = useContact();
   const n = copy.nav;
   const aboutLinks = copy['about-menu'].links as NavLink[];
   // ISR regeneration can report the root as "/index"; trailing slashes are folded so matching stays segment-exact.
@@ -586,15 +589,15 @@ export function SiteHeaderClient({ categories, searchDocs, copy }: { categories:
           <div className="wrap wrap-hdr">
             <ul className="strip-contact" aria-label="Contact the training desk">
               <li>
-                <a href={COMPANY.phoneHref}>
+                <a href={contact.phoneHref}>
                   <Phone size={14} aria-hidden />
-                  {COMPANY.phone}
+                  {contact.phone}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${COMPANY.email}`}>
+                <a href={contact.mailHref}>
                   <Mail size={14} aria-hidden />
-                  {COMPANY.email}
+                  {contact.email}
                 </a>
               </li>
             </ul>
@@ -721,6 +724,7 @@ export function SiteHeaderClient({ categories, searchDocs, copy }: { categories:
 }
 
 export function SiteFooterClient({ categories, copy }: { categories: ChromeCategory[]; copy: ChromeCopy }) {
+  const contact = useContact();
   const links = (k: string) =>
     (copy[k].links as NavLink[]).map((x) => (
       <li key={x.href + x.label}>
@@ -747,7 +751,7 @@ export function SiteFooterClient({ categories, copy }: { categories: ChromeCateg
               <p>{copy.about.text}</p>
               <p className="small" style={{ display: 'flex', gap: 8 }}>
                 <MapPin size={16} aria-hidden style={{ flex: 'none', marginTop: 3 }} />
-                <span>{COMPANY.address}</span>
+                <span>{contact.address}</span>
               </p>
               <SocialLinks accounts={safeSocial(copy.social?.accounts ?? SOCIAL_DEFAULTS)} className="ftr-social" />
             </div>
@@ -776,10 +780,10 @@ export function SiteFooterClient({ categories, copy }: { categories: ChromeCateg
               <h2>{copy.desk.heading}</h2>
               <ul>
                 <li>
-                  <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>
+                  <a href={contact.phoneHref}>{contact.phone}</a>
                 </li>
                 <li>
-                  <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+                  <a href={contact.mailHref}>{contact.email}</a>
                 </li>
                 {links('desk')}
               </ul>

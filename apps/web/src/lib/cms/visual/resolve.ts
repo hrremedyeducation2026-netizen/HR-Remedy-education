@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { sameValue } from '@/lib/same-value';
 import { hrefSchema } from '../kinds';
 import { CUSTOM_BLOCKS, CUSTOM_BLOCK_TYPES, type CustomBlockType, type FieldSpec, type ResolvedBlock, type SectionSpec, type StoredBlock, type StoredLayout, type TemplateSpec } from './spec';
 
@@ -63,7 +64,7 @@ export function toStored(t: TemplateSpec, blocks: ResolvedBlock[]): StoredLayout
     blocks: blocks.map((b) => {
       const fields = fieldsOf(t, b) ?? [];
       const out: Record<string, unknown> = {};
-      for (const f of fields) if (b.type || JSON.stringify(b.fields[f.id]) !== JSON.stringify(f.default)) out[f.id] = b.fields[f.id];
+      for (const f of fields) if (b.type || !sameValue(b.fields[f.id], f.default)) out[f.id] = b.fields[f.id];
       return { id: b.id, ...(b.type ? { type: b.type } : {}), visible: b.visible, ...(b.archived ? { archived: true } : {}), fields: out };
     }),
   };
@@ -77,18 +78,22 @@ const imageSrc = z.string().max(500).refine((v) => v === '' || /^[a-z0-9][a-z0-9
 // Same-page anchors (#pl-form) are allowed in addition to site paths and https links.
 const linkHref = z.union([z.string().regex(/^#[A-Za-z][A-Za-z0-9_-]{0,60}$/), hrefSchema.refine((v) => !/^\/\//.test(v), 'Use a site path like /training or a full https:// link.')], { error: 'Use a site path like /training, a same-page link like #form, or a full https:// link.' });
 
+// Only spaces would pass as text but leave an empty heading or an unnamed link.
+const notBlank = (v: string) => v === '' || v.trim() !== '';
+const BLANK = 'Enter some text, or clear this field.';
+
 function schemaFor(f: FieldSpec, entity = false): z.ZodType {
   const req = (s: z.ZodString) => (f.required ? s.trim().min(1, `${f.label} is required.`) : s);
   switch (f.type) {
     case 'text':
     case 'textarea':
-      return req(plain(f.max ?? 2000));
+      return f.required ? req(plain(f.max ?? 2000)) : plain(f.max ?? 2000).refine(notBlank, BLANK);
     case 'bool':
       return z.boolean();
     case 'lines':
-      return z.array(plain(f.type === 'lines' && f.id === 'headingLines' ? 80 : 3000)).max(f.max ?? 60, `Up to ${f.max} lines.`).min(f.min ?? (f.required ? 1 : 0), `Add at least ${f.min ?? 1}.`);
+      return z.array(plain(f.type === 'lines' && f.id === 'headingLines' ? 80 : 3000)).max(f.max ?? 60, `Up to ${f.max} lines.`).min(f.min ?? (f.required ? 1 : 0), `Add at least ${f.min ?? 1}.`).refine((v) => !f.required || v.some((x) => x.trim()), 'Add at least one line of text.');
     case 'link':
-      return z.object({ label: f.required ? plain(80).trim().min(1, 'Add a button label.') : plain(80), href: f.required ? linkHref.refine((v) => v !== '', 'Add a destination.') : linkHref }).strict();
+      return z.object({ label: f.required ? plain(80).trim().min(1, 'Add a button label.') : plain(80).refine(notBlank, BLANK), href: f.required ? linkHref.refine((v) => v !== '', 'Add a destination.') : linkHref }).strict();
     case 'image':
       return z.object({ src: imageSrc, alt: plain(300), decorative: z.boolean(), caption: plain(500), focalX: z.number().min(0).max(100), focalY: z.number().min(0).max(100) }).strict().refine((v) => !v.src || entity || v.decorative || v.alt.trim() !== '' || /^[a-z0-9][a-z0-9-]{0,80}$/.test(v.src), 'Describe the image, or mark it as decorative.');
     case 'video':
@@ -105,6 +110,26 @@ const BLOCK_ID = /^[a-z][a-z0-9-]{0,40}$/;
 export interface LayoutCheck {
   ok: boolean;
   errors: Record<string, string>;
+}
+
+/** Tool ids must be unique, and every assignment must point at an existing tool. */
+function checkTechnology(blocks: ResolvedBlock[]): Record<string, string> {
+  const errors: Record<string, string> = {};
+  const list = (id: string, field: string) => {
+    const v = blocks.find((b) => b.id === id)?.fields?.[field];
+    return Array.isArray(v) ? (v as Record<string, unknown>[]) : [];
+  };
+  const ids = list('technology', 'tools').map((x) => String(x.id ?? ''));
+  ids.forEach((x, i) => ids.indexOf(x) !== i && (errors[`technology.tools.${i}.id`] = `“${x}” is already used by another tool. Give this one its own id.`));
+  const areas = list('tech-areas', 'areas');
+  areas.forEach((a, i) => {
+    if (areas.findIndex((x) => x.area === a.area) !== i) errors[`tech-areas.areas.${i}.area`] = 'This training area or programme is already in the list.';
+    for (const k of ['named', 'common']) {
+      const missing = (Array.isArray(a[k]) ? (a[k] as string[]) : []).map((x) => x.trim()).filter((x) => x && !ids.includes(x));
+      if (missing.length) errors[`tech-areas.areas.${i}.${k}`] = `No tool has the id ${missing.map((x) => `“${x}”`).join(', ')}.`;
+    }
+  });
+  return errors;
 }
 
 /** Validates an edited layout against its template: ids, types, structure locks and every field. */
@@ -136,6 +161,7 @@ export function validateLayout(t: TemplateSpec, blocks: ResolvedBlock[]): Layout
     }
   });
   if (!t.reorderable && blocks.filter((b) => !b.type).map((b) => b.id).join() !== specs.map((s) => s.id).filter((id) => blocks.some((b) => b.id === id)).join()) errors._ = 'Sections on this page cannot be reordered.';
+  if (t.id === 'shared-technology') Object.assign(errors, checkTechnology(blocks));
   // The page heading stays first among visible sections and is never removed.
   const heading = specs.find((s) => s.heading);
   if (heading) {
@@ -176,7 +202,7 @@ export function diffLayouts(t: TemplateSpec, before: ResolvedBlock[], after: Res
       continue;
     }
     if (a.visible !== b.visible || !!a.archived !== !!b.archived) out.push({ section: label(b), field: 'Visibility', before: a.archived ? 'archived' : a.visible ? 'shown' : 'hidden', after: b.archived ? 'archived' : b.visible ? 'shown' : 'hidden' });
-    for (const f of fieldsOf(t, b) ?? []) if (JSON.stringify(a.fields[f.id]) !== JSON.stringify(b.fields[f.id])) out.push({ section: label(b), field: f.label, before: a.fields[f.id], after: b.fields[f.id] });
+    for (const f of fieldsOf(t, b) ?? []) if (!sameValue(a.fields[f.id], b.fields[f.id])) out.push({ section: label(b), field: f.label, before: a.fields[f.id], after: b.fields[f.id] });
   }
   return out;
 }

@@ -1,22 +1,19 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { Building2, Users } from 'lucide-react';
-import { BRAND } from '@hrri/shared';
 import { LegacyStatistics } from '@/components/proto/Legacy';
 import { getClaims } from '@/lib/claims';
 import { Leadership, TrainingDirector } from '@/components/proto/People';
 import { Crumbs, Photo } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { getContact } from '@/lib/cms/site-content';
 import { getCatalogue } from '@/lib/data';
-import { buildMetadata, organizationJsonLd } from '@/lib/seo';
+import { organizationJsonLd } from '@/lib/seo';
+import { pageMetadata } from '@/lib/cms/visual/metadata';
 import { getPageCopy } from '@/lib/cms/visual/server';
 import { CmsBlock } from '@/components/cms/CmsBlocks';
 
-export const metadata = buildMetadata({
-  title: 'About HR Remedy India',
-  description: `HR Remedy India Pvt Ltd: HR consulting, recruitment, payroll outsourcing and practical training since ${BRAND.foundingYear}.`,
-  path: '/about',
-});
+export const generateMetadata = () => pageMetadata('about');
 
 const btn = (l: { label: string; href: string }, cls: string, icon?: React.ReactNode) =>
   l.label && l.href ? (
@@ -27,7 +24,7 @@ const btn = (l: { label: string; href: string }, cls: string, icon?: React.React
   ) : null;
 
 export default async function AboutPage() {
-  const [{ programmes, categories }, L, claims] = await Promise.all([getCatalogue(), getPageCopy('about'), getClaims()]);
+  const [{ programmes, categories }, L, claims, contact] = await Promise.all([getCatalogue(), getPageCopy('about'), getClaims(), getContact()]);
   const c = L.copy;
   const SECTIONS: Record<string, () => React.ReactNode> = {
     hero: () => (
@@ -110,7 +107,7 @@ export default async function AboutPage() {
   };
   return (
     <>
-      <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={organizationJsonLd(contact)} />
       <Crumbs items={[{ label: 'About Us' }]} />
       {L.visible.map((b) => <Fragment key={b.id}>{b.type ? <CmsBlock block={b} /> : SECTIONS[b.id]?.()}</Fragment>)}
     </>

@@ -8,6 +8,7 @@ import { Badge, btn, inputCls, ist, Notice } from '@/components/admin/ui';
 import { affectedPages, deleteUnpublished, publishVisual, rollbackVisual, saveVisualDraft, searchMedia, type MediaItem, type Revision } from '@/lib/admin/actions/cms';
 import { diffLayouts, newBlockId, validateLayout } from '@/lib/cms/visual/resolve';
 import { CUSTOM_BLOCKS, type CustomBlockType, type ResolvedBlock, type SectionSpec, type TemplateSpec } from '@/lib/cms/visual/spec';
+import { sameValue as same } from '@/lib/same-value';
 import { Field } from './fields';
 
 export interface EditorProps {
@@ -26,12 +27,13 @@ export interface EditorProps {
   canPublish: boolean;
   /** Shared sections on this page link to their own editor. */
   sharedKeys: Record<string, string>;
+  /** Section to open first (links from the blueprint). */
+  section?: string;
 }
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'invalid' | 'conflict' | 'error';
 const DEVICES = { desktop: { w: 1280, label: 'Desktop', Icon: Monitor }, tablet: { w: 820, label: 'Tablet', Icon: Tablet }, mobile: { w: 390, label: 'Phone', Icon: Smartphone } } as const;
 type Device = keyof typeof DEVICES;
-const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const show = (v: unknown) => (typeof v === 'string' ? v || '(empty)' : Array.isArray(v) ? `${v.length} item${v.length === 1 ? '' : 's'}${v.length && typeof v[0] === 'string' ? `: ${(v as string[]).slice(0, 3).join(' / ')}` : ''}` : v && typeof v === 'object' ? Object.values(v as object).filter((x) => typeof x === 'string' && x).join(' · ') || '(empty)' : String(v));
 
 /** Native modal dialog: focus is trapped and restored by the browser, Escape closes it. */
@@ -62,6 +64,15 @@ function Dialog({ open, onClose, title, children, wide }: { open: boolean; onClo
   );
 }
 
+const TEMPLATE_LABELS: Record<string, string> = {
+  't:shared-sections': 'Reusable sections',
+  't:shared-technology': 'Technology library',
+  't:shared-expertise': 'Expert trainers and training areas',
+  't:shared-people': 'Leadership, milestones and recognition',
+  't:shared-contact': 'Contact details',
+  't:shared-training': 'Programme and category page wording',
+};
+
 export function VisualEditor(p: EditorProps) {
   const t = p.template;
   const router = useRouter();
@@ -71,7 +82,7 @@ export function VisualEditor(p: EditorProps) {
   const [version, setVersion] = useState(p.version);
   const [status, setStatus] = useState(p.status);
   const [revisions, setRevisions] = useState(p.revisions);
-  const [selected, setSelected] = useState<string>(p.initial.find((b) => specs.get(b.id)?.control !== 'code' && !specs.get(b.id)?.shared)?.id ?? p.initial[0]?.id);
+  const [selected, setSelected] = useState<string>(p.initial.find((b) => b.id === p.section)?.id ?? p.initial.find((b) => specs.get(b.id)?.control !== 'code' && !specs.get(b.id)?.shared)?.id ?? p.initial[0]?.id);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<SaveState>('idle');
   const [message, setMessage] = useState('');
@@ -220,7 +231,11 @@ export function VisualEditor(p: EditorProps) {
   // ── Save, publish, restore ───────────────────────────────────────────────
   const focusFirstError = () => {
     setPane('edit');
-    window.setTimeout(() => document.querySelector<HTMLElement>('#cms-pane-edit [aria-invalid="true"]')?.focus(), 50);
+    window.setTimeout(() => {
+      const el = document.querySelector<HTMLElement>('#cms-pane-edit [aria-invalid="true"]');
+      for (let d = el?.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true; // folded list items
+      el?.focus();
+    }, 50);
   };
   async function save(base: ResolvedBlock[] = blocks, ver = version) {
     const check = validateLayout(t, base.filter((b) => !specs.get(b.id)?.shared));
@@ -471,9 +486,17 @@ export function VisualEditor(p: EditorProps) {
           </Notice>
         ) : null}
         {selSpec?.codeNote ? (
-          <Notice kind={selSpec.control === 'code' ? 'warning' : 'info'} title={selSpec.control === 'code' ? 'Managed by developers' : 'Partly code-controlled'}>
+          <Notice kind={selSpec.control === 'code' ? 'warning' : 'info'} title={selSpec.control === 'code' ? 'Managed by developers' : selSpec.control === 'partial' ? 'Partly code-controlled' : 'Good to know'}>
             <p>{selSpec.codeNote}</p>
-            <p className="mt-1 text-xs">Developer reference: {selSpec.component}. Changes there go through a reviewed Git pull request.</p>
+            {selSpec.control !== 'editable' ? <p className="mt-1 text-xs">Developer reference: {selSpec.component}. Changes there go through a reviewed Git pull request.</p> : null}
+          </Notice>
+        ) : null}
+        {selSpec?.editIn ? (
+          <Notice kind="info" title="Content used on several pages">
+            <p>A change there updates every page that shows it.</p>
+            <Link className="mt-2 inline-block underline" href={`/admin/cms/edit?page=${encodeURIComponent(selSpec.editIn)}`}>
+              Edit it in {TEMPLATE_LABELS[selSpec.editIn] ?? 'its own editor'}
+            </Link>
           </Notice>
         ) : null}
         {sel && !sel.visible ? <Notice kind="warning">This section is hidden. Visitors will not see it after you publish.</Notice> : null}
@@ -484,6 +507,7 @@ export function VisualEditor(p: EditorProps) {
             value={sel.fields[f.id]}
             path={`${sel.id}.${f.id}`}
             errors={errors}
+            onErrors={setErrors}
             disabled={!canEdit}
             onPickImage={(apply) => {
               pickRef.current = apply;
@@ -515,22 +539,6 @@ export function VisualEditor(p: EditorProps) {
           </div>
         ) : null}
         {t.note ? <p className="border-t border-line pt-3 text-xs text-ink-muted">{t.note}</p> : null}
-        {t.seo ? (
-          <details className="border-t border-line pt-3 text-sm">
-            <summary className="cursor-pointer font-semibold">Search appearance (inherited from code)</summary>
-            <p className="mt-2 text-xs text-ink-muted">These values are not changed from this editor. Use SEO &amp; redirects for approved changes.</p>
-            <dl className="mt-2 space-y-1 text-xs">
-              <dt className="font-semibold">Title</dt>
-              <dd>{t.seo.title}</dd>
-              {t.seo.description !== 'code-controlled' ? (
-                <>
-                  <dt className="font-semibold">Description</dt>
-                  <dd>{t.seo.description}</dd>
-                </>
-              ) : null}
-            </dl>
-          </details>
-        ) : null}
       </div>
     </section>
   );

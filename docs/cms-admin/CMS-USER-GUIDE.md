@@ -42,8 +42,20 @@ Everything below happens in the browser. Nothing you do here can break the websi
 4. Publish. The homepage, About and Placements pages all update together.
 5. To undo, open **Published versions** and roll back.
 
-## Technology logos
-Menu → **CMS** → **Technology library** lists every tool and whether its official mark is in place. To use an official logo for a tool marked "semantic icon", send the approved file and its usage terms to the web team. This screen is read-only for now.
+## Technology library
+1. Menu → **CMS** → **Technology library** → **Add, edit or reorder tools**.
+2. Open a tool to change its name, description or skills. To use a logo, upload the approved file to the **Media library** first, then choose it and write the alt text. Without a logo the tool shows an icon and its name.
+3. To archive a tool, untick **Show on the website**. To remove it for good, delete it from the list.
+4. To choose where a tool appears, open **Tools for each training area or programme** and enter the tool's short id. Use a training area, or the last part of a programme's address (for example `generalist`) to show tools on that programme page.
+5. Save draft, preview, publish.
+
+Upload only logos you are allowed to use.
+
+## Phone, email and address
+Menu → **CMS** → **Contact details**. One change updates the header, footer, contact page, programme pages and the details Google reads. It does not change who receives enquiry emails: that address is fixed on the server for safety.
+
+## Text that appears on several pages
+Menu → **CMS** → **Shared areas**. The notice in a section tells you when its content is shared, with a link to the right editor. Read the list of affected pages before you publish.
 
 ## Social media links
 Menu → **CMS** → **Social accounts** (the footer template) → **Social media accounts**. Edit the name and URL, change the order, or untick **Show on the website**. Both Facebook accounts are separate rows. Only `https://` links to the named network are shown.
@@ -54,7 +66,7 @@ Menu → **CMS** → **Social accounts** (the footer template) → **Social medi
 3. For **uncertain**, first check the training inbox. If the email is not there, an owner presses **Send again**.
 
 ## SEO titles and descriptions
-- **For one page:** CMS → the page → **SEO** (title under 60 characters, description under 160).
+- **For one page:** CMS → the page → **Search appearance (SEO)** (title under 60 characters, description under 160).
 - **For a programme:** Training → the programme → SEO fields.
 - **To redirect an old URL:** **SEO & redirects**.
 

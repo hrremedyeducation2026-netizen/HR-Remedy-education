@@ -9,14 +9,11 @@ import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { catById } from '@/lib/proto/site';
 import { getPageCopy } from '@/lib/cms/visual/server';
 import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
-import { buildMetadata, itemListJsonLd } from '@/lib/seo';
+import { itemListJsonLd } from '@/lib/seo';
+import { pageMetadata } from '@/lib/cms/visual/metadata';
 
 export const revalidate = 300;
-export const metadata = buildMetadata({
-  title: 'All Practical Training Programmes',
-  description: `Browse every ${BRAND.siteName} practical training programme across human resources, digital marketing, clinical research, pharmaceutical, data science and entrepreneurship.`,
-  path: '/training',
-});
+export const generateMetadata = () => pageMetadata('training');
 
 export default async function TrainingHub() {
   const { categories, programmes } = await getCatalogue();
@@ -53,7 +50,7 @@ export default async function TrainingHub() {
                 <div>
                   <p>{c.intro}</p>
                   <Link href={`/training/${c.slug}`} className="btn-text" style={{ marginTop: 8 }}>
-                    {c.name} overview <ArrowRight size={15} aria-hidden />
+                    {L.copy.categories.overviewLink.replace('{category}', c.name)} <ArrowRight size={15} aria-hidden />
                   </Link>
                 </div>
               </div>
@@ -69,7 +66,7 @@ export default async function TrainingHub() {
 
       <section className="section band-paper">
         <div className="wrap">
-          <h2>Practical Training Categories</h2>
+          <h2>{L.copy.categories.heading}</h2>
           <div className="grid g3" style={{ marginTop: 24 }}>
             {categories.map((c) => {
               const fam = CAT_SLUG_TO_FAMILY[c.slug] ?? 'hr';

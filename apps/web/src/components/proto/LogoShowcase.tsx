@@ -3,7 +3,12 @@
 import Link from 'next/link';
 import { memo, useEffect, useId, useRef, useState } from 'react';
 import { DIRECTORY_CTA } from '@/lib/proto/site';
+import { useSharedCopy } from '@/components/cms/SiteContent';
 import { SHOWCASE, type LogoItem } from '@/lib/proto/legacy-content';
+import { LOGOS_COPY } from '@/lib/proto/shared-copy';
+import { orgHidden, orgLogo, type OrganisationOverride } from '@/lib/proto/site-content';
+
+const NO_ORGS: OrganisationOverride = {};
 
 export const CompanyLogo = memo(function CompanyLogo({
   c,
@@ -78,9 +83,13 @@ export function IndustryLogoShowcase() {
   // reduced motion turns them into a static, horizontally scrollable list. No visible toggle button.
   const [onScreen, setOnScreen] = useState(false);
   const hid = useId().replace(/:/g, '');
+  const c = useSharedCopy('logos', LOGOS_COPY);
+  const orgs = useSharedCopy('organisations', NO_ORGS);
+  const added = orgs.added ?? [];
   const [r1, r2, r3] = SHOWCASE.rows;
-  const COUNTS = SHOWCASE.counts;
-  const ctaCount = DIRECTORY_CTA.approved ? DIRECTORY_CTA.proposedCount.toLocaleString('en-IN') : String(COUNTS.all);
+  const clients = [...[...r1, ...r2].filter((x) => !orgHidden(orgs, x.name)), ...added.filter((x) => x.client && x.logo.src).map(orgLogo)];
+  const learners = [...r3.filter((x) => !orgHidden(orgs, x.name)), ...added.filter((x) => x.learners && x.logo.src).map(orgLogo)];
+  const ctaCount = DIRECTORY_CTA.approved ? DIRECTORY_CTA.proposedCount.toLocaleString('en-IN') : String(SHOWCASE.counts.all + added.length - (orgs.hidden?.length ?? 0));
 
   useEffect(() => {
     const el = root.current;
@@ -127,36 +136,32 @@ export function IndustryLogoShowcase() {
       <div className="wrap">
         <div className="lshow-head">
           <div>
-            <span className="eyebrow">Our industry connections</span>
-            <h2 id={`${hid}-h`}>Since 2007, a legacy built across industries.</h2>
+            <span className="eyebrow">{c.eyebrow}</span>
+            <h2 id={`${hid}-h`}>{c.heading}</h2>
           </div>
-          <p>
-            Over the years, HR Remedy India has worked with organisations across industries through recruitment and HR services, and our learners have
-            gone on to work at many of them. Every logo below comes from HR Remedy India’s own website.
-          </p>
+          <p>{c.intro}</p>
         </div>
       </div>
       <div className="lrows wrap">
         <div>
           <h3 className="lgroup" id={`${hid}-g1`}>
-            Organisations listed as clients on our website
+            {c.clientsHeading}
           </h3>
-          <LogoMarquee id={`${hid}-r1`} items={[...r1, ...r2]} load={near} paused={!seen || !onScreen} labelledBy={`${hid}-g1`} />
+          <LogoMarquee id={`${hid}-r1`} items={clients} load={near} paused={!seen || !onScreen} labelledBy={`${hid}-g1`} />
         </div>
         <div>
           <h3 className="lgroup" id={`${hid}-g2`}>
-            Where our learners have worked
+            {c.learnersHeading}
           </h3>
-          <LogoMarquee id={`${hid}-r3`} items={r3} load={near} paused={!seen || !onScreen} reverse labelledBy={`${hid}-g2`} />
+          <LogoMarquee id={`${hid}-r3`} items={learners} load={near} paused={!seen || !onScreen} reverse labelledBy={`${hid}-g2`} />
         </div>
       </div>
       <div className="wrap lshow-foot">
         <Link className="btn" href="/industry-connections" data-cta-flag={DIRECTORY_CTA.approved ? undefined : 'pending-5000'}>
-          Explore All {ctaCount} Companies <span aria-hidden="true">→</span>
+          {c.cta.replace('{count}', ctaCount)} <span aria-hidden="true">→</span>
         </Link>
         <p className="xs muted">
-          Logos are shown as they appear on hrremedyindia.com. A logo shows that HR Remedy India listed the organisation as a client or as an employer
-          of its learners. It does not mean the organisation endorses HR Remedy India, is a hiring partner today, or guarantees jobs.
+          {c.note}
         </p>
       </div>
     </section>

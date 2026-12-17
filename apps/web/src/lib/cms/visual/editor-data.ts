@@ -1,9 +1,9 @@
 import 'server-only';
 import type { UserSupabase } from '@/lib/supabase/server';
-import { resolveDoc } from './server';
+import { BASE_TOKENS, resolveDoc } from './server';
 import type { ResolvedBlock, TemplateSpec } from './spec';
-import { OTHER_ROUTES, TEMPLATE_BY_ID, TEMPLATES, entityTemplate } from './templates';
-import { toStored } from './resolve';
+import { OTHER_ROUTES, SEO_DESCRIPTION_MAX, SEO_TITLE_MAX, TEMPLATE_BY_ID, TEMPLATES, entityTemplate } from './templates';
+import { fillTokens, toStored } from './resolve';
 
 /**
  * Staff-side loading and mapping for the visual editor. Uses the signed-in user's own client,
@@ -87,14 +87,20 @@ export function newLayoutDoc(t: TemplateSpec): Record<string, any> {
     featured: false,
     featuredProgrammes: [],
     sections: [],
-    // SEO for these pages stays code-controlled; these copies satisfy the publish checks only.
+    // The page reads its search values from the "seo" section; applyLayoutBlocks keeps this copy in step.
     seo: { title: t.seo?.title ?? t.label, description: t.seo?.description ?? '', h1: '', primaryKeyword: '', secondaryKeywords: [], canonical: '', ogImage: '', noindex: false },
   };
 }
 
+// The document copy must stand on its own, so site-wide tokens are filled; page tokens stay as written.
+// It is cut to the document limits: the page itself shows the full value from the "seo" section.
+const fill = (v: unknown, max: number) => fillTokens(String(v ?? ''), BASE_TOKENS()).slice(0, max);
+
 /** Writes edited blocks into a layout document. The home page also keeps its older sections list in step. */
 export function applyLayoutBlocks(t: TemplateSpec, doc: Record<string, any>, blocks: ResolvedBlock[]): Record<string, any> {
   const out: Record<string, any> = { ...doc, layout: toStored(t, blocks) };
+  const seo = blocks.find((b) => b.id === 'seo')?.fields;
+  if (seo) out.seo = { ...out.seo, title: fill(seo.title, SEO_TITLE_MAX), description: fill(seo.description, SEO_DESCRIPTION_MAX) };
   if (t.id === 'home') {
     const f = (id: string) => blocks.find((b) => b.id === id);
     const hero = f('hero')!;

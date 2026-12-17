@@ -39,7 +39,7 @@ export default async function SeoPage({ searchParams }: { searchParams: Promise<
       <div className="mb-5 space-y-3">
         {sp.done ? <Notice kind="success" role="status">Redirect saved. It takes effect immediately.</Notice> : null}
         {sp.error ? <Notice kind="error" role="alert">{sp.error.slice(0, 300)}</Notice> : null}
-        <Notice kind="info">The site is kept out of search engines (noindex) until launch is approved. Google Search Console is verified with the file /googlede3553f73dfe7877.html, which is part of the code and not managed here.</Notice>
+        <Notice kind="info">The live website is open to search engines. Single pages are hidden with the noindex setting in their own record, and policies stay hidden until management approves them. Google Search Console is verified with the file /googlede3553f73dfe7877.html, which is part of the code and not managed here.</Notice>
       </div>
 
       {canEdit ? (

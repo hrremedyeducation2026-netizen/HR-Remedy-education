@@ -92,9 +92,7 @@ export async function publishVisual(input: { pageKey: string; version: number; n
   const snap = await loadSnapshot(db, k);
   if (snap.version !== input.version) return { ok: false, message: 'This page changed after you opened it. Reload before publishing.' };
   const kind = (k.t.binding === 'shared' ? 'setting' : k.t.binding === 'layout' ? 'page' : k.t.entityKind) as ContentKind;
-  let blockers = publishBlockers(kind, snap.doc ?? {});
-  // SEO for layout pages (other than home) stays in code, so its fields do not block publishing.
-  if (k.t.binding === 'layout' && k.t.id !== 'home') blockers = blockers.filter((b) => !/SEO title|meta description/.test(b));
+  const blockers = publishBlockers(kind, snap.doc ?? {});
   const check = validateLayout(k.t, snap.draft);
   if (!check.ok) blockers.push('Some saved fields are no longer valid. Open the page, fix the highlighted fields and save.');
   if (blockers.length) return { ok: false, message: `Not published yet: ${blockers.join(' ')}` };

@@ -2,26 +2,27 @@ import { BRAND } from '@hrri/shared';
 import { ContactClient } from '@/components/proto/PagesClient';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getCatalogue } from '@/lib/data';
-import { buildMetadata, localBusinessJsonLd } from '@/lib/seo';
+import { localBusinessJsonLd } from '@/lib/seo';
+import { getContact } from '@/lib/cms/site-content';
+import { pageMetadata } from '@/lib/cms/visual/metadata';
 import { getPageCopy, getSharedCopy } from '@/lib/cms/visual/server';
 import { SOCIAL_DEFAULTS, safeSocial } from '@/lib/social';
 import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
 
 
 export const revalidate = 3600;
-export const metadata = buildMetadata({
-  title: 'Contact & Location',
-  description: `Contact HR Remedy India Education: call ${BRAND.phoneDisplay}, email ${BRAND.email} or visit the training centre in Baner, Pune.`,
-  path: '/contact',
-});
+export const generateMetadata = async () => {
+  const { phone, email } = await getContact();
+  return pageMetadata('contact', { phone, email });
+};
 
 export default async function ContactPage() {
-  const [{ programmes, categories }, L, footer] = await Promise.all([getCatalogue(), getPageCopy('contact'), getSharedCopy('shared-footer')]);
+  const [{ programmes, categories }, L, footer, contact] = await Promise.all([getCatalogue(), getPageCopy('contact'), getSharedCopy('shared-footer'), getContact()]);
   const social = safeSocial((footer.copy.social?.accounts as unknown) ?? SOCIAL_DEFAULTS);
   return (
     <>
-      <JsonLd data={localBusinessJsonLd()} />
-      <ContactClient programmes={programmes} categories={categories} hero={L.copy.hero as never} social={social} />
+      <JsonLd data={localBusinessJsonLd(contact)} />
+      <ContactClient programmes={programmes} categories={categories} copy={L.copy} social={social} />
       <CmsExtraBlocks blocks={L.blocks} />
     </>
   );

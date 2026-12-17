@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { ChevronDown, ChevronRight, ExternalLink, Search } from 'lucide-react';
+import thumbs from '@/lib/cms/visual/thumbs.json';
 import { Badge, btn, EmptyState, inputCls, ist, PageHeader, Pagination, Table, Td, Th } from '@/components/admin/ui';
 import { requireStaff } from '@/lib/admin/auth';
 import { can } from '@/lib/admin/permissions';
@@ -20,6 +21,7 @@ const GROUPS: { id: TemplateGroup; label: string }[] = [
   { id: 'policies', label: 'Policies' },
 ];
 const PAGE = 50;
+const THUMBS = new Set<string>(thumbs);
 
 type Row = { id: string; kind: string; slug: string; path: string | null; status: string; parent_id: string | null; published_version: number | null; updated_at: string; content_drafts: { data: Record<string, any>; version: number; updated_at: string; updated_by: string | null } | { data: Record<string, any>; version: number; updated_at: string; updated_by: string | null }[] | null };
 const draftOf = (r: Row) => (Array.isArray(r.content_drafts) ? r.content_drafts[0] : r.content_drafts);
@@ -91,7 +93,14 @@ export default async function CmsPage({ searchParams }: { searchParams: Promise<
     const cov = coverage(t);
     const d = row ? draftOf(row) : null;
     return (
-      <li className="rounded-md px-2 py-2 hover:bg-brand-50/60">
+      <li className="flex gap-3 rounded-md px-2 py-2 hover:bg-brand-50/60">
+        {/* Screenshots are made by scripts/cms/thumbs.mts; a page without one shows nothing. */}
+        {THUMBS.has(t.id) ? (
+          <Link href={editHref(`t:${t.id}`)} tabIndex={-1} aria-hidden="true" className="hidden shrink-0 sm:block">
+            <img src={`/assets/cms-thumbs/${t.id}.webp`} alt="" width={128} height={80} loading="lazy" className="rounded border border-line bg-white" />
+          </Link>
+        ) : null}
+        <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-2">
           <Link href={editHref(`t:${t.id}`)} className="font-semibold text-brand-950 underline-offset-2 hover:underline">
             {t.label}
@@ -105,6 +114,25 @@ export default async function CmsPage({ searchParams }: { searchParams: Promise<
           </span>
           {d ? <span>Updated {ist(d.updated_at)}{d.updated_by && names.get(d.updated_by) ? ` by ${names.get(d.updated_by)}` : ''}</span> : null}
           {t.binding === 'shared' && !canEditShared ? <span>Publishers only</span> : null}
+        </div>
+        <details className="mt-1 text-xs">
+          <summary className="inline-block cursor-pointer rounded py-1 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-gold-700">
+            Sections<span className="sr-only"> of {t.label}</span> ({cov.total})
+          </summary>
+          <ol className="mt-1 list-decimal space-y-2 pl-5">
+            {t.sections.filter((s) => !s.shared && s.kind !== 'Slot').map((s) => (
+              <li key={s.id}>
+                <Link href={`${editHref(`t:${t.id}`)}&section=${s.id}`} className="underline underline-offset-2">
+                  {s.label}
+                </Link>{' '}
+                <span className="text-ink-muted">
+                  {s.kind}
+                  {s.control === 'code' ? ', code-controlled' : s.editIn && !s.fields.length ? ', edited in a shared area' : ''}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </details>
         </div>
       </li>
     );
@@ -306,11 +334,16 @@ export default async function CmsPage({ searchParams }: { searchParams: Promise<
         <ul className="flex flex-wrap gap-2">
           {[
             ['/admin/content?kind=metric', 'Claims & statistics', 'Every public number, with evidence and review state'],
-            ['/admin/cms/technology', 'Technology library', 'Tool marks, licences and which are awaiting artwork'],
+            ['/admin/cms/technology', 'Technology library', 'Tools, logos, descriptions and where each one is shown'],
             ['/admin/media', 'Media library', 'Images, alt text and where they are used'],
             ['/admin/organisations', 'Organisations', 'Client and employer logos'],
             ['/admin/content?kind=success_story', 'Student videos', 'YouTube stories and posters'],
             ['/admin/cms/edit?page=t%3Ashared-footer', 'Social accounts', 'Footer and Contact page links'],
+            ['/admin/cms/edit?page=t%3Ashared-contact', 'Contact details', 'Phone, email, address and hours on every page'],
+            ['/admin/content?kind=award', 'Awards', 'Awards by year'],
+            ['/admin/content?kind=certification', 'Certifications', 'Registration marks and their status'],
+            ['/admin/content?kind=testimonial', 'Testimonials', 'Client and learner quotes'],
+            ['/admin/content?kind=faq', 'FAQs', 'Questions on the home and FAQ pages'],
           ].map(([href, label, hint]) => (
             <li key={href}>
               <Link href={href} className="block rounded-lg border border-line bg-white px-3 py-2 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-gold-700">

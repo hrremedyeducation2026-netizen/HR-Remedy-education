@@ -11,10 +11,22 @@ import { catById } from '@/lib/proto/site';
 import { CourseCard } from '@/components/proto/CourseCard';
 import { Tabs } from '@/components/proto/ui';
 
+export interface ExplorerCopy {
+  eyebrow: string;
+  heading: string;
+  searchLabel: string;
+  placeholder: string;
+  featured: string;
+  all: string;
+  compare: { label: string; href: string };
+}
+
 export function ProgrammeExplorerProto({
   categories,
   programmes,
+  copy,
 }: {
+  copy: ExplorerCopy;
   categories: TrainingCategory[];
   programmes: ProgrammeView[];
 }) {
@@ -51,15 +63,15 @@ export function ProgrammeExplorerProto({
       <div className="wrap">
         <div className="section-head">
           <div>
-            <span className="eyebrow">Practical Training explorer</span>
+            {copy.eyebrow && <span className="eyebrow">{copy.eyebrow}</span>}
             <h2 id="pe-h">
-              {programmes.length} practical training programmes across {categories.length} training areas
+              {copy.heading.replace('{programmeCount}', String(programmes.length)).replace('{categoryCount}', String(categories.length))}
             </h2>
           </div>
           <div>
             <PaperAccent variant="portfolio" size={146} className="pe-art" />
             <label htmlFor="pe-q" className="small" style={{ fontWeight: 600 }}>
-              Search Practical Training
+              {copy.searchLabel}
             </label>
             <div style={{ position: 'relative', marginTop: 6 }}>
               <Search size={18} style={{ position: 'absolute', left: 14, top: 15, color: 'var(--ink-500)' }} aria-hidden />
@@ -67,7 +79,7 @@ export function ProgrammeExplorerProto({
                 id="pe-q"
                 className="input"
                 style={{ paddingLeft: 42 }}
-                placeholder="e.g. payroll, SEO, medical coding"
+                placeholder={copy.placeholder}
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
               />
@@ -81,7 +93,7 @@ export function ProgrammeExplorerProto({
             value={tab}
             onChange={setTab}
             tabs={[
-              { id: 'all', label: 'Featured' },
+              { id: 'all', label: copy.featured },
               ...categories.map((c) => {
                 const fam = CAT_SLUG_TO_FAMILY[c.slug] ?? 'hr';
                 return {
@@ -122,12 +134,14 @@ export function ProgrammeExplorerProto({
             className="btn btn-ghost"
             href={q ? `/search?q=${encodeURIComponent(q)}` : tab === 'all' ? '/training' : `/training/${tab}`}
           >
-            {q ? 'See all results' : tab === 'all' ? 'Explore All Practical Training' : `Explore ${activeCategory?.name ?? ''}`}
+            {q ? 'See all results' : tab === 'all' ? copy.all : `Explore ${activeCategory?.name ?? ''}`}
             <ArrowRight size={16} className="arr" />
           </Link>
-          <Link className="btn btn-soft" href="/compare">
-            Compare Practical Training
-          </Link>
+          {copy.compare.label && copy.compare.href && (
+            <Link className="btn btn-soft" href={copy.compare.href}>
+              {copy.compare.label}
+            </Link>
+          )}
         </div>
       </div>
     </section>

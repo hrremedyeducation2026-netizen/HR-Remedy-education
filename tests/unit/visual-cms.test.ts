@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { diffLayouts, fillTokens, newBlockId, resolveLayout, toStored, validateLayout } from '../../apps/web/src/lib/cms/visual/resolve';
 import { CUSTOM_BLOCKS, type ResolvedBlock } from '../../apps/web/src/lib/cms/visual/spec';
@@ -82,15 +82,21 @@ describe('visual CMS manifest', () => {
     expect(fillTokens('Since {foundingYear}, {unknown}', { foundingYear: 2004 })).toBe('Since 2004, {unknown}');
   });
 
-  it('every layout template section is referenced by its renderer', () => {
-    // A section id that a page renderer never reads would be an editable field with no effect.
-    const files: Record<string, string> = {
-      home: 'apps/web/src/app/(site)/page.tsx',
-      about: 'apps/web/src/app/(site)/about/page.tsx',
-    };
-    for (const [id, file] of Object.entries(files)) {
-      const src = readFileSync(file, 'utf8');
-      for (const s of TEMPLATE_BY_ID[id].sections.filter((x) => !x.shared && x.control !== 'code')) expect(src, `${id}.${s.id}`).toMatch(new RegExp(`['"]?${s.id}['"]?\\s*:|copy\\.${s.id}\\b|c\\.${s.id}\\b|'${s.id}'`));
-    }
+  it('every editable field is read somewhere on the public site', () => {
+    // A field that no renderer reads would be an editable box with no effect.
+    const root = 'apps/web/src/';
+    const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : /\.tsx?$/.test(e.name) ? [readFileSync(`${d}/${e.name}`, 'utf8')] : []));
+    const src = [...walk(`${root}app/(site)`), ...['proto', 'layout', 'home', 'landing', 'cms', 'animation'].flatMap((d) => (existsSync(`${root}components/${d}`) ? walk(`${root}components/${d}`) : [])), ...['contact', 'family-copy', 'site-content', 'technology'].map((f) => readFileSync(`${root}lib/proto/${f}.ts`, 'utf8')), readFileSync(`${root}lib/cms/visual/metadata.ts`, 'utf8')].join('\n');
+    const dead: string[] = [];
+    for (const t of TEMPLATES.filter((x) => x.binding !== 'entity')) for (const s of t.sections.filter((x) => !x.shared)) for (const f of s.fields) if (!new RegExp(`[.]${f.id}\\b|[{,]\\s*${f.id}\\s*[,}:]|'${f.id}'`).test(src)) dead.push(`${t.id}.${s.id}.${f.id}`);
+    expect(dead).toEqual([]);
+  });
+
+  it('every section link to another editor points at an existing template', () => {
+    for (const t of TEMPLATES) for (const s of t.sections) if (s.editIn) expect(TEMPLATE_BY_ID[s.editIn.slice(2)], `${t.id}.${s.id}`).toBeTruthy();
+  });
+
+  it('every section without fields says where its content is managed', () => {
+    for (const t of TEMPLATES) for (const s of t.sections.filter((x) => !x.shared && !x.fields.length)) expect(s.codeNote || s.editIn, `${t.id}.${s.id}`).toBeTruthy();
   });
 });

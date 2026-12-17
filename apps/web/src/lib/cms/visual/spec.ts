@@ -35,7 +35,7 @@ export interface FieldSpec {
   min?: number;
   required?: boolean;
   hint?: string;
-  /** Sub-fields of one repeatable item (type "items"). Only text/textarea/lines/link/bool. */
+  /** Sub-fields of one repeatable item (type "items"). Any type except video and items. */
   itemFields?: FieldSpec[];
   /** Label used for one repeatable item, e.g. "fact". */
   itemLabel?: string;
@@ -66,6 +66,8 @@ export interface SectionSpec {
   heading?: boolean;
   /** Shared block id when this section is edited once for the whole site. */
   shared?: string;
+  /** Editor key of the shared template that holds the content shown here, e.g. `t:shared-sections`. */
+  editIn?: string;
   codeNote?: string;
 }
 
@@ -98,6 +100,8 @@ export interface TemplateSpec {
   /** Current, code-controlled SEO values. Shown as inherited; never changed from the visual editor. */
   seo?: { title: string; description: string };
   note?: string;
+  /** Editor key of the page shown while editing a shared template. Default: the home page. */
+  preview?: string;
 }
 
 // ── Curated custom blocks ──────────────────────────────────────────────────
