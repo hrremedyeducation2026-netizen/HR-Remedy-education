@@ -34,7 +34,7 @@
     "db:restore": "tsx scripts/database/restore.ts",
     "catalogue:build": "node scripts/imports/build-catalogue.mjs",
     "seo:audit": "tsx scripts/seo/audit.ts",
-    "seo:keywords": "node scripts/seo/build-keyword-master.mjs",
+    "seo:keywords": "tsx scripts/seo/build-keyword-master.ts",
     "media:load-test": "tsx scripts/media/load-test.ts",
     "readiness": "tsx scripts/testing/readiness.ts",
     "lighthouse": "node scripts/testing/lighthouse.mjs",
