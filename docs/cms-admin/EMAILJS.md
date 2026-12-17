@@ -66,6 +66,7 @@ When email is sent:
 | `{{consent}}` | "Confirmed". The tick, server time and text version (`contact-consent-2026-12`) are stored with the enquiry |
 | `{{time}}` | time received by the server, Asia/Kolkata |
 | `{{reference}}` | enquiry reference shown to the learner |
+| `{{source}}` | form label and page path, e.g. "Contact page · /contact" (optional in the template) |
 | `{{to_email}}`, `{{from_name}}`, `{{reply_to}}`, `{{subject}}` | see the template settings above |
 
 ## Learner template (`EMAILJS_TEMPLATE_STUDENT`)

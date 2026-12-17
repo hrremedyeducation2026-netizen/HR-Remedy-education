@@ -64,7 +64,7 @@ export function currentAdapter(): NotificationAdapter | null {
   return null;
 }
 
-const LEAD_EMAIL_COLUMNS = 'reference, full_name, mobile_e164, email, programme_label, learning_mode, city, callback_window, message, consent_given, created_at';
+const LEAD_EMAIL_COLUMNS = 'reference, full_name, mobile_e164, email, programme_label, learning_mode, city, callback_window, message, consent_given, created_at, source_form, source_route';
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**

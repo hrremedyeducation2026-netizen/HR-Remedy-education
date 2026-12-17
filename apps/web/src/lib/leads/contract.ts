@@ -207,6 +207,8 @@ export interface StoredLeadForEmail {
   message: string | null;
   consent_given: boolean;
   created_at: string;
+  source_form?: string | null;
+  source_route?: string | null;
 }
 
 /**
@@ -231,7 +233,8 @@ export function staffTemplateParams(l: StoredLeadForEmail, to: string = staffRec
     to_email: to,
     from_name: FROM_NAME,
     reply_to: l.email && EMAIL_OK.test(l.email) ? l.email : '',
-    subject: `New Training Enquiry | ${programme} | ${l.full_name} | ${l.reference}`,
+    // One line only: the subject becomes a mail header, so line breaks are removed.
+    subject: `New Training Enquiry | ${programme} | ${l.full_name} | ${l.reference}`.replace(/[\r\n]+/g, ' '),
     reference: l.reference,
     name: l.full_name,
     mobile: tenDigitMobile(l.mobile_e164),
@@ -243,6 +246,8 @@ export function staffTemplateParams(l: StoredLeadForEmail, to: string = staffRec
     message: l.message ?? '',
     consent: l.consent_given ? 'Confirmed' : 'Not collected',
     time: formatIst(l.created_at),
+    // Where the enquiry came from: the form label and the page path (both stored server-side by the intake).
+    source: [l.source_form, l.source_route].filter(Boolean).join(' · '),
   };
 }
 
