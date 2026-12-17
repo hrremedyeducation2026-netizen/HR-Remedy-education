@@ -2,6 +2,8 @@
 
 **Date:** 2026-12-17. **PR:** https://github.com/hrremedyeducation2026-netizen/HR-Remedy-education/pull/1
 
+> **Update, 2026-12-17:** PR #1 is merged (fa98a23) and live. The sections below record the state before the merge. The current state is in [CODEX-PROJECT-HANDOVER.md](../CODEX-PROJECT-HANDOVER.md). The statement below that device preview, click-to-select and section duplication were missing was wrong: the editor already had them.
+
 ## Where things stand
 
 | Stage | Status |

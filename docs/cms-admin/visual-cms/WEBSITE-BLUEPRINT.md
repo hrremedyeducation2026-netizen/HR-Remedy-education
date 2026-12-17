@@ -19,8 +19,8 @@ Open **Admin → CMS** (`/admin/cms`, page title "Content Management System"). S
 
 Full counts and field-level coverage: [CMS-COVERAGE.csv](CMS-COVERAGE.csv).
 
-- **Routes:** 52 public route files. 23 are in the visual CMS. 29 are utility, legacy or private routes, each with a reason. None is unclassified.
-- **Sections:** 120 template sections. 71 are fully editable, 17 have editable copy around code-controlled content, and 32 are code-controlled.
+- **Routes:** 52 public route files. 25 are in the visual CMS. 27 are utility, legacy or private routes, each with a reason. None is unclassified.
+- **Sections:** 210 template sections. 159 are fully editable, 44 have editable copy around code-controlled content, and 7 (the interactive student tools) are code-controlled. See [CMS-COVERAGE-REPORT.md](../CMS-COVERAGE-REPORT.md).
 
 `npm run cms:inventory -- --check` fails if a new public route is not classified.
 
