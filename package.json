@@ -2,7 +2,7 @@
   "name": "hr-remedy-education",
   "private": true,
   "version": "1.0.0",
-  "description": "HR Remedy India Education \u00e2\u20ac\u201d production EdTech platform (Next.js + Express + MongoDB)",
+  "description": "HR Remedy India Education â€” production EdTech platform (Next.js + Express + MongoDB)",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=22.12.0"
@@ -34,10 +34,11 @@
     "db:restore": "tsx scripts/database/restore.ts",
     "catalogue:build": "node scripts/imports/build-catalogue.mjs",
     "seo:audit": "tsx scripts/seo/audit.ts",
-    "seo:keywords": "node scripts/seo/build-keyword-master.mjs",
+    "seo:keywords": "tsx scripts/seo/build-keyword-master.ts",
     "media:load-test": "tsx scripts/media/load-test.ts",
     "readiness": "tsx scripts/testing/readiness.ts",
-    "lighthouse": "node scripts/testing/lighthouse.mjs"
+    "lighthouse": "node scripts/testing/lighthouse.mjs",
+    "cms:inventory": "tsx scripts/cms/inventory.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",

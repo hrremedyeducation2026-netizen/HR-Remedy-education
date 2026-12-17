@@ -4,6 +4,8 @@ import { STUDENT_TOOLS } from '@hrri/content';
 import { ToolGrid } from '@/components/proto/ToolGrid';
 import { Crumbs, PageHero } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { getPageCopy } from '@/lib/cms/visual/server';
+import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
 import { buildMetadata, itemListJsonLd } from '@/lib/seo';
 
 export const metadata = buildMetadata({
@@ -14,16 +16,13 @@ export const metadata = buildMetadata({
 
 const toolHref = (slug: string) => (slug === 'compare' || slug === 'saved' ? `/${slug}` : `/free-student-tools/${slug}`);
 
-export default function ToolsPage() {
+export default async function ToolsPage() {
+  const L = await getPageCopy('tools');
   return (
     <>
       <JsonLd data={itemListJsonLd(STUDENT_TOOLS.map((t) => ({ name: t.title, path: toolHref(t.slug) })))} />
       <Crumbs items={[{ label: 'Free Student Tools' }]} />
-      <PageHero
-        eyebrow="Free Student Tools"
-        title="Plan your next step privately"
-        lede="Practical self-assessment tools. Everything runs in your browser, needs no sign-up, and stores nothing on a server."
-      />
+      <PageHero eyebrow={L.copy.hero.eyebrow} title={L.copy.hero.title} lede={L.copy.hero.lede} />
       <section className="section-tight">
         <div className="wrap">
           <ToolGrid />
@@ -40,6 +39,7 @@ export default function ToolsPage() {
           </div>
         </div>
       </section>
+      <CmsExtraBlocks blocks={L.blocks} />
     </>
   );
 }

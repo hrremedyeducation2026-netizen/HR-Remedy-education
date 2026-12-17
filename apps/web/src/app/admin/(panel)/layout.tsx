@@ -5,7 +5,13 @@ import { signOutAction } from '@/lib/admin/actions/auth';
 import { can, ROLE_LABEL, type Permission } from '@/lib/admin/permissions';
 
 const NAV: { label: string; items: { href: string; label: string; perm: Permission }[] }[] = [
-  { label: 'Overview', items: [{ href: '/admin', label: 'Dashboard', perm: 'content.view' }] },
+  {
+    label: 'Overview',
+    items: [
+      { href: '/admin', label: 'Dashboard', perm: 'content.view' },
+      { href: '/admin/cms', label: 'CMS', perm: 'content.view' },
+    ],
+  },
   { label: 'Enquiries', items: [{ href: '/admin/enquiries', label: 'Enquiry inbox', perm: 'leads.view' }] },
   {
     label: 'Website content',

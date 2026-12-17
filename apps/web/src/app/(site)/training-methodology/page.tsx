@@ -1,5 +1,8 @@
 import { MethodologyClient } from '@/components/proto/PagesClient';
 import { buildMetadata } from '@/lib/seo';
+import { getPageCopy } from '@/lib/cms/visual/server';
+import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
+
 
 export const metadata = buildMetadata({
   title: 'Training Methodology',
@@ -7,6 +10,12 @@ export const metadata = buildMetadata({
   path: '/training-methodology',
 });
 
-export default function TrainingMethodologyPage() {
-  return <MethodologyClient />;
+export default async function TrainingMethodologyPage() {
+  const L = await getPageCopy('methodology');
+  return (
+    <>
+      <MethodologyClient hero={L.copy.hero as never} />
+      <CmsExtraBlocks blocks={L.blocks} />
+    </>
+  );
 }

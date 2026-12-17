@@ -196,6 +196,7 @@ export function formatIst(iso: string | Date): string {
 }
 
 export interface StoredLeadForEmail {
+  reference: string;
   full_name: string;
   mobile_e164: string;
   email: string | null;
@@ -206,17 +207,32 @@ export interface StoredLeadForEmail {
   message: string | null;
   consent_given: boolean;
   created_at: string;
+  source_form?: string | null;
+  source_route?: string | null;
 }
 
 /**
  * Parameters for the corrected EMAILJS_TEMPLATE_STAFF template (agreed mapping).
  * Values are plain text: EmailJS escapes {{var}} output, and nothing here is pre-rendered HTML.
  * Optional values are empty strings, never the literal "undefined" or "null".
- * `mobile` is ten digits because the template's call link already adds +91.
+ * `phone` is ten digits because the template's call link already adds +91.
  */
+/** The confirmed training desk. Staff alerts always go here; the browser can never choose a recipient. */
+export const STAFF_RECIPIENT = 'training@hrremedyindia.com';
+export const FROM_NAME = 'HR Remedy India Education';
+const EMAIL_OK = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/;
 export function staffTemplateParams(l: StoredLeadForEmail): Record<string, string> {
+  const programme = l.programme_label || NOT_SURE_PROGRAMME;
   return {
+    to_email: STAFF_RECIPIENT,
+    from_name: FROM_NAME,
+    reply_to: l.email && EMAIL_OK.test(l.email) ? l.email : '',
+    // One line only: the subject becomes a mail header, so line breaks are removed.
+    subject: `New Training Enquiry | ${programme} | ${l.full_name} | ${l.reference}`.replace(/[\r\n]+/g, ' '),
+    reference: l.reference,
     name: l.full_name,
+    phone: tenDigitMobile(l.mobile_e164),
+    // Same value under the original field name: the dashboard template may use either {{phone}} or {{mobile}}.
     mobile: tenDigitMobile(l.mobile_e164),
     email: l.email ?? '',
     programme: l.programme_label || NOT_SURE_PROGRAMME,
@@ -226,12 +242,19 @@ export function staffTemplateParams(l: StoredLeadForEmail): Record<string, strin
     message: l.message ?? '',
     consent: l.consent_given ? 'Confirmed' : 'Not collected',
     time: formatIst(l.created_at),
+    // Where the enquiry came from: the form label and the page path (both stored server-side by the intake).
+    source: [l.source_form, l.source_route].filter(Boolean).join(' · '),
   };
 }
 
 /** Parameters for EMAILJS_TEMPLATE_STUDENT. Only queued when a valid email exists; no internal data. */
 export function studentTemplateParams(l: StoredLeadForEmail): Record<string, string> {
   return {
+    to_email: l.email ?? '',
+    from_name: FROM_NAME,
+    reply_to: STAFF_RECIPIENT,
+    subject: 'Thank you for your enquiry – HR Remedy India Education',
+    reference: l.reference,
     name: l.full_name,
     email: l.email ?? '',
     programme: l.programme_label || NOT_SURE_PROGRAMME,

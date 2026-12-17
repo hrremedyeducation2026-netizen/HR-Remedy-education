@@ -1,0 +1,171 @@
+source,path,sitemap_loc,in_sitemap,crawl_status,canonical,noindex,host_note,issues
+local-build,/,http://localhost:3000/,yes,200,/,false,,
+local-build,/training,http://localhost:3000/training,yes,200,/training,false,,
+local-build,/online-training,http://localhost:3000/online-training,yes,200,/online-training,false,,
+local-build,/classroom-training,http://localhost:3000/classroom-training,yes,200,/classroom-training,false,,
+local-build,/blog,http://localhost:3000/blog,yes,200,/blog,false,,
+local-build,/free-student-tools,http://localhost:3000/free-student-tools,yes,200,/free-student-tools,false,,
+local-build,/about,http://localhost:3000/about,yes,200,/about,false,,
+local-build,/contact,http://localhost:3000/contact,yes,200,/contact,false,,
+local-build,/counselling,http://localhost:3000/counselling,yes,200,/counselling,false,,
+local-build,/faq,http://localhost:3000/faq,yes,200,/faq,false,,
+local-build,/industry-connections,http://localhost:3000/industry-connections,yes,200,/industry-connections,false,,
+local-build,/student-success-stories,http://localhost:3000/student-success-stories,yes,200,/student-success-stories,false,,
+local-build,/free-student-tools/career-path-finder,http://localhost:3000/free-student-tools/career-path-finder,yes,200,/free-student-tools/career-path-finder,false,,
+local-build,/free-student-tools/industry-readiness,http://localhost:3000/free-student-tools/industry-readiness,yes,200,/free-student-tools/industry-readiness,false,,
+local-build,/free-student-tools/resume-checker,http://localhost:3000/free-student-tools/resume-checker,yes,200,/free-student-tools/resume-checker,false,,
+local-build,/free-student-tools/mock-interview,http://localhost:3000/free-student-tools/mock-interview,yes,200,/free-student-tools/mock-interview,false,,
+local-build,/free-student-tools/skill-gap,http://localhost:3000/free-student-tools/skill-gap,yes,200,/free-student-tools/skill-gap,false,,
+local-build,/free-student-tools/career-roadmap,http://localhost:3000/free-student-tools/career-roadmap,yes,200,/free-student-tools/career-roadmap,false,,
+local-build,/free-student-tools/workplace-challenge,http://localhost:3000/free-student-tools/workplace-challenge,yes,200,/free-student-tools/workplace-challenge,false,,
+local-build,/training/hr,http://localhost:3000/training/hr,yes,200,/training/hr,false,,
+local-build,/training/digital-marketing,http://localhost:3000/training/digital-marketing,yes,200,/training/digital-marketing,false,,
+local-build,/training/clinical-research,http://localhost:3000/training/clinical-research,yes,200,/training/clinical-research,false,,
+local-build,/training/pharmaceutical,http://localhost:3000/training/pharmaceutical,yes,200,/training/pharmaceutical,false,,
+local-build,/training/data-science,http://localhost:3000/training/data-science,yes,200,/training/data-science,false,,
+local-build,/training/entrepreneurship,http://localhost:3000/training/entrepreneurship,yes,200,/training/entrepreneurship,false,,
+local-build,/training/hr/generalist,http://localhost:3000/training/hr/generalist,yes,200,/training/hr/generalist,false,,
+local-build,/training/hr/pg-diploma-hrm,http://localhost:3000/training/hr/pg-diploma-hrm,yes,200,/training/hr/pg-diploma-hrm,false,,
+local-build,/training/hr/analytics,http://localhost:3000/training/hr/analytics,yes,200,/training/hr/analytics,false,,
+local-build,/training/hr/audit,http://localhost:3000/training/hr/audit,yes,200,/training/hr/audit,false,,
+local-build,/training/hr/payroll,http://localhost:3000/training/hr/payroll,yes,200,/training/hr/payroll,false,,
+local-build,/training/hr/compensation-benefits,http://localhost:3000/training/hr/compensation-benefits,yes,200,/training/hr/compensation-benefits,false,,
+local-build,/training/hr/performance-management,http://localhost:3000/training/hr/performance-management,yes,200,/training/hr/performance-management,false,,
+local-build,/training/hr/hr-business-partner,http://localhost:3000/training/hr/hr-business-partner,yes,200,/training/hr/hr-business-partner,false,,
+local-build,/training/hr/advanced-hr-practices,http://localhost:3000/training/hr/advanced-hr-practices,yes,200,/training/hr/advanced-hr-practices,false,,
+local-build,/training/hr/digital-hr,http://localhost:3000/training/hr/digital-hr,yes,200,/training/hr/digital-hr,false,,
+local-build,/training/hr/ai-in-hr,http://localhost:3000/training/hr/ai-in-hr,yes,200,/training/hr/ai-in-hr,false,,
+local-build,/training/hr/global-payroll,http://localhost:3000/training/hr/global-payroll,yes,200,/training/hr/global-payroll,false,,
+local-build,/training/digital-marketing/digital-marketing-with-ai,http://localhost:3000/training/digital-marketing/digital-marketing-with-ai,yes,200,/training/digital-marketing/digital-marketing-with-ai,false,,
+local-build,/training/digital-marketing/seo,http://localhost:3000/training/digital-marketing/seo,yes,200,/training/digital-marketing/seo,false,,
+local-build,/training/digital-marketing/social-media-marketing,http://localhost:3000/training/digital-marketing/social-media-marketing,yes,200,/training/digital-marketing/social-media-marketing,false,,
+local-build,/training/digital-marketing/google-ads,http://localhost:3000/training/digital-marketing/google-ads,yes,200,/training/digital-marketing/google-ads,false,,
+local-build,/training/digital-marketing/google-analytics,http://localhost:3000/training/digital-marketing/google-analytics,yes,200,/training/digital-marketing/google-analytics,false,,
+local-build,/training/digital-marketing/affiliate-marketing,http://localhost:3000/training/digital-marketing/affiliate-marketing,yes,200,/training/digital-marketing/affiliate-marketing,false,,
+local-build,/training/digital-marketing/meta-ads,http://localhost:3000/training/digital-marketing/meta-ads,yes,200,/training/digital-marketing/meta-ads,false,,
+local-build,/training/digital-marketing/performance-marketing,http://localhost:3000/training/digital-marketing/performance-marketing,yes,200,/training/digital-marketing/performance-marketing,false,,
+local-build,/training/clinical-research/pg-diploma-clinical-research,http://localhost:3000/training/clinical-research/pg-diploma-clinical-research,yes,200,/training/clinical-research/pg-diploma-clinical-research,false,,
+local-build,/training/clinical-research/clinical-trials,http://localhost:3000/training/clinical-research/clinical-trials,yes,200,/training/clinical-research/clinical-trials,false,,
+local-build,/training/clinical-research/clinical-data-management,http://localhost:3000/training/clinical-research/clinical-data-management,yes,200,/training/clinical-research/clinical-data-management,false,,
+local-build,/training/clinical-research/pharmacovigilance,http://localhost:3000/training/clinical-research/pharmacovigilance,yes,200,/training/clinical-research/pharmacovigilance,false,,
+local-build,/training/clinical-research/medical-coding,http://localhost:3000/training/clinical-research/medical-coding,yes,200,/training/clinical-research/medical-coding,false,,
+local-build,/training/clinical-research/regulatory-affairs,http://localhost:3000/training/clinical-research/regulatory-affairs,yes,200,/training/clinical-research/regulatory-affairs,false,,
+local-build,/training/clinical-research/medical-writing,http://localhost:3000/training/clinical-research/medical-writing,yes,200,/training/clinical-research/medical-writing,false,,
+local-build,/training/pharmaceutical/sales-marketing,http://localhost:3000/training/pharmaceutical/sales-marketing,yes,200,/training/pharmaceutical/sales-marketing,false,,
+local-build,/training/pharmaceutical/brand-management,http://localhost:3000/training/pharmaceutical/brand-management,yes,200,/training/pharmaceutical/brand-management,false,,
+local-build,/training/pharmaceutical/quality-control-assurance,http://localhost:3000/training/pharmaceutical/quality-control-assurance,yes,200,/training/pharmaceutical/quality-control-assurance,false,,
+local-build,/training/pharmaceutical/production-manufacturing,http://localhost:3000/training/pharmaceutical/production-manufacturing,yes,200,/training/pharmaceutical/production-manufacturing,false,,
+local-build,/training/data-science/python,http://localhost:3000/training/data-science/python,yes,200,/training/data-science/python,false,,
+local-build,/training/data-science/data-analytics,http://localhost:3000/training/data-science/data-analytics,yes,200,/training/data-science/data-analytics,false,,
+local-build,/training/data-science/machine-learning,http://localhost:3000/training/data-science/machine-learning,yes,200,/training/data-science/machine-learning,false,,
+local-build,/training/data-science/artificial-intelligence,http://localhost:3000/training/data-science/artificial-intelligence,yes,200,/training/data-science/artificial-intelligence,false,,
+local-build,/training/data-science/deep-learning,http://localhost:3000/training/data-science/deep-learning,yes,200,/training/data-science/deep-learning,false,,
+local-build,/training/data-science/generative-ai,http://localhost:3000/training/data-science/generative-ai,yes,200,/training/data-science/generative-ai,false,,
+local-build,/training/entrepreneurship/business-start-up,http://localhost:3000/training/entrepreneurship/business-start-up,yes,200,/training/entrepreneurship/business-start-up,false,,
+local-build,/training/entrepreneurship/profitable-small-business,http://localhost:3000/training/entrepreneurship/profitable-small-business,yes,200,/training/entrepreneurship/profitable-small-business,false,,
+local-build,/training/entrepreneurship/entrepreneurship-training,http://localhost:3000/training/entrepreneurship/entrepreneurship-training,yes,200,/training/entrepreneurship/entrepreneurship-training,false,,
+local-build,/training/entrepreneurship/start-up-india-scheme,http://localhost:3000/training/entrepreneurship/start-up-india-scheme,yes,200,/training/entrepreneurship/start-up-india-scheme,false,,
+local-build,/training/entrepreneurship/start-up-india-learning-programme,http://localhost:3000/training/entrepreneurship/start-up-india-learning-programme,yes,200,/training/entrepreneurship/start-up-india-learning-programme,false,,
+local-build,/training/hr/pune,http://localhost:3000/training/hr/pune,yes,200,/training/hr/pune,false,,
+local-build,/training/digital-marketing/pune,http://localhost:3000/training/digital-marketing/pune,yes,200,/training/digital-marketing/pune,false,,
+local-build,/training/clinical-research/pune,http://localhost:3000/training/clinical-research/pune,yes,200,/training/clinical-research/pune,false,,
+local-build,/training/pharmaceutical/pune,http://localhost:3000/training/pharmaceutical/pune,yes,200,/training/pharmaceutical/pune,false,,
+local-build,/training/data-science/pune,http://localhost:3000/training/data-science/pune,yes,200,/training/data-science/pune,false,,
+local-build,/training/entrepreneurship/pune,http://localhost:3000/training/entrepreneurship/pune,yes,200,/training/entrepreneurship/pune,false,,
+local-build,/blog/what-does-an-hr-generalist-do,http://localhost:3000/blog/what-does-an-hr-generalist-do,yes,200,/blog/what-does-an-hr-generalist-do,false,,
+local-build,/blog/hr-interview-questions-for-freshers,http://localhost:3000/blog/hr-interview-questions-for-freshers,yes,200,/blog/hr-interview-questions-for-freshers,false,,
+local-build,/blog/payroll-career-path,http://localhost:3000/blog/payroll-career-path,yes,200,/blog/payroll-career-path,false,,
+local-build,/blog/pharmacovigilance-career-guide,http://localhost:3000/blog/pharmacovigilance-career-guide,yes,200,/blog/pharmacovigilance-career-guide,false,,
+local-build,/blog/practical-training-vs-theory,http://localhost:3000/blog/practical-training-vs-theory,yes,200,/blog/practical-training-vs-theory,false,,
+local-build,/blog/seo-interview-questions,http://localhost:3000/blog/seo-interview-questions,yes,200,/blog/seo-interview-questions,false,,
+local-build,/placements,,no,200,/placements,false,,indexable 200 page missing from sitemap
+local-build,/training-methodology,,no,200,/training-methodology,false,,indexable 200 page missing from sitemap
+local-build,/industry-expert-trainers,,no,200,/industry-expert-trainers,false,,indexable 200 page missing from sitemap
+local-build,/certifications-and-awards,,no,200,/certifications-and-awards,false,,indexable 200 page missing from sitemap
+local-build,/leadership,,no,200,/leadership,false,,indexable 200 page missing from sitemap
+local-build,/gallery,,no,200,/gallery,false,,indexable 200 page missing from sitemap
+local-build,/upcoming-batches,,no,200,/upcoming-batches,false,,indexable 200 page missing from sitemap
+live,/,http://localhost:3000/,yes,200,/,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training,http://localhost:3000/training,yes,200,/training,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/online-training,http://localhost:3000/online-training,yes,200,/online-training,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/classroom-training,http://localhost:3000/classroom-training,yes,200,/classroom-training,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/blog,http://localhost:3000/blog,yes,200,/blog,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/free-student-tools,http://localhost:3000/free-student-tools,yes,200,/free-student-tools,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/about,http://localhost:3000/about,yes,200,/about,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/contact,http://localhost:3000/contact,yes,200,/contact,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/counselling,http://localhost:3000/counselling,yes,200,/counselling,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/faq,http://localhost:3000/faq,yes,200,/faq,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/industry-connections,http://localhost:3000/industry-connections,yes,200,/industry-connections,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/student-success-stories,http://localhost:3000/student-success-stories,yes,200,/student-success-stories,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/free-student-tools/career-path-finder,http://localhost:3000/free-student-tools/career-path-finder,yes,200,/free-student-tools/career-path-finder,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/free-student-tools/industry-readiness,http://localhost:3000/free-student-tools/industry-readiness,yes,200,/free-student-tools/industry-readiness,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/free-student-tools/resume-checker,http://localhost:3000/free-student-tools/resume-checker,yes,200,/free-student-tools/resume-checker,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/free-student-tools/mock-interview,http://localhost:3000/free-student-tools/mock-interview,yes,200,/free-student-tools/mock-interview,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/free-student-tools/skill-gap,http://localhost:3000/free-student-tools/skill-gap,yes,200,/free-student-tools/skill-gap,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/free-student-tools/career-roadmap,http://localhost:3000/free-student-tools/career-roadmap,yes,200,/free-student-tools/career-roadmap,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/free-student-tools/workplace-challenge,http://localhost:3000/free-student-tools/workplace-challenge,yes,200,/free-student-tools/workplace-challenge,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/hr,http://localhost:3000/training/hr,yes,200,/training/hr,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/digital-marketing,http://localhost:3000/training/digital-marketing,yes,200,/training/digital-marketing,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/clinical-research,http://localhost:3000/training/clinical-research,yes,200,/training/clinical-research,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/pharmaceutical,http://localhost:3000/training/pharmaceutical,yes,200,/training/pharmaceutical,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/data-science,http://localhost:3000/training/data-science,yes,200,/training/data-science,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/entrepreneurship,http://localhost:3000/training/entrepreneurship,yes,200,/training/entrepreneurship,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/hr/generalist,http://localhost:3000/training/hr/generalist,yes,200,/training/hr/generalist,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/hr/pg-diploma-hrm,http://localhost:3000/training/hr/pg-diploma-hrm,yes,200,/training/hr/pg-diploma-hrm,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/hr/analytics,http://localhost:3000/training/hr/analytics,yes,200,/training/hr/analytics,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/hr/audit,http://localhost:3000/training/hr/audit,yes,200,/training/hr/audit,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/hr/payroll,http://localhost:3000/training/hr/payroll,yes,200,/training/hr/payroll,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/hr/compensation-benefits,http://localhost:3000/training/hr/compensation-benefits,yes,200,/training/hr/compensation-benefits,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/hr/performance-management,http://localhost:3000/training/hr/performance-management,yes,200,/training/hr/performance-management,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/hr/hr-business-partner,http://localhost:3000/training/hr/hr-business-partner,yes,200,/training/hr/hr-business-partner,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/hr/advanced-hr-practices,http://localhost:3000/training/hr/advanced-hr-practices,yes,200,/training/hr/advanced-hr-practices,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/hr/digital-hr,http://localhost:3000/training/hr/digital-hr,yes,200,/training/hr/digital-hr,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/hr/ai-in-hr,http://localhost:3000/training/hr/ai-in-hr,yes,200,/training/hr/ai-in-hr,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/hr/global-payroll,http://localhost:3000/training/hr/global-payroll,yes,200,/training/hr/global-payroll,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/digital-marketing/digital-marketing-with-ai,http://localhost:3000/training/digital-marketing/digital-marketing-with-ai,yes,200,/training/digital-marketing/digital-marketing-with-ai,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/digital-marketing/seo,http://localhost:3000/training/digital-marketing/seo,yes,200,/training/digital-marketing/seo,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/digital-marketing/social-media-marketing,http://localhost:3000/training/digital-marketing/social-media-marketing,yes,200,/training/digital-marketing/social-media-marketing,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/digital-marketing/google-ads,http://localhost:3000/training/digital-marketing/google-ads,yes,200,/training/digital-marketing/google-ads,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/digital-marketing/google-analytics,http://localhost:3000/training/digital-marketing/google-analytics,yes,200,/training/digital-marketing/google-analytics,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/digital-marketing/affiliate-marketing,http://localhost:3000/training/digital-marketing/affiliate-marketing,yes,200,/training/digital-marketing/affiliate-marketing,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/digital-marketing/meta-ads,http://localhost:3000/training/digital-marketing/meta-ads,yes,200,/training/digital-marketing/meta-ads,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/digital-marketing/performance-marketing,http://localhost:3000/training/digital-marketing/performance-marketing,yes,200,/training/digital-marketing/performance-marketing,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/clinical-research/pg-diploma-clinical-research,http://localhost:3000/training/clinical-research/pg-diploma-clinical-research,yes,200,/training/clinical-research/pg-diploma-clinical-research,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/clinical-research/clinical-trials,http://localhost:3000/training/clinical-research/clinical-trials,yes,200,/training/clinical-research/clinical-trials,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/clinical-research/clinical-data-management,http://localhost:3000/training/clinical-research/clinical-data-management,yes,200,/training/clinical-research/clinical-data-management,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/clinical-research/pharmacovigilance,http://localhost:3000/training/clinical-research/pharmacovigilance,yes,200,/training/clinical-research/pharmacovigilance,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/clinical-research/medical-coding,http://localhost:3000/training/clinical-research/medical-coding,yes,200,/training/clinical-research/medical-coding,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/clinical-research/regulatory-affairs,http://localhost:3000/training/clinical-research/regulatory-affairs,yes,200,/training/clinical-research/regulatory-affairs,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/clinical-research/medical-writing,http://localhost:3000/training/clinical-research/medical-writing,yes,200,/training/clinical-research/medical-writing,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/pharmaceutical/sales-marketing,http://localhost:3000/training/pharmaceutical/sales-marketing,yes,200,/training/pharmaceutical/sales-marketing,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/pharmaceutical/brand-management,http://localhost:3000/training/pharmaceutical/brand-management,yes,200,/training/pharmaceutical/brand-management,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/pharmaceutical/quality-control-assurance,http://localhost:3000/training/pharmaceutical/quality-control-assurance,yes,200,/training/pharmaceutical/quality-control-assurance,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/pharmaceutical/production-manufacturing,http://localhost:3000/training/pharmaceutical/production-manufacturing,yes,200,/training/pharmaceutical/production-manufacturing,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/data-science/python,http://localhost:3000/training/data-science/python,yes,200,/training/data-science/python,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/data-science/data-analytics,http://localhost:3000/training/data-science/data-analytics,yes,200,/training/data-science/data-analytics,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/data-science/machine-learning,http://localhost:3000/training/data-science/machine-learning,yes,200,/training/data-science/machine-learning,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/data-science/artificial-intelligence,http://localhost:3000/training/data-science/artificial-intelligence,yes,200,/training/data-science/artificial-intelligence,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/data-science/deep-learning,http://localhost:3000/training/data-science/deep-learning,yes,200,/training/data-science/deep-learning,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/data-science/generative-ai,http://localhost:3000/training/data-science/generative-ai,yes,200,/training/data-science/generative-ai,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/entrepreneurship/business-start-up,http://localhost:3000/training/entrepreneurship/business-start-up,yes,200,/training/entrepreneurship/business-start-up,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/entrepreneurship/profitable-small-business,http://localhost:3000/training/entrepreneurship/profitable-small-business,yes,200,/training/entrepreneurship/profitable-small-business,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/entrepreneurship/entrepreneurship-training,http://localhost:3000/training/entrepreneurship/entrepreneurship-training,yes,200,/training/entrepreneurship/entrepreneurship-training,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/entrepreneurship/start-up-india-scheme,http://localhost:3000/training/entrepreneurship/start-up-india-scheme,yes,200,/training/entrepreneurship/start-up-india-scheme,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/entrepreneurship/start-up-india-learning-programme,http://localhost:3000/training/entrepreneurship/start-up-india-learning-programme,yes,200,/training/entrepreneurship/start-up-india-learning-programme,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/hr/pune,http://localhost:3000/training/hr/pune,yes,200,/training/hr/pune,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/digital-marketing/pune,http://localhost:3000/training/digital-marketing/pune,yes,200,/training/digital-marketing/pune,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/clinical-research/pune,http://localhost:3000/training/clinical-research/pune,yes,200,/training/clinical-research/pune,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/pharmaceutical/pune,http://localhost:3000/training/pharmaceutical/pune,yes,200,/training/pharmaceutical/pune,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/data-science/pune,http://localhost:3000/training/data-science/pune,yes,200,/training/data-science/pune,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/training/entrepreneurship/pune,http://localhost:3000/training/entrepreneurship/pune,yes,200,/training/entrepreneurship/pune,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/blog/what-does-an-hr-generalist-do,http://localhost:3000/blog/what-does-an-hr-generalist-do,yes,200,/blog/what-does-an-hr-generalist-do,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/blog/hr-interview-questions-for-freshers,http://localhost:3000/blog/hr-interview-questions-for-freshers,yes,200,/blog/hr-interview-questions-for-freshers,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/blog/payroll-career-path,http://localhost:3000/blog/payroll-career-path,yes,200,/blog/payroll-career-path,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/blog/pharmacovigilance-career-guide,http://localhost:3000/blog/pharmacovigilance-career-guide,yes,200,/blog/pharmacovigilance-career-guide,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/blog/practical-training-vs-theory,http://localhost:3000/blog/practical-training-vs-theory,yes,200,/blog/practical-training-vs-theory,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/blog/seo-interview-questions,http://localhost:3000/blog/seo-interview-questions,yes,200,/blog/seo-interview-questions,false,loc host localhost:3000 differs from audited www.hrremedy-india.com,non-canonical host localhost:3000
+live,/placements,,no,200,/placements,false,,indexable 200 page missing from sitemap
+live,/training-methodology,,no,200,/training-methodology,false,,indexable 200 page missing from sitemap
+live,/industry-expert-trainers,,no,200,/industry-expert-trainers,false,,indexable 200 page missing from sitemap
+live,/certifications-and-awards,,no,200,/certifications-and-awards,false,,indexable 200 page missing from sitemap
+live,/leadership,,no,200,/leadership,false,,indexable 200 page missing from sitemap

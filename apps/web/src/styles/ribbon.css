@@ -19,8 +19,8 @@
 #main .rh {
   /* Artwork box (1090x865, ratio 1.2601). Sized so the sculpture spans about the height of the copy, and capped by the
      stage height. --art-solid is the share of the box above the tail tip (geometry.ts solidBottom / height). */
-  --art-ratio: 1.2601;
-  --art-solid: 0.9514;
+  --art-ratio: 1.2496; /* practical-training-hero.webp, 1402 × 1122 */
+  --art-solid: 0.984; /* lowest opaque row (ribbon tip) / height */
   --art-w: min(49.5vw, 1000px, calc(100vw - 700px), calc((100svh - var(--header-h) - 72px) * var(--art-ratio)));
   /* Right margin; on very wide screens the sculpture moves in so copy and artwork read as one composition. */
   --rh-m: max(clamp(12px, 2.2vw, 56px), calc((100vw - 2100px) / 2 + 56px));
@@ -189,9 +189,21 @@
   left: calc(100vw - var(--art-w) - var(--rh-m) - var(--rh-pad));
   bottom: calc(-1 * (1 - var(--art-solid)) * var(--art-w) / var(--art-ratio));
   width: var(--art-w);
-  aspect-ratio: 1090 / 865;
+  aspect-ratio: 1402 / 1122;
   pointer-events: none;
 }
+.rh-art-inner { position: relative; width: 100%; height: 100%; }
+.rh-art-img { position: relative; display: block; width: 100%; height: auto; transform-origin: 50% 70%; -webkit-user-select: none; user-select: none; }
+/* Soft warm light behind the artwork; it brightens a little as the hero scrolls (HeroArtwork.tsx). */
+.rh-art-light {
+  position: absolute; inset: 8% 6% 6% 10%; border-radius: 50%; pointer-events: none; opacity: 0.55;
+  background: radial-gradient(closest-side, rgba(255, 244, 222, 0.85), rgba(248, 230, 204, 0.35) 60%, rgba(248, 230, 204, 0));
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='reduce']) .rh-art-inner { animation: rh-art-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both 0.15s; }
+}
+@keyframes rh-art-in { from { transform: translateY(18px) scale(0.985); } to { transform: none; } }
+@media (forced-colors: active) { .rh-art-light { display: none; } }
 @media (min-width: 1100px) {
   .rh-copy { position: relative; }
 }

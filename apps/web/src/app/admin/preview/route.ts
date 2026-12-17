@@ -2,6 +2,7 @@ import { draftMode } from 'next/headers';
 import { NextResponse, type NextRequest } from 'next/server';
 import { getStaff } from '@/lib/admin/auth';
 import { can } from '@/lib/admin/permissions';
+import { TEMPLATE_BY_ID } from '@/lib/cms/visual/templates';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +20,16 @@ export async function GET(request: NextRequest) {
   }
   const staff = await getStaff();
   if (!staff || !can(staff.roles, 'content.view')) return NextResponse.redirect(new URL('/admin/login', url.origin));
+  // Visual CMS: preview a page template by key (its route comes from the manifest, never from the URL).
+  const key = url.searchParams.get('key') ?? '';
+  if (key.startsWith('t:')) {
+    const t = TEMPLATE_BY_ID[key.slice(2)];
+    if (!t || t.binding === 'entity') return new NextResponse('Not found', { status: 404 });
+    dm.enable();
+    const res = NextResponse.redirect(new URL(t.route, url.origin));
+    res.headers.set('Cache-Control', 'private, no-store');
+    return res;
+  }
   const id = url.searchParams.get('id') ?? '';
   if (!/^[0-9a-f-]{36}$/.test(id)) return new NextResponse('Not found', { status: 404 });
   const { data: e } = await staff.db.from('content_entries').select('kind, parent_id, content_drafts(data)').eq('id', id).maybeSingle();

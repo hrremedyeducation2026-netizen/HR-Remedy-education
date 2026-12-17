@@ -2,7 +2,7 @@
  {
   "slug": "finance",
   "categorySlug": "finance",
-  "title": "Practical Finance Training",
+  "title": "Finance Practical Training",
   "summary": "Work the way a finance team works: record transactions, read financial statements, prepare budgets and build simple models in Excel.",
   "learn": [
    "Record and reconcile everyday transactions",
@@ -112,7 +112,7 @@
  {
   "slug": "scm",
   "categorySlug": "supply-chain-management",
-  "title": "Practical Supply Chain Management Training",
+  "title": "Supply Chain Management Practical Training",
   "summary": "Plan, buy, store and deliver: practise procurement, inventory, warehousing and logistics decisions on realistic sample data.",
   "learn": [
    "Raise and compare purchase orders and quotations",
@@ -213,7 +213,7 @@
  {
   "slug": "marketing",
   "categorySlug": "marketing",
-  "title": "Practical Marketing Training",
+  "title": "Marketing Practical Training",
   "summary": "Research a market, understand customers, position a product and plan a campaign: the core marketing work behind every brand, online and offline.",
   "learn": [
    "Run a small market research study",
@@ -295,8 +295,8 @@
   ],
   "faqs": [
    {
-    "q": "How is this different from Practical Digital Marketing Training?",
-    "a": "Practical Marketing Training covers research, branding, sales and strategy across all channels. Practical Digital Marketing Training focuses on online channels such as SEO, social media and paid ads."
+    "q": "How is this different from Digital Marketing Practical Training?",
+    "a": "Marketing Practical Training covers research, branding, sales and strategy across all channels. Digital Marketing Practical Training focuses on online channels such as SEO, social media and paid ads."
    }
   ],
   "keywords": [
@@ -314,7 +314,7 @@
  {
   "slug": "operations",
   "categorySlug": "operations-management",
-  "title": "Practical Operations Management Training",
+  "title": "Operations Management Practical Training",
   "summary": "Make work run smoothly: map processes, write SOPs, plan resources, track quality and report performance to management.",
   "learn": [
    "Map a process and find bottlenecks",
@@ -406,7 +406,7 @@
  {
   "slug": "healthcare-mgmt",
   "categorySlug": "healthcare-management",
-  "title": "Practical Healthcare Management Training",
+  "title": "Healthcare Management Practical Training",
   "summary": "The administrative side of hospitals and clinics: patient services, documentation, billing, quality and healthcare information systems.",
   "learn": [
    "Organise patient appointments and service flow",
@@ -497,7 +497,7 @@
  {
   "slug": "intl-business",
   "categorySlug": "international-business",
-  "title": "Practical International Business Training",
+  "title": "International Business Practical Training",
   "summary": "How goods and services cross borders: export-import documentation, international logistics, global marketing and trade finance basics.",
   "learn": [
    "Prepare a complete export documentation set",
@@ -597,7 +597,7 @@
  {
   "slug": "it",
   "categorySlug": "information-technology",
-  "title": "Practical Information Technology Training",
+  "title": "Information Technology Practical Training",
   "summary": "Build and ship a working web application: frontend, backend, database, testing and deployment, practised the way a development team works.",
   "learn": [
    "Build responsive pages with HTML, CSS, JavaScript and React",
@@ -715,7 +715,7 @@
  {
   "slug": "ai-tech",
   "categorySlug": "artificial-intelligence",
-  "title": "Practical Artificial Intelligence (AI) Technology Training",
+  "title": "Artificial Intelligence (AI) Technology Practical Training",
   "summary": "Use Python, machine learning and generative AI to build small, useful AI applications responsibly: from data to a working assistant or automation.",
   "learn": [
    "Prepare data and train a basic machine learning model in Python",
@@ -832,7 +832,7 @@
  {
   "slug": "cloud",
   "categorySlug": "cloud-technology",
-  "title": "Practical Cloud Technology Training",
+  "title": "Cloud Technology Practical Training",
   "summary": "Run applications in the cloud: Linux, networking, containers, CI/CD, infrastructure as code and monitoring, practised on sample deployments.",
   "learn": [
    "Administer Linux servers and cloud networking basics",

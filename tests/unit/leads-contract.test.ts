@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NOT_SURE_PROGRAMME, normaliseIndianMobile, normaliseSubmission, safeRoute, staffTemplateParams, studentTemplateParams } from '../../apps/web/src/lib/leads/contract';
+import { NOT_SURE_PROGRAMME, normaliseIndianMobile, normaliseSubmission, safeRoute, STAFF_RECIPIENT, staffTemplateParams, studentTemplateParams } from '../../apps/web/src/lib/leads/contract';
 import { csvCell, toCsv } from '../../apps/web/src/lib/leads/csv';
 import { campaignFrom } from '../../apps/web/src/lib/leads/client';
 
@@ -70,11 +70,18 @@ describe('enquiry validation', () => {
 });
 
 describe('EmailJS template parameters (agreed mapping)', () => {
-  const stored = { full_name: 'Asha Patil', mobile_e164: '+919876543210', email: null, programme_label: '', learning_mode: null, city: null, callback_window: 'morning' as const, message: null, consent_given: true, created_at: '2026-12-16T05:00:00Z' };
-  it('sends exactly the staff template fields, with ten-digit mobile and IST time', () => {
+  const stored = { reference: 'HRE-TEST1234', full_name: 'Asha Patil', mobile_e164: '+919876543210', email: null, programme_label: '', learning_mode: null, city: null, callback_window: 'morning' as const, message: null, consent_given: true, created_at: '2026-12-16T05:00:00Z' };
+  it('sends exactly the staff template fields, with ten-digit phone and IST time', () => {
     const p = staffTemplateParams(stored);
-    expect(Object.keys(p).sort()).toEqual(['callback_time', 'city', 'consent', 'email', 'learning_mode', 'message', 'mobile', 'name', 'programme', 'time']);
-    expect(p.mobile).toBe('9876543210');
+    expect(Object.keys(p).sort()).toEqual(['callback_time', 'city', 'consent', 'email', 'from_name', 'learning_mode', 'message', 'mobile', 'name', 'phone', 'programme', 'reference', 'reply_to', 'source', 'subject', 'time', 'to_email']);
+    expect(p.to_email).toBe('training@hrremedyindia.com');
+    expect(p.reply_to).toBe('');
+    expect(p.subject).toBe('New Training Enquiry | ' + NOT_SURE_PROGRAMME + ' | Asha Patil | HRE-TEST1234');
+    expect(p.phone).toBe('9876543210');
+    expect(p.mobile).toBe(p.phone);
+    expect(p.source).toBe('');
+    expect(staffTemplateParams({ ...stored, full_name: 'A\r\nBcc: x@y.z' }).subject).not.toMatch(/[\r\n]/);
+    expect(staffTemplateParams({ ...stored, source_form: 'Contact page', source_route: '/contact' }).source).toBe('Contact page · /contact');
     expect(p.programme).toBe(NOT_SURE_PROGRAMME);
     expect(p.learning_mode).toBe('No preference');
     expect(p.callback_time).toBe('Morning 10 am–1 pm IST');
@@ -84,7 +91,14 @@ describe('EmailJS template parameters (agreed mapping)', () => {
   });
   it('gives the learner template no internal or staff-only data', () => {
     const p = studentTemplateParams({ ...stored, email: 'a@example.com', message: 'private', city: 'Pune' });
-    expect(Object.keys(p).sort()).toEqual(['callback_time', 'email', 'name', 'programme', 'time']);
+    expect(Object.keys(p).sort()).toEqual(['callback_time', 'email', 'from_name', 'name', 'programme', 'reference', 'reply_to', 'subject', 'time', 'to_email']);
+    expect(p.to_email).toBe('a@example.com');
+    expect(p.reply_to).toBe('training@hrremedyindia.com');
+  });
+  it('always sends the staff template to the fixed training desk', () => {
+    expect(STAFF_RECIPIENT).toBe('training@hrremedyindia.com');
+    expect(staffTemplateParams({ ...stored, email: 'a@example.com' }).to_email).toBe(STAFF_RECIPIENT);
+    expect(staffTemplateParams({ ...stored, email: 'bad\nBcc: x@y.z' }).reply_to).toBe('');
   });
 });
 

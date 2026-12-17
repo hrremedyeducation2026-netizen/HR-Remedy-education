@@ -1,6 +1,8 @@
 import { Gallery } from '@/components/proto/Gallery';
 import { Crumbs, PageHero } from '@/components/proto/ui';
 import { PHOTOS } from '@/lib/proto/site';
+import { getPageCopy } from '@/lib/cms/visual/server';
+import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
@@ -9,16 +11,18 @@ export const metadata = buildMetadata({
   path: '/gallery',
 });
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const L = await getPageCopy('gallery');
   return (
     <>
       <Crumbs items={[{ label: 'Gallery' }]} />
-      <PageHero eyebrow="Gallery" title="Life at HR Remedy India" lede="Batches, classrooms, certificates and celebrations. Use arrow keys or swipe in the viewer." />
+      <PageHero eyebrow={L.copy.hero.eyebrow} title={L.copy.hero.title} lede={L.copy.hero.lede} />
       <section className="section-tight">
         <div className="wrap">
           <Gallery names={Object.keys(PHOTOS)} />
         </div>
       </section>
+      <CmsExtraBlocks blocks={L.blocks} />
     </>
   );
 }

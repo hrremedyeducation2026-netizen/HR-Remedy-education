@@ -7,6 +7,8 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { getCatalogue } from '@/lib/data';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { catById } from '@/lib/proto/site';
+import { getPageCopy } from '@/lib/cms/visual/server';
+import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
 import { buildMetadata, itemListJsonLd } from '@/lib/seo';
 
 export const revalidate = 300;
@@ -18,14 +20,15 @@ export const metadata = buildMetadata({
 
 export default async function TrainingHub() {
   const { categories, programmes } = await getCatalogue();
+  const L = await getPageCopy('training', { programmeCount: programmes.length, categoryCount: categories.length });
   return (
     <>
       <JsonLd data={itemListJsonLd(categories.map((c) => ({ name: c.name, path: `/training/${c.slug}` })))} />
       <Crumbs items={[{ label: 'Practical Training' }]} />
       <PageHero
-        eyebrow="Explore Practical Training"
-        title="All Practical Training"
-        lede={`${programmes.length} practical training programmes across ${categories.length} training areas. Browse by area, compare programmes, or ask a counsellor to help you choose.`}
+        eyebrow={L.copy.hero.eyebrow}
+        title={L.copy.hero.title}
+        lede={L.copy.hero.lede}
       >
         <div className="row" style={{ marginTop: 20 }}>
           {categories.map((c) => (
@@ -86,6 +89,7 @@ export default async function TrainingHub() {
           </div>
         </div>
       </section>
+      <CmsExtraBlocks blocks={L.blocks} />
     </>
   );
 }

@@ -1,23 +1,25 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import { X } from 'lucide-react';
-import { FAMILY_TOOLS, SOFTWARE, type SoftwareTool } from '@/lib/proto/software';
+import { BarChart3, Boxes, CalendarRange, ClipboardList, Cloud, Code2, Database, FileSpreadsheet, FlaskConical, IndianRupee, LineChart, Search, Sheet, Users, Video, X, type LucideIcon } from 'lucide-react';
+import { FAMILY_TOOLS, SEMANTIC_ICON, SOFTWARE, type SemanticIcon, type SoftwareTool } from '@/lib/proto/software';
 import type { FamilyId } from '@/lib/proto/types';
 
 const set0 = (f: FamilyId) => [...FAMILY_TOOLS[f].named, ...FAMILY_TOOLS[f].common];
 
+const ICONS: Record<SemanticIcon, LucideIcon> = {
+  sheet: Sheet, chart: BarChart3, meeting: Video, erp: Boxes, timeline: CalendarRange, cloud: Cloud, code: Code2, people: Users,
+  payroll: IndianRupee, search: Search, ledger: FileSpreadsheet, stats: LineChart, form: ClipboardList, trial: FlaskConical, database: Database,
+};
+
+/** Official mark when licensed for use; otherwise a semantic icon (never generated initials). The name is always shown beside it. */
 function Mark({ t, big }: { t: SoftwareTool; big?: boolean }) {
-  const s = big ? 40 : 30;
+  const s = big ? 48 : 40; // spec: 40–56px desktop; CSS scales tiles down to 32–44px on phones
   if (!t.logo) {
+    const Icon = ICONS[SEMANTIC_ICON[t.id] ?? 'database'];
     return (
       <span className="tl-mono" style={{ width: s, height: s }} aria-hidden>
-        {t.name
-          .replace(/^(Microsoft|Google|SAP|Oracle)\s+/, '')
-          .split(/\s+/)
-          .map((w) => w[0])
-          .join('')
-          .slice(0, 2)}
+        <Icon size={Math.round(s * 0.62)} strokeWidth={1.75} />
       </span>
     );
   }

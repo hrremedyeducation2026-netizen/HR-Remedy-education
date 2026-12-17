@@ -3,6 +3,8 @@ import { BRAND } from '@hrri/shared';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
 import { Crumbs, PageHero } from '@/components/proto/ui';
 import { getCatalogue } from '@/lib/data';
+import { getPageCopy } from '@/lib/cms/visual/server';
+import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
 import { buildMetadata } from '@/lib/seo';
 import { PHONE_HREF } from '@/lib/site';
 
@@ -19,13 +21,14 @@ export default async function CounsellingPage({ searchParams }: { searchParams: 
   const { programmes, categories } = await getCatalogue();
   const initialProg = sp.programme ? programmes.find((p) => p.slug === sp.programme || p.code === sp.programme)?.code ?? '' : '';
 
+  const L = await getPageCopy('counselling');
   return (
     <>
       <Crumbs items={[{ label: 'Talk to a counsellor' }]} />
       <PageHero
-        eyebrow="Free counselling"
-        title="Talk to a counsellor"
-        lede="A free, no-obligation call to help you choose. Counsellors explain programmes honestly — including when one is not the right fit."
+        eyebrow={L.copy.hero.eyebrow}
+        title={L.copy.hero.title}
+        lede={L.copy.hero.lede}
       />
       <section className="section-tight">
         <div className="wrap enquire-grid">
@@ -55,6 +58,7 @@ export default async function CounsellingPage({ searchParams }: { searchParams: 
           </div>
         </div>
       </section>
+      <CmsExtraBlocks blocks={L.blocks} />
     </>
   );
 }

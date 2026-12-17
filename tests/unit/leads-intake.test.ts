@@ -70,7 +70,7 @@ describe('enquiry intake', () => {
     const a = adapter('sent');
     await processEnquiry(valid, { ip: '203.0.113.9', db, adapter: a });
     expect(a.sent).toHaveLength(1);
-    expect(a.sent[0].mobile).toBe('9876543210');
+    expect(a.sent[0].phone).toBe('9876543210');
     expect(calls.find((c) => c.fn === 'complete_notification')!.args).toMatchObject({ p_id: 'n1', p_lease_token: 't1', p_outcome: 'sent' });
   });
 

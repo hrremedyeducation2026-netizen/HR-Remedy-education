@@ -1,5 +1,8 @@
 import { StoriesClient } from '@/components/proto/PagesClient';
 import { buildMetadata } from '@/lib/seo';
+import { getPageCopy } from '@/lib/cms/visual/server';
+import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
+
 
 export const revalidate = 3600;
 export const metadata = buildMetadata({
@@ -8,6 +11,12 @@ export const metadata = buildMetadata({
   path: '/student-success-stories',
 });
 
-export default function StoriesPage() {
-  return <StoriesClient />;
+export default async function StoriesPage() {
+  const L = await getPageCopy('stories');
+  return (
+    <>
+      <StoriesClient hero={L.copy.hero as never} />
+      <CmsExtraBlocks blocks={L.blocks} />
+    </>
+  );
 }

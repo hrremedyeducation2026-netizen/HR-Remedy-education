@@ -68,9 +68,8 @@
 :is([data-tone='deep'], [data-tone='dark']) .btn-ghost { --bg: transparent; --fg: #fff; --bd: rgba(255, 255, 255, .8); --fill: var(--hr-gold-400); --fill-fg: var(--hr-green-950); }
 :is([data-tone='deep'], [data-tone='dark']) a:not(.btn):not(.video-card *) { color: var(--hr-gold-200); }
 
-/* Eyebrows get a small accent rule so section starts read at a glance. */
-.section .eyebrow, .lshow .eyebrow { display: inline-flex; align-items: center; gap: 10px; }
-.section .eyebrow::before, .lshow .eyebrow::before { content: ''; width: 22px; height: 2px; border-radius: 2px; background: currentColor; opacity: .7; }
+/* Section labels are plain text: the approved design has no decorative stroke before them. */
+.section .eyebrow, .lshow .eyebrow { display: inline-flex; align-items: center; }
 
 /* Hero headline accent: a slow emerald → gold shimmer on the "19+ years" phrase. */
 .hero .h-big {
@@ -332,3 +331,17 @@ html[data-motion='reduce'] .hero .h-big { animation: none; }
 .cat-related-card > span:last-child { transition: transform .25s var(--ease-out); }
 .cat-related-card:hover, .cat-related-card:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 30px -18px var(--fam); }
 .cat-related-card:hover > span:last-child { transform: translateX(4px); }
+
+/* One current-page indicator: hover/open menus show a faint preview line, only the current page gets the full rule. */
+.strip[hidden] { display: none; }
+.nav-link:not(.active):hover::after, .nav-link:not(.active)[aria-expanded="true"]::after, .nav-dd:has(.nav-caret[aria-expanded="true"]) > .nav-split > .nav-link:not(.active)::after { opacity: .35; }
+
+/* Official social profiles (footer and contact page). 44px targets, brand-neutral until hover. */
+.social-links { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.social-link { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: inherit; border: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 35%, transparent); transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+.social-link:hover { transform: translateY(-2px); border-color: var(--hr-gold-400, #d4af37); color: var(--hr-gold-200, #f4d697); }
+.social-link:focus-visible { outline: 2px solid var(--hr-gold-400, #d4af37); outline-offset: 3px; }
+.contact-social .social-link { color: var(--hr-green-800, #155c45); }
+.contact-social .social-link:hover { color: var(--hr-green-900, #0b3025); border-color: var(--hr-gold-500, #c8a96b); }
+.contact-social .social-link:focus-visible { outline-color: var(--focus-ring, #155c45); }
+@media (prefers-reduced-motion: reduce) { .social-link { transition: none; } .social-link:hover { transform: none; } }

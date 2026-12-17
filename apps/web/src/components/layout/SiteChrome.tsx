@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import { BRAND } from '@hrri/shared';
 import { IS_DEMO_MODE } from '@/config/app';
+import { SOCIAL_DEFAULTS, safeSocial } from '@/lib/social';
+import { SocialLinks } from './SocialLinks';
 import { Drawer, Logo } from '@/components/proto/ui';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { COMPANY, catById } from '@/lib/proto/site';
@@ -47,17 +49,9 @@ export interface SearchEntry {
 
 const SEARCH_EXAMPLES = ['HR', 'Payroll', 'SEO', 'Clinical Research', 'Medical Coding', 'Pharmacovigilance'];
 
-const ABOUT_LINKS: [string, string][] = [
-  ['About HR Remedy India', '/about'],
-  ['Leadership', '/leadership'],
-  ['Our Journey', '/leadership#our-journey'],
-  ['Training Methodology', '/training-methodology'],
-  ['Industry Experts', '/industry-expert-trainers'],
-  ['Certifications and Awards', '/certifications-and-awards'],
-  ['Why HR Remedy India', '/about#why-hr-remedy-india'],
-  ['Industry Connections', '/industry-connections'],
-  ['Gallery', '/gallery'],
-];
+/** Shared header/footer copy from the visual CMS (lib/cms/visual/templates.ts: shared-header, shared-footer). */
+export type ChromeCopy = Record<string, Record<string, any>>;
+type NavLink = { label: string; href: string };
 
 function useOutside(ref: React.RefObject<HTMLElement | null>, on: boolean, close: () => void) {
   useEffect(() => {
@@ -80,7 +74,7 @@ function useOutside(ref: React.RefObject<HTMLElement | null>, on: boolean, close
   }, [on, ref, close]);
 }
 
-function MegaMenu({ categories, onClose }: { categories: ChromeCategory[]; onClose: () => void }) {
+function MegaMenu({ categories, onClose, feat }: { categories: ChromeCategory[]; onClose: () => void; feat: Record<string, any> }) {
   const [catSlug, setCatSlug] = useState(categories[0]?.slug ?? 'hr');
   const listRef = useRef<HTMLDivElement>(null);
   // Hover intent between categories: a short delay stops the list flickering when the pointer crosses
@@ -150,19 +144,27 @@ function MegaMenu({ categories, onClose }: { categories: ChromeCategory[]; onClo
         </Link>
       </div>
       <div className="mega-feat">
-        <span className="xs" style={{ color: 'var(--marigold-400)', fontWeight: 600 }}>
-          Not sure yet?
-        </span>
-        <h4>Answer seven quick questions and discover the practical training that fits you.</h4>
-        <p className="small" style={{ margin: 0, color: '#c9d6cb' }}>
-          No contact details needed. You see the reasons behind every suggestion.
-        </p>
-        <Link href="/free-student-tools/career-path-finder" onClick={onClose}>
-          Find my practical training →
-        </Link>
-        <Link href="/free-student-tools" onClick={onClose}>
-          Free student tools →
-        </Link>
+        {feat.label ? (
+          <span className="xs" style={{ color: 'var(--marigold-400)', fontWeight: 600 }}>
+            {feat.label}
+          </span>
+        ) : null}
+        <h4>{feat.heading}</h4>
+        {feat.text ? (
+          <p className="small" style={{ margin: 0, color: '#c9d6cb' }}>
+            {feat.text}
+          </p>
+        ) : null}
+        {feat.primary?.label && feat.primary.href ? (
+          <Link href={feat.primary.href} onClick={onClose}>
+            {feat.primary.label}
+          </Link>
+        ) : null}
+        {feat.secondary?.label && feat.secondary.href ? (
+          <Link href={feat.secondary.href} onClick={onClose}>
+            {feat.secondary.label}
+          </Link>
+        ) : null}
       </div>
     </div>
   );
@@ -328,7 +330,9 @@ function Row({ label, href, id, expanded, onToggle, onNavigate, level = 1 }: { l
   );
 }
 
-function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () => void; categories: ChromeCategory[] }) {
+function MobileMenu({ open, onClose, categories, copy }: { open: boolean; onClose: () => void; categories: ChromeCategory[]; copy: ChromeCopy }) {
+  const n = copy.nav;
+  const aboutLinks = copy['about-menu'].links as NavLink[];
   const [sub, setSub] = useState<string | null>(null);
   const [cat, setCat] = useState<string | null>(null);
   return (
@@ -338,28 +342,28 @@ function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () 
       title="Menu"
       footer={
         <Link className="btn" href="/counselling" onClick={onClose}>
-          Talk to a Counsellor
+          {n.cta}
         </Link>
       }
     >
       <nav className="m-nav" aria-label="Main mobile navigation">
         <Link href="/" onClick={onClose}>
-          Home
+          {n.home}
         </Link>
         <div>
-          <Row onNavigate={onClose} label="About Us" href="/about" id="msub-about" expanded={sub === 'about'} onToggle={() => setSub(sub === 'about' ? null : 'about')} />
+          <Row onNavigate={onClose} label={n.about} href="/about" id="msub-about" expanded={sub === 'about'} onToggle={() => setSub(sub === 'about' ? null : 'about')} />
           {sub === 'about' && (
             <div className="m-sub" id="msub-about">
-              {ABOUT_LINKS.map(([l, to]) => (
-                <Link key={to} href={to} onClick={onClose}>
-                  {l}
+              {aboutLinks.map((x) => (
+                <Link key={x.href} href={x.href} onClick={onClose}>
+                  {x.label}
                 </Link>
               ))}
             </div>
           )}
         </div>
         <div>
-          <Row onNavigate={onClose} label="Practical Training" href="/training" id="msub-training" expanded={sub === 'training'} onToggle={() => setSub(sub === 'training' ? null : 'training')} />
+          <Row onNavigate={onClose} label={n.training} href="/training" id="msub-training" expanded={sub === 'training'} onToggle={() => setSub(sub === 'training' ? null : 'training')} />
           {sub === 'training' && (
             <div className="m-sub" id="msub-training">
               {categories.map((c) => (
@@ -397,16 +401,16 @@ function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () 
           )}
         </div>
         <Link href="/placements" onClick={onClose}>
-          Placements
+          {n.placements}
         </Link>
         <Link href="/student-success-stories" onClick={onClose}>
-          Student Success Stories
+          {n.stories}
         </Link>
         <Link href="/free-student-tools" onClick={onClose}>
-          Free Student Tools
+          {n.tools}
         </Link>
         <Link href="/contact" onClick={onClose}>
-          Contact Us
+          {n.contact}
         </Link>
       </nav>
       <div style={{ marginTop: 20 }} className="small">
@@ -471,8 +475,17 @@ function Toasts() {
   );
 }
 
-export function SiteHeaderClient({ categories, searchDocs }: { categories: ChromeCategory[]; searchDocs: SearchEntry[] }) {
-  const pathname = usePathname();
+/** "/index" and trailing slashes → canonical pathname. */
+export const normalisePath = (p: string | null) => {
+  const s = (p ?? '/').replace(/\/+$/, '') || '/';
+  return s === '/index' ? '/' : s;
+};
+
+export function SiteHeaderClient({ categories, searchDocs, copy }: { categories: ChromeCategory[]; searchDocs: SearchEntry[]; copy: ChromeCopy }) {
+  const n = copy.nav;
+  const aboutLinks = copy['about-menu'].links as NavLink[];
+  // ISR regeneration can report the root as "/index"; trailing slashes are folded so matching stays segment-exact.
+  const pathname = normalisePath(usePathname());
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const [srch, setSrch] = useState(false);
@@ -566,8 +579,10 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
         Skip to main content
       </a>
       {/* The approved homepage design has no contact strip; phone and email stay in the footer and mobile menu. */}
-      {!isHome && (
-        <div className="strip">
+      {/* Always mounted (one element): a conditional body-level sibling that mismatched during hydration was left
+          orphaned by React and duplicated on client navigation. */}
+      {(
+        <div className="strip" hidden={isHome}>
           <div className="wrap wrap-hdr">
             <ul className="strip-contact" aria-label="Contact the training desk">
               <li>
@@ -600,21 +615,21 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
           <nav aria-label="Main" className="nav">
             <ul className="nav" ref={navRef}>
               <li>
-                <Link className={`nav-link ${isActive('/') ? 'active' : ''}`} href="/">
-                  Home
+                <Link className={`nav-link ${isActive('/') ? 'active' : ''}`} aria-current={isActive('/') ? 'page' : undefined} href="/">
+                  {n.home}
                 </Link>
               </li>
               <li className="nav-dd" {...hoverProps('about')}>
                 <div className="nav-split">
-                  <Link className={`nav-link ${isActive('/about') ? 'active' : ''}`} href="/about">
-                    About Us
+                  <Link className={`nav-link ${isActive('/about') ? 'active' : ''}`} aria-current={isActive('/about') ? 'page' : undefined} href="/about">
+                    {n.about}
                   </Link>
                   <button
                     type="button"
                     className="nav-caret"
                     aria-expanded={open === 'about'}
                     aria-controls={open === 'about' ? 'dd-about' : undefined}
-                    aria-label="Show About Us menu"
+                    aria-label={`Show ${n.about} menu`}
                     onClick={() => setOpen(open === 'about' ? null : 'about')}
                   >
                     <ChevronDown size={15} aria-hidden />
@@ -622,9 +637,9 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
                 </div>
                 {open === 'about' && (
                   <div className="dd" id="dd-about">
-                    {ABOUT_LINKS.map(([l, to]) => (
-                      <Link key={to} href={to} onClick={() => setOpen(null)}>
-                        {l}
+                    {aboutLinks.map((x) => (
+                      <Link key={x.href} href={x.href} onClick={() => setOpen(null)}>
+                        {x.label}
                       </Link>
                     ))}
                   </div>
@@ -632,15 +647,15 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
               </li>
               <li className="nav-dd" {...hoverProps('courses')}>
                 <div className="nav-split">
-                  <Link className={`nav-link ${isActive('/training') ? 'active' : ''}`} href="/training">
-                    Practical Training
+                  <Link className={`nav-link ${isActive('/training') ? 'active' : ''}`} aria-current={isActive('/training') ? 'page' : undefined} href="/training">
+                    {n.training}
                   </Link>
                   <button
                     type="button"
                     className="nav-caret"
                     aria-expanded={open === 'courses'}
                     aria-controls={open === 'courses' ? 'mega' : undefined}
-                    aria-label="Show Practical Training menu"
+                    aria-label={`Show ${n.training} menu`}
                     onClick={() => setOpen(open === 'courses' ? null : 'courses')}
                   >
                     <ChevronDown size={15} aria-hidden />
@@ -648,28 +663,28 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
                 </div>
                 {open === 'courses' && (
                   <div id="mega">
-                    <MegaMenu categories={categories} onClose={() => setOpen(null)} />
+                    <MegaMenu categories={categories} onClose={() => setOpen(null)} feat={copy['mega-feature']} />
                   </div>
                 )}
               </li>
               <li>
-                <Link className={`nav-link ${isActive('/placements') ? 'active' : ''}`} href="/placements">
-                  Placements
+                <Link className={`nav-link ${isActive('/placements') ? 'active' : ''}`} aria-current={isActive('/placements') ? 'page' : undefined} href="/placements">
+                  {n.placements}
                 </Link>
               </li>
               <li>
-                <Link className={`nav-link ${isActive('/student-success-stories') ? 'active' : ''}`} href="/student-success-stories">
-                  Student Success Stories
+                <Link className={`nav-link ${isActive('/student-success-stories') ? 'active' : ''}`} aria-current={isActive('/student-success-stories') ? 'page' : undefined} href="/student-success-stories">
+                  {n.stories}
                 </Link>
               </li>
               <li>
-                <Link className={`nav-link ${isActive('/free-student-tools') ? 'active' : ''}`} href="/free-student-tools">
-                  Free Student Tools
+                <Link className={`nav-link ${isActive('/free-student-tools') ? 'active' : ''}`} aria-current={isActive('/free-student-tools') ? 'page' : undefined} href="/free-student-tools">
+                  {n.tools}
                 </Link>
               </li>
               <li>
-                <Link className={`nav-link ${isActive('/contact') ? 'active' : ''}`} href="/contact">
-                  Contact Us
+                <Link className={`nav-link ${isActive('/contact') ? 'active' : ''}`} aria-current={isActive('/contact') ? 'page' : undefined} href="/contact">
+                  {n.contact}
                 </Link>
               </li>
             </ul>
@@ -691,7 +706,7 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
               </Link>
             )}
             <Link className="btn btn-sm hdr-cta" href="/counselling">
-              Talk to a Counsellor
+              {n.cta}
             </Link>
             <button type="button" className="icon-btn burger" onClick={() => setMobile(true)} aria-label="Open menu">
               <Menu size={22} aria-hidden />
@@ -700,12 +715,18 @@ export function SiteHeaderClient({ categories, searchDocs }: { categories: Chrom
         </div>
       </header>
       <SearchOverlay open={srch} onClose={() => setSrch(false)} searchDocs={searchDocs} />
-      <MobileMenu open={mobile} onClose={() => setMobile(false)} categories={categories} />
+      <MobileMenu open={mobile} onClose={() => setMobile(false)} categories={categories} copy={copy} />
     </>
   );
 }
 
-export function SiteFooterClient({ categories }: { categories: ChromeCategory[] }) {
+export function SiteFooterClient({ categories, copy }: { categories: ChromeCategory[]; copy: ChromeCopy }) {
+  const links = (k: string) =>
+    (copy[k].links as NavLink[]).map((x) => (
+      <li key={x.href + x.label}>
+        <Link href={x.href}>{x.label}</Link>
+      </li>
+    ));
   const [top, setTop] = useState(false);
 
   useEffect(() => {
@@ -723,17 +744,15 @@ export function SiteFooterClient({ categories }: { categories: ChromeCategory[] 
               <span className="logo-box">
                 <Logo height={44} />
               </span>
-              <p>
-                HR Remedy India Education is the training arm of HR Remedy India, active since 2007. Practical training in HR, digital marketing,
-                clinical research, pharmaceuticals, data science and entrepreneurship, in the classroom in Pune and live online.
-              </p>
+              <p>{copy.about.text}</p>
               <p className="small" style={{ display: 'flex', gap: 8 }}>
                 <MapPin size={16} aria-hidden style={{ flex: 'none', marginTop: 3 }} />
                 <span>{COMPANY.address}</span>
               </p>
+              <SocialLinks accounts={safeSocial(copy.social?.accounts ?? SOCIAL_DEFAULTS)} className="ftr-social" />
             </div>
             <div>
-              <h2>Practical Training</h2>
+              <h2>{copy.training.heading}</h2>
               <ul>
                 {categories.map((c) => (
                   <li key={c.slug}>
@@ -741,70 +760,20 @@ export function SiteFooterClient({ categories }: { categories: ChromeCategory[] 
                   </li>
                 ))}
                 <li>
-                  <Link href="/training">All Practical Training</Link>
+                  <Link href="/training">{copy.training.all}</Link>
                 </li>
               </ul>
             </div>
             <div>
-              <h2>Discover</h2>
-              <ul>
-                <li>
-                  <Link href="/free-student-tools/career-path-finder">Find your career path</Link>
-                </li>
-                <li>
-                  <Link href="/free-student-tools">Free Student Tools</Link>
-                </li>
-                <li>
-                  <Link href="/placements">Placements</Link>
-                </li>
-                <li>
-                  <Link href="/student-success-stories">Student Success Stories</Link>
-                </li>
-                <li>
-                  <Link href="/compare">Compare Practical Training</Link>
-                </li>
-                <li>
-                  <Link href="/online-training">Online training</Link>
-                </li>
-                <li>
-                  <Link href="/classroom-training">Classroom training</Link>
-                </li>
-                <li>
-                  <Link href="/blog">Blog</Link>
-                </li>
-                <li>
-                  <Link href="/faq">FAQs</Link>
-                </li>
-              </ul>
+              <h2>{copy.discover.heading}</h2>
+              <ul>{links('discover')}</ul>
             </div>
             <div>
-              <h2>Company</h2>
-              <ul>
-                <li>
-                  <Link href="/about">About HR Remedy India</Link>
-                </li>
-                <li>
-                  <Link href="/leadership">Leadership &amp; our story</Link>
-                </li>
-                <li>
-                  <Link href="/training-methodology">Training Methodology</Link>
-                </li>
-                <li>
-                  <Link href="/industry-expert-trainers">Our Industry Expert Trainers</Link>
-                </li>
-                <li>
-                  <Link href="/industry-connections">Industry connections</Link>
-                </li>
-                <li>
-                  <Link href="/certifications-and-awards">Certifications &amp; awards</Link>
-                </li>
-                <li>
-                  <Link href="/verify-certificate">Verify a certificate</Link>
-                </li>
-              </ul>
+              <h2>{copy.company.heading}</h2>
+              <ul>{links('company')}</ul>
             </div>
             <div>
-              <h2>Training desk</h2>
+              <h2>{copy.desk.heading}</h2>
               <ul>
                 <li>
                   <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>
@@ -812,23 +781,18 @@ export function SiteFooterClient({ categories }: { categories: ChromeCategory[] 
                 <li>
                   <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
                 </li>
-                <li>
-                  <Link href="/contact">Contact &amp; location</Link>
-                </li>
-                <li>
-                  <Link href="/counselling">Book counselling</Link>
-                </li>
+                {links('desk')}
               </ul>
             </div>
           </div>
           <div className="ftr-bottom">
             <span>© {new Date().getFullYear()} HR Remedy India{IS_DEMO_MODE ? ' · Frontend demonstration build. Forms, payments and accounts are simulated.' : ''}</span>
             <span className="row" style={{ gap: 16 }}>
-              <Link href="/privacy-policy">Privacy</Link>
-              <Link href="/terms">Terms</Link>
-              <Link href="/refund-policy">Refunds</Link>
-              <Link href="/cancellation-policy">Cancellation</Link>
-              <Link href="/grievance">Grievance</Link>
+              {(copy.legal.links as NavLink[]).map((x) => (
+                <Link key={x.href} href={x.href}>
+                  {x.label}
+                </Link>
+              ))}
               <MotionPreference />
             </span>
           </div>

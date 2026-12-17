@@ -68,7 +68,7 @@ const published = <T extends { status: string }>(xs: T[]) => xs.filter((x) => x.
  * error, never a reason to resurrect unpublished repository content. Before cutover, repository
  * content is the source and the CMS is not read.
  */
-const fromCms = async () => cmsReadSource() === 'supabase' || (await isDraftPreview());
+export const fromCms = async () => cmsReadSource() === 'supabase' || (await isDraftPreview());
 async function cmsOrThrow<T>(p: Promise<T | null>): Promise<T> {
   const v = await p;
   if (v === null) throw new Error('CMS content is temporarily unavailable');

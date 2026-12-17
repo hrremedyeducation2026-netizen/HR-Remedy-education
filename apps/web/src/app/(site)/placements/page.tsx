@@ -1,7 +1,11 @@
 import { BRAND, heritageLabel } from '@hrri/shared';
 import { PlacementsClient } from '@/components/proto/PagesClient';
 import { getCatalogue } from '@/lib/data';
+import { getClaims } from '@/lib/claims';
 import { buildMetadata } from '@/lib/seo';
+import { getPageCopy } from '@/lib/cms/visual/server';
+import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
+
 
 export const revalidate = 600;
 export const metadata = buildMetadata({
@@ -12,6 +16,11 @@ export const metadata = buildMetadata({
 
 export default async function PlacementsPage({ searchParams }: { searchParams: Promise<{ area?: string }> }) {
   const sp = await searchParams;
-  const { programmes, categories } = await getCatalogue();
-  return <PlacementsClient initialArea={sp.area} programmes={programmes} categories={categories} />;
+  const [{ programmes, categories }, L, claims] = await Promise.all([getCatalogue(), getPageCopy('placements'), getClaims()]);
+  return (
+    <>
+      <PlacementsClient initialArea={sp.area} programmes={programmes} categories={categories} hero={L.copy.hero as never} claims={claims} />
+      <CmsExtraBlocks blocks={L.blocks} />
+    </>
+  );
 }

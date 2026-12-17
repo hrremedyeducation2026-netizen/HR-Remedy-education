@@ -174,14 +174,16 @@ export function EnquiryForm({
         <div className="check-mark">
           <Check size={34} strokeWidth={3} aria-hidden />
         </div>
-        <h3 style={{ textAlign: 'center' }}>Thank you, {done.name.split(' ')[0]}. Your enquiry is recorded.</h3>
-        <p style={{ textAlign: 'center' }}>
-          {live ? 'Reference' : 'Demonstration reference'} <b className="mono">{done.ref}</b>
-        </p>
+        <h3 style={{ textAlign: 'center' }}>{live ? 'Thank you for your enquiry!' : `Thank you, ${done.name.split(' ')[0]}. Demo complete.`}</h3>
         {live ? (
-          <p style={{ textAlign: 'center' }}>
-            A counsellor will call {done.phone.replace(/(\d{5})(\d{5})/, '$1 $2')} in the {done.time.split(' (')[0].toLowerCase()}, India time. Please keep the reference if you contact us.
-          </p>
+          <>
+            <p style={{ textAlign: 'center' }}>
+              Your enquiry has been received successfully. Our training counsellor will contact you during your preferred callback time.
+            </p>
+            <p style={{ textAlign: 'center' }}>
+              Your enquiry reference: <b className="mono">{done.ref}</b>
+            </p>
+          </>
         ) : (
         <DemoNote>
           Demo complete. Your enquiry has been validated. No information has been sent. In the live website a counsellor would call{' '}

@@ -1,6 +1,21 @@
 import { BRAND } from '@hrri/shared';
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? process.env.SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
+export const PRODUCTION_ORIGIN = 'https://www.hrremedy-india.com';
+
+/**
+ * Public origin for canonicals, OG images, robots and sitemap. A missing or local value falls back to the production
+ * origin on the production deployment (VERCEL_ENV=production or indexing enabled), so localhost never reaches crawlers.
+ */
+export function resolveSiteUrl(env: Record<string, string | undefined> = process.env): string {
+  const v = (env.NEXT_PUBLIC_SITE_URL || env.SITE_URL || '').trim().replace(/\/$/, '');
+  const local = !v || /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])(:|\/|$)/i.test(v);
+  const production = env.VERCEL_ENV === 'production' || env.ALLOW_INDEXING === 'true';
+  // Production canonicals must be HTTPS and never a Vercel preview host (*.vercel.app) or a local address.
+  if (production && (local || !/^https:\/\//i.test(v) || /\.vercel\.app(:|\/|$)/i.test(v))) return PRODUCTION_ORIGIN;
+  return v || 'http://localhost:3000';
+}
+
+export const SITE_URL = resolveSiteUrl();
 /** Indexing is opt-in: only the verified production deployment sets ALLOW_INDEXING=true. */
 export const INDEXABLE = process.env.ALLOW_INDEXING === 'true';
 export const API_URL = process.env.API_URL ?? 'http://localhost:4000';

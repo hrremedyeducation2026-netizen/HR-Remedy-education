@@ -18,7 +18,7 @@ const lines = (maxItems: number, maxLen = 400) => z.array(plain(maxLen)).max(max
 /** Internal path (/training/...) or https URL. */
 export const hrefSchema = plain(500).refine((v) => v === '' || /^\/[A-Za-z0-9/_\-#?=&.]*$/.test(v) || /^https:\/\/[^\s<>"]+$/.test(v), 'Use a site path like /training or a full https:// link.');
 // Existing photo names (e.g. "hr-office"), site image paths, or approved media-library URLs.
-const imageRef = plain(500).refine((v) => v === '' || /^[a-z0-9][a-z0-9-]{0,80}$/.test(v) || /^\/(media|assets)\/[A-Za-z0-9/_.-]+$/.test(v) || /^https:\/\/[^\s<>"]+$/.test(v), 'Use an image from the media library, an existing /media/ path or a photo name.');
+const imageRef = plain(500).refine((v) => v === '' || /^[a-z0-9][a-z0-9-]{0,80}$/.test(v) || /^\/(media|assets)\/[A-Za-z0-9/_.-]+$/.test(v) || /^https:\/\/[^\s<>"]+$/.test(v) || (process.env.NODE_ENV !== 'production' && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/storage\/v1\/object\/public\/[^\s<>"']+$/.test(v)), 'Use an image from the media library, an existing /media/ path or a photo name.');
 export const slugSchema = z.string().trim().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Use lowercase letters, numbers and single hyphens.').max(120);
 const sortOrder = z.coerce.number().int().min(-100000).max(100000).default(0);
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -89,6 +89,8 @@ export const programmeSchema = z.looseObject({
   officialUrl: hrefSchema.nullable().optional(),
   relatedSlugs: lines(12, 120),
   ctaHref: hrefSchema.optional().default(''),
+  // Optional programme video (visual CMS). Loads from YouTube only when a visitor presses play.
+  video: z.object({ youtubeId: z.union([youtubeId, z.literal('')]).default(''), title: plain(160).default(''), transcriptUrl: z.union([z.literal(''), z.string().regex(/^https:\/\/[^\s<>"']+$/)]).default('') }).nullable().optional(),
   seo: seoSchema,
 });
 
@@ -138,7 +140,29 @@ export const successStorySchema = z.object({
 export const trainerSchema = z.object({ ...base, name: req(120, 'Name'), title: plain(160).default(''), specialisation: plain(200).default(''), bio: plain(2000).default(''), photo: imageRef.default(''), experienceYears: z.coerce.number().int().min(0).max(60).nullable().default(null) });
 export const certificationSchema = z.object({ ...base, title: req(160, 'Title'), publicLabel: plain(300).default(''), mark: imageRef.default(''), status: plain(40).default('mark-only'), sourceUrl: hrefSchema.optional().default('') });
 export const awardSchema = z.object({ ...base, title: req(200, 'Title'), year: plain(10).default(''), description: plain(800).default(''), image: imageRef.default(''), sourceUrl: hrefSchema.optional().default('') });
-export const metricSchema = z.object({ ...base, label: req(120, 'Label'), value: req(40, 'Value'), evidence: req(400, 'Evidence') });
+/** Claims register: every public number (statistics cards and other claims), with evidence and review state. */
+export const metricSchema = z.object({
+  ...base,
+  name: plain(120).default(''),
+  label: req(120, 'Label'),
+  mode: z.enum(['computed', 'manual']).default('manual'),
+  value: plain(40).default(''),
+  prefix: plain(10).default(''),
+  suffix: plain(20).default(''),
+  note: plain(200).default(''),
+  description: plain(600).default(''),
+  evidence: req(400, 'Evidence'),
+  sourceUrl: hrefSchema.optional().default(''),
+  verification: z.enum(['verified', 'pending', 'unverified']).default('pending'),
+  verifiedAt: plain(10).default(''),
+  reviewer: plain(120).default(''),
+  visible: z.boolean().default(true),
+  animate: z.boolean().default(true),
+});
+
+// Visual CMS layout (ordered sections + field overrides). Shape only here; every block and field is
+// validated against its template in lib/cms/visual/resolve.ts before saving.
+export const layoutSchema = z.object({ schema: z.literal(1), blocks: z.array(z.looseObject({ id: z.string().max(41), visible: z.boolean(), fields: z.record(z.string().max(60), z.unknown()) })).max(60) });
 
 // ── Pages: typed section blocks only ───────────────────────────────────────
 const cta = z.object({ label: plain(60).default(''), href: hrefSchema.default('') });
@@ -165,6 +189,7 @@ export const pageSchema = z.object({
   title: req(160, 'Title'),
   sections: z.array(sectionSchema).max(30).default([]),
   featuredProgrammes: lines(12, 120),
+  layout: layoutSchema.optional(),
   seo: seoSchema,
 });
 
@@ -173,6 +198,7 @@ export const settingSchema = z.object({
   ...base,
   name: req(80, 'Name'),
   values: z.record(z.string().max(60), z.union([plain(1000), z.boolean(), z.number()])).default({}),
+  layout: layoutSchema.optional(),
 });
 
 export const KIND_SCHEMAS = {
@@ -217,6 +243,11 @@ export function publishBlockers(kind: ContentKind, d: Record<string, any>): stri
   if (kind === 'programme') {
     const text = JSON.stringify(d).toLowerCase();
     if (/(100%|guaranteed?)\s*(job|placement)|placement\s*guarantee/.test(text)) out.push('Remove placement guarantees: only placement assistance may be described.');
+  }
+  if (kind === 'metric' && d.mode !== 'computed') {
+    if (d.verification !== 'verified') out.push('A typed figure must be marked verified (with evidence and a review date) before it can be published.');
+    if (!String(d.value ?? '').trim()) out.push('Enter the figure, or set the claim to computed.');
+    if (!d.verifiedAt || !d.reviewer) out.push('Add the review date and the reviewer.');
   }
   if (kind === 'testimonial' && !d.approved) out.push('Mark the testimonial as approved by the person quoted before publishing.');
   if (kind === 'setting' && d.slug === 'videos' && d.values?.playlistUrl && !PLAYLIST_RE.test(String(d.values.playlistUrl))) out.push('The playlist must be a https://www.youtube.com/playlist?list=… link.');
@@ -319,7 +350,7 @@ export const KIND_META: Record<ContentKind, { label: string; singular: string; g
   trainer: { label: 'Trainers', singular: 'trainer', group: 'Content', titleField: 'name', fields: [{ name: 'name', label: 'Name', type: 'text' }, { name: 'title', label: 'Title', type: 'text' }, { name: 'specialisation', label: 'Specialisation', type: 'text' }, { name: 'experienceYears', label: 'Years of experience', type: 'number' }, { name: 'bio', label: 'Biography', type: 'textarea', wide: true }, { name: 'photo', label: 'Photo', type: 'image' }, ...BASE_FIELDS] },
   certification: { label: 'Certifications', singular: 'certification', group: 'Content', titleField: 'title', fields: [{ name: 'title', label: 'Title', type: 'text' }, { name: 'publicLabel', label: 'Public label', type: 'textarea' }, { name: 'mark', label: 'Mark image', type: 'image' }, { name: 'status', label: 'Status', type: 'text' }, ...BASE_FIELDS] },
   award: { label: 'Awards', singular: 'award', group: 'Content', titleField: 'title', fields: [{ name: 'title', label: 'Title', type: 'text' }, { name: 'year', label: 'Year', type: 'text' }, { name: 'description', label: 'Description', type: 'textarea' }, { name: 'image', label: 'Image', type: 'image' }, ...BASE_FIELDS] },
-  metric: { label: 'Approved metrics', singular: 'metric', group: 'Content', titleField: 'label', fields: [{ name: 'label', label: 'Label', type: 'text' }, { name: 'value', label: 'Value', type: 'text' }, { name: 'evidence', label: 'Evidence / approval note', type: 'textarea', hint: 'Only publish figures with documented evidence.' }, ...BASE_FIELDS] },
+  metric: { label: 'Claims & statistics', singular: 'claim', group: 'Content', titleField: 'label', fields: [{ name: 'name', label: 'Internal name', type: 'text', hint: 'Homepage cards use the identifiers years, clients, alumni, awards and programmes. Used on: /, /about, /placements.' }, { name: 'label', label: 'Display label', type: 'text' }, { name: 'mode', label: 'Value source', type: 'select', options: ['computed', 'manual'], hint: 'computed = counted automatically (founding year, published programmes, client and award lists). manual = a typed figure that needs evidence and verification.' }, { name: 'value', label: 'Figure (manual only)', type: 'text' }, { name: 'prefix', label: 'Prefix', type: 'text' }, { name: 'suffix', label: 'Suffix', type: 'text', hint: 'For example + or %.' }, { name: 'note', label: 'Supporting text', type: 'text' }, { name: 'description', label: 'Description', type: 'textarea' }, { name: 'evidence', label: 'Evidence / approval note', type: 'textarea', hint: 'Only publish figures with documented evidence. Never equate clients with employers or present examples as guarantees.' }, { name: 'sourceUrl', label: 'Source URL', type: 'href' }, { name: 'verification', label: 'Verification status', type: 'select', options: ['pending', 'verified', 'unverified'] }, { name: 'verifiedAt', label: 'Last verified (YYYY-MM-DD)', type: 'text' }, { name: 'reviewer', label: 'Reviewer', type: 'text' }, { name: 'visible', label: 'Show on the website', type: 'bool' }, { name: 'animate', label: 'Count-up animation', type: 'bool' }, ...BASE_FIELDS] },
   setting: { label: 'Site settings', singular: 'setting', group: 'Settings', titleField: 'name', fields: [{ name: 'name', label: 'Name', type: 'text' }, { name: 'values', label: 'Values', type: 'json', wide: true, hint: 'Key → text. Provider secrets are never stored here.' }] },
 };
 
