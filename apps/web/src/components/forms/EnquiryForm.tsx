@@ -131,7 +131,7 @@ export function EnquiryForm({ type = 'enquiry', programme, programmeId, programm
       <div ref={successRef} tabIndex={-1} role="status" className={`rounded-2xl p-6 outline-none ${dark ? 'bg-white/10 text-white' : 'border border-brand-700/20 bg-brand-50'}`}>
         <p className="flex items-center gap-2 font-serif text-2xl">
           <IconCheck className={dark ? 'text-gold-300' : 'text-brand-700'} />{' '}
-          {isDemoResult ? 'Demo complete. Your enquiry has been validated.' : 'Thank you — your enquiry is saved'}
+          {isDemoResult ? 'Demo complete. Your enquiry has been validated.' : 'Thank you for your enquiry!'}
         </p>
         <p className={`mt-3 ${dark ? 'text-white/85' : 'text-ink-soft'}`}>
           {isDemoResult ? (
@@ -151,7 +151,7 @@ export function EnquiryForm({ type = 'enquiry', programme, programmeId, programm
             </>
           ) : (
             <>
-              A counsellor will call you, usually within one working day.{reference && <> Your reference is <strong>{reference}</strong>.</>} For anything urgent, call{' '}
+              Your enquiry has been received successfully. Our training counsellor will contact you during your preferred callback time.{reference && <> Your enquiry reference: <strong>{reference}</strong>.</>} For anything urgent, call{' '}
               <a href={PHONE_HREF} className="font-semibold underline">
                 {BRAND.phoneDisplay}
               </a>

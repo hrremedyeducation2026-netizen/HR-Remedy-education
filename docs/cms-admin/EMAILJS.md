@@ -8,10 +8,41 @@ Email is sent from the server only (`lib/leads/notifications.ts`) through the RE
   (access token) is sent with each request.
 - Keep the two existing templates. Do not create a new or generic one.
 
+## Template settings in the EmailJS dashboard (check, do not recreate)
+
+Open each existing template (`template_dyh4i6g` staff, `template_52rbsl8` learner) and confirm these
+fields. Only the field values change; the template body stays as it is.
+
+| Field | Staff template | Learner template |
+|---|---|---|
+| To email | `{{to_email}}` | `{{to_email}}` |
+| From name | `{{from_name}}` | `{{from_name}}` |
+| Reply-To | `{{reply_to}}` | `{{reply_to}}` |
+| Subject | `{{subject}}` | `{{subject}}` |
+
+What the server sends:
+
+- Staff `to_email` is `training@hrremedyindia.com`. `EMAIL_ADMIN_RECIPIENTS` overrides it only when
+  it holds one valid address.
+- Staff `reply_to` is the learner's email when it is valid, otherwise empty. Staff can then reply to
+  the learner directly.
+- Staff `subject` is `New Training Enquiry | <programme> | <name> | <reference>`.
+- Learner `to_email` is the learner's email, and `reply_to` is the training desk.
+- Learner `subject` is `Thank you for your enquiry – HR Remedy India Education`.
+- `from_name` is `HR Remedy India Education` on both templates.
+- `{{reference}}` (the enquiry reference shown on the success screen) is sent to both templates.
+
 ## Variables (Production only)
-`EMAILJS_SERVICE_ID`, `EMAILJS_PUBLIC_KEY`, `EMAILJS_PRIVATE_KEY`, `EMAILJS_TEMPLATE_STAFF`,
-`EMAILJS_TEMPLATE_STUDENT`. All five are missing from the root `.env` and from Vercel today, so
-**no email is sent anywhere yet**. Enquiries are still saved and appear in the inbox.
+
+`EMAIL_PROVIDER=emailjs` plus `EMAILJS_SERVICE_ID`, `EMAILJS_PUBLIC_KEY`, `EMAILJS_PRIVATE_KEY`,
+`EMAILJS_TEMPLATE_STAFF`, `EMAILJS_TEMPLATE_STUDENT`. Optional: `EMAIL_ADMIN_RECIPIENTS`.
+`APP_ENV` is no longer needed. A deployment counts as production when Vercel sets
+`VERCEL_ENV=production`. Set every value as a Production-only variable. `EMAILJS_PRIVATE_KEY` must
+never have a `NEXT_PUBLIC_` prefix.
+
+Before 2026-12-17, email was sent only when `APP_ENV=production` was also set. That variable was not
+in the deployment, so every outbox row was stored as "not sent (test or preview)". Rows stored that
+way are not re-sent automatically.
 
 When email is sent:
 - Only in a Vercel **production** deployment with all five values set.
@@ -34,10 +65,12 @@ When email is sent:
 | `{{message}}` | plain text, at most 1,500 characters |
 | `{{consent}}` | "Confirmed". The tick, server time and text version (`contact-consent-2026-12`) are stored with the enquiry |
 | `{{time}}` | time received by the server, Asia/Kolkata |
+| `{{reference}}` | enquiry reference shown to the learner |
+| `{{to_email}}`, `{{from_name}}`, `{{reply_to}}`, `{{subject}}` | see the template settings above |
 
 ## Learner template (`EMAILJS_TEMPLATE_STUDENT`)
 Queued only when the learner gave a valid email and ticked consent. Variables: `{{name}}`, `{{email}}`,
-`{{programme}}`, `{{callback_time}}`, `{{time}}`. Set the template's "To email" to `{{email}}`.
+`{{programme}}`, `{{callback_time}}`, `{{time}}`, `{{reference}}`, plus the four settings fields above.
 
 ## Delivery
 - Each enquiry writes one outbox row per email in the same transaction as the enquiry, keyed so a

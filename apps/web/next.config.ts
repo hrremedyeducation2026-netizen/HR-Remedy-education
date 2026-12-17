@@ -44,10 +44,8 @@ const securityHeaders = [
   },
 ];
 
-const isDemoMode =
-  process.env.NEXT_PUBLIC_DEMO_MODE === 'true' ||
-  (process.env.NEXT_PUBLIC_DEMO_MODE !== 'false' &&
-    (!process.env.NEXT_PUBLIC_USE_LIVE_API || process.env.NEXT_PUBLIC_USE_LIVE_API !== 'true'));
+// Same rule as src/config/app.ts: opt-in only, never in a Vercel production build.
+const isDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE?.trim().toLowerCase() === 'true' && process.env.VERCEL_ENV !== 'production';
 
 async function loadRedirects() {
   if (useSupabase) {
@@ -89,7 +87,7 @@ const config: NextConfig = {
       ...(process.env.CDN_BASE_URL ? [new URL(`${process.env.CDN_BASE_URL.replace(/\/$/, '')}/**`)] : []),
       ...(SUPABASE_ORIGIN ? [new URL(`${SUPABASE_ORIGIN}/storage/v1/object/public/**`)] : []),
     ],
-    localPatterns: [{ pathname: '/media/**' }, { pathname: '/api/files/**' }],
+    localPatterns: [{ pathname: '/media/**' }, { pathname: '/images/**' }, { pathname: '/api/files/**' }],
   },
   experimental: { optimizePackageImports: ['gsap'] },
   async rewrites() {

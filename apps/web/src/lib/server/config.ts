@@ -23,8 +23,12 @@ export function appEnv(): AppEnv {
   return v === 'production' || v === 'staging' ? v : 'local';
 }
 
-/** Vercel sets VERCEL_ENV; anything other than the production deployment is treated as non-production. */
-export const isProductionDeployment = () => appEnv() === 'production' && (process.env.VERCEL_ENV ? process.env.VERCEL_ENV === 'production' : true);
+/**
+ * Production = the Vercel production deployment (VERCEL_ENV is set by Vercel and cannot come from a
+ * request). Off Vercel (self-hosted), APP_ENV=production is required instead. Previews and local
+ * runs are never production, whatever APP_ENV says.
+ */
+export const isProductionDeployment = () => (process.env.VERCEL_ENV ? process.env.VERCEL_ENV.trim() === 'production' : appEnv() === 'production');
 
 export interface SupabaseServerConfig {
   url: string;
@@ -62,15 +66,17 @@ export interface EmailConfig {
 }
 
 /**
- * EmailJS is used only when EMAIL_PROVIDER=emailjs AND this is the production deployment.
+ * EmailJS is used only in the production deployment with EMAIL_PROVIDER=emailjs and all five keys.
  * Tests, local development and Vercel previews always use the capture adapter, so they can
  * never send a real email. If EmailJS is selected but incomplete, email is "disabled":
  * leads are still saved and their notifications stay pending for the worker.
  */
 export function emailConfig(): EmailConfig {
   const provider = process.env.EMAIL_PROVIDER?.trim().toLowerCase();
-  if (provider !== 'emailjs') return { mode: 'capture', missing: [] };
   if (process.env.VITEST || !isProductionDeployment()) return { mode: 'capture', missing: [] };
+  // Production never captures: without EmailJS the events stay pending (not suppressed), so they are
+  // sent once the configuration is completed instead of being silently lost.
+  if (provider !== 'emailjs') return { mode: 'disabled', missing: ['EMAIL_PROVIDER'] };
   const missing = missingOf(['EMAILJS_SERVICE_ID', 'EMAILJS_PUBLIC_KEY', 'EMAILJS_PRIVATE_KEY', 'EMAILJS_TEMPLATE_STAFF', 'EMAILJS_TEMPLATE_STUDENT']);
   if (missing.length) return { mode: 'disabled', missing };
   return {

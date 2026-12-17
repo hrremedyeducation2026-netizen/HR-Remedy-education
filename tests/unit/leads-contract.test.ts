@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NOT_SURE_PROGRAMME, normaliseIndianMobile, normaliseSubmission, safeRoute, staffTemplateParams, studentTemplateParams } from '../../apps/web/src/lib/leads/contract';
+import { NOT_SURE_PROGRAMME, normaliseIndianMobile, normaliseSubmission, safeRoute, staffRecipient, staffTemplateParams, studentTemplateParams } from '../../apps/web/src/lib/leads/contract';
 import { csvCell, toCsv } from '../../apps/web/src/lib/leads/csv';
 import { campaignFrom } from '../../apps/web/src/lib/leads/client';
 
@@ -70,10 +70,13 @@ describe('enquiry validation', () => {
 });
 
 describe('EmailJS template parameters (agreed mapping)', () => {
-  const stored = { full_name: 'Asha Patil', mobile_e164: '+919876543210', email: null, programme_label: '', learning_mode: null, city: null, callback_window: 'morning' as const, message: null, consent_given: true, created_at: '2026-12-16T05:00:00Z' };
+  const stored = { reference: 'HRE-TEST1234', full_name: 'Asha Patil', mobile_e164: '+919876543210', email: null, programme_label: '', learning_mode: null, city: null, callback_window: 'morning' as const, message: null, consent_given: true, created_at: '2026-12-16T05:00:00Z' };
   it('sends exactly the staff template fields, with ten-digit mobile and IST time', () => {
     const p = staffTemplateParams(stored);
-    expect(Object.keys(p).sort()).toEqual(['callback_time', 'city', 'consent', 'email', 'learning_mode', 'message', 'mobile', 'name', 'programme', 'time']);
+    expect(Object.keys(p).sort()).toEqual(['callback_time', 'city', 'consent', 'email', 'from_name', 'learning_mode', 'message', 'mobile', 'name', 'programme', 'reference', 'reply_to', 'subject', 'time', 'to_email']);
+    expect(p.to_email).toBe('training@hrremedyindia.com');
+    expect(p.reply_to).toBe('');
+    expect(p.subject).toBe('New Training Enquiry | ' + NOT_SURE_PROGRAMME + ' | Asha Patil | HRE-TEST1234');
     expect(p.mobile).toBe('9876543210');
     expect(p.programme).toBe(NOT_SURE_PROGRAMME);
     expect(p.learning_mode).toBe('No preference');
@@ -84,7 +87,14 @@ describe('EmailJS template parameters (agreed mapping)', () => {
   });
   it('gives the learner template no internal or staff-only data', () => {
     const p = studentTemplateParams({ ...stored, email: 'a@example.com', message: 'private', city: 'Pune' });
-    expect(Object.keys(p).sort()).toEqual(['callback_time', 'email', 'name', 'programme', 'time']);
+    expect(Object.keys(p).sort()).toEqual(['callback_time', 'email', 'from_name', 'name', 'programme', 'reference', 'reply_to', 'subject', 'time', 'to_email']);
+    expect(p.to_email).toBe('a@example.com');
+    expect(p.reply_to).toBe('training@hrremedyindia.com');
+  });
+  it('never takes the staff recipient from anything but a single valid server address', () => {
+    expect(staffRecipient({})).toBe('training@hrremedyindia.com');
+    expect(staffRecipient({ EMAIL_ADMIN_RECIPIENTS: 'a@x.com, b@y.com' })).toBe('training@hrremedyindia.com');
+    expect(staffTemplateParams({ ...stored, email: 'bad\nBcc: x@y.z' }).reply_to).toBe('');
   });
 });
 

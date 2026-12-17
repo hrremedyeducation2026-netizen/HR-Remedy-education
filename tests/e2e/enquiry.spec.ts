@@ -13,6 +13,6 @@ test.describe('counselling enquiry', () => {
     await form.getByRole('checkbox').check();
     await page.waitForTimeout(3000); // spam heuristic ignores sub-2.5 s submissions
     await form.getByRole('button', { name: /send|request|book/i }).click();
-    await expect(page.getByText(/your enquiry is saved/i)).toBeVisible();
+    await expect(page.getByText(/thank you for your enquiry/i)).toBeVisible();
   });
 });
