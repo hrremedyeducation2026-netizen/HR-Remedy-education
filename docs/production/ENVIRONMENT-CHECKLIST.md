@@ -2,6 +2,8 @@
 
 The owner reports these values are configured. This audit could not read the values back: the Vercel connection has no access to the project. The names below are the ones the code actually reads (`git grep process.env` in `apps/web/src`, 2026-12-17).
 
+Local environment-name check (2026-12-17), values not displayed: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` are non-empty in a local env file. The five `EMAILJS_*` settings and `CRON_SECRET` are present but empty locally. No storage-bucket env variables are used; bucket names are fixed in code and migrations. This does not verify Vercel Production values.
+
 ## Required
 
 | Name | Purpose | Example / rule |
