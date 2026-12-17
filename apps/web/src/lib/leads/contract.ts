@@ -232,6 +232,8 @@ export function staffTemplateParams(l: StoredLeadForEmail): Record<string, strin
     reference: l.reference,
     name: l.full_name,
     phone: tenDigitMobile(l.mobile_e164),
+    // Same value under the original field name: the dashboard template may use either {{phone}} or {{mobile}}.
+    mobile: tenDigitMobile(l.mobile_e164),
     email: l.email ?? '',
     programme: l.programme_label || NOT_SURE_PROGRAMME,
     learning_mode: l.learning_mode ?? NO_PREFERENCE,

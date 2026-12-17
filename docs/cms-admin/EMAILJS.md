@@ -56,7 +56,7 @@ When email is sent:
 | Template variable | Content |
 |---|---|
 | `{{name}}` | full name, trimmed |
-| `{{phone}}` | ten digits (stored as +91…). The template's call link adds +91 |
+| `{{phone}}` or `{{mobile}}` (same value) | ten digits (stored as +91…). The template's call link adds +91 |
 | `{{email}}` | email or empty |
 | `{{programme}}` | programme name, or "Not sure yet – help me choose" |
 | `{{learning_mode}}` | Classroom / Live online, or "No preference" |

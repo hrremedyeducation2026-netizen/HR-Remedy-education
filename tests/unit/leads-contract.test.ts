@@ -73,11 +73,12 @@ describe('EmailJS template parameters (agreed mapping)', () => {
   const stored = { reference: 'HRE-TEST1234', full_name: 'Asha Patil', mobile_e164: '+919876543210', email: null, programme_label: '', learning_mode: null, city: null, callback_window: 'morning' as const, message: null, consent_given: true, created_at: '2026-12-16T05:00:00Z' };
   it('sends exactly the staff template fields, with ten-digit phone and IST time', () => {
     const p = staffTemplateParams(stored);
-    expect(Object.keys(p).sort()).toEqual(['callback_time', 'city', 'consent', 'email', 'from_name', 'learning_mode', 'message', 'name', 'phone', 'programme', 'reference', 'reply_to', 'source', 'subject', 'time', 'to_email']);
+    expect(Object.keys(p).sort()).toEqual(['callback_time', 'city', 'consent', 'email', 'from_name', 'learning_mode', 'message', 'mobile', 'name', 'phone', 'programme', 'reference', 'reply_to', 'source', 'subject', 'time', 'to_email']);
     expect(p.to_email).toBe('training@hrremedyindia.com');
     expect(p.reply_to).toBe('');
     expect(p.subject).toBe('New Training Enquiry | ' + NOT_SURE_PROGRAMME + ' | Asha Patil | HRE-TEST1234');
     expect(p.phone).toBe('9876543210');
+    expect(p.mobile).toBe(p.phone);
     expect(p.source).toBe('');
     expect(staffTemplateParams({ ...stored, full_name: 'A\r\nBcc: x@y.z' }).subject).not.toMatch(/[\r\n]/);
     expect(staffTemplateParams({ ...stored, source_form: 'Contact page', source_route: '/contact' }).source).toBe('Contact page · /contact');
