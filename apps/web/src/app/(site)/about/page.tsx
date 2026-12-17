@@ -3,6 +3,7 @@ import { Fragment } from 'react';
 import { Building2, Users } from 'lucide-react';
 import { BRAND } from '@hrri/shared';
 import { LegacyStatistics } from '@/components/proto/Legacy';
+import { getClaims } from '@/lib/claims';
 import { Leadership, TrainingDirector } from '@/components/proto/People';
 import { Crumbs, Photo } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -26,7 +27,7 @@ const btn = (l: { label: string; href: string }, cls: string, icon?: React.React
   ) : null;
 
 export default async function AboutPage() {
-  const [{ programmes, categories }, L] = await Promise.all([getCatalogue(), getPageCopy('about')]);
+  const [{ programmes, categories }, L, claims] = await Promise.all([getCatalogue(), getPageCopy('about'), getClaims()]);
   const c = L.copy;
   const SECTIONS: Record<string, () => React.ReactNode> = {
     hero: () => (
@@ -92,7 +93,7 @@ export default async function AboutPage() {
       <section className="section" aria-labelledby="ab-ach">
         <div className="wrap">
           <h2 id="ab-ach">{c.numbers.heading}</h2>
-          <LegacyStatistics programmeCount={programmes.length} categoryCount={categories.length} />
+          <LegacyStatistics programmeCount={programmes.length} categoryCount={categories.length} claims={claims} />
           <div className="row" style={{ marginTop: 24 }}>
             {btn(c.numbers.primary, 'btn btn-soft')}
             {btn(c.numbers.secondary, 'btn btn-ghost')}

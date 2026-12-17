@@ -73,7 +73,7 @@ export function toStored(t: TemplateSpec, blocks: ResolvedBlock[]): StoredLayout
 const SCRIPTY = /<\s*(script|iframe|object|embed|style)|javascript:|data:text\/html|\bon[a-z]+\s*=/i;
 const plain = (max: number) => z.string().max(max, `Keep this under ${max} characters so it fits the layout.`).refine((v) => !SCRIPTY.test(v), 'Plain text only: scripts, embeds, styles and event handlers are not allowed.');
 // Media-library or site image: an existing photo name, a site path, or an https URL. No other protocols.
-const imageSrc = z.string().max(500).refine((v) => v === '' || /^[a-z0-9][a-z0-9-]{0,80}$/.test(v) || /^\/(media|assets)\/[A-Za-z0-9/_.-]+$/.test(v) || /^https:\/\/[^\s<>"']+$/.test(v) || (process.env.NODE_ENV !== 'production' && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/storage\/v1\/object\/public\/[^\s<>"']+$/.test(v)), 'Choose an image from the media library.');
+const imageSrc = z.string().max(500).refine((v) => v === '' || /^[a-z0-9][a-z0-9-]{0,80}$/.test(v) || /^\/(media|assets|images)\/[A-Za-z0-9/_.-]+$/.test(v) || /^https:\/\/[^\s<>"']+$/.test(v) || (process.env.NODE_ENV !== 'production' && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/storage\/v1\/object\/public\/[^\s<>"']+$/.test(v)), 'Choose an image from the media library.');
 // Same-page anchors (#pl-form) are allowed in addition to site paths and https links.
 const linkHref = z.union([z.string().regex(/^#[A-Za-z][A-Za-z0-9_-]{0,60}$/), hrefSchema.refine((v) => !/^\/\//.test(v), 'Use a site path like /training or a full https:// link.')], { error: 'Use a site path like /training, a same-page link like #form, or a full https:// link.' });
 

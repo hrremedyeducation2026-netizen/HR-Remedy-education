@@ -1,4 +1,5 @@
 import { POLICIES, STUDENT_TOOLS } from '@hrri/content';
+import { SOCIAL_DEFAULTS } from '../../social';
 import type { FieldSpec, LinkValue, SectionSpec, TemplateSpec } from './spec';
 
 /**
@@ -57,18 +58,19 @@ const home: TemplateSpec = {
   sections: withChrome([
     {
       id: 'hero',
-      label: 'Hero: the unfolding career journey',
+      label: 'Hero: practical training illustration',
       kind: 'Hero',
       component: H,
       selector: 'section.rh',
       control: 'partial',
       heading: true,
-      codeNote: 'The paper-ribbon animation and the “Since {foundingYear}” brand line are developer-managed.',
+      codeNote: 'The scroll motion of the illustration and the “Since {foundingYear}” brand line are developer-managed.',
       fields: [
         lines('headingLines', 'Heading lines', ['{heritage} of', 'practical learning,', 'now in one place.'], 4, { min: 1, required: true, hint: 'Up to four short lines (80 characters each). {heritage} shows the gold “19+ years” label.' }),
         area('lede', 'Introduction', 'Practical training taught by industry experts: Human Resources, digital marketing, finance, supply chain, healthcare, data, information technology, AI, cloud and more. Learn the work, then practise it.', 600),
         link('primaryCta', 'Main button', { label: 'Explore Practical Training', href: '/training' }, { required: true }),
         link('secondaryCta', 'Second button', { label: 'Talk to a Counsellor', href: '/counselling' }),
+        image('image', 'Hero illustration', '/images/home/practical-training-hero.webp', 'Learners practising recruitment, business processes and digital skills with experienced industry trainers.', { hint: 'Use a wide illustration with a transparent or ivory background (approved file is 1402 × 1122). Do not use a 16:9 course thumbnail here.' }),
         items('facts', 'Three facts', 'fact', [text('value', 'Value', '', 40, { required: true }), text('label', 'Label', '', 80, { required: true })], [
           { value: '{foundingYear}', label: 'Practical training since' },
           { value: '10', label: 'Industry experts per programme' },
@@ -76,7 +78,7 @@ const home: TemplateSpec = {
         ], 3, { min: 3, hint: 'The hero layout shows exactly three facts.' }),
       ],
     },
-    { id: 'stats', label: 'Statistics', kind: 'Statistics', component: 'components/proto/Legacy.tsx', selector: 'section.hstats', control: 'code', optional: true, fields: [], codeNote: 'Figures are counted from published programmes and the verified statistics file (lib/proto/stats.ts). Approved figures are managed under Approved metrics.' },
+    { id: 'stats', label: 'Statistics', kind: 'Statistics', component: 'components/proto/Legacy.tsx', selector: 'section.hstats', control: 'partial', optional: true, fields: [], codeNote: 'Edit each figure, its wording, order and visibility in Claims & statistics (/admin/content?kind=metric). Computed figures are counted from published programmes and the verified statistics file; a typed figure shows only when marked verified with evidence.' },
     { id: 'paths', label: 'Quick career choices', kind: 'Links', component: H, selector: 'section.paths-band', control: 'partial', optional: true, codeNote: 'The six choices and their icons link to the career tools.', fields: [text('heading', 'Question', 'What would you like to do next?', 120)] },
     code('logos', 'Industry connections (logo rows)', 'Logos', 'components/proto/LogoShowcase.tsx', '[data-surface="pearl"]:has(.logo-show), .logo-show', 'Logos come from the organisations list (Organisations screen).', true),
     code('explorer', 'Practical training explorer', 'Training', 'components/home/ProgrammeExplorerProto.tsx', '[data-surface="mist"]:has(.pex), .pex', 'Lists published categories and programmes (Training screen).', true),
@@ -478,6 +480,24 @@ const footer: TemplateSpec = {
   note: 'Used on every public page. Phone, email and address come from the company record; the training column lists published categories.',
   sections: [
     { id: 'about', label: 'About text', kind: 'Text', component: 'components/layout/SiteChrome.tsx', selector: 'footer.ftr .ftr-grid > div:first-child', control: 'editable', fields: [area('text', 'Text', 'HR Remedy India Education is the training arm of HR Remedy India, active since 2007. Practical training in HR, digital marketing, clinical research, pharmaceuticals, data science and entrepreneurship, in the classroom in Pune and live online.', 400, { required: true })] },
+    {
+      id: 'social',
+      label: 'Social media accounts',
+      kind: 'Links',
+      component: 'components/layout/SocialLinks.tsx',
+      selector: 'footer.ftr .social-links',
+      control: 'editable',
+      codeNote: 'Also shown on the Contact page. Only https links to the named network are displayed.',
+      fields: [
+        items('accounts', 'Accounts', 'account', [
+          text('id', 'Stable id', '', 60, { required: true, hint: 'Lower-case words with dashes, e.g. facebook-hr-remedy-pune. Keep it unchanged after publishing.' }),
+          text('platform', 'Platform', '', 20, { required: true, hint: 'youtube, facebook, instagram, linkedin, x or whatsapp.' }),
+          text('label', 'Account name', '', 80, { required: true, hint: 'Read aloud by screen readers, e.g. “Facebook — HR Remedy Pune”.' }),
+          text('href', 'Profile URL', '', 300, { required: true, hint: 'The full https:// profile address.' }),
+          { id: 'visible', label: 'Show on the website', type: 'bool', default: true },
+        ], SOCIAL_DEFAULTS.map((a) => ({ ...a, visible: true })), 12, { hint: 'Order here is the display order. Two accounts on the same network are kept separately.' }),
+      ],
+    },
     { id: 'training', label: 'Practical training column', kind: 'Links', component: 'components/layout/SiteChrome.tsx', selector: 'footer.ftr .ftr-grid > div:nth-child(2)', control: 'partial', codeNote: 'Category links are listed from published categories.', fields: [text('heading', 'Heading', 'Practical Training', 40, { required: true }), text('all', '“All” link label', 'All Practical Training', 40, { required: true })] },
     {
       id: 'discover',

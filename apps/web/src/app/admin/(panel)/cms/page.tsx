@@ -301,6 +301,28 @@ export default async function CmsPage({ searchParams }: { searchParams: Promise<
         </p>
       </section>
 
+      <nav aria-labelledby="cms-libraries" className="mb-6">
+        <h2 id="cms-libraries" className="mb-2 text-sm font-semibold text-ink">Libraries used across pages</h2>
+        <ul className="flex flex-wrap gap-2">
+          {[
+            ['/admin/content?kind=metric', 'Claims & statistics', 'Every public number, with evidence and review state'],
+            ['/admin/cms/technology', 'Technology library', 'Tool marks, licences and which are awaiting artwork'],
+            ['/admin/media', 'Media library', 'Images, alt text and where they are used'],
+            ['/admin/organisations', 'Organisations', 'Client and employer logos'],
+            ['/admin/content?kind=success_story', 'Student videos', 'YouTube stories and posters'],
+            ['/admin/cms/edit?page=t%3Ashared-footer', 'Social accounts', 'Footer and Contact page links'],
+          ].map(([href, label, hint]) => (
+            <li key={href}>
+              <Link href={href} className="block rounded-lg border border-line bg-white px-3 py-2 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-gold-700">
+                <span className="block text-sm font-semibold text-brand-950">{label}</span>
+                <span className="sr-only">: </span>
+                <span className="block text-xs text-ink-muted">{hint}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <form role="search" className="flex flex-wrap items-end gap-2" action="/admin/cms">
           {view === 'table' ? <input type="hidden" name="view" value="table" /> : null}

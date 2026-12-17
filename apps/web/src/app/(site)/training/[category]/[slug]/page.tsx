@@ -2,7 +2,7 @@ import { CmsVideo } from '@/components/cms/CmsVideo';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Award, Clock, GraduationCap, Info, MonitorPlay } from 'lucide-react';
-import { CATEGORIES, PROGRAMMES } from '@hrri/content';
+import { CATEGORIES, PROGRAMMES, PUBLISHED_LANDING_PAGES } from '@hrri/content';
 import { BRAND } from '@hrri/shared';
 import { LandingView } from '@/components/landing/LandingView';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
@@ -79,6 +79,7 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
   if (data.redirect) permanentRedirect(data.redirect);
   const { programme: p, related, batches } = data;
   const catName = CATEGORIES.find((c) => c.slug === p.categorySlug)?.name ?? p.categorySlug;
+  const localPage = PUBLISHED_LANDING_PAGES.find((l) => l.type === 'location' && l.categorySlug === p.categorySlug && l.programmeSlugs.includes(p.slug));
   const path = `/training/${p.categorySlug}/${p.slug}`;
   const openBatches = batches.filter((b) => b.enrolmentOpen && b.seatsTaken < b.capacity);
   const feePaise = p.feePaise ?? null;
@@ -346,6 +347,15 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
             <p>
               HR Remedy India supports learners with CV preparation, interview guidance and job references through its recruitment network. Placement is
               not guaranteed. <Link href="/placements">How placement assistance works</Link>.
+            </p>
+            <p className="small">
+              Hear from past learners in <Link href="/student-success-stories">Student Success Stories</Link>
+              {localPage ? (
+                <>
+                  , or see <Link href={localPage.path}>{localPage.seo.h1}</Link> for the Baner classroom
+                </>
+              ) : null}
+              .
             </p>
           </section>
 

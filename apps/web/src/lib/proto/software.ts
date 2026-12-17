@@ -10,7 +10,7 @@ import {
   siHuggingface, siJavascript, siJenkins, siJira, siJupyter, siKubernetes, siLangchain, siLinkedin, siLinux, siLooker,
   siMailchimp, siMeta, siMongodb, siN8n, siNodedotjs, siNotion, siNumpy, siOdoo, siOpenai, siOpenjdk, siOracle, siPandas,
   siPostgresql, siPostman, siPython, siPytorch, siQuickbooks, siR, siReact, siSalesforce, siSap, siScikitlearn, siSemrush,
-  siTableau, siTensorflow, siTerraform, siTrello, siTypescript, siWordpress, siZoho, siMysql,
+  siGoogle, siTableau, siTensorflow, siTerraform, siTrello, siTypescript, siWordpress, siZoho, siMysql,
 } from 'simple-icons';
 import type { FamilyId } from './types';
 
@@ -31,9 +31,9 @@ export const SOFTWARE: Record<string, SoftwareTool> = Object.fromEntries([
   T('workday', 'Workday', null, 'Human capital management software.', 'Managing employee records, recruitment and HR processes in large companies.', 'Walking through an employee lifecycle workflow.', ['HRMS concepts', 'Employee lifecycle']),
   T('keka', 'Keka', null, 'HR and payroll software.', 'Attendance, leave and payroll processing in Indian companies.', 'Reviewing a sample payroll run.', ['Payroll workflow', 'Attendance']),
   T('greythr', 'greytHR', null, 'HR and payroll software.', 'Payroll, statutory compliance and employee self-service.', 'Mapping attendance to payroll inputs.', ['Payroll inputs', 'Compliance']),
-  T('gworkspace', 'Google Workspace', null, 'Email, documents and collaboration.', 'Shared documents, calendars and communication across teams.', 'Collaborating on a shared document and calendar.', ['Collaboration', 'Documentation']),
+  T('gworkspace', 'Google Workspace', L(siGoogle), 'Email, documents and collaboration.', 'Shared documents, calendars and communication across teams.', 'Collaborating on a shared document and calendar.', ['Collaboration', 'Documentation']),
   T('ahrefs', 'Ahrefs', null, 'SEO research and backlink analysis.', 'Researching keywords, competitors and links for websites.', 'Analysing keywords for a sample business.', ['Keyword research', 'Link analysis']),
-  T('gtrends', 'Google Trends', null, 'Search interest over time.', 'Spotting seasonal demand and market interest.', 'Comparing search interest for two products.', ['Market research', 'Trend analysis']),
+  T('gtrends', 'Google Trends', L(siGoogle), 'Search interest over time.', 'Spotting seasonal demand and market interest.', 'Comparing search interest for two products.', ['Market research', 'Trend analysis']),
   T('tally', 'TallyPrime', null, 'Accounting and GST software widely used in India.', 'Bookkeeping, GST invoices and statutory reports for businesses.', 'Recording vouchers and viewing a trial balance on sample data.', ['Vouchers', 'GST', 'Reports']),
   T('sas', 'SAS', null, 'Statistical analysis software.', 'Analysing clinical trial and healthcare data.', 'Reading a sample statistical output.', ['Statistics', 'Clinical data']),
   T('redcap', 'REDCap', null, 'Research data capture platform.', 'Collecting and managing clinical research data.', 'Designing a simple data collection form.', ['Data capture', 'CRF design']),
@@ -121,6 +121,19 @@ export const FAMILY_TOOLS: Record<FamilyId, { named: string[]; common: string[] 
   it: { named: [], common: ['html5', 'css3', 'javascript', 'typescript', 'react', 'node', 'python', 'java', 'postgresql', 'mongodb', 'github', 'docker', 'vscode', 'postman'] },
   ai: { named: [], common: ['python', 'tensorflow', 'pytorch', 'jupyter', 'huggingface', 'langchain', 'openai', 'gemini', 'n8n', 'sklearn', 'pandas', 'numpy'] },
   cloud: { named: [], common: ['aws', 'azure', 'gcp', 'docker', 'kubernetes', 'terraform', 'linux', 'ghactions', 'jenkins', 'grafana'] },
+};
+
+/**
+ * Professional semantic icons (lucide-react, ISC licence) for products whose official marks are not in the
+ * open Simple Icons collection (Microsoft, Workday, Keka, greytHR, Tally, SAS, REDCap, Medidata, Ahrefs) and for
+ * generic technologies (SQL). The tile always shows the full product name, and the CMS technology library
+ * lists them as "semantic icon, official artwork pending" so management can upload the approved logo.
+ */
+export type SemanticIcon = 'sheet' | 'chart' | 'meeting' | 'erp' | 'timeline' | 'cloud' | 'code' | 'people' | 'payroll' | 'search' | 'ledger' | 'stats' | 'form' | 'trial' | 'database';
+export const SEMANTIC_ICON: Record<string, SemanticIcon> = {
+  excel: 'sheet', powerbi: 'chart', teams: 'meeting', dynamics: 'erp', msproject: 'timeline', azure: 'cloud', vscode: 'code',
+  workday: 'people', keka: 'payroll', greythr: 'payroll', ahrefs: 'search', tally: 'ledger', sas: 'stats', redcap: 'form',
+  medidata: 'trial', sql: 'database',
 };
 
 /** Tool ids whose official artwork still has to be supplied (for the management checklist). */

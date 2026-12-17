@@ -41,6 +41,7 @@
 
 /* ───────── Contact strip + header ───────── */
 .strip { background: var(--forest-900); color: #dfe8de; font-size: .84rem; }
+.strip[hidden] { display: none; }
 .strip .wrap { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 38px; }
 .strip a { color: #fff; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; min-height: 28px; white-space: nowrap; }
 .strip a:hover { text-decoration: underline; }

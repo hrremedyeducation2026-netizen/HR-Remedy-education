@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import { BRAND } from '@hrri/shared';
 import { IS_DEMO_MODE } from '@/config/app';
+import { SOCIAL_DEFAULTS, safeSocial } from '@/lib/social';
+import { SocialLinks } from './SocialLinks';
 import { Drawer, Logo } from '@/components/proto/ui';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { COMPANY, catById } from '@/lib/proto/site';
@@ -473,10 +475,17 @@ function Toasts() {
   );
 }
 
+/** "/index" and trailing slashes → canonical pathname. */
+export const normalisePath = (p: string | null) => {
+  const s = (p ?? '/').replace(/\/+$/, '') || '/';
+  return s === '/index' ? '/' : s;
+};
+
 export function SiteHeaderClient({ categories, searchDocs, copy }: { categories: ChromeCategory[]; searchDocs: SearchEntry[]; copy: ChromeCopy }) {
   const n = copy.nav;
   const aboutLinks = copy['about-menu'].links as NavLink[];
-  const pathname = usePathname();
+  // ISR regeneration can report the root as "/index"; trailing slashes are folded so matching stays segment-exact.
+  const pathname = normalisePath(usePathname());
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const [srch, setSrch] = useState(false);
@@ -570,8 +579,10 @@ export function SiteHeaderClient({ categories, searchDocs, copy }: { categories:
         Skip to main content
       </a>
       {/* The approved homepage design has no contact strip; phone and email stay in the footer and mobile menu. */}
-      {!isHome && (
-        <div className="strip">
+      {/* Always mounted (one element): a conditional body-level sibling that mismatched during hydration was left
+          orphaned by React and duplicated on client navigation. */}
+      {(
+        <div className="strip" hidden={isHome}>
           <div className="wrap wrap-hdr">
             <ul className="strip-contact" aria-label="Contact the training desk">
               <li>
@@ -604,13 +615,13 @@ export function SiteHeaderClient({ categories, searchDocs, copy }: { categories:
           <nav aria-label="Main" className="nav">
             <ul className="nav" ref={navRef}>
               <li>
-                <Link className={`nav-link ${isActive('/') ? 'active' : ''}`} href="/">
+                <Link className={`nav-link ${isActive('/') ? 'active' : ''}`} aria-current={isActive('/') ? 'page' : undefined} href="/">
                   {n.home}
                 </Link>
               </li>
               <li className="nav-dd" {...hoverProps('about')}>
                 <div className="nav-split">
-                  <Link className={`nav-link ${isActive('/about') ? 'active' : ''}`} href="/about">
+                  <Link className={`nav-link ${isActive('/about') ? 'active' : ''}`} aria-current={isActive('/about') ? 'page' : undefined} href="/about">
                     {n.about}
                   </Link>
                   <button
@@ -636,7 +647,7 @@ export function SiteHeaderClient({ categories, searchDocs, copy }: { categories:
               </li>
               <li className="nav-dd" {...hoverProps('courses')}>
                 <div className="nav-split">
-                  <Link className={`nav-link ${isActive('/training') ? 'active' : ''}`} href="/training">
+                  <Link className={`nav-link ${isActive('/training') ? 'active' : ''}`} aria-current={isActive('/training') ? 'page' : undefined} href="/training">
                     {n.training}
                   </Link>
                   <button
@@ -657,22 +668,22 @@ export function SiteHeaderClient({ categories, searchDocs, copy }: { categories:
                 )}
               </li>
               <li>
-                <Link className={`nav-link ${isActive('/placements') ? 'active' : ''}`} href="/placements">
+                <Link className={`nav-link ${isActive('/placements') ? 'active' : ''}`} aria-current={isActive('/placements') ? 'page' : undefined} href="/placements">
                   {n.placements}
                 </Link>
               </li>
               <li>
-                <Link className={`nav-link ${isActive('/student-success-stories') ? 'active' : ''}`} href="/student-success-stories">
+                <Link className={`nav-link ${isActive('/student-success-stories') ? 'active' : ''}`} aria-current={isActive('/student-success-stories') ? 'page' : undefined} href="/student-success-stories">
                   {n.stories}
                 </Link>
               </li>
               <li>
-                <Link className={`nav-link ${isActive('/free-student-tools') ? 'active' : ''}`} href="/free-student-tools">
+                <Link className={`nav-link ${isActive('/free-student-tools') ? 'active' : ''}`} aria-current={isActive('/free-student-tools') ? 'page' : undefined} href="/free-student-tools">
                   {n.tools}
                 </Link>
               </li>
               <li>
-                <Link className={`nav-link ${isActive('/contact') ? 'active' : ''}`} href="/contact">
+                <Link className={`nav-link ${isActive('/contact') ? 'active' : ''}`} aria-current={isActive('/contact') ? 'page' : undefined} href="/contact">
                   {n.contact}
                 </Link>
               </li>
@@ -738,6 +749,7 @@ export function SiteFooterClient({ categories, copy }: { categories: ChromeCateg
                 <MapPin size={16} aria-hidden style={{ flex: 'none', marginTop: 3 }} />
                 <span>{COMPANY.address}</span>
               </p>
+              <SocialLinks accounts={safeSocial(copy.social?.accounts ?? SOCIAL_DEFAULTS)} className="ftr-social" />
             </div>
             <div>
               <h2>{copy.training.heading}</h2>

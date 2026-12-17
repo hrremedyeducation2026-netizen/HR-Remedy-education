@@ -1,3 +1,4 @@
+import { SOCIAL_SAME_AS } from '@/lib/social';
 import type { Metadata } from 'next';
 import { BRAND, canonicalUrl, truncate, type Faq } from '@hrri/shared';
 import { INDEXABLE, SITE_URL } from './site';
@@ -55,7 +56,7 @@ export function organizationJsonLd() {
     foundingDate: String(BRAND.foundingYear),
     email: BRAND.email,
     telephone: BRAND.phoneE164,
-    sameAs: [BRAND.officialWebsite],
+    sameAs: [BRAND.officialWebsite, ...SOCIAL_SAME_AS],
     address: { '@type': 'PostalAddress', streetAddress: BRAND.address.street, addressLocality: BRAND.address.locality, addressRegion: BRAND.address.region, postalCode: BRAND.address.postalCode, addressCountry: BRAND.address.country },
   };
 }

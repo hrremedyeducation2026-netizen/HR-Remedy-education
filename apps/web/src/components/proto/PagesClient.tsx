@@ -34,6 +34,11 @@ import { LogoStrip } from './LogoStrip';
 import { EXPERT_COPY } from './People';
 import { ToolGrid } from './ToolGrid';
 import { fillTokens } from '@/lib/cms/visual/resolve';
+import { WHATSAPP_HREF } from '@/lib/site';
+import type { SocialAccount } from '@/lib/social';
+import { SocialLinks } from '@/components/layout/SocialLinks';
+import { SuccessStoriesCta } from '@/components/home/SuccessStoriesCta';
+import type { ClaimOverride } from '@/lib/proto/stats';
 import { Accordion, Crumbs, DemoNote, Empty, Modal, PageHero, Photo, Tabs, Verify } from './ui';
 import { VideoCard } from './VideoCard';
 
@@ -209,8 +214,10 @@ export function PlacementsClient({
   programmes,
   categories,
   hero,
+  claims,
 }: {
   hero: HeroCopy;
+  claims?: ClaimOverride[] | null;
   initialArea?: string;
   programmes: ProgrammeView[];
   categories: { slug: string; name: string }[];
@@ -250,7 +257,7 @@ export function PlacementsClient({
       </PageHero>
       <section className="section-tight" aria-label="HR Remedy India in figures">
         <div className="wrap">
-          <LegacyStatistics programmeCount={programmes.length} categoryCount={categories.length} />
+          <LegacyStatistics programmeCount={programmes.length} categoryCount={categories.length} claims={claims} />
         </div>
       </section>
       <IndustryLogoShowcase />
@@ -506,7 +513,6 @@ export function PlacementsClient({
           <div>
             <h2 id="pl-form-h">Placement counselling</h2>
             <p className="lede">Tell us your background and the role you want. A counsellor will explain how placement support works for you.</p>
-            <DemoNote>Demonstration form: nothing is sent.</DemoNote>
           </div>
           <div className="card card-pad">
             <EnquiryForm compact source={`Placements page – ${spec.label}`} programmes={programmes} categories={categories} />
@@ -596,6 +602,7 @@ export function StoriesClient({ hero }: { hero: HeroCopy }) {
               <StudentSuccess />
             </>
           )}
+          <SuccessStoriesCta />
           <div className="paper card-pad" style={{ marginTop: 32 }}>
             <h3 style={{ marginTop: 0 }}>Written stories</h3>
             <p className="small" style={{ margin: 0 }}>
@@ -1169,12 +1176,13 @@ export function ContactClient({
   programmes,
   categories,
   hero,
+  social = [],
 }: {
   hero: HeroCopy;
+  social?: SocialAccount[];
   programmes: ProgrammeView[];
   categories: { slug: string; name: string }[];
 }) {
-  const [wa, setWa] = useState(false);
   const copy = async (t: string) => {
     try {
       await navigator.clipboard.writeText(t);
@@ -1236,10 +1244,18 @@ export function ContactClient({
                 </p>
               </div>
             </div>
-            <button type="button" className="btn btn-soft" onClick={() => setWa(true)}>
-              <MessageCircle size={18} />
-              WhatsApp message preview
-            </button>
+            <a className="btn btn-soft" href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={18} aria-hidden />
+              Message us on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            {social.length ? (
+              <div className="card card-pad contact-card">
+                <div>
+                  <h2>Follow us</h2>
+                  <SocialLinks accounts={social} className="contact-social" />
+                </div>
+              </div>
+            ) : null}
           </div>
           <div className="card card-pad">
             <h2 style={{ fontSize: '1.4rem' }}>Send an enquiry</h2>
@@ -1261,20 +1277,6 @@ export function ContactClient({
           </div>
         </div>
       </section>
-      <Modal open={wa} onClose={() => setWa(false)} title="WhatsApp message preview" eyebrow="Simulation">
-        <div className="wa-bubble">
-          <p>Hello HR Remedy India, I would like to know about your training programmes and the next batch. Please call me back.</p>
-          <span className="xs">Preview · not sent</span>
-        </div>
-        <DemoNote>In the live website this button would open WhatsApp with the message above. Nothing is sent from the prototype.</DemoNote>
-        <button
-          type="button"
-          className="btn btn-soft"
-          onClick={() => copy('Hello HR Remedy India, I would like to know about your training programmes and the next batch. Please call me back.')}
-        >
-          Copy message
-        </button>
-      </Modal>
     </>
   );
 }

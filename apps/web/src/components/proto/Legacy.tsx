@@ -7,7 +7,7 @@ import { Award as AwardIcon, ChevronLeft, ChevronRight, ExternalLink } from 'luc
 import { DURATION } from '@/animations/config/motionTokens';
 import { prefersReduced } from '@/hooks/useReducedMotion';
 import { ACHIEVEMENTS, AWARD_AREAS, CERTIFICATIONS, HISTORY, STUDENT_SUCCESS } from '@/lib/proto/legacy-content';
-import { highlightStats } from '@/lib/proto/stats';
+import { highlightStats, type ClaimOverride } from '@/lib/proto/stats';
 import { Modal } from './ui';
 
 /** Counters and card entrances play once per visit: client-side navigation back to a page shows final values. */
@@ -97,8 +97,8 @@ type StatsState = 'static' | 'armed' | 'in' | 'in-quick';
  * Entrance (motion allowed, once per visit): cards rise in turn, each gold divider grows left to right,
  * numbers count up from zero, notes settle. Already on screen at load: counters and dividers only.
  */
-export function LegacyStatistics({ programmeCount = 42, categoryCount = 6, id = 'stats' }: { programmeCount?: number; categoryCount?: number; id?: string }) {
-  const stats = highlightStats({ programmeCount, categoryCount });
+export function LegacyStatistics({ programmeCount = 42, categoryCount = 6, id = 'stats', claims }: { programmeCount?: number; categoryCount?: number; id?: string; claims?: ClaimOverride[] | null }) {
+  const stats = highlightStats({ programmeCount, categoryCount, claims });
   const box = useRef<HTMLDListElement>(null);
   const [state, setState] = useState<StatsState>('static');
 
@@ -146,9 +146,11 @@ export function LegacyStatistics({ programmeCount = 42, categoryCount = 6, id = 
       {stats.map((x, i) => (
         <div key={x.id} style={{ ['--i' as string]: i }}>
           <dt>{x.label}</dt>
-          <dd className="lstat-n">
+          <dd className="lstat-n" data-claim={x.id}>
+            {x.prefix ? <span aria-hidden="true">{x.prefix}</span> : null}
             <CountUp value={x.value} suffix={x.suffix} run={counting} delay={state === 'in' ? 0.15 + i * 0.1 : i * 0.08} />
             <span className="sr-only">
+              {x.prefix}
               {x.value}
               {x.suffix}
             </span>

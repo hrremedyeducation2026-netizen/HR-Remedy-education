@@ -17,7 +17,8 @@ import { Accordion } from '@/components/proto/ui';
 import { VideoCard } from '@/components/proto/VideoCard';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { AnimatedHeading } from '@/animations/components/AnimatedHeading';
-import { CareerJourney } from '@/components/career-journey/CareerJourney';
+import { HeroArtwork, HERO_ART_DEFAULT } from '@/components/home/HeroArtwork';
+import { getClaims } from '@/lib/claims';
 import { SuccessStoriesCta } from '@/components/home/SuccessStoriesCta';
 import { PaperAccent } from '@/components/paper/PaperAccent';
 import { PlacementScene } from '@/components/placements/PlacementScene';
@@ -54,7 +55,7 @@ const PATHS = [
 ];
 
 export default async function HomePage() {
-  const [{ categories, programmes }, home, videos] = await Promise.all([getCatalogue(), getHomePage(), getVideoSettings()]);
+  const [{ categories, programmes }, home, videos, claims] = await Promise.all([getCatalogue(), getHomePage(), getVideoSettings(), getClaims()]);
   // Before the CMS cutover getHomePage() is the repository default, so the copy below is the current approved copy.
   const L = await getPageCopy('home', {}, home === HOME_PAGE_DEFAULT ? null : (home as Record<string, unknown>));
   const c = L.copy;
@@ -62,6 +63,10 @@ export default async function HomePage() {
   const headingLines = (L.blocks.find((b) => b.id === 'hero')!.fields.headingLines as string[]).map((x) => x.replace('{foundingYear}', String(BRAND.foundingYear)).replace('{siteName}', BRAND.siteName));
   const hero = c.hero;
   const facts = hero.facts as { value: string; label: string }[];
+  // CMS-managed illustration; an empty or library-slug value falls back to the approved file.
+  const heroImg = (hero.image ?? {}) as { src?: string; alt?: string; decorative?: boolean };
+  const heroSrc = heroImg.src && /^(\/|https:\/\/)/.test(heroImg.src) ? heroImg.src : HERO_ART_DEFAULT.src;
+  const heroAlt = heroImg.decorative ? '' : heroImg.alt || HERO_ART_DEFAULT.alt;
 
   const SECTIONS: Record<string, () => React.ReactNode> = {
     hero: () => (
@@ -118,9 +123,9 @@ export default async function HomePage() {
                   </Link>
                 ) : null}
               </div>
-              {/* Decorative sculpture (desktop: right of the copy; phones: between the actions and the facts). */}
+              {/* Illustration (desktop: right of the copy; phones: between the actions and the facts). */}
               <div className="rh-art">
-                <CareerJourney />
+                <HeroArtwork src={heroSrc} alt={heroAlt} />
               </div>
               <ul className="rh-facts" role="list">
                 <li className="rh-fact rh-fact--year" style={{ ['--i' as string]: 0 }}>
@@ -158,7 +163,7 @@ export default async function HomePage() {
           <h2 id="hstats-h" className="sr-only">
             HR Remedy India in numbers
           </h2>
-          <LegacyStatistics id="home-stats" programmeCount={programmes.length} categoryCount={categories.length} />
+          <LegacyStatistics id="home-stats" programmeCount={programmes.length} categoryCount={categories.length} claims={claims} />
           <AreaBreakdown areas={areaStats(categories, programmes)} />
         </div>
       </section>
