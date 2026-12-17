@@ -2,17 +2,21 @@
 
 Project `kfruedjtlailujooriyo`.
 
-## Remote state: BLOCKED
+## Remote state: PASS (owner-verified)
 
-`npx supabase@3.6.0 migration list --remote=kfruedjtlailujooriyo --profile supabase` failed with:
+Historical CLI limitation (does not override the owner-verified state):
+
+`npx supabase@3.6.0 migration list --remote=kfruedjtlailujooriyo --profile supabase` previously failed with:
 
 > `DbConfigLoginRoleStatusError … unexpected login role status 403 … Your account does not have the necessary privileges to access this endpoint`
 
 The CLI profile's Supabase account cannot create the temporary login role on this project, so neither the remote list nor `db push --dry-run` could run. To fix this, an organisation Owner or Admin either runs the commands below or gives this account the Developer role (or higher) on the project.
 
-## Expected pending migrations
+The owner confirms that all nine migrations listed below are applied and local and remote versions match. This audit did not repeat the remote check. Do not rerun migrations, reset the database, repair migration history, or repeat content import. The CLI access failure described above is historical and does not supersede the owner's verified evidence.
 
-These assume the six original migrations (`20261216000100` to `000600`) are applied, as reported.
+## Applied migrations (owner-confirmed)
+
+The table below describes the last three migrations; the six earlier migrations are also applied, for nine total.
 
 | Version | What it does | Data risk |
 |---|---|---|
@@ -35,7 +39,7 @@ These assume the six original migrations (`20261216000100` to `000600`) are appl
 
 **Not done:** none of these were run on an isolated database. Docker is not installed on the release machine, so the local Supabase stack could not start. NOT VERIFIED.
 
-## Backup before applying
+## Backup guidance for any future approved schema change
 
 1. Supabase Dashboard → Database → Backups: confirm a daily backup from the last 24 hours exists, or create one (PITR if enabled).
 2. Logical copy of the content tables (run by an owner; the connection string stays in their shell):
