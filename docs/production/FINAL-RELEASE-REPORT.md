@@ -78,7 +78,7 @@
 
 | Check | Result |
 |---|---|
-| GitHub PR #1 | OPEN at `c452dd36a3f6742d0bbceec288bcb7379cd81fb5`; Vercel checks pass on this head; no reviews are recorded. Merge remains blocked by the handover's review condition. |
+| GitHub PR #1 | OPEN against `main`; latest checked Vercel statuses pass; no reviews are recorded. Merge remains blocked by the handover's review condition. |
 | Production deployment | NOT DEPLOYED from this candidate. The latest Vercel preview deployment completed; preview access is protected. |
 | Live robots and sitemap | FAILED: `robots.txt` advertises `http://localhost:3000`; sitemap is valid XML with 79 URLs and every `<loc>` uses localhost. |
 | Google verification | HTTP 200; response body length 53. Exact local comparison was unavailable because the verification asset is not in this checkout. |
