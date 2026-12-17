@@ -80,7 +80,7 @@
 |---|---|
 | GitHub PR #1 | OPEN against `main`; latest checked Vercel statuses pass; no reviews are recorded. Merge remains blocked by the handover's review condition. |
 | Production deployment | NOT DEPLOYED from this candidate. The latest Vercel preview deployment completed; preview access is protected. |
-| Live robots and sitemap | FAILED: `robots.txt` advertises `http://localhost:3000`; sitemap is valid XML with 79 URLs and every `<loc>` uses localhost. |
+| Live robots, sitemap and canonicals | FAILED: `robots.txt` advertises `http://localhost:3000`; sitemap parses as XML with 79 URLs, all on localhost. Home, Contact and Placements canonical tags also use localhost. No homepage `X-Robots-Tag` header or noindex meta tag was found. |
 | Google verification | HTTP 200; response body length 53. Exact local comparison was unavailable because the verification asset is not in this checkout. |
 | Live routes | `/placements`, `/leadership`, `/training-methodology`, `/industry-expert-trainers`, `/certifications-and-awards`, and `/upcoming-batches` all return 200. The candidate build redirects `/upcoming-batches` with 308 to `/counselling`. |
 | Apex redirect | HTTPS apex path and query reach the matching HTTPS `www` URL. |
