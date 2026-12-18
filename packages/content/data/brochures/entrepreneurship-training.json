@@ -1,0 +1,232 @@
+{
+ "slug": "entrepreneurship-training",
+ "categorySlug": "entrepreneurship",
+ "action": "enrich",
+ "source": "EDP brochure (12 pages), pages 1-10",
+ "fields": {
+  "modules": [
+   {
+    "title": "Module 1: What is Business & Entrepreneurship (SME Context)",
+    "hours": 10,
+    "objective": "MONTH 1: BUSINESS BASICS – HOW MONEY IS MADE IN REAL LIFE",
+    "items": [
+     "What is Business? (Indian Context)",
+     "Difference between Job, Freelancing, Shop, SME & Startup",
+     "How Small Businesses Earn Profit",
+     "Revenue, Cost, Margin & Cash Flow (Simple Explanation)",
+     "Why Most Small Businesses Fail in First 3 Years",
+     "Entrepreneur Mindset for Freshers"
+    ]
+   },
+   {
+    "title": "Module 2: Business Models for Indian SMEs",
+    "hours": 10,
+    "objective": "MONTH 2: IDENTIFYING A PRACTICAL BUSINESS IDEA",
+    "items": [
+     "Types of SME Businesses: Service | Trading & Distribution | Manufacturing / Job Work | Online / Local Digital Business",
+     "Low Investment vs Medium Investment Businesses",
+     "Skill-Based vs Market-Based Business",
+     "Selecting the Right Business for You",
+     "Feasibility, Viability & Scalability (SME Lens)"
+    ],
+    "groups": [
+     {
+      "title": "Practical Work",
+      "items": [
+       "Finalize 1 SME business idea",
+       "Initial cost & earning estimate"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 3: Market Research for Small Businesses",
+    "hours": 10,
+    "objective": "MONTH 3: MARKET & CUSTOMER UNDERSTANDING (GROUND REALITY)",
+    "items": [
+     "Understanding Local & Regional Markets",
+     "Identifying Real Customers (Not Assumptions)",
+     "B2B vs B2C SME Markets",
+     "Competitor Analysis (Local & Online)",
+     "Pricing Power in Indian Markets"
+    ],
+    "groups": [
+     {
+      "title": "Practical Work",
+      "items": [
+       "Market visits & customer interactions",
+       "Competitor pricing & offering comparison"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 4: SME Business Plan & Execution Plan",
+    "hours": 10,
+    "objective": "MONTH 4: BUSINESS PLANNING – SIMPLE & EXECUTION-READY",
+    "items": [
+     "Difference between Business Plan & Action Plan",
+     "Revenue Model for SMEs",
+     "Cost Structure & Break-Even",
+     "Daily / Weekly / Monthly Targets",
+     "First 90-Day Execution Plan"
+    ],
+    "groups": [
+     {
+      "title": "Practical Work",
+      "items": [
+       "Prepare SME-friendly business plan",
+       "Define launch checklist"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 5: Accounting & Finance for SME Owners",
+    "hours": 20,
+    "objective": "MONTH 5 & 6: ACCOUNTING, TAX & PROFIT MANAGEMENT (NON-FINANCE FOUNDERS)",
+    "items": [
+     "Basics of Accounting (Very Simple)",
+     "Profit vs Cash (Critical for SMEs)",
+     "Understanding P&L, Cash Flow & Balance Sheet",
+     "Pricing for Profit",
+     "Expense Control & Cost Leakages",
+     "Working Capital Management",
+     "Simple Financial Projections",
+     "Valuation Basics (Only for SME use)"
+    ],
+    "groups": [
+     {
+      "title": "Practical Work",
+      "items": [
+       "Create real pricing & margin sheet",
+       "Monthly cash flow planning"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 6: Building a Legal Foundation for SMEs",
+    "hours": 10,
+    "objective": "MONTH 7: LEGAL ENTITY, CA & LAWYER SUPPORT (INDIA-SPECIFIC)",
+    "items": [
+     "Which Company Type Should You Start?",
+     "Proprietorship (When & Why) | Partnership Firm | LLP | Private Limited Company",
+     "Cost, Compliance & Tax Comparison",
+     "Role of CA & Lawyer in SME Business",
+     "PAN, TAN, GST, Udyam Registration",
+     "PF, ESIC, PT – Applicability Explained",
+     "Trademark, Logo & Brand Protection",
+     "Support: Direct access to CA & Legal experts through HR Remedy India"
+    ],
+    "groups": [
+     {
+      "title": "Practical Work",
+      "items": [
+       "Finalize legal structure",
+       "Start registration process"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 7: Funding & Government Support for SMEs",
+    "hours": 10,
+    "objective": "MONTH 8: BANK LOANS, GOVERNMENT SCHEMES & TAX BENEFITS",
+    "items": [
+     "Self-Investment & Bootstrapping",
+     "Bank Loans for Small Businesses",
+     "MSME & Mudra Loans",
+     "Project Report for Bank",
+     "Government Schemes & Subsidies (Central & State)",
+     "Startup India & MSME Benefits",
+     "Tax Benefits for SMEs"
+    ],
+    "groups": [
+     {
+      "title": "Practical Work",
+      "items": [
+       "Prepare loan-ready project report",
+       "Apply for eligible schemes"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 8: SME Marketing & Sales Strategy",
+    "hours": 20,
+    "objective": "MONTH 9: SALES, MARKETING & CUSTOMER ACQUISITION",
+    "items": [],
+    "groups": [
+     {
+      "title": "Practical Work",
+      "items": [
+       "Sales calls / meetings",
+       "Live marketing execution"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 9: SME Operations Management",
+    "hours": 10,
+    "objective": "MONTH 10: DAILY OPERATIONS & BUSINESS CONTROL",
+    "items": [
+     "Day-to-Day Operations",
+     "Vendor & Supplier Management",
+     "Service Delivery / Product Fulfilment",
+     "Simple SOPs for Small Teams",
+     "Time & Productivity Management"
+    ],
+    "groups": [
+     {
+      "title": "Practical Work",
+      "items": [
+       "Implement SOPs",
+       "Weekly review with mentors"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 10: Entrepreneurship Simulation",
+    "hours": 20,
+    "objective": "MONTH 11: SME BUSINESS SIMULATION & SCALE THINKING",
+    "items": [
+     "SME business simulation",
+     "Revenue, Cost & Expansion Decisions",
+     "Handling Losses & Market Slowdown",
+     "Scaling from Small to Medium Business"
+    ]
+   },
+   {
+    "title": "Module 11: Business Review & Growth Planning",
+    "hours": 20,
+    "objective": "MONTH 12: PROFITABILITY REVIEW & GROWTH ROADMAP",
+    "items": [
+     "Review of live business performance",
+     "Profitability analysis",
+     "Mentor-led correction plan",
+     "1-Year & 3-Year SME Growth Plan",
+     "Expansion, Diversification & Stability"
+    ]
+   }
+  ],
+  "highlights": [
+   "12 Months | Practical Mentorship | Real Business Execution",
+   "Saturday / Sunday: classroom learning, case studies, mentor sessions and expert reviews",
+   "Monday to Friday: practical business work, market visits, sales execution and marketing implementation",
+   "Work on your own business idea with expert mentorship"
+  ],
+  "assessment": "Program outcomes: clear and validated SME business idea; legal business entity registered in India; GST, Udyam, PAN and bank account setup; business launched in the market; first customers and revenue generated; complete business plan and growth roadmap; clear profitability and scaling strategy.",
+  "brochureSource": "EDP brochure, pages 1-10"
+ },
+ "appendSuits": [
+  "Individuals planning startups or MSMEs",
+  "Freshers (Graduation / MBA / Diploma)",
+  "Job seekers who want to become self-employed",
+  "First-time entrepreneurs",
+  "Family business successors",
+  "Aspiring SME owners"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "sales-marketing",
+ "categorySlug": "pharmaceutical",
+ "action": "enrich",
+ "source": "PG Diploma in Pharma Management brochure, page 13",
+ "fields": {
+  "modules": [
+   {
+    "title": "Introduction to Pharmaceutical Management",
+    "items": [
+     "Roles and responsibilities in marketing."
+    ]
+   },
+   {
+    "title": "Pharmaceutical Marketing Structure",
+    "items": [
+     "Types of markets, product lifecycle, B2B and B2C frameworks."
+    ]
+   },
+   {
+    "title": "Promotional Strategies",
+    "items": [
+     "Detailing, sampling, CME, KOL management, and digital promotions."
+    ]
+   },
+   {
+    "title": "Pharma Market Research & Analysis",
+    "items": [
+     "Data interpretation, market segmentation, targeting, and positioning."
+    ]
+   },
+   {
+    "title": "Pharma Distribution Networks",
+    "items": [
+     "Wholesalers, stockists, chemists, and hospital supply chains."
+    ]
+   },
+   {
+    "title": "Sales Monitoring & Control",
+    "items": [
+     "KPI tracking, field force productivity, and territory management."
+    ]
+   },
+   {
+    "title": "General Marketing Functions",
+    "items": [
+     "Product management, pricing strategies, and brand positioning."
+    ]
+   },
+   {
+    "title": "Technical Aspects in Marketing",
+    "items": [
+     "Basic human anatomy, physiology, pathology, pharmacology relevant to product promotion."
+    ]
+   }
+  ],
+  "brochureSource": "PG Diploma in Pharma Management brochure, page 13"
+ },
+ "fillIfEmpty": {
+  "duration": "3 Months"
+ }
+}

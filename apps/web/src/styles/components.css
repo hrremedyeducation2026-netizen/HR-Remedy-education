@@ -268,3 +268,23 @@
 .wrap-hdr { width: min(1400px, 100% - 48px); }
 @media (max-width: 480px) { .wrap-hdr { width: calc(100% - 24px); } }
 .nav-link { white-space: nowrap; padding: 0 10px; font-size: .93rem; }
+
+/* Brochure curriculum: native <details>, readable without JS, expanded in print */
+.curric-all { margin-bottom: 12px; min-height: 44px; }
+.curric-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.curric-list > li { border-bottom: 1px solid var(--line); }
+.curric summary { display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 16px 4px; min-height: 56px; font-family: var(--font-display); font-size: 1.12rem; font-weight: 500; color: var(--ink-900); list-style: none; }
+.curric summary::-webkit-details-marker { display: none; }
+.curric summary::after { content: '+'; margin-left: auto; flex: none; font-size: 1.4rem; line-height: 1; color: var(--green-700); }
+.curric details[open] > summary::after { content: '\2212'; }
+.curric summary:focus-visible { outline: 3px solid var(--focus-ring, currentColor); outline-offset: 2px; }
+.curric .num { font-style: italic; color: var(--green-700); font-size: 1.25rem; flex: none; }
+.curric-hours { flex: none; font-family: var(--font-body, inherit); font-size: .85rem; color: var(--ink-700); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+.curric-body { padding: 0 4px 20px 38px; color: var(--ink-700); }
+.curric-body ul { margin: 0 0 8px; padding-left: 20px; }
+.curric-body li { margin: 4px 0; overflow-wrap: anywhere; }
+.curric-objective { margin: 0 0 10px; font-style: italic; }
+.curric-group h4 { margin: 14px 0 4px; font-size: 1rem; color: var(--ink-900); }
+.curric-meta { margin: 10px 0 0; font-size: .95rem; }
+@media (max-width: 520px) { .curric summary { flex-wrap: wrap; } .curric-title { flex: 1 1 60%; } .curric-body { padding-left: 4px; } }
+@media print { .curric-all { display: none; } .curric details > :not(summary) { display: block !important; } .curric details::details-content { content-visibility: visible; display: block; } .curric summary::after { content: none; } }

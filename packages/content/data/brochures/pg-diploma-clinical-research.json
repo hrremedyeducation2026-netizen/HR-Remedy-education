@@ -1,0 +1,147 @@
+{
+ "slug": "pg-diploma-clinical-research",
+ "categorySlug": "clinical-research",
+ "action": "enrich",
+ "source": "PG Diploma in Clinical Research brochure (26 pages), pages 1-22",
+ "fields": {
+  "modules": [
+   {
+    "title": "Module 1: Introduction to Clinical Research",
+    "items": [
+     "Introduction to Clinical Research",
+     "Terminologies and Definition in Clinical Research",
+     "Origin and History of Clinical Research",
+     "Difference between Clinical Research and Clinical Practice",
+     "Types of Clinical Research",
+     "Phases of clinical research",
+     "Clinical Trials in India –The National Perspective",
+     "Clinical Trial market",
+     "Career in Clinical Research"
+    ]
+   },
+   {
+    "title": "Module 2: Clinical Trails",
+    "items": [
+     "Audits and Inspections",
+     "Project Management",
+     "Flow of Events",
+     "Investigational Drug Management",
+     "Routine Monitoring Visits",
+     "Site Visit Flow",
+     "Overview of Drug Development",
+     "Clinical Trial market",
+     "Clinical trial phases"
+    ]
+   },
+   {
+    "title": "Module 3: Clinical Data Management",
+    "items": [
+     "Introduction to CDM",
+     "Protocol finalization",
+     "CRF selection and design",
+     "UAT",
+     "CRF completion guidelines",
+     "Site, PI training on Database and CRF completion guidelines",
+     "Clinical Data Entry",
+     "Data Validation",
+     "Discrepancy Management",
+     "Clinical Data Coding",
+     "SAE Reconciliation",
+     "Quality Assurance & Clinical Data Management",
+     "Guideline & Regulation in Clinical Trial Data"
+    ]
+   },
+   {
+    "title": "Module 4: Pharmacovigilance",
+    "items": [
+     "Introduction to Pharmacology",
+     "Concept of Essential Drugs",
+     "Routes of Drug Administration",
+     "Introduction to Drug Discovery and Development",
+     "Hurdles in Drug Development",
+     "Sources of Drugs",
+     "Basics of Drug Discovery & Development",
+     "Approaches to Drug Discovery",
+     "Evolutionary Classification of the Strategies for Drug Discovery",
+     "Emerging technologies in Drug Discovery",
+     "Preclinical Testing",
+     "Investigational New Drug Application",
+     "Clinical trials",
+     "New Drug Application and Approval",
+     "Pharmacokinetics",
+     "Pharmacodynamics",
+     "Clinical Safety and Pharmacovigilance"
+    ]
+   },
+   {
+    "title": "Module 5: Regulatory affairs",
+    "items": [
+     "Application of Permission",
+     "Preclinical Testing",
+     "Approval of Clinical Trial",
+     "Clinical trials",
+     "Code of Federal Regulation (CFR)",
+     "CT_Rules_2019",
+     "ICMR Guidelines",
+     "Medical Devices",
+     "ICMR Guidelines",
+     "DoH Oct 2013",
+     "Guidelines for Industry",
+     "Drafting a study protocol",
+     "Study Design",
+     "Informed Consent"
+    ]
+   },
+   {
+    "title": "Module 6: Medical Writing",
+    "items": [
+     "Introduction in Healthcare Communication and Medical Writing",
+     "Scientific Writing",
+     "The Writing Process",
+     "Regulatory writing/Clinical trial writing",
+     "Medical writing in clinical research",
+     "Online and Offline Writing Skills for Media",
+     "Medico-marketing writing",
+     "Understanding medico-marketing writing",
+     "Researching for the content",
+     "Internet research challenges",
+     "Specifically for healthcare professionals",
+     "Copyrights and Plagiarism",
+     "e-learning and Medical Writing",
+     "Basic Rules of Writing",
+     "Email Writing/Business Communication",
+     "Consumer writing",
+     "How to get yourself published"
+    ]
+   },
+   {
+    "title": "Module 7: Medical Coding",
+    "items": [
+     "The World of Health Care",
+     "Introduction to Medical Terminology: Word Parts",
+     "Medical Terminology: Dividing and Combining Terms",
+     "Medical Terminology: Abbreviations, Symbols and Special Terms",
+     "Documenting Medical Records",
+     "Medical Ethics",
+     "Diagnostic Coding",
+     "ICD-9-CM Coding Manual Introduction",
+     "ICD-9-CM Diagnosis Coding: Guidelines and Rules",
+     "ICD-9-CM Coding from Infections to Blood Diseases",
+     "ICD-9-CM Coding from Mental Disorders to the Respiratory System"
+    ]
+   }
+  ],
+  "highlights": [
+   "100% Practical Training With Internship",
+   "Real world exposure of CR activities & documentation",
+   "International Guest Lecture from Clinical Research Industry",
+   "Free Notes & study material",
+   "Live exposure of SMO (Site Management Organization)",
+   "Global Certification (ISO 9001:2015)"
+  ],
+  "brochureSource": "PG Diploma in Clinical Research brochure, pages 1-22"
+ },
+ "fillIfEmpty": {
+  "duration": "6 months"
+ }
+}

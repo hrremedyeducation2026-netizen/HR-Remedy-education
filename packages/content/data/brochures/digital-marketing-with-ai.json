@@ -1,0 +1,1193 @@
+{
+ "slug": "digital-marketing-with-ai",
+ "categorySlug": "digital-marketing",
+ "action": "enrich",
+ "source": "Digital Marketing brochure (69 pages), pages 1-62",
+ "fields": {
+  "modules": [
+   {
+    "title": "Module 1: Digital Marketing Fundamentals & Ecosystem",
+    "items": [],
+    "groups": [
+     {
+      "title": "Submodule 1- 1: What is Marketing & Digital Marketing",
+      "items": [
+       "Definition of Marketing: Understanding core principles: needs, wants, value exchange, and customer-centric approaches.",
+       "The 4Ps and 7Ps of Marketing: Product, Price, Place, Promotion (+ People, Process, Physical Evidence).",
+       "What is Digital Marketing: Using online platforms and digital technologies to reach customers.",
+       "Digital vs Offline Buyer Journey",
+       "Key Concepts:",
+       "1.Awareness → Consideration → Conversion → Loyalty → Advocacy",
+       "2. Omni-channel experience"
+      ]
+     },
+     {
+      "title": "Submodule 1- 2: Traditional Marketing vs Digital Marketing",
+      "items": [
+       "Traditional Marketing Channels:",
+       "1.Traditional Marketing Channels:",
+       "2. TV & Radio",
+       "3. Outdoor Ads (hoardings, billboards)",
+       "Digital Marketing Channels:",
+       "1. Search Engines, Social Media, Email, Influencers, etc.",
+       "Cost Comparison Table: Traditional vs Digital",
+       "Measurability & ROI:",
+       "1. Traditional: Estimations and reach-based",
+       "2. Digital: Real-time tracking, precise ROI metrics (CPA, CPL, ROAS)"
+      ]
+     },
+     {
+      "title": "Submodule 2: Types of Digital Marketing Channels",
+      "items": [
+       "Search Engine Optimization (SEO)",
+       "Search Engine Marketing (SEM) / PPC",
+       "Social Media Marketing (SMM)",
+       "Email Marketing",
+       "Content Marketing",
+       "Affiliate Marketing",
+       "Mobile Marketing (SMS, App, ASO)",
+       "Video Marketing (YouTube, Reels, Shorts)",
+       "Influencer Marketing Display & Programmatic Advertising",
+       "E-commerce Marketing",
+       "E-commerce Marketing AI Chatbots & Conversational Marketing"
+      ]
+     },
+     {
+      "title": "Submodule 3: Marketing Funnel Deep Dive (TOFU–MOFU–BOFU)",
+      "items": [
+       "Understanding the Funnel:",
+       "1. TOFU – Top of Funnel (Awareness): Blogs, Social Posts, Ads",
+       "2. MOFU – Middle of Funnel (Consideration): Webinars, Case Studies, Lead Magnets",
+       "3. BOFU – Bottom of Funnel (Conversion): Product Demos, Pricing Pages, Retargeting Ads",
+       "Examples of Content for Each Funnel Stage",
+       "Lead Nurturing Flow",
+       "How to Build a Funnel Strategy for Any Business Type",
+       "AI & Funnel Mapping Tools: ChatGPT for content mapping, Funnelytics, GoHighLevel"
+      ]
+     },
+     {
+      "title": "Submodule 4: Introduction to AI in Digital Marketing",
+      "items": [
+       "What is AI in Marketing?",
+       "Benefits of AI:",
+       "1. Speed, Personalization, Prediction, Automation",
+       "AI Use Cases in Digital Marketing:",
+       "1. Content Writing (ChatGPT, Jasper)",
+       "2. Image/Ad Creatives (Canva AI, AdCreative.ai)",
+       "3. Campaign Automation (HubSpot, Zoho)",
+       "4. Chatbots & Virtual Assistants (Tidio, ManyChat)",
+       "5. Predictive Lead Scoring",
+       "Real-World Examples of AI in Campaigns",
+       "Demo: Using ChatGPT to create a 3-stage ad funnel"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 2: Website Design, UX & Conversion Optimization",
+    "items": [],
+    "groups": [
+     {
+      "title": "Submodule 2.1: WordPress + Elementor Website Setup",
+      "items": [
+       "Introduction to WordPress: CMS overview",
+       "Domain mapping and admin panel walkthrough",
+       "Installing themes and essential plugins",
+       "Using Elementor for drag-and-drop design",
+       "Building a Home Page, Service Page, Contact Page",
+       "Website security basics (captcha, anti-spam)"
+      ]
+     },
+     {
+      "title": "Submodule 2.2: Domain, Hosting, SSL & CDN Setup",
+      "items": [
+       "Choosing a domain name (SEO and branding considerations)",
+       "Domain purchase (Namecheap, GoDaddy walkthrough)",
+       "Hosting platforms (Hostinger, Bluehost, SiteGround)",
+       "Connecting domain to hosting",
+       "SSL certificate setup (Let’s Encrypt)",
+       "Setting up Cloudflare CDN for speed and security"
+      ]
+     },
+     {
+      "title": "Submodule 2.3: Landing Page vs Website – Purpose and Use Cases",
+      "items": [
+       "What is a landing page vs a full website?",
+       "When to use a landing page (ads, lead capture, webinars)",
+       "Landing page flow: Headline → CTA → Form → Thank You",
+       "Case study: 5 examples of high-converting landing pages"
+      ]
+     },
+     {
+      "title": "Submodule 2.4: High-Converting Landing Page Design Principles",
+      "items": [
+       "Anatomy of a landing page (Hero, Trust Section, CTA, FOMO, Forms)",
+       "UX/UI elements: Buttons, spacing, typography, CTAs",
+       "Visual hierarchy & user journey",
+       "Trust-building elements: Reviews, testimonials, certifications"
+      ]
+     },
+     {
+      "title": "Submodule 2.5: A/B Testing + Behavior Analytics Tools",
+      "items": [
+       "What is A/B Testing? Tools and methodology",
+       "Heatmaps, Scroll Maps & Click Maps (Hotjar, Microsoft Clarity)",
+       "Tracking user behavior: rage clicks, dead clicks, sessions",
+       "Setting up A/B tests on landing pages with Google Optimize"
+      ]
+     },
+     {
+      "title": "Submodule 2.6: Mobile-First & Responsive Design",
+      "items": [
+       "Mobile vs Desktop user behavior",
+       "Mobile-first design techniques with Elementor",
+       "Cross-device testing using Chrome DevTools",
+       "Page speed impact on mobile conversion (Google PageSpeed Insights)"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 3: Search Engine Optimization (SEO)",
+    "items": [],
+    "groups": [
+     {
+      "title": "Submodule 3.1: SEO Foundations & Search Engine Working",
+      "items": [
+       "How Search Engines Work (Crawling, Indexing, Ranking)",
+       "Understanding SERP Layouts (Organic, Snippets, Ads, Features)",
+       "Evolution of SEO in the AI Era",
+       "Search Intent Types: Informational, Navigational, Transactional, Commercial Tools: Google Search, Google Trends, AnswerThePublic"
+      ]
+     },
+     {
+      "title": "Submodule 3.2: Keyword Research & Intent Mapping",
+      "items": [
+       "Short-Tail vs Long-Tail Keywords",
+       "Identifying Search Intent Behind Keywords",
+       "Using AI for Keyword Ideas (ChatGPT + SEMrush + Keyword Insights)",
+       "LSI Keywords, NLP Keywords, and Topical Authority",
+       "Keyword Clustering & Content Mapping",
+       "Tools: SEMrush, Ubersuggest, ChatGPT, SurferSEO, Keyword Planner"
+      ]
+     },
+     {
+      "title": "Submodule 3.3: Advanced On-Page SEO",
+      "items": [
+       "Semantic HTML Tags: H1–H6, Article, Section, Nav",
+       "Meta Tags: Title, Description, Robots, OG, Twitter Cards",
+       "Optimizing Content with Keywords & Entities",
+       "Internal Linking Structure",
+       "Image SEO: Alt Tags, Lazy Loading, Compression",
+       "Content Hierarchy & Readability",
+       "Tools: Yoast, RankMath, SurferSEO"
+      ]
+     },
+     {
+      "title": "Submodule 3.4: Technical SEO & Website Health",
+      "items": [
+       "Website Crawling & Indexing Optimization",
+       "Canonical Tags, Pagination, Noindex/Follow Rules",
+       "Core Web Vitals (LCP, FID, CLS): Optimization Strategies",
+       "XML Sitemap & Robots.txt Configuration",
+       "Structured Data/Schema Markup for Rich Snippets",
+       "Mobile-First Indexing & Responsive Design",
+       "Tools: Google Search Console, Screaming Frog, Sitebulb, PageSpeed Insights"
+      ]
+     },
+     {
+      "title": "Submodule 3.5: Off-Page SEO & Authority Building",
+      "items": [
+       "Link Building: White Hat Strategies Only",
+       "Guest Posting Outreach Techniques",
+       "Directory Submission, Social Bookmarking, PR Link Strategies",
+       "Competitor Backlink Analysis",
+       "Anchor Text Strategy and Link Relevance",
+       "Link Disavow Process & Toxic Link Audit",
+       "Tools: Ahrefs, SEMrush, Moz, Hunter.io"
+      ]
+     },
+     {
+      "title": "Submodule 3.6: Local SEO (For Businesses & Services)",
+      "items": [
+       "Google Business Profile (GMB) Setup & Optimization",
+       "NAP Consistency (Name, Address, Phone)",
+       "Local Citations: Tools & Sites",
+       "Geo-Targeted Keywords and Location Pages",
+       "Local Reviews Management (Google, JustDial, Yelp)",
+       "Using Posts, Q&A, and Messaging Features",
+       "Tools: BrightLocal, Whitespark, Google Business Profile Manager"
+      ]
+     },
+     {
+      "title": "Submodule 3.7: Voice Search & AI-Driven SEO",
+      "items": [
+       "Voice Search Optimization Strategy",
+       "Conversational Content and Long-Tail Queries",
+       "Featured Snippets Optimization (Position Zero)",
+       "AI & ChatGPT in Content Creation and SEO Audit",
+       "Schema for Voice Assistants & Smart Devices",
+       "Tools: ChatGPT, Jasper, Google Assistant Testing Tool"
+      ]
+     },
+     {
+      "title": "Submodule 3.8: SEO Audit & Reporting",
+      "items": [
+       "Performing a Full SEO Audit (On-Page, Off-Page, Technical, Content)",
+       "Fixing Crawl Errors & Indexation Issues",
+       "Competitor Analysis & Benchmarking",
+       "Tracking Keyword Rankings & Visibility",
+       "Monthly SEO Reports (Template Included)",
+       "Tools: Screaming Frog, Ahrefs, Sitebulb, Looker Studio"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 4: SEM & Paid Performance Marketing (Google Ads & Beyond)",
+    "items": [],
+    "groups": [
+     {
+      "title": "Submodule 4.1: Introduction to Google Ads Ecosystem",
+      "items": [
+       "Understanding the Google Ads interface",
+       "Ad types overview:",
+       "1.Search Ads",
+       "2.Display Ads",
+       "3. Shopping Ads",
+       "4. YouTube/Video Ads",
+       "5. Performance Max Campaigns",
+       "Campaign structure: Account > Campaign > Ad Group > Ad",
+       "Billing & payment settings",
+       "Policies and compliance (Google Ad Policies)"
+      ]
+     },
+     {
+      "title": "Submodule 4.2: Campaign Setup & Budget Planning",
+      "items": [
+       "Campaign goal selection (Sales, Leads, Website Traffic, App Promotion, Brand Awareness)",
+       "Campaign types and when to use them",
+       "Budget setup (Daily vs Lifetime)",
+       "Bidding strategies:",
+       "Manual CPC Maximize Conversions Target CPA/ROAS Enhanced CPC",
+       "Setting KPIs before launch"
+      ]
+     },
+     {
+      "title": "Submodule 4.3: Audience Targeting & Customization",
+      "items": [
+       "Defining audiences: Custom Audiences, In-Market, Affinity, Remarketing Lists",
+       "Demographic targeting: Age, Gender, Income, Parental status",
+       "Geo-targeting: Locations, Radius targeting",
+       "Device targeting: Mobile vs Desktop vs Tablet",
+       "Dayparting (Ad scheduling by time and day)"
+      ]
+     },
+     {
+      "title": "Submodule 4.4: Ad Copywriting & Asset Creation",
+      "items": [
+       "How to write effective Google Search Ads (Headlines, Descriptions, CTAs)",
+       "Responsive Search Ads (RSAs) vs Expanded Text Ads (ETAs)",
+       "Ad extensions:",
+       "Sitelinks Callouts Structured snippets Call Extensions Location Extensions",
+       "Display Ads with images (Canva, AdCreative.ai)",
+       "Video Ads for YouTube (Skippable, Non-skippable, Bumper Ads)"
+      ]
+     },
+     {
+      "title": "Submodule 4.5: Smart Bidding & AI-Driven Optimization",
+      "items": [
+       "What is Smart Bidding? How does it work?",
+       "Using AI for bid adjustments",
+       "Leveraging automated rules and scripts",
+       "ROAS & CPA goals via machine learning",
+       "Real-time optimizations with Performance Max Campaigns"
+      ]
+     },
+     {
+      "title": "Submodule 4.6: Google Merchant Center & Shopping Ads",
+      "items": [
+       "Setting up Merchant Center",
+       "Feed creation using Google Sheets or Shopify Integration",
+       "Product data optimization (Titles, Descriptions, GTIN, Images)",
+       "Display Ads with images (Canva, AdCreative.ai)",
+       "Linking Merchant Center to Google Ads",
+       "Setting up and managing Shopping Ads",
+       "Creating Dynamic Remarketing Ads for eCommerce"
+      ]
+     },
+     {
+      "title": "Submodule 4.7: Video & YouTube Advertising",
+      "items": [
+       "Types of YouTube Ads:",
+       "In-stream Ads (Skippable & Non-skippable) Bumper Ads Discovery Ads Masthead Ads",
+       "Creating YouTube Ads using Canva + AI Video Tools",
+       "Targeting YouTube viewers by interests, channels, keywords",
+       "YouTube Ad placements and exclusions"
+      ]
+     },
+     {
+      "title": "Submodule 4.8: Campaign Testing, Tracking & Optimization",
+      "items": [
+       "A/B Testing Ads: Headlines, CTAs, Landing Pages",
+       "Conversion tracking setup (with Google Tag Manager)",
+       "Adding UTM parameters to URLs",
+       "Monitoring Quality Score",
+       "Using Ad Variations and Experiments",
+       "Optimization checklist (weekly & monthly)",
+       "Retargeting with Google Ads + YouTube Ads"
+      ]
+     },
+     {
+      "title": "Submodule 4.9: Performance Reports & Dashboards",
+      "items": [
+       "Interpreting data from Google Ads Reports",
+       "Conversion metrics: CTR, CPA, ROAS, Bounce Rate",
+       "Creating dashboards with Looker Studio (Data Studio)",
+       "Reporting templates for clients/freelancers",
+       "Final performance evaluation"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 5: Social Media Marketing (SMM) –",
+    "items": [
+     "Organic & Paid (Meta Ads )"
+    ],
+    "groups": [
+     {
+      "title": "Submodule 5.1: Social Media Profile Setup & Optimization",
+      "items": [
+       "Setting up Business Accounts:",
+       "Facebook Page Instagram Business Profile LinkedIn Company Page Twitter/X Professional Account Threads and Emerging Platforms",
+       "Branding Consistency: Logos, Bios, Cover Images",
+       "Actionable CTAs (Call-to-Actions) Setup",
+       "Connecting Meta Business Suite for Unified Management",
+       "Practice Task: Create & Optimize Pages for a Brand"
+      ]
+     },
+     {
+      "title": "Submodule 5.2: Content Pillars, Strategy & Scheduling",
+      "items": [
+       "Understanding Content Buckets (Education, Engagement, Promotion, Testimonials) Creating a Monthly Content Calendar (with templates)",
+       "Caption Formulas (AIDA, FAB, PAS)",
+       "Tools for Planning:",
+       "Trello / Notion for Editorial Planning Google Sheets Templates",
+       "Scheduling Tools:",
+       "YouTube Ads & Video Marketing Strategies",
+       "Meta Business Suite (FB/IG)",
+       "Buffer / Hootsuite / Later",
+       "AI Tools for Planning: Predis.ai, ChatGPT for ideas"
+      ]
+     },
+     {
+      "title": "Submodule 5.3: Organic Growth Strategies",
+      "items": [
+       "Reel, Story & Carousel Strategies",
+       "Trends: How to Spot & Use Them",
+       "Engagement Tactics: Polls, Lives, Comments",
+       "Algorithm Basics: Engagement Loops & Reach Boosting",
+       "Growth via Collaborations, Giveaways & Challenges",
+       "Practice Task: Post Series Planning for 7 Days"
+      ]
+     },
+     {
+      "title": "Submodule 5.4: Paid Social Media Campaigns",
+      "items": [
+       "Meta Ads Manager Walkthrough:",
+       "1. Ad Objectives (Leads, Traffic, Awareness, Conversions) 2.Campaign → Ad Set → Ad Structure",
+       "Types of Ads:",
+       "1. Image Ads, Video Ads, Carousel, Collection, Story Ads",
+       "Audience Targeting:",
+       "1.",
+       "Custom, Lookalike, Interest-Based, Behavior-Based",
+       "Budgeting & Bidding Techniques",
+       "Practical Campaign Setup: Launching a Paid Ad for a Local Business"
+      ]
+     },
+     {
+      "title": "Submodule 5.5: Retargeting & Audience Building",
+      "items": [
+       "Installing & Using Facebook Pixel / LinkedIn Insight Tag",
+       "Creating Custom Audiences (Website Visitors, Engagement, Lead Forms) Dynamic Ads for E-commerce Funnel Retargeting: Awareness → Consideration → Purchase",
+       "Lookalike Audience Strategy",
+       "AI Tools for Audience Research & Ad Personalization"
+      ]
+     },
+     {
+      "title": "Submodule 5.6: AI-Powered Creative Design for Social Ads",
+      "items": [
+       "Visuals that Convert: AdCreatives, Canva AI, Predis.a",
+       "Generating Social Captions with ChatGPT/Jasper",
+       "Best Practices in Image/Video Sizes (Platform-Specific)",
+       "AI-Powered A/B Creative Testing",
+       "Automation in Design Process"
+      ]
+     },
+     {
+      "title": "Submodule 5.7: Hashtag Strategy & Short-Form Video",
+      "items": [
+       "Researching Hashtags (Niche, Branded, Trending)",
+       "Using AI tools to Generate Hashtags (Hashtagify, Ingramer)",
+       "Instagram Reels & YouTube Shorts Optimization",
+       "Editing Tools: CapCut, Canva, InShot",
+       "Scheduling Reels & Shorts via Meta Creator Studio",
+       "Practice: Create & Publish 3 Short-Form Videos"
+      ]
+     },
+     {
+      "title": "Submodule 5.8: Influencer & Community Marketing",
+      "items": [
+       "Identifying Nano, Micro & Macro Influencers",
+       "Platforms to Find Influencers: Influencer.in, Upfluence",
+       "Outreach Templates & Negotiation",
+       "Campaign Models: Paid Posts, Affiliates, Giveaways",
+       "Influencer ROI Measurement",
+       "Community Building: Facebook Groups, LinkedIn Groups, Discord"
+      ]
+     },
+     {
+      "title": "Submodule 5.9: Analytics, Reporting & Optimization",
+      "items": [
+       "KPIs by Platform (Reach, Engagement, CTR, CPC, CPM, ROAS)",
+       "Meta Insights, LinkedIn Analytics, X/Twitter Analytics",
+       "Report Building Tools (Looker Studio, Meta Suite Reports)",
+       "Ad Optimization Tactics (Split Testing, Frequency Capping)",
+       "Using AI for Post-Performance Summaries & Recommendations"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 6: Content Marketing & Copywriting",
+    "items": [],
+    "groups": [
+     {
+      "title": "Submodule 6.1: Fundamentals of Content Marketing",
+      "items": [
+       "Definition, Importance & ROI of Content Marketing",
+       "Content Marketing Funnel (Awareness → Consideration → Conversion → Retention)",
+       "Types of Content: Blog posts, Infographics, Videos, Podcasts, Carousels, Emails",
+       "How content supports SEO, lead generation, and brand awareness"
+      ]
+     },
+     {
+      "title": "Submodule 6.2: AI-Powered Content Creation Tools",
+      "items": [
+       "Overview of AI writing tools: ChatGPT, Jasper, Copy.ai, Writesonic, Frase",
+       "Prompts Engineering: How to generate high-quality content with ChatGPT",
+       "Editing & Personalizing AI-Generated Content",
+       "Ethical Use of AI in Content Writing"
+      ]
+     },
+     {
+      "title": "Submodule 6.3: Content Strategy – Planning & Execution",
+      "items": [
+       "Understanding Target Audience & Buyer Personas",
+       "Content Calendar Creation (Tools: Trello, Notion, Google Sheets)",
+       "Keyword Research for Content Strategy (Tools: SEMrush, Ubersuggest, Google Keyword Planner)",
+       "Content Gap Analysis & Competitor Research"
+      ]
+     },
+     {
+      "title": "Submodule 6.4: SEO Blogging & Topic Clustering",
+      "items": [
+       "What is SEO Blogging? (Structure, Metadata, Formatting)",
+       "Topic Clusters vs. Random Blogging",
+       "Cornerstone & Pillar Content Explained",
+       "Internal Linking Best Practices",
+       "Tools for Optimization: SurferSEO, Yoast, Clearscope"
+      ]
+     },
+     {
+      "title": "Submodule 6.5: Short-Form vs Long-Form Content",
+      "items": [
+       "Short-form: Social captions, Ad copy, Email hooks, Reel/Shorts descriptions",
+       "Long-form: Blogs, Whitepapers, Case Studies, E-books",
+       "Choosing the right format for user intent",
+       "Engagement metrics to track performance (CTR, Bounce Rate, Dwell Time)"
+      ]
+     },
+     {
+      "title": "Submodule 6.6: Storytelling & Copywriting Frameworks",
+      "items": [
+       "AIDA (Attention, Interest, Desire, Action)",
+       "PAS (Problem, Agitate, Solution)",
+       "FAB (Features, Advantages, Benefits)",
+       "4 C’s (Clear, Concise, Compelling, Credible)",
+       "Using storytelling to connect emotionally with users",
+       "AI Prompts to generate framework-based content"
+      ]
+     },
+     {
+      "title": "Submodule 6.7: Writing for Different Channels",
+      "items": [
+       "For Ads: Attention-grabbing headlines, emotional CTAs, platform-specific constraints",
+       "For Emails: Subject line A/B testing, segmentation-based personalization, strong CTA",
+       "For Landing Pages: Benefit-focused structure, trust signals, form placement For Social Media: Platform-specific tone (LinkedIn vs Instagram), hashtag usage"
+      ]
+     },
+     {
+      "title": "Submodule 6.8: Content Repurposing Strategy",
+      "items": [
+       "Repurposing Blog → Email Series → Video Script → Carousel → LinkedIn Post",
+       "Visual Repurposing: Turn stats into infographics or reels (using Canva/Designr) Automation tools: Lumen5 for videos, Repurpose.io for cross- platform distribution"
+      ]
+     },
+     {
+      "title": "Submodule 6.9: Measuring Content Success",
+      "items": [
+       "Key Metrics: Time on Page, Engagement Rate, CTR, Bounce Rate, Social Shares UTM Tracking for Content Links",
+       "Analyzing Content Performance via GA4, Looker Studio Reporting Templates for Clients/Management"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 7: Email Marketing & Automation",
+    "items": [],
+    "groups": [
+     {
+      "title": "Submodule 1: Lead Generation to Email Segmentation",
+      "items": [
+       "What is Lead Generation?",
+       "1.Importance of Lead Generation in Digital Marketing",
+       "2. How to create Lead Magnets (E-books, Checklists, Freebies) 3. Best practices for creating high-converting landing pages and lead forms",
+       "Email Segmentation Techniques",
+       "1.Segmentation by Demographics, Interests, Behavior, etc.",
+       "2. How to use AI-powered segmentation tools (e.g., ActiveCampaign, Mailchimp)",
+       "3. The importance of personalized email campaigns for higher engagement",
+       "List Building & Cleanliness",
+       "1.How to grow and clean your email list using AI and automation",
+       "tools"
+      ]
+     },
+     {
+      "title": "Submodule 2: Email Marketing Platforms",
+      "items": [
+       "Introduction to Popular Email Marketing Platforms",
+       "1.How to set up accounts and manage campaigns on MailerLite,",
+       "Mailchimp, and Zoho Campaigns",
+       "2. Overview of platform features: Templates, Segmentation, Campaign Scheduling",
+       "Choosing the Right Platform for Your Business",
+       "1.Comparing Pricing, Features, and Integrations (e.g., CRM systems) 2.Platform-Specific Features: Automation, Customizable Templates,",
+       "Analytics"
+      ]
+     },
+     {
+      "title": "Submodule 3: Email Deliverability + DNS Setup",
+      "items": [
+       "(SPF, DKIM, DMARC)",
+       "What is Email Deliverability?",
+       "1.Factors that affect email deliverability: Sender Reputation, Spam",
+       "Traps, Blacklists",
+       "DNS Setup: SPF, DKIM, and DMARC Records",
+       "1.Setting up SPF (Sender Policy Framework) to authorize senders 2.Setting up DKIM (DomainKeys Identified Mail) for email",
+       "authenticity",
+       "3.Understanding DMARC (Domain-based Message Authentication",
+       "Reporting & Conformance) and its importance in email security",
+       "Testing Deliverability",
+       "1.Tools for checking email deliverability (e.g., Mail-tester.com,",
+       "GlockApps)"
+      ]
+     },
+     {
+      "title": "Submodule 4: Drip Campaigns & Autoresponders",
+      "items": [
+       "What is a Drip Campaign?",
+       "1.Setting up autoresponder sequences for welcome emails,",
+       "product Creating automated email series to nurture lead launches, etc.",
+       "2.AI automation to trigger emails based on user behavior",
+       "Analyzing Drip Campaign Performance",
+       "1.Metrics to track: Open Rate, Click Rate, Conversion Rate"
+      ]
+     },
+     {
+      "title": "Submodule 5: A/B Testing for Email Marketing",
+      "items": [
+       "What is A/B Testing?",
+       "1.Understanding the process of split-testing in email campaigns 2.Choosing what to test: Subject Line, Call-to-Action (CTA), Design,",
+       "Timing",
+       "Tools for A/B Testing",
+       "1.Setting up A/B tests on Mailchimp, Zoho Campaigns, or MailerLite",
+       "Interpreting Test Results",
+       "1.Analyzing performance: Open rates, Click-through rates, and",
+       "Conversions"
+      ]
+     },
+     {
+      "title": "Submodule 6: Email Campaign Reports & Optimization",
+      "items": [
+       "Metrics to Track in Email Campaigns",
+       "1.Open Rate, Click Rate, Conversion Rate, Bounce Rate, Unsubscribe",
+       "Rate",
+       "Optimization Based on Analytics",
+       "1.How to optimize subject lines, CTAs, content, and visuals for",
+       "higher engagement",
+       "Using AI to Improve Campaigns",
+       "Creating Regular Performance Reports",
+       "1.How to create and present email marketing reports to",
+       "stakeholders"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 8: AI Tools & Automation in Digital Marketing",
+    "items": [],
+    "groups": [
+     {
+      "title": "Submodule 1: AI Writing Assistants",
+      "items": [
+       "What is an AI Writing Assistant?",
+       "1.Overview of tools like ChatGPT, Jasper, and Copy.ai for content",
+       "creation",
+       "Using AI for Content Creation",
+       "1.How to use AI tools for blog writing, social media posts, email",
+       "copy, and landing page copy",
+       "2.Pros and cons of AI content writing",
+       "Optimizing AI Content for SEO",
+       "1.Using AI to generate keyword-rich content that aligns",
+       "with SEO best practices"
+      ]
+     },
+     {
+      "title": "Submodule 2: Visual Creators Using AI",
+      "items": [
+       "What are AI Visual Creators?",
+       "1.Tools like Canva AI, DALL·E, AdCreative.ai",
+       "Using Canva AI for Content Creation",
+       "1.How to create graphics, infographics, and social media visuals",
+       "using AI templates",
+       "Generating Images with DALL·E",
+       "1.Overview of how DALL·E can help marketers create",
+       "unique, customized images for ads, blogs, and social media",
+       "AI in Video Creation",
+       "1.Using Lumen5, InVideo, or AI-driven tools to generate",
+       "video ads or promotional videos quickly"
+      ]
+     },
+     {
+      "title": "Submodule 3: Marketing Automation Platforms",
+      "items": [
+       "Overview of Marketing Automation",
+       "1.Introduction to tools like HubSpot, Zoho, and ActiveCampaign",
+       "Setting Up Automated Campaigns",
+       "1.Creating workflows and triggers based on user actions, behavior,",
+       "or timeline",
+       "Nurturing Leads Through Automation",
+       "1.Using automation for customer segmentation, personalized",
+       "emails, and retargeting ads"
+      ]
+     },
+     {
+      "title": "Submodule 4: CRM Integration with Campaigns",
+      "items": [
+       "What is CRM Integration?",
+       "1.How CRMs like Salesforce, HubSpot, and Zoho CRM integrate with",
+       "email and marketing automation platforms Connecting CRM with Email Platforms",
+       "1.Best practices for syncing customer data for more personalized",
+       "marketing efforts Automating Lead Scoring and Nurturing",
+       "1.Setting up automation for lead scoring based on interactions,",
+       "purchases, and engagement"
+      ]
+     },
+     {
+      "title": "Submodule 5: Chatbots & WhatsApp Marketing",
+      "items": [
+       "What is Conversational Marketing?",
+       "1.Overview of chatbots and how they can enhance customer",
+       "experience",
+       "Setting Up Chatbots",
+       "1.Using platforms like Tidio, ManyChat, and WATI for WhatsApp",
+       "marketing automation",
+       "WhatsApp Business API",
+       "1.How to use WhatsApp for customer support, lead generation,",
+       "and sales"
+      ]
+     },
+     {
+      "title": "Submodule 6: Personalized Email & Ad Delivery with AI",
+      "items": [
+       "Personalization in Marketing",
+       "1.Importance of personalized content based on user behavior and",
+       "demographics AI Tools for Personalization",
+       "1.How AI can help deliver personalized ads, emails, and",
+       "recommendations (e.g., Dynamic content with Mailchimp) Creating Dynamic Content for Emails and Ads"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 9: Analytics, Tracking & Reporting",
+    "items": [],
+    "groups": [
+     {
+      "title": "Submodule 1: Google Analytics 4 (GA4) Setup & Reporting",
+      "items": [
+       "GA4 Overview",
+       "1.Setting up a GA4 property and tracking code",
+       "Understanding Reports & Dashboards",
+       "1.Interpreting Audience, Acquisition, and Behavior Reports",
+       "Creating Custom Reports",
+       "1.How to create custom dashboards for marketing campaigns",
+       "Integrating GA4 with Other Tools",
+       "1.How to integrate Google Tag Manager and Google Ads with GA4"
+      ]
+     },
+     {
+      "title": "Submodule 2: Google Tag Manager (GTM) Implementation",
+      "items": [
+       "What is Google Tag Manager?",
+       "1.Understanding GTM and its use in simplifying the",
+       "management of tags Setting Up Tags",
+       "1.Implementing tracking tags (Google Analytics, Facebook Pixel,",
+       "etc.) in GTM Creating Custom Reports",
+       "1.How to create custom dashboards for marketing campaigns",
+       "Debugging and Testing Tags"
+      ]
+     },
+     {
+      "title": "Submodule 3: Event Tracking (Button Clicks, Forms, etc.)",
+      "items": [
+       "Tracking User Actions",
+       "1.Setting up event tracking for button clicks, form submissions, and",
+       "e-commerce transactions Goals & Conversions in GA4",
+       "1.Setting up goals to measure important user actions (e.g., form",
+       "submissions, purchases)"
+      ]
+     },
+     {
+      "title": "Submodule 4: UTM Tagging & Campaign Attribution",
+      "items": [
+       "What is UTM Tagging?",
+       "1.How UTM parameters track campaign performance across",
+       "platforms",
+       "Campaign Attribution Models",
+       "1.Last-click, first-click, linear, and time decay attribution models in",
+       "Google Analytics",
+       "Optimizing Campaigns Based on Attribution"
+      ]
+     },
+     {
+      "title": "Submodule 5: Custom Dashboards with Looker Studio",
+      "items": [
+       "Creating Dashboards",
+       "1.Using Google Looker Studio to create custom visualizations for",
+       "campaign reporting Data Integration",
+       "1.Integrating multiple data sources into a single dashboard (GA4,",
+       "Google Ads, Facebook Insights)"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 10: E-Commerce & Marketplace Marketing",
+    "items": [],
+    "groups": [
+     {
+      "title": "Submodule 1: E-Commerce Platforms Setup",
+      "items": [
+       "Shopify Setup:",
+       "1.Step-by-step guide to setting up a store on Shopify.",
+       "2.Selecting a theme, customizing the design, and adding products.",
+       "3.Integrating payment gateways and taxes.",
+       "4.Managing product variants and stock levels.",
+       "WooCommerce Setup:",
+       "1.Installing WooCommerce on WordPress.",
+       "2.Setting up products, categories, and variants.",
+       "3.WooCommerce payment setup and shipping methods.",
+       "4.Using plugins to enhance store functionality.",
+       "Amazon Seller Central Setup:",
+       "1.Setting up your Amazon Seller account..",
+       "2.Product listing optimization for Amazon.",
+       "3.Understanding Amazon’s fulfillment options: FBA vs FBM.",
+       "4.Managing orders and customer feedback."
+      ]
+     },
+     {
+      "title": "Submodule 2: Product SEO & Content Optimization",
+      "items": [
+       "On-Page Product SEO:",
+       "1.Writing SEO-friendly product titles, descriptions, and meta tags.",
+       "2.Optimizing images for faster load times.",
+       "3.Using relevant keywords and long-tail keywords for products.",
+       "Off-Page SEO for Products:",
+       "1.Building backlinks to product pages.",
+       "2.Creating blog content to support product sales.",
+       "3.Social proof and reviews to enhance SEO rankings.",
+       "Content Strategy for E-Commerce:",
+       "1.How to create compelling product descriptions.",
+       "2.Using persuasive copywriting for product pages.",
+       "3.Implementing user-generated content (reviews, testimonials).."
+      ]
+     },
+     {
+      "title": "Submodule 3: Shopping Ads via Google Merchant Center",
+      "items": [
+       "Google Merchant Center Setup:",
+       "1.How to create a Merchant Center account and link to Google",
+       "Ads.",
+       "2.Product feed creation and optimization for better visibility.",
+       "Google Shopping Ads:",
+       "1.Setting up Google Shopping campaigns.",
+       "2.Targeting strategies for Shopping Ads (Product targeting,",
+       "audience targeting).",
+       "3.Best practices for Shopping Ad optimization."
+      ]
+     },
+     {
+      "title": "Submodule 4: Facebook/Instagram Shop Integration",
+      "items": [
+       "Facebook Shop Setup:",
+       "1.Creating a Facebook Shop and linking it to the website.",
+       "2.Product catalog creation and management.",
+       "Instagram Shopping Integration:",
+       "1.Enabling Instagram Shopping for your business.",
+       "2.Tagging products in Instagram posts and stories.",
+       "3.Understanding shoppable posts and optimizing them for sales."
+      ]
+     },
+     {
+      "title": "Submodule 5: Cart Abandonment & Upsell Tactics",
+      "items": [
+       "Amazon Affiliate Program:",
+       "1.Setting up cart abandonment email campaigns.",
+       "2.Using pop-ups to remind users of abandoned carts.",
+       "3.Incentives for abandoned cart recovery (discounts, free",
+       "shipping).",
+       "Upselling & Cross-Selling Techniques:",
+       "1.Implementing upsell and cross-sell tactics on product pages.",
+       "2.Using AI to predict complementary products for customers.",
+       "3.Automating recommendations and creating tailored offers."
+      ]
+     },
+     {
+      "title": "Submodule 6: Affiliate Integration",
+      "items": [
+       "Facebook Shop Setup:",
+       "1.Setting up an affiliate program with Amazon Associates.",
+       "2.Best practices for integrating affiliate links into content.",
+       "3.Tracking and optimizing affiliate conversions.",
+       "Cuelinks & Other Affiliate Platforms:",
+       "1.Setting up affiliate campaigns with Cuelinks.",
+       "2.Understanding the revenue-sharing model and reporting.",
+       "3.Integrating affiliate links on your site or blog."
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 11: Lead Generation & Funnel Building",
+    "items": [],
+    "groups": [
+     {
+      "title": "Submodule 1: Funnel Stages (Awareness, Consideration, Decision)",
+      "items": [
+       "Awareness Stage:",
+       "1.Creating top-of-funnel content (blog posts, social media, free",
+       "resources).",
+       "2.Using paid ads for brand awareness (Google Display, FB/IG Ads).",
+       "Consideration Stage:",
+       "1.Creating middle-of-funnel content (case studies, webinars,",
+       "comparisons)",
+       "2.Retargeting strategies for warm audiences.",
+       "Decision Stage:",
+       "1.Creating bottom-of-funnel content (discounts, demos, free",
+       "trials).",
+       "2.Building high-converting landing pages for decision-making."
+      ]
+     },
+     {
+      "title": "Submodule 2: Creating Lead Magnets & Opt-in Forms",
+      "items": [
+       "Lead Magnet Creation:",
+       "1.Creating irresistible lead magnets (eBooks, whitepapers,",
+       "checklists).",
+       "2.Designing compelling lead magnet offers that convert.",
+       "Opt-in Forms Setup:",
+       "1.Best practices for designing high-converting opt-in forms.",
+       "2.Tools for building opt-in forms (OptinMonster, SumoMe).",
+       "3.Placement strategies for opt-in forms (exit-intent, pop-ups)"
+      ]
+     },
+     {
+      "title": "Submodule 3: Zapier/Make Automations for Leads",
+      "items": [
+       "Automating Lead Flow with Zapier:",
+       "1.Integrating CRM, email marketing tools, and lead generation",
+       "tools.",
+       "2.Setting up workflows to automatically push leads into your",
+       "system.",
+       "Lead Scoring Automation:",
+       "1.Using Zapier/Make to trigger actions based on lead behavior.",
+       "2.Segmenting leads based on score to tailor communication."
+      ]
+     },
+     {
+      "title": "Submodule 4: Nurturing with Lead Scoring Models",
+      "items": [
+       "Lead Scoring Basics:",
+       "1.Setting up a lead scoring system (demographic, behavioral",
+       "scoring).",
+       "2.Using scoring to segment leads and personalize follow-up",
+       "strategies",
+       "Automated Nurturing Workflows:",
+       "1.Creating automated email workflows based on lead score.",
+       "2.Retargeting leads through ads based on score level."
+      ]
+     },
+     {
+      "title": "Submodule 5: Converting Leads with Tripwires & Webinars",
+      "items": [
+       "Tripwire Strategy:",
+       "1.How to use low-cost offers to convert cold leads into paying",
+       "customers.",
+       "2.Setting up a tripwire funnel using landing pages and checkout",
+       "flows.",
+       "Webinar Funnels:",
+       "1.Creating and promoting a high-converting webinar funnel.",
+       "2.Tools for live webinars (Zoom, WebinarJam) and automation.",
+       "3.Converting webinar attendees into customers post-event."
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 12: Video Marketing & YouTube SEO",
+    "items": [],
+    "groups": [
+     {
+      "title": "Submodule 1: Creating Shorts, Reels, & YouTube Videos",
+      "items": [
+       "YouTube Video Creation:",
+       "1.Script writing and video production basics.",
+       "2.Using tools like Adobe Premiere Pro, Final Cut Pro, and iMovie.",
+       "3.Mobile-first video creation strategies (using smartphones).",
+       "Instagram & Facebook Reels:",
+       "1.Best practices for creating short-form content on Reels and",
+       "Shorts.",
+       "2.Tools for editing and enhancing videos (InShot, CapCut)."
+      ]
+     },
+     {
+      "title": "Submodule 2: Script Writing with AI Tools",
+      "items": [
+       "Using AI for Scriptwriting:",
+       "1.Leveraging AI tools like ChatGPT, Jasper, and Copy.ai to write",
+       "video scripts.",
+       "2.Optimizing scripts for engagement and storytelling."
+      ]
+     },
+     {
+      "title": "Submodule 3: YouTube SEO & Thumbnails",
+      "items": [
+       "Optimizing YouTube Videos:",
+       "1.Best practices for YouTube SEO: titles, descriptions, tags.",
+       "2.Creating eye-catching thumbnails using Canva AI.",
+       "YouTube Algorithms:",
+       "1.Understanding YouTube’s algorithm and video ranking factors.",
+       "2.Using analytics to optimize future video performance."
+      ]
+     },
+     {
+      "title": "Submodule 4: Video Ads via Google & Meta",
+      "items": [
+       "Creating Video Ads:",
+       "1.Using Google Ads and Facebook Ads Manager to launch video",
+       "ads.",
+       "2.Targeting strategies for video ads on social platforms."
+      ]
+     },
+     {
+      "title": "Submodule 5: Live Streaming Setup for Webinars/Events",
+      "items": [
+       "Live Streaming Basics:",
+       "1.Tools for live streaming (OBS Studio, StreamYard, Ecamm Live).",
+       "2.Setting up and promoting live streaming events/webinars.",
+       "3.Engaging your audience during live streams."
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 13: Mobile Marketing",
+    "items": [],
+    "groups": [
+     {
+      "title": "Submodule 1: Push Notifications + SMS Campaigns",
+      "items": [
+       "SMS Marketing:",
+       "1.Setting up SMS marketing campaigns (Twilio, SimpleTexting).",
+       "2.Compliance with SMS marketing regulations.",
+       "Push Notification Strategy:",
+       "1.Tools for push notifications (OneSignal, PushEngage).",
+       "2.Creating effective push notification strategies for user",
+       "engagement."
+      ]
+     },
+     {
+      "title": "Submodule 2: Mobile Optimization for Websites/Emails",
+      "items": [
+       "Responsive Web Design:",
+       "1.Mobile-first design principles for websites.",
+       "2.Mobile-friendly email design best practices.",
+       "Testing Mobile Performance:",
+       "1.Using tools like Google Mobile-Friendly Test to evaluate",
+       "website performance"
+      ]
+     },
+     {
+      "title": "Submodule 3: App Store Optimization (ASO)",
+      "items": [
+       "ASO Techniques:",
+       "1.Keyword optimization for app listings.",
+       "2.Creating attractive app descriptions and visuals.",
+       "3.Understanding app store algorithms.",
+       "Push Notification Strategy:",
+       "1.Tools for push notifications (OneSignal, PushEngage).",
+       "2.Creating effective push notification strategies for user",
+       "engagement."
+      ]
+     },
+     {
+      "title": "Submodule 4: WhatsApp Business Automation",
+      "items": [
+       "WhatsApp Marketing Setup:",
+       "1.Setting up WhatsApp Business accounts.",
+       "2.Automating customer interactions with WhatsApp bots.",
+       "3.Creating broadcast lists and personalized marketing."
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 14: Media Planning & Buying (Omnichannel)",
+    "items": [],
+    "groups": [
+     {
+      "title": "Submodule 1: Budget Planning for Paid Campaigns",
+      "items": [
+       "Allocating Budgets Across Channels:",
+       "1.How to divide budget effectively across Google, Meta, and",
+       "Display Ads.",
+       "2.Tools for media planning (Planable, Trello)."
+      ]
+     },
+     {
+      "title": "Submodule 2: Programmatic Buying & DSP Overview",
+      "items": [
+       "Introduction to Programmatic Advertising:",
+       "1.What is programmatic buying, and how does it work?",
+       "2.Understanding Demand-Side Platforms (DSPs) like The Trade",
+       "Desk."
+      ]
+     },
+     {
+      "title": "Submodule 3: Native, Display & Connected TV Ad Placements",
+      "items": [
+       "Types of Ads:",
+       "1.Native Ads (Taboola, Outbrain) and when to use them.",
+       "2.Display Ads: Best practices for banner ad design.",
+       "3.Connected TV advertising strategies."
+      ]
+     },
+     {
+      "title": "Submodule 4: Tools: DV360, Taboola, Outbrain, Criteo",
+      "items": [
+       "Hands-on with Media Buying Tools:",
+       "1.Navigating DV360 and other DSP platforms for media buying.",
+       "2.Optimizing ad spend using real-time bidding."
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 15: Freelancing, Personal Branding & Career Prep",
+    "items": [],
+    "groups": [
+     {
+      "title": "Submodule 1: Setting Up Freelancing Accounts",
+      "items": [
+       "Creating Profiles on Fiverr, Upwork, Freelancer",
+       "1.Setting up an attractive freelancer profile.",
+       "2.Writing proposals and landing your first client."
+      ]
+     },
+     {
+      "title": "Submodule 2: Building a Personal Brand on LinkedIn",
+      "items": [
+       "LinkedIn Profile Optimization:",
+       "1.Building an all-star LinkedIn profile.",
+       "2.Growing your network and gaining visibility."
+      ]
+     },
+     {
+      "title": "Submodule 3: Resume & Portfolio Building",
+      "items": [
+       "Creating a Digital Marketing Portfolio:",
+       "1.Showcasing skills with case studies and live projects.",
+       "2.Writing an impactful resume tailored to digital marketing roles."
+      ]
+     },
+     {
+      "title": "Submodule 4: Mock Interviews & Job Support",
+      "items": [
+       "Preparing for Digital Marketing Interviews:",
+       "1.Mock interviews for roles like SEO Specialist, PPC Manager,",
+       "Social Media Marketer."
+      ]
+     },
+     {
+      "title": "Submodule 5: Soft Skills & Client Communication Training",
+      "items": [
+       "Effective Client Communication:",
+       "1.How to pitch your services and communicate with clients",
+       "effectively.",
+       "2.Time management and project delivery."
+      ]
+     }
+    ]
+   }
+  ],
+  "highlights": [
+   "100% Practical Training with Live Projects",
+   "Work on Tools like Google Ads, Meta Ads, SEO Tools, Analytics, Canva & More",
+   "Learn AI Tools in Marketing – ChatGPT, Midjourney, Automation, Analytics",
+   "Interview Preparation + Placement Assistance",
+   "Classroom & Online Batch Options Available"
+  ],
+  "tools": [
+   "Buffer",
+   "Zoho",
+   "Canva",
+   "Semrush",
+   "Mailchimp",
+   "Ahrefs",
+   "Google Trends",
+   "HubSpot",
+   "Hootsuite",
+   "Yoast",
+   "Google Ads",
+   "Screaming Frog",
+   "WordPress",
+   "WooRank",
+   "Ubersuggest",
+   "SpyFu",
+   "Google Search Console",
+   "Google Data Studio",
+   "SEOquake",
+   "Facebook Ads",
+   "YouTube Studio",
+   "WooCommerce",
+   "SEOptimer",
+   "Google Analytics",
+   "GTmetrix"
+  ],
+  "brochureSource": "Digital Marketing brochure, pages 1-62"
+ },
+ "fillIfEmpty": {
+  "duration": "3 Months"
+ }
+}

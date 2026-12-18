@@ -8,6 +8,7 @@ import { LandingView } from '@/components/landing/LandingView';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
 import { CompareButton, SaveButton } from '@/components/proto/CourseCard';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
+import { Curriculum } from '@/components/proto/Curriculum';
 import { Accordion, Crumbs, Photo } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ToolLogos } from '@/components/proto/ToolLogos';
@@ -246,20 +247,7 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
               </span>
             </div>
             {p.modules.length > 0 ? (
-              <Accordion
-                numbered
-                defaultOpen={0}
-                items={p.modules.map((m) => ({
-                  title: m.title,
-                  body: (
-                    <ul>
-                      {m.items.map((x) => (
-                        <li key={x}>{x}</li>
-                      ))}
-                    </ul>
-                  ),
-                }))}
-              />
+              <Curriculum modules={p.modules} expandLabel={t.expandAll ?? 'Expand all'} collapseLabel={t.collapseAll ?? 'Collapse all'} hoursLabel={t.hoursUnit ?? 'hours'} />
             ) : (
               <p className="muted">{t.modulesEmpty}</p>
             )}
@@ -274,6 +262,16 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
                 </span>
               ))}
             </div>
+            {p.highlights && p.highlights.length > 0 && (
+              <>
+                <h3>{t.highlightsHeading ?? 'What students will practise'}</h3>
+                <ul className="tick-list">
+                  {p.highlights.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </>
+            )}
             {p.practise.length > 0 ? (
               <ul className="tick-list" style={{ marginTop: 16 }}>
                 {p.practise.map((x) => (
@@ -305,6 +303,12 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
+              </>
+            )}
+            {p.assessment && (
+              <>
+                <h3>{t.assessmentHeading ?? 'Assessment and projects'}</h3>
+                <p>{p.assessment}</p>
               </>
             )}
             {hasOwnTools ? <ToolLogos fam={famId} slug={p.slug} /> : null}
@@ -356,6 +360,7 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
                 </div>
               ))}
             </div>
+            {p.careerNote && <p style={{ marginTop: 16 }}>{p.careerNote}</p>}
             <h3 style={{ marginTop: 24 }}>{t.placementHeading}</h3>
             <p>
               {t.placementText} <Link href="/placements">{t.placementLink}</Link>.

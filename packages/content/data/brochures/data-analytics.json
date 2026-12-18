@@ -1,0 +1,315 @@
+{
+ "slug": "data-analytics",
+ "categorySlug": "data-science",
+ "action": "enrich",
+ "source": "Data Analytics brochure (24 pages), pages 1-23",
+ "fields": {
+  "modules": [
+   {
+    "title": "Module 1: Statistics & Probability for Data Analytics",
+    "items": [],
+    "groups": [
+     {
+      "title": "Introduction to Statistics & Probability",
+      "items": [
+       "Importance of Statistics in Data Science",
+       "Basic Terminologies (Population, Sample, Parameter, Statistic)",
+       "Importance of Statistics in Data Science"
+      ]
+     },
+     {
+      "title": "Introduction to Statistics & Probability",
+      "items": [
+       "Measures of Central Tendency: Mean, Median, Mode",
+       "Skewness & Kurtosis"
+      ]
+     },
+     {
+      "title": "Introduction to Statistics & Probability",
+      "items": [
+       "Uniform Distribution",
+       "Normal Distribution (Gaussian)",
+       "Binomial & Poisson Distribution (Real-life Applications)"
+      ]
+     },
+     {
+      "title": "Hypothesis Testing & Confidence Intervals",
+      "items": [
+       "Null & Alternative Hypotheses",
+       "P-value & Significance Level",
+       "t-tests, Z-tests, ANOVA, Chi-Square Tests"
+      ]
+     },
+     {
+      "title": "Correlation & Regression Analysis",
+      "items": [
+       "Types of Correlation: Positive, Negative, No Correlation",
+       "Simple & Multiple Linear Regression",
+       "Applications in Predictive Analytics"
+      ]
+     },
+     {
+      "title": "Bayesian Statistics & Time Series Analysis",
+      "items": [
+       "Bayes’ Theorem & Conditional Probability",
+       "Time Series Decomposition (Trend, Seasonality, Residual)",
+       "Moving Averages & Exponential Smoothing"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 2: Excel & Advanced Excel for Data Analytics",
+    "items": [],
+    "groups": [
+     {
+      "title": "Introduction to Excel & Data Handling",
+      "items": [
+       "Excel Interface & Functions",
+       "Data Entry, Formatting, and Cleaning"
+      ]
+     },
+     {
+      "title": "Essential Formulas & Functions",
+      "items": [
+       "VLOOKUP, HLOOKUP, IF, INDEX-MATCH",
+       "Logical & Text Functions"
+      ]
+     },
+     {
+      "title": "Data Summarization & Visualization",
+      "items": [
+       "Pivot Tables, Charts & Graphs",
+       "Conditional Formatting"
+      ]
+     },
+     {
+      "title": "Data Summarization & Visualization",
+      "items": [
+       "Power Query for Data Transformation",
+       "Macros & Automation using VBA"
+      ]
+     },
+     {
+      "title": "Hands-on Practice",
+      "items": [
+       "Creating Automated Dashboards using Excel",
+       "Case Study on Sales Forecasting using Pivot Tables"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 3: SQL for Data Extraction & Manipulation",
+    "items": [],
+    "groups": [
+     {
+      "title": "Introduction to Databases & SQL",
+      "items": [
+       "Database Concepts: RDBMS, NoSQL SQL vs NoSQL"
+      ]
+     },
+     {
+      "title": "Basic SQL Queries",
+      "items": [
+       "SELECT, INSERT, UPDATE, DELETE Commands Filtering & Sorting Data"
+      ]
+     },
+     {
+      "title": "Data Aggregation & Joins",
+      "items": [
+       "Aggregate Functions (SUM, COUNT, AVG, MIN, MAX) Joins: INNER, LEFT, RIGHT, FULL"
+      ]
+     },
+     {
+      "title": "Advanced SQL Concepts",
+      "items": [
+       "Common Table Expressions (CTEs) Indexing & Query Optimization"
+      ]
+     },
+     {
+      "title": "Hands-on Practice:",
+      "items": [
+       "Writing SQL queries on MySQL/PostgreSQL Case Study on E-commerce Data Analysis"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 4: Python Programming Essentials",
+    "items": [],
+    "groups": [
+     {
+      "title": "Introduction to Python",
+      "items": [
+       "Setting Up Python Environment (Jupyter, PyCharm) Running Python Scripts"
+      ]
+     },
+     {
+      "title": "Python Fundamentals",
+      "items": [
+       "Variables & Data Types (int, float, str, list, dict, tuple, set) Conditional Statements & Loops"
+      ]
+     },
+     {
+      "title": "Data Aggregation & Joins",
+      "items": [
+       "Aggregate Functions (SUM, COUNT, AVG, MIN, MAX) Joins: INNER, LEFT, RIGHT, FULL"
+      ]
+     },
+     {
+      "title": "Functions & Modules",
+      "items": [
+       "Defining Functions Lambda Functions & Exception Handling"
+      ]
+     },
+     {
+      "title": "Hands-on Practice:",
+      "items": [
+       "Basic Python Automation Tasks Writing Reusable Python Modules"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 5: Python for Data Analytics",
+    "items": [],
+    "groups": [
+     {
+      "title": "Data Structures & File Handling",
+      "items": [
+       "Lists, Tuples, Dictionaries Reading & Writing Files (CSV, JSON)"
+      ]
+     },
+     {
+      "title": "Pandas for Data Analysis",
+      "items": [
+       "DataFrames & Series Data Cleaning (Handling Missing Values)"
+      ]
+     },
+     {
+      "title": "Data Visualization with Matplotlib & Seaborn",
+      "items": [
+       "Line, Bar, Scatter, and Histogram Plots Customizing Graphs"
+      ]
+     },
+     {
+      "title": "Hands-on Practice",
+      "items": [
+       "Analyzing Sales Data with Pandas & Matplotlib Real-world Case Study: Stock Price Analysis"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 6: Power BI for Business Insights",
+    "items": [],
+    "groups": [
+     {
+      "title": "Introduction to Power BI & Data Connection",
+      "items": [
+       "Data Import from Excel, SQL, APIs Power Query for Data Transformation"
+      ]
+     },
+     {
+      "title": "Creating Reports & Dashboards",
+      "items": [
+       "Data Modeling & DAX Row-Level Security (RLS)"
+      ]
+     },
+     {
+      "title": "Data Visualization with Matplotlib & Seaborn",
+      "items": [
+       "Line, Bar, Scatter, and Histogram Plots Customizing Graphs"
+      ]
+     },
+     {
+      "title": "Hands-on Practice",
+      "items": [
+       "Retail Sales Dashboard using Power BI"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 7: Artificial Intelligence & Deep Learning",
+    "items": [],
+    "groups": [
+     {
+      "title": "Introduction to AI & Neural Networks",
+      "items": [
+       "Perceptron & Multi-layer Perceptron (MLP) CNNs for Image Classification"
+      ]
+     },
+     {
+      "title": "Hands-on Practice",
+      "items": [
+       "Image Classification Project with CNN"
+      ]
+     },
+     {
+      "title": "Certification",
+      "items": [
+       "SAMPLE"
+      ]
+     },
+     {
+      "title": "Practical Training Certificate",
+      "items": []
+     },
+     {
+      "title": "ISO 9001:2015",
+      "items": []
+     },
+     {
+      "title": "Quality Management System",
+      "items": [
+       "Certificate Number:-QMS-HR-22062401YNJOJOP",
+       "This is to certify that Mr. / Ms has completed the specialized training for"
+      ]
+     },
+     {
+      "title": "Data Analytics Practical Training",
+      "items": [
+       "at HR Remedy India ,during the training student is found Dedicated and Hardworking associate, has completed training with full dedication and good learning attitude observed by guide at HR Remedy India.",
+       "3/7/2021"
+      ]
+     },
+     {
+      "title": "Industrial Internship Training With",
+      "items": []
+     },
+     {
+      "title": "Certificate",
+      "items": []
+     },
+     {
+      "title": "Students Certification",
+      "items": []
+     }
+    ]
+   }
+  ],
+  "highlights": [
+   "Complete end-to-end data analytics practical learning solution, phase wise",
+   "Phase 1: Foundation of Data Analytics. Phase 2: Python Programming & Data Analytics. Phase 3: Data Visualization & Business Intelligence",
+   "Internship provided during training",
+   "Hands-on learning with real-world projects and case studies"
+  ],
+  "tools": [
+   "Excel",
+   "SQL",
+   "Python",
+   "Pandas",
+   "NumPy",
+   "Matplotlib",
+   "Seaborn",
+   "Power BI",
+   "Tableau"
+  ],
+  "brochureSource": "Data Analytics brochure, pages 1-23"
+ },
+ "fillIfEmpty": {
+  "duration": "6 Months"
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "slug": "generalist",
+ "categorySlug": "hr",
+ "action": "enrich",
+ "source": "HR Generalist brochure (21 pages), pages 9-18",
+ "fields": {
+  "modules": [
+   {
+    "title": "Recruitment & Selection",
+    "hours": 20,
+    "objective": "To enable learners to understand and execute the recruitment process, from vacancy approval to candidate joining.",
+    "items": [
+     "S1: Recruitment fundamentals, recruitment lifecycle and recruiter responsibilities (1h)",
+     "S2: Manpower planning, vacancy approval and Manpower Requisition Form (MRF) (1h)",
+     "S3: Job analysis, Job Description (JD) and Job Specification (1h)",
+     "S4: Recruitment sources: job portals, LinkedIn, referrals, consultants and campus hiring (1h)",
+     "S5: Sourcing strategies, Boolean search and keyword search (1h)",
+     "S6: Resume screening, shortlisting and candidate eligibility criteria (1h)",
+     "S7: Candidate calling, screening questions, salary expectations and notice period (1h)",
+     "S8: Interview scheduling and hiring-manager coordination (1h)",
+     "S9: Interview formats, behavioural questions and competency-based interviews (1h)",
+     "S10: Interview evaluation, selection decisions and candidate feedback (1h)",
+     "S11: Reference checks and background verification coordination (1h)",
+     "S12: Salary negotiation, offer approval and offer release (1h)",
+     "S13: Pre-joining follow-up, joining confirmation and candidate engagement (1h)",
+     "S14: ATS workflow, candidate status management and database maintenance (1h)",
+     "S15: Recruitment funnel, source effectiveness and vacancy ageing (1h)",
+     "S16: Recruitment MIS, time-to-hire and cost-per-hire (1h)",
+     "S17: Campus hiring, bulk recruitment and walk-in drives (1h)",
+     "S18: Recruitment agency coordination, client requirements and service-level expectations (1h)",
+     "S19: Recruitment ethics, candidate confidentiality and professional communication (1h)",
+     "S20: End-to-end recruitment workflow and process documentation (1h)"
+    ],
+    "keyTopics": [
+     "Recruitment lifecycle and hiring process",
+     "Manpower planning and requisitions",
+     "JD preparation and competencies",
+     "Selection, reference checks and offers",
+     "Candidate sourcing and Boolean search",
+     "Initial screening and interview coordination",
+     "Campus and bulk recruitment",
+     "Resume screening and shortlisting",
+     "ATS and recruitment reporting"
+    ],
+    "tools": [
+     "S o f t w a r e   e x p o s u r e :   N a u k r i   /   F o u n d i t",
+     "A T S   ( l i v e   c l i e n t   f o r   r e c r u i t m e n t)"
+    ]
+   },
+   {
+    "title": "HR Operations / HR Admin/ Core HR",
+    "hours": 22,
+    "objective": "To prepare learners for routine HR Generalist and HR Operations responsibilities across the employee lifecycle.",
+    "items": [
+     "S1: HR Operations and HR Generalist role, employee lifecycle and HR service delivery (2h)",
+     "S2: Pre-joining formalities, joining documentation, onboarding and induction (2h)",
+     "S3: Employee master data, employee files, HR letters and document management (2h)",
+     "S4: Attendance, leave, shift schedules, regularisation and absenteeism administration (2h)",
+     "S5: Employee queries, HR helpdesk, grievance recording and employee communication (2h)",
+     "S6: Employee engagement activities, HR calendar and employee communication (2h)",
+     "S7: Probation, confirmation, transfers, promotions and employee lifecycle changes (2h)",
+     "S8: Training Needs Analysis (TNA), training calendar and training coordination (2h)",
+     "S9: Training & Development: nominations, attendance, feedback and training records (2h)",
+     "S10: HR policies, employee handbook, HR SOPs and document control (2h)",
+     "S11: Resignation, notice period, exit interviews, clearance and employee file closure (2h)",
+     "S12: Performance Management System : KRA | KPI 360 Degree Mapping (2h)"
+    ],
+    "keyTopics": [
+     "HR Generalist responsibilities",
+     "Joining, onboarding and induction",
+     "Employee master data and files",
+     "HR letters and documentation",
+     "Attendance, leave and shift administration",
+     "Grievance recording and engagement",
+     "Probation, confirmation and changes",
+     "Training Needs Analysis and T&D",
+     "HR policies, SOPs and document control",
+     "Resignation and exit management",
+     "PMS"
+    ],
+    "tools": [
+     "HRMS/HRIS workflows (Keka & Darwinbox)",
+     "employee master data",
+     "leave and attendance trackers",
+     "employee documentation"
+    ]
+   },
+   {
+    "title": "Prevention of Sexual Harassment (POSH)",
+    "hours": 2,
+    "objective": "To develop awareness of workplace sexual harassment, employee rights and responsibilities, and complaint-handling procedures. Outcome: A safe, compliant workplace built on awareness, clear rights and a confidential complaint process",
+    "items": [
+     "S1: POSH Act overview, workplace harassment, examples of inappropriate conduct, employee rights and responsibilities, Internal Committee (IC), complaint procedure, confidentiality and employer responsibilities (2h)"
+    ],
+    "keyTopics": [
+     "Workplace sexual harassment and inappropriate conduct",
+     "POSH Act fundamentals",
+     "Employee and employer responsibilities",
+     "Internal Committee (IC)",
+     "Complaint reporting and handling process",
+     "Confidentiality and non-retaliation"
+    ]
+   },
+   {
+    "title": "Payroll & Statutory Compliance",
+    "hours": 24,
+    "objective": "To introduce learners to payroll processing, salary structures, statutory deductions and payroll compliance documentation.",
+    "items": [
+     "S1: Payroll fundamentals, payroll cycle, cut-off dates and payroll responsibilities (2h)",
+     "S2: CTC, fixed and variable pay, gross salary, net salary and employer cost (2h)",
+     "S3: Salary components: basic salary, HRA, allowances, incentives and benefits (2h)",
+     "S4: Salary structure preparation and annual-to-monthly calculations (2h)",
+     "S5: Payroll inputs: attendance, leave, new joiners, exits, increments and arrears (2h)",
+     "S6: Earnings, deductions, sample payroll calculations and gross-to-net salary (2h)",
+     "S7: Payslip, payroll register and employee payroll queries (2h)",
+     "S8: EPF fundamentals, applicability, contributions and employer responsibilities (2h)",
+     "S9: ESI fundamentals, applicability, contributions and documentation (2h)",
+     "S10: Professional tax and TDS on salary: basic concepts and payroll coordination (2h)",
+     "S11: Bonus, gratuity, leave encashment and Full & Final Settlement (F&F) fundamentals (2h)",
+     "S12: Payroll reconciliation, payroll MIS, audit trail and statutory payment tracking (2h)"
+    ],
+    "keyTopics": [
+     "Payroll cycle and processing",
+     "CTC and salary structure",
+     "Gross-to-net calculations",
+     "Payroll inputs and reconciliation",
+     "Payslip and payroll register",
+     "EPF and ESI fundamentals",
+     "Professional tax and TDS on salary",
+     "Bonus, gratuity, leave encashment",
+     "Full & Final Settlement",
+     "Payroll audit, reconciliation and MIS"
+    ],
+    "tools": [
+     "Excel-based salary calculations",
+     "payroll registers",
+     "reconciliation and sample HRMS payroll workflows"
+    ]
+   },
+   {
+    "title": "Labour Laws",
+    "hours": 2,
+    "objective": "To introduce learners to the legal framework governing employment and common HR compliance responsibilities. Outcome: Confidence in the legal framework and the compliance records HR must maintain",
+    "items": [
+     "S1: Overview of Indian labour laws and Labour Codes, employment conditions, wages, working hours, leave, social security, contract labour and HR compliance records (2h)"
+    ],
+    "keyTopics": [
+     "Employment conditions and documentation",
+     "Overview of applicable labour legislation",
+     "Wages, working hours, weekly rest and leave",
+     "Social security and employee benefits",
+     "Statutory registers, notices and compliance records",
+     "Contract labour fundamentals",
+     "Compliance calendars and escalation of legal issues"
+    ]
+   }
+  ],
+  "highlights": [
+   "5 modules, 70 hours",
+   "20 % Conceptual + 80 % Practical",
+   "Live MNC recruitment projects: work on live IT and Non-IT requirements",
+   "Hands-on HRMS and HRIS training",
+   "Career Development Workshop: initial assessment, resume building, interview skills, personality development and mock interviews"
+  ],
+  "tools": [
+   "Naukri",
+   "Foundit",
+   "ATS (live client for recruitment)",
+   "Boolean search",
+   "Job portal sourcing",
+   "Keka",
+   "Darwinbox",
+   "Employee master data",
+   "Leave and attendance trackers",
+   "HR letters and documentation",
+   "Excel salary calculations",
+   "Payroll registers",
+   "Sample HRMS payroll workflows",
+   "EPF, ESI, PT and TDS basics"
+  ],
+  "careerNote": "Resume & CV: Crafting standout resumes and CVs to boost interview chances. Interviews: Arranging interviews with suitable companies based on your profile. Offer Letter: Guidance on the offer letter process. Joining Company: Support for a smooth transition into your new role.",
+  "brochureSource": "HR Generalist brochure, pages 9-18"
+ }
+}

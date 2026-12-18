@@ -1,0 +1,384 @@
+{
+ "slug": "pg-diploma-data-science",
+ "categorySlug": "data-science",
+ "action": "new",
+ "source": "Data Science brochure (39 pages), pages 1-37",
+ "fields": {
+  "title": "Post Graduate Diploma in Data Science",
+  "shortTitle": "PG Diploma in Data Science",
+  "summary": "100% Practical Training With Internship: a Data Science learning path in five phases, from statistics, Excel and SQL to machine learning, generative AI and cloud deployment.",
+  "duration": "10 Months",
+  "seoDescription": "PG Diploma in Data Science: 100% practical training with internship. Statistics, Excel, SQL, Python, Power BI, machine learning, generative AI and cloud deployment.",
+  "modules": [
+   {
+    "title": "Module 1: Statistics & Probability for Data Science",
+    "items": [],
+    "groups": [
+     {
+      "title": "Introduction to Statistics & Probability",
+      "items": [
+       "Importance of Statistics in Data Science",
+       "Basic Terminologies (Population, Sample, Parameter, Statistic)",
+       "Importance of Statistics in Data Science"
+      ]
+     },
+     {
+      "title": "Introduction to Statistics & Probability",
+      "items": [
+       "Measures of Central Tendency: Mean, Median, Mode",
+       "Measures of Central Tendency: Mean, Median, Mode",
+       "Skewness & Kurtosis"
+      ]
+     },
+     {
+      "title": "Introduction to Statistics & Probability",
+      "items": [
+       "Uniform Distribution",
+       "Normal Distribution (Gaussian)",
+       "Binomial & Poisson Distribution (Real-life Applications)"
+      ]
+     },
+     {
+      "title": "Hypothesis Testing & Confidence Intervals",
+      "items": [
+       "Null & Alternative Hypotheses",
+       "P-value & Significance Level",
+       "t-tests, Z-tests, ANOVA, Chi-Square Tests"
+      ]
+     },
+     {
+      "title": "Correlation & Regression Analysis",
+      "items": [
+       "Types of Correlation: Positive, Negative, No Correlation",
+       "Simple & Multiple Linear Regression",
+       "Applications in Predictive Analytics"
+      ]
+     },
+     {
+      "title": "Bayesian Statistics & Time Series Analysis",
+      "items": [
+       "Bayes’ Theorem & Conditional Probability",
+       "Time Series Decomposition (Trend, Seasonality, Residual)",
+       "Moving Averages & Exponential Smoothing"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 2: Excel & Advanced Excel for Data Analytics",
+    "items": [],
+    "groups": [
+     {
+      "title": "Introduction to Excel & Data Handling",
+      "items": [
+       "Excel Interface & Functions",
+       "Data Entry, Formatting, and Cleaning"
+      ]
+     },
+     {
+      "title": "Essential Formulas & Functions",
+      "items": [
+       "VLOOKUP, HLOOKUP, IF, INDEX-MATCH",
+       "Logical & Text Functions"
+      ]
+     },
+     {
+      "title": "Data Summarization & Visualization",
+      "items": [
+       "Pivot Tables, Charts & Graphs",
+       "Conditional Formatting"
+      ]
+     },
+     {
+      "title": "Data Summarization & Visualization",
+      "items": [
+       "Power Query for Data Transformation",
+       "Macros & Automation using VBA"
+      ]
+     },
+     {
+      "title": "Hands-on Practice",
+      "items": [
+       "Creating Automated Dashboards using Excel",
+       "Case Study on Sales Forecasting using Pivot Tables"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 3: SQL for Data Extraction & Manipulation",
+    "items": [],
+    "groups": [
+     {
+      "title": "Introduction to Databases & SQL",
+      "items": [
+       "Database Concepts: RDBMS, NoSQL SQL vs NoSQL"
+      ]
+     },
+     {
+      "title": "Basic SQL Queries",
+      "items": [
+       "SELECT, INSERT, UPDATE, DELETE Commands Filtering & Sorting Data"
+      ]
+     },
+     {
+      "title": "Data Aggregation & Joins",
+      "items": [
+       "Aggregate Functions (SUM, COUNT, AVG, MIN, MAX) Joins: INNER, LEFT, RIGHT, FULL"
+      ]
+     },
+     {
+      "title": "Advanced SQL Concepts",
+      "items": [
+       "Common Table Expressions (CTEs) Indexing & Query Optimization"
+      ]
+     },
+     {
+      "title": "Hands-on Practice:",
+      "items": [
+       "Writing SQL queries on MySQL/PostgreSQL Case Study on E-commerce Data Analysis"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 4: Python Programming Essentials",
+    "items": [],
+    "groups": [
+     {
+      "title": "Introduction to Python",
+      "items": [
+       "Setting Up Python Environment (Jupyter, PyCharm) Running Python Scripts"
+      ]
+     },
+     {
+      "title": "Python Fundamentals",
+      "items": [
+       "Variables & Data Types (int, float, str, list, dict, tuple, set) Conditional Statements & Loops"
+      ]
+     },
+     {
+      "title": "Data Aggregation & Joins",
+      "items": [
+       "Aggregate Functions (SUM, COUNT, AVG, MIN, MAX) Joins: INNER, LEFT, RIGHT, FULL"
+      ]
+     },
+     {
+      "title": "Functions & Modules",
+      "items": [
+       "Defining Functions Lambda Functions & Exception Handling"
+      ]
+     },
+     {
+      "title": "Hands-on Practice:",
+      "items": [
+       "Basic Python Automation Tasks Writing Reusable Python Modules"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 5: Python for Data Analysis",
+    "items": [],
+    "groups": [
+     {
+      "title": "Data Structures & File Handling",
+      "items": [
+       "Lists, Tuples, Dictionaries Reading & Writing Files (CSV, JSON)"
+      ]
+     },
+     {
+      "title": "Pandas for Data Analysis",
+      "items": [
+       "DataFrames & Series Data Cleaning (Handling Missing Values)"
+      ]
+     },
+     {
+      "title": "Data Visualization with Matplotlib & Seaborn",
+      "items": [
+       "Line, Bar, Scatter, and Histogram Plots Customizing Graphs"
+      ]
+     },
+     {
+      "title": "Hands-on Practice",
+      "items": [
+       "Analyzing Sales Data with Pandas & Matplotlib Real-world Case Study: Stock Price Analysis"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 6: Power BI for Business Insights",
+    "items": [],
+    "groups": [
+     {
+      "title": "Introduction to Power BI & Data Connection",
+      "items": [
+       "Data Import from Excel, SQL, APIs Power Query for Data Transformation"
+      ]
+     },
+     {
+      "title": "Creating Reports & Dashboards",
+      "items": [
+       "Data Modeling & DAX Row-Level Security (RLS)"
+      ]
+     },
+     {
+      "title": "Data Visualization with Matplotlib & Seaborn",
+      "items": [
+       "Line, Bar, Scatter, and Histogram Plots Customizing Graphs"
+      ]
+     },
+     {
+      "title": "Hands-on Practice",
+      "items": [
+       "Retail Sales Dashboard using Power BI"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 7: Machine Learning Fundamentals",
+    "items": [],
+    "groups": [
+     {
+      "title": "Introduction to ML",
+      "items": [
+       "Supervised vs Unsupervised Learning Overfitting & Underfitting"
+      ]
+     },
+     {
+      "title": "Supervised Learning",
+      "items": [
+       "Linear Regression, Decision Trees, Random Forests"
+      ]
+     },
+     {
+      "title": "Unsupervised Learning",
+      "items": [
+       "Clustering (K-Means, DBSCAN)"
+      ]
+     },
+     {
+      "title": "Hands-on Practice",
+      "items": [
+       "Predicting Customer Churn using Machine Learning"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 8: Artificial Intelligence & Deep Learning",
+    "items": [],
+    "groups": [
+     {
+      "title": "Introduction to AI & Neural Networks",
+      "items": [
+       "Perceptron & Multi-layer Perceptron (MLP) CNNs for Image Classification"
+      ]
+     },
+     {
+      "title": "Hands-on Practice",
+      "items": [
+       "Image Classification Project with CNN"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 9: Natural Language Processing (NLP)",
+    "items": [],
+    "groups": [
+     {
+      "title": "NLP Basics",
+      "items": [
+       "Tokenization, Lemmatization, Stemming"
+      ]
+     },
+     {
+      "title": "Advanced NLP Applications",
+      "items": [
+       "Sentiment Analysis Chatbot Development"
+      ]
+     },
+     {
+      "title": "Hands-on Practice",
+      "items": [
+       "Building a Sentiment Analysis Model"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 10: Generative AI & Large Language Models (LLMs)",
+    "items": [],
+    "groups": [
+     {
+      "title": "Introduction to Generative AI",
+      "items": [
+       "GPT, BERT, and Transformer Models AI-based Text & Image Generation"
+      ]
+     },
+     {
+      "title": "Hands-on Practice",
+      "items": [
+       "Fine-tuning GPT-3 for Custom Text Generation"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 11: Cloud Computing & Model Deployment",
+    "items": [],
+    "groups": [
+     {
+      "title": "Cloud Platforms Overview",
+      "items": [
+       "AWS, Azure, GCP for AI & ML"
+      ]
+     },
+     {
+      "title": "Model Deployment",
+      "items": [
+       "Deploying Models using Flask, FastAPI Containerization with Docker"
+      ]
+     },
+     {
+      "title": "Hands-on Practice",
+      "items": [
+       "Deploying an AI Model using Streamlit on Cloud"
+      ]
+     }
+    ]
+   }
+  ],
+  "highlights": [
+   "Phase 1: Foundation of Data Science",
+   "Phase 2: Python Programming & Data Analytics",
+   "Phase 3: Data Visualization & Business Intelligences",
+   "Phase 4: Machine Learning, AI & Generative AI",
+   "Phase 5: Deployment & Cloud Infrastructure"
+  ],
+  "tools": [
+   "Excel",
+   "SQL",
+   "Python",
+   "Pandas",
+   "NumPy",
+   "Matplotlib",
+   "Seaborn",
+   "Power BI",
+   "TensorFlow",
+   "PyTorch",
+   "ChatGPT",
+   "AWS",
+   "Azure",
+   "GCP"
+  ],
+  "projects": [
+   "Loan Default Prediction – Build a model to predict whether a customer will default on a loan using financial and behavioral data."
+  ],
+  "certificate": "Industrial Internship Training With Certificate",
+  "brochureSource": "Data Science brochure, pages 1-37"
+ }
+}
