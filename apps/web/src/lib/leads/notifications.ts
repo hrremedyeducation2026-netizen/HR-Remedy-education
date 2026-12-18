@@ -33,6 +33,7 @@ export function emailJsAdapter(cfg: EmailConfig): NotificationAdapter {
     name: 'emailjs',
     async send(purpose, params) {
       const template = purpose === 'staff_enquiry' ? cfg.templateStaff : cfg.templateStudent;
+      if (!template) return { outcome: 'failed', provider: 'emailjs', error: 'Student template is not configured (EMAILJS_TEMPLATE_STUDENT)' };
       let res: Response;
       try {
         res = await fetch(EMAILJS_ENDPOINT, {
