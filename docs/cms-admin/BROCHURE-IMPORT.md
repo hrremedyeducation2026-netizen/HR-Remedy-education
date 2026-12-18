@@ -24,6 +24,19 @@ npx tsx scripts/cms/import-brochures.ts --target local --apply
 npx tsx scripts/cms/import-brochures.ts --target local --rollback <snapshot.json> --apply
 ```
 
+## Edited drafts and re-runs
+
+A draft an editor has changed since the last import is never overwritten (reported as `skipped (edited)`).
+A CMS re-save that only fills blank optional fields is not counted as an edit. To import over an edited
+draft on purpose, name it: `--include-edited=slug1,slug2`. A rollback restores a draft only if nobody has
+saved it since the import.
+
+## Tested locally (2026-12-18, local Supabase only)
+
+Dry run; apply; second run writes nothing; edit in the CMS, save draft, preview, publish, restore from
+History; re-import after a manual edit leaves it alone; rollback from snapshot restores the previous draft.
+Production has not been touched.
+
 ## Owner steps for production (after the code is merged and deployed)
 
 1. Back up: Supabase dashboard, Database, Backups (or export `content_entries` and `content_drafts`).

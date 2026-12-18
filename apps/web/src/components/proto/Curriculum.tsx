@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { ModuleOutline } from '@hrri/shared';
 
 /**
@@ -16,22 +16,41 @@ export function Curriculum({ modules, expandLabel, collapseLabel, hoursLabel }: 
     () => true,
     () => false,
   );
+  const sync = () => setAll(!root.current?.querySelector('details:not([open])'));
   const toggle = () => {
-    const next = !all;
+    const next = !!root.current?.querySelector('details:not([open])'); // from the page, not stale state
     root.current?.querySelectorAll('details').forEach((d) => (d.open = next));
     setAll(next);
   };
+  // Firefox and older Safari hide closed <details> in print: open all for the print, then restore.
+  useEffect(() => {
+    let closed: HTMLDetailsElement[] = [];
+    const before = () => {
+      closed = [...(root.current?.querySelectorAll<HTMLDetailsElement>('details:not([open])') ?? [])];
+      closed.forEach((d) => (d.open = true));
+    };
+    const after = () => {
+      closed.forEach((d) => (d.open = false));
+      closed = [];
+    };
+    window.addEventListener('beforeprint', before);
+    window.addEventListener('afterprint', after);
+    return () => {
+      window.removeEventListener('beforeprint', before);
+      window.removeEventListener('afterprint', after);
+    };
+  }, []);
   return (
     <div className="curric" ref={root}>
       {ready && modules.length > 1 && (
-        <button type="button" className="btn btn-ghost curric-all" onClick={toggle} aria-pressed={all}>
+        <button type="button" className="btn btn-ghost curric-all" onClick={toggle}>
           {all ? collapseLabel : expandLabel}
         </button>
       )}
-      <ol className="curric-list">
+      <ol className="curric-list" role="list">
         {modules.map((m, i) => (
           <li key={`${i}-${m.title}`}>
-            <details open={i === 0}>
+            <details open={i === 0} onToggle={sync}>
               <summary>
                 <span className="num">{i + 1}</span>
                 <span className="curric-title">{m.title}</span>
@@ -52,7 +71,7 @@ export function Curriculum({ modules, expandLabel, collapseLabel, hoursLabel }: 
                 )}
                 {m.groups?.map((g, gi) => (
                   <section key={gi} className="curric-group">
-                    <h4>{g.title}</h4>
+                    <h3>{g.title}</h3>
                     {g.items.length > 0 && (
                       <ul>
                         {g.items.map((x, k) => (

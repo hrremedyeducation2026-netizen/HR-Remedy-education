@@ -44,7 +44,7 @@ const moduleGroup = z.object({ title: req(240, 'Section title'), items: lines(80
 const moduleOutline = z.object({
   title: req(240, 'Module title'),
   items: lines(80, 500),
-  hours: z.coerce.number().min(0).max(1000).optional(),
+  hours: z.preprocess((v) => (v === null || v === '' ? undefined : v), z.coerce.number().min(0).max(1000).optional()),
   objective: plain(600).optional(),
   groups: z.array(moduleGroup).max(40).optional(),
   keyTopics: lines(40, 800).optional(),

@@ -80,6 +80,13 @@ describe('draft sync guard', () => {
     expect(planDraftUpdate(edited, 3, 'user-1', { ...fields, tools: ['New tool'] }).action).toBe('skip-edited');
   });
 
+  it('a CMS re-save that only fills blank optional fields is not an edit', () => {
+    const first = planDraftUpdate(fresh, 1, null, fields);
+    if (first.action !== 'write') throw new Error('expected a write');
+    const resaved = { ...first.next, modules: (first.next.modules as any[]).map((m) => ({ hours: null, objective: '', groups: [], keyTopics: [], tools: [], ...m })), title: 'Edited heading' };
+    expect(planDraftUpdate(resaved, 3, 'user-1', fields).action).toBe('same');
+  });
+
   it('applies a changed overlay to a draft nobody edited', () => {
     const first = planDraftUpdate(fresh, 1, null, fields);
     if (first.action !== 'write') throw new Error('expected a write');

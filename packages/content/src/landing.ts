@@ -351,7 +351,7 @@ LANDING_PAGES.push(
     status: 'draft',
     seo: {
       title: 'Clinical Research Practical Training for Life Science Graduates',
-      description: 'Clinical research practical training for life science, pharmacy, nursing and allied-health graduates: clinical trials, data management, pharmacovigilance and medical coding.',
+      description: 'Clinical research practical training for life science, pharmacy, nursing and allied-health graduates: trials, data management, pharmacovigilance and coding.',
       h1: 'Clinical research practical training for life science graduates',
       primaryKeyword: 'clinical research course for life science graduates',
       secondaryKeywords: ['clinical research after bsc', 'clinical research after b pharm', 'pharmacovigilance course for freshers', 'cdm course for life science graduates'],

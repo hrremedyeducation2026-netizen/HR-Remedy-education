@@ -4,6 +4,7 @@
  *   npx tsx scripts/cms/import-brochures.ts                                   # dry run, offline: validates every overlay
  *   npx tsx scripts/cms/import-brochures.ts --target local                    # dry run against local Supabase: per-field change report
  *   npx tsx scripts/cms/import-brochures.ts --target local --apply
+ *   npx tsx scripts/cms/import-brochures.ts --target local --apply --include-edited=generalist   (explicit opt-in: replaces brochure fields in an edited draft; a snapshot is saved)
  *   npx tsx scripts/cms/import-brochures.ts --target local --rollback <snapshot.json>
  *   npx tsx scripts/cms/import-brochures.ts --target remote --apply --confirm-remote=kfruedjtlailujooriyo   (owner only)
  *
@@ -30,13 +31,14 @@ const opt = (n: string) => args.find((a) => a.startsWith(`--${n}=`))?.split('=')
 const flag = (n: string) => args.includes(`--${n}`);
 const target = opt('target') as 'local' | 'remote' | undefined;
 const apply = flag('apply');
+const includeEdited = (opt('include-edited') ?? '').split(',').filter(Boolean);
 const rollbackFile = flag('rollback') ? opt('rollback') : undefined;
 
 /** The brochure-owned fields for one programme, exactly as the static site renders them. */
 function brochureFields(slug: string, categorySlug: string) {
   const p = PROGRAMMES.find((x) => x.slug === slug && x.categorySlug === categorySlug);
   if (!p) throw new Error(`Programme ${categorySlug}/${slug} is not in the catalogue`);
-  return Object.fromEntries(BROCHURE_KEYS.map((k) => [k, (p as unknown as Record<string, unknown>)[k] ?? null])) as Record<string, unknown>;
+  return Object.fromEntries(BROCHURE_KEYS.map((k) => [k, (p as unknown as Record<string, unknown>)[k]]).filter(([, v]) => v != null)) as Record<string, unknown>;
 }
 
 function loadEnv(file: string) {
@@ -100,7 +102,7 @@ async function main() {
     if (!draft) { missing++; console.log(`  ? ${key}: no draft row`); continue; }
     const fields = brochureFields(o.slug, o.categorySlug);
     const cur = draft.data as Doc;
-    const plan = planDraftUpdate(cur, draft.version, draft.updated_by, fields);
+    const plan = planDraftUpdate(cur, draft.version, draft.updated_by, fields, includeEdited.includes(o.slug));
     if (plan.action === 'same') { same++; console.log(`  = ${key}: already imported, no change`); continue; }
     if (plan.action === 'skip-edited') { skipped++; console.log(`  ! ${key}: draft was edited in the CMS since the last import; left as it is`); continue; }
     const { brochureSync, ...doc } = plan.next;

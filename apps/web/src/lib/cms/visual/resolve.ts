@@ -90,6 +90,8 @@ function schemaFor(f: FieldSpec, entity = false): z.ZodType {
       return f.required ? req(plain(f.max ?? 2000)) : plain(f.max ?? 2000).refine(notBlank, BLANK);
     case 'bool':
       return z.boolean();
+    case 'number':
+      return z.number().min(f.min ?? 0).max(f.max ?? 1000).nullable();
     case 'lines':
       return z.array(plain(f.type === 'lines' && f.id === 'headingLines' ? 80 : 3000)).max(f.max ?? 60, `Up to ${f.max} lines.`).min(f.min ?? (f.required ? 1 : 0), `Add at least ${f.min ?? 1}.`).refine((v) => !f.required || v.some((x) => x.trim()), 'Add at least one line of text.');
     case 'link':
@@ -99,7 +101,7 @@ function schemaFor(f: FieldSpec, entity = false): z.ZodType {
     case 'video':
       return z.object({ youtubeId: z.union([z.literal(''), z.string().regex(/^[A-Za-z0-9_-]{11}$/, 'Enter an 11-character YouTube video ID.')]), title: plain(160), transcriptUrl: z.union([z.literal(''), z.string().regex(/^https:\/\/[^\s<>"']+$/, 'Use a full https:// link.')]) }).strict().refine((v) => !v.youtubeId || v.title.trim() !== '', 'Give the video a title (used as its accessible name).');
     case 'items': {
-      const shape = Object.fromEntries((f.itemFields ?? []).map((s) => [s.id, schemaFor(s, entity)]));
+      const shape = Object.fromEntries((f.itemFields ?? []).map((s) => [s.id, s.optional ? schemaFor(s, entity).optional() : schemaFor(s, entity)]));
       const min = f.min ?? 0;
       return z.array(z.object(shape).strict()).max(f.max ?? 60, `Up to ${f.max} ${f.itemLabel ?? 'item'}s.`).min(min, min === f.max ? `Exactly ${min} ${f.itemLabel ?? 'item'}s are needed for this layout.` : `Keep at least ${min}.`);
     }

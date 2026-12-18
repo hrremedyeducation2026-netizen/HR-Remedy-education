@@ -3,7 +3,7 @@
  * Nothing here may hold functions: specs are passed to client components as props.
  */
 
-export type VisualFieldType = 'text' | 'textarea' | 'lines' | 'link' | 'image' | 'video' | 'items' | 'bool';
+export type VisualFieldType = 'text' | 'textarea' | 'lines' | 'link' | 'image' | 'video' | 'items' | 'bool' | 'number';
 
 export interface LinkValue {
   label: string;
@@ -34,8 +34,10 @@ export interface FieldSpec {
   max?: number;
   min?: number;
   required?: boolean;
+  /** Sub-field that older records may not have: a missing value is allowed. */
+  optional?: boolean;
   hint?: string;
-  /** Sub-fields of one repeatable item (type "items"). Any type except video and items. */
+  /** Sub-fields of one repeatable item (type "items"). Any type except video. */
   itemFields?: FieldSpec[];
   /** Label used for one repeatable item, e.g. "fact". */
   itemLabel?: string;

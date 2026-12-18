@@ -89,6 +89,12 @@ export function Field(p: FieldProps) {
         </Shell>
       );
     }
+    case 'number':
+      return (
+        <Shell id={id} label={spec.label} hint={spec.hint} error={error} required={spec.required}>
+          <input {...common} type="number" onWheel={(e) => e.currentTarget.blur()} min={spec.min ?? 0} max={spec.max ?? 1000} value={typeof value === 'number' ? value : ''} onChange={(e) => onChange(e.target.value === '' ? null : Number(e.target.value))} />
+        </Shell>
+      );
     case 'bool':
       return (
         <div className="space-y-1">

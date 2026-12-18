@@ -6,7 +6,7 @@ import { PLACEMENT_FAQ } from '../../proto/placement-faq';
 import { PHOTOS } from '../../proto/site';
 import { SOCIAL_DEFAULTS } from '../../social';
 import { HOME_PAGE_DEFAULT } from '../kinds';
-import { area, image, items, lines, link, linkItems, text } from './builders';
+import { area, image, items, lines, link, linkItems, num, text } from './builders';
 import { SHARED_TEMPLATES } from './shared-templates';
 import type { FieldSpec, SectionSpec, TemplateSpec } from './spec';
 
@@ -480,7 +480,15 @@ const programme: TemplateSpec = {
     { id: 'hero', label: 'Programme heading', kind: 'Hero', component: P, selector: 'header.course-hero', control: 'editable', heading: true, fields: [text('title', 'Programme name', '', 160, { required: true, hint: 'Used in menus, cards and breadcrumbs, and as the page heading unless a separate heading is set.' }), text('seo.h1', 'Page heading (H1)', '', 140, { hint: 'Optional. Leave empty to use the programme name.' }), area('summary', 'Summary', '', 600), { ...image('image', 'Photo', ''), hint: 'Stored as the programme photo. Alternative text comes from the photo library.' }] },
     { id: 'video', label: 'Programme video', kind: 'Video', component: 'components/cms/CmsVideo.tsx', selector: '#programme-video', control: 'editable', optional: true, fields: [{ id: 'video', label: 'YouTube video', type: 'video', default: { youtubeId: '', title: '', transcriptUrl: '' }, hint: 'Shown under the overview when set. The video loads only when a visitor presses play.' }] },
     { id: 'overview', label: 'Overview', kind: 'Text', component: P, selector: '#overview', control: 'editable', fields: [lines('intro', 'Introduction paragraphs', [], 10), lines('learn', 'You will learn to', [], 40), lines('suits', 'Who should enrol', [], 30), text('duration', 'Training duration', '', 120, { hint: 'Leave empty if not confirmed.' }), area('eligibility', 'Eligibility', '', 1500), area('certificate', 'Certificate', '', 400)] },
-    { id: 'curriculum', label: 'Curriculum', kind: 'Modules', component: P, selector: '#curriculum', control: 'editable', fields: [items('modules', 'Modules', 'module', [text('title', 'Module title', '', 200, { required: true }), lines('items', 'Topics', [], 60)], [], 60)] },
+    { id: 'curriculum', label: 'Curriculum', kind: 'Modules', component: P, selector: '#curriculum', control: 'editable', fields: [items('modules', 'Modules', 'module', [
+      text('title', 'Module title', '', 240, { required: true }),
+      { ...num('hours', 'Hours (optional)', null, 1000), optional: true },
+      { ...area('objective', 'Objective (optional)', '', 600), optional: true },
+      lines('items', 'Topics', [], 80),
+      { ...items('groups', 'Sub-sections (sub-modules or sessions)', 'sub-section', [text('title', 'Sub-section title', '', 240, { required: true }), lines('items', 'Topics', [], 80)], [], 40), optional: true },
+      { ...lines('keyTopics', 'Key topics', [], 40), optional: true },
+      { ...lines('tools', 'Tools for this module', [], 40), optional: true },
+    ], [], 60)] },
     { id: 'skills', label: 'Skills and practical work', kind: 'Lists', component: P, selector: '#skills', control: 'editable', fields: [lines('practise', 'Practical skills', [], 40), lines('tools', 'Tools', [], 60), lines('projects', 'Projects', [], 40)] },
     reused('method', 'Training methodology', 'List', P, '#method', 't:shared-expertise', 'Examples come from the training area, stage names from the Training methodology page and the heading from Programme and category page wording.'),
     reused('experts', 'Expert trainers', 'People', P, '#experts', 't:shared-expertise', 'Module names come from the training area, the heading from Programme and category page wording.'),
