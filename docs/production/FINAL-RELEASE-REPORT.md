@@ -91,3 +91,18 @@
 | CMS | 72/121 editable, 18 partial, 31 code-controlled; technology library remains read-only. Device-size previews, click-to-select and section duplication remain outstanding. |
 
 Do not merge until a review is recorded and the latest head checks pass. After deployment, verify robots, sitemap, redirects, and EmailJS in production before Search Console submission or any live enquiry test.
+
+## PR #2 release: feature/cms-completion → main (2026-12-18)
+
+| Check | Result |
+|---|---|
+| PR #2 | MERGED by merge commit `cdd7c5cd76482e98bd9807315ee0de909d84546b` (head `a1f98ff`). It was mergeable with no conflicts, and the Vercel and Vercel Preview Comments checks passed. Branch protection on `main` is off; no review is recorded. |
+| Production deployment | PASS (live). The GitHub status for `cdd7c5c` reports "Deployment has completed" from Vercel. A file added in PR #2 (`/assets/cms-thumbs/home.webp`) returns 200 on production. |
+| Database | No new migration. The nine existing migrations were applied to an in-process Postgres (PGlite) with stubbed auth and storage: 287 permission, publishing, outbox and storage checks passed, 0 failed. The 18 `tests/integration` tests still need a real local Supabase stack. |
+| Live content unchanged | PASS (live). 93 key URLs have the same text, titles, descriptions, canonicals, robots tags, links and images as before the merge. |
+| Live browser sweep | PASS (live). 16 pages at 8 widths: 0 console errors, 0 broken images, 0 horizontal overflow. |
+| Crawl and links | PASS (live). 181 pages return 200; 0 broken internal or external links. See [TECHNICAL-SEO-AUDIT.md](../seo/TECHNICAL-SEO-AUDIT.md). |
+| Admin privacy | PASS (live). Signed out, every admin page redirects to `/admin/login`; cron and revalidate return 401. |
+| Admin editing on production | NOT VERIFIED: needs the owner test in [CODEX-PROJECT-HANDOVER.md](../CODEX-PROJECT-HANDOVER.md). |
+| EmailJS delivery | NOT VERIFIED: no real enquiry has been sent. |
+| Rollback | Promote the previous production deployment in Vercel, or revert `cdd7c5c` with a pull request. The previous main commit is `fa98a23`. No database rollback is needed. |

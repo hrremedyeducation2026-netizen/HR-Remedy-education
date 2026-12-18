@@ -75,14 +75,15 @@ describe('EmailJS template parameters (agreed mapping)', () => {
     const p = staffTemplateParams(stored);
     expect(Object.keys(p).sort()).toEqual(['callback_time', 'city', 'consent', 'email', 'from_name', 'learning_mode', 'message', 'mobile', 'name', 'phone', 'programme', 'reference', 'reply_to', 'source', 'subject', 'time', 'to_email']);
     expect(p.to_email).toBe('training@hrremedyindia.com');
-    expect(p.reply_to).toBe('');
-    expect(p.subject).toBe('New Training Enquiry | ' + NOT_SURE_PROGRAMME + ' | Asha Patil | HRE-TEST1234');
+    expect(p.reply_to).toBe(STAFF_RECIPIENT);
+    expect(p.city).toBe('Not provided');
+    expect(p.subject).toBe('New Training Enquiry | Not sure yet - Need counselling' + ' | Asha Patil | HRE-TEST1234');
     expect(p.phone).toBe('9876543210');
     expect(p.mobile).toBe(p.phone);
     expect(p.source).toBe('');
     expect(staffTemplateParams({ ...stored, full_name: 'A\r\nBcc: x@y.z' }).subject).not.toMatch(/[\r\n]/);
     expect(staffTemplateParams({ ...stored, source_form: 'Contact page', source_route: '/contact' }).source).toBe('Contact page · /contact');
-    expect(p.programme).toBe(NOT_SURE_PROGRAMME);
+    expect(p.programme).toBe('Not sure yet - Need counselling');
     expect(p.learning_mode).toBe('No preference');
     expect(p.callback_time).toBe('Morning 10 am–1 pm IST');
     expect(p.consent).toBe('Confirmed');
@@ -98,7 +99,7 @@ describe('EmailJS template parameters (agreed mapping)', () => {
   it('always sends the staff template to the fixed training desk', () => {
     expect(STAFF_RECIPIENT).toBe('training@hrremedyindia.com');
     expect(staffTemplateParams({ ...stored, email: 'a@example.com' }).to_email).toBe(STAFF_RECIPIENT);
-    expect(staffTemplateParams({ ...stored, email: 'bad\nBcc: x@y.z' }).reply_to).toBe('');
+    expect(staffTemplateParams({ ...stored, email: 'bad\nBcc: x@y.z' }).reply_to).toBe(STAFF_RECIPIENT);
   });
 });
 

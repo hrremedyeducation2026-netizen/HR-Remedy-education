@@ -161,3 +161,21 @@ describe('EmailJS adapter', () => {
     expect((await emailJsAdapter(cfg as any).send('staff_enquiry', {})).outcome).toBe('uncertain');
   });
 });
+
+describe('intake → dispatcher → EmailJS (intercepted HTTP, no live egress)', () => {
+  const cfg = { mode: 'emailjs' as const, serviceId: 'svc', templateStaff: 'tpl_staff', templateStudent: 'tpl_student', publicKey: 'pub', privateKey: 'priv', missing: [] };
+  afterEach(() => vi.unstubAllGlobals());
+  it('sends exactly one staff request to the fixed staff address, ignoring a tampered recipient', async () => {
+    const fetchMock = vi.fn(async () => new Response('OK', { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { db, calls } = fakeDb();
+    const r = await processEnquiry({ ...valid, to_email: 'attacker@example.com', email: 'asha@example.com' }, { ip: '203.0.113.9', db, adapter: emailJsAdapter(cfg as any) });
+    expect(r.status).toBe(201);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const body = JSON.parse(String((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body));
+    expect(body.template_id).toBe('tpl_staff');
+    expect(body.template_params.to_email).toBe('training@hrremedyindia.com');
+    expect(JSON.stringify(body)).not.toContain('attacker@example.com');
+    expect(calls.filter((c) => c.fn === 'complete_notification')).toHaveLength(1);
+  });
+});

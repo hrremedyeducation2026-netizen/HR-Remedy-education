@@ -581,11 +581,11 @@ export function SiteHeaderClient({ categories, searchDocs, copy }: { categories:
       >
         Skip to main content
       </a>
-      {/* The approved homepage design has no contact strip; phone and email stay in the footer and mobile menu. */}
-      {/* Always mounted (one element): a conditional body-level sibling that mismatched during hydration was left
+      {/* Contact strip on every public page, Home included (it was hidden on "/" via hidden={isHome}).
+          Always mounted (one element): a conditional body-level sibling that mismatched during hydration was left
           orphaned by React and duplicated on client navigation. */}
       {(
-        <div className="strip" hidden={isHome}>
+        <div className="strip">
           <div className="wrap wrap-hdr">
             <ul className="strip-contact" aria-label="Contact the training desk">
               <li>

@@ -1,6 +1,41 @@
-# Technical SEO audit (2026-12-17)
+# Technical SEO audit (updated 2026-12-18)
 
 **Tool:** `scripts/seo/audit.ts`, a repeatable GET-only crawler. Raw output is in `docs/seo-audit/data/<source>/`.
+
+## Live production after PR #2 (commit cdd7c5c, checked 2026-12-18)
+
+Crawl: `npx tsx scripts/seo/audit.ts --source live --base https://www.hrremedy-india.com --delay 1000 --max 400 --external` (all pages found; the 400 limit was not reached).
+
+| Check | Result |
+|---|---|
+| Pages crawled | 181: 92 clean URLs and 89 tool URLs with a `?` parameter. All 89 point their canonical at the clean URL |
+| HTTP status | 181 of 181 return 200 |
+| Internal links | 8,562 occurrences, 0 broken. 294 in-page anchors (`#faq`, `#method`, …) on 42 pages all have a matching `id` |
+| External links | 297 unique URLs return 2xx, 1 WhatsApp link redirects once (expected), 0 broken. `tel:` and `mailto:` checked for syntax only |
+| Canonicals, h1, JSON-LD, image alt | 0 canonical mismatches, every page has one h1, 0 JSON-LD errors, 0 images without alt text |
+| robots.txt, sitemap, verification file | Correct production values; 84 sitemap URLs; every indexable clean URL is in the sitemap; verification file returns 200 |
+| noindex | 8 pages by design (saved, search, compare and policy pages) |
+| localhost references | 0 |
+| Titles over 60 characters | 135 in the crawl = 67 clean pages + 68 parameter URLs that duplicate them. On every page the text before the brand is 61 characters or fewer, so search results show the full keyword part and only the brand suffix is cut. Left unchanged to keep "HR Remedy India Education" |
+| Descriptions over 160 characters | 5 clean pages, 161 to 165 characters: `/training`, `/placements`, `/counselling`, `/training/pharmaceutical`, `/training/hr/pune`. Harmless; trim in the CMS if wanted |
+
+### Lighthouse (lab, live site, 2026-12-18)
+
+Lighthouse 13.9 run from the development machine (CPU benchmark index 1,000 to 1,800). The PageSpeed Insights daily quota for keyless requests was exhausted, so there is no field (CrUX) data in this report.
+
+| Page | Device | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|---|
+| `/` (3 runs) | Mobile | 55 to 60 | 100 | 96 | 100 | 2.5 to 2.8 s | 3.7 to 9.5 s | 0 |
+| `/` | Desktop | 61 | 100 | 96 | 100 | 0.7 s | 3.0 s | 0 |
+| `/training/hr/generalist` | Mobile | 68 | 100 | 96 | 100 | 2.7 s | 1.8 s | 0 |
+| `/training/hr/generalist` | Desktop | 71 | 100 | 96 | 100 | 0.7 s | 0.85 s | 0 |
+| `/placements` | Mobile | 65 | 100 | 96 | 100 | 1.8 s | 3.9 s | 0 |
+| `/contact` | Mobile | 89 | 100 | 96 | 100 | 1.4 s | 0.44 s | 0 |
+
+- LCP and CLS are within the "good" thresholds on every page tested. Total Blocking Time is the weak metric.
+- On the home page, most blocking time is one main-thread task of about 2.5 s that Lighthouse cannot attribute to a script. It is not WebGL: disabling 3D APIs changed nothing. With reduced motion forced, desktop TBT falls from 3.0 s to 0.8 s, so the start-up of decorative animations causes most of it.
+- Best practices 96: one "issues logged in the DevTools Issues panel" audit.
+- Next step: start the decorative effects after the page is idle or visible, then measure again with PageSpeed Insights, and use field data once Search Console has enough traffic.
 
 ## Live production after PR #1 (`https://www.hrremedy-india.com`, commit fa98a23, checked 2026-12-17)
 

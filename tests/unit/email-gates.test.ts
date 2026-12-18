@@ -44,4 +44,10 @@ describe('email delivery gate', () => {
     stub({ VERCEL_ENV: 'production', EMAIL_PROVIDER: 'emailjs', ...full, EMAILJS_PRIVATE_KEY: '' });
     expect(emailConfig()).toEqual({ mode: 'disabled', missing: ['EMAILJS_PRIVATE_KEY'] });
   });
+  it('still sends staff alerts when only the student template is missing', () => {
+    stub({ VERCEL_ENV: 'production', EMAIL_PROVIDER: 'emailjs', ...full, EMAILJS_TEMPLATE_STUDENT: '' });
+    const c = emailConfig();
+    expect(c.mode).toBe('emailjs');
+    expect(c.templateStudent).toBeUndefined();
+  });
 });

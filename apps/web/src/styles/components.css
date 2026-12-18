@@ -49,7 +49,7 @@
 .strip-contact { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; min-width: 0; }
 .strip-contact li { min-width: 0; }
 @media (max-width: 720px) { .strip .hide-sm { display: none; } .strip-contact { gap: 12px; } }
-@media (max-width: 520px) { .strip-contact li:nth-child(2) a { font-size: 0; gap: 0; } .strip-contact li:nth-child(2) a svg { width: 16px; height: 16px; } .strip-contact li:nth-child(2) a::after { content: 'Email'; font-size: .84rem; margin-left: 6px; } }
+@media (max-width: 520px) { .strip-contact { flex-wrap: wrap; gap: 2px 14px; } .strip .wrap { padding-block: 4px; } .strip a { overflow-wrap: anywhere; } }
 .m-contact { display: inline-flex; gap: 8px; align-items: center; }
 .hdr { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
 .hdr .wrap { display: flex; align-items: center; gap: 20px; height: var(--header-h); }

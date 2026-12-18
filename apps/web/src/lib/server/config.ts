@@ -66,7 +66,7 @@ export interface EmailConfig {
 }
 
 /**
- * EmailJS is used only in the production deployment with EMAIL_PROVIDER=emailjs and all five keys.
+ * EmailJS is used only in the production deployment with EMAIL_PROVIDER=emailjs and the service, public key, private key and staff template.
  * Tests, local development and Vercel previews always use the capture adapter, so they can
  * never send a real email. If EmailJS is selected but incomplete, email is "disabled":
  * leads are still saved and their notifications stay pending for the worker.
@@ -77,7 +77,8 @@ export function emailConfig(): EmailConfig {
   // Production never captures: without EmailJS the events stay pending (not suppressed), so they are
   // sent once the configuration is completed instead of being silently lost.
   if (provider !== 'emailjs') return { mode: 'disabled', missing: ['EMAIL_PROVIDER'] };
-  const missing = missingOf(['EMAILJS_SERVICE_ID', 'EMAILJS_PUBLIC_KEY', 'EMAILJS_PRIVATE_KEY', 'EMAILJS_TEMPLATE_STAFF', 'EMAILJS_TEMPLATE_STUDENT']);
+  // The student template is optional: without it staff alerts still send and student jobs fail visibly.
+  const missing = missingOf(['EMAILJS_SERVICE_ID', 'EMAILJS_PUBLIC_KEY', 'EMAILJS_PRIVATE_KEY', 'EMAILJS_TEMPLATE_STAFF']);
   if (missing.length) return { mode: 'disabled', missing };
   return {
     mode: 'emailjs',
@@ -86,7 +87,7 @@ export function emailConfig(): EmailConfig {
     publicKey: process.env.EMAILJS_PUBLIC_KEY!.trim(),
     privateKey: process.env.EMAILJS_PRIVATE_KEY!.trim(),
     templateStaff: process.env.EMAILJS_TEMPLATE_STAFF!.trim(),
-    templateStudent: process.env.EMAILJS_TEMPLATE_STUDENT!.trim(),
+    templateStudent: process.env.EMAILJS_TEMPLATE_STUDENT?.trim() || undefined,
   };
 }
 

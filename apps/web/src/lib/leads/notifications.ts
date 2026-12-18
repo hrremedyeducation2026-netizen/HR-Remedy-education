@@ -33,6 +33,7 @@ export function emailJsAdapter(cfg: EmailConfig): NotificationAdapter {
     name: 'emailjs',
     async send(purpose, params) {
       const template = purpose === 'staff_enquiry' ? cfg.templateStaff : cfg.templateStudent;
+      if (!template) return { outcome: 'failed', provider: 'emailjs', error: 'Student template is not configured (EMAILJS_TEMPLATE_STUDENT)' };
       let res: Response;
       try {
         res = await fetch(EMAILJS_ENDPOINT, {
@@ -67,6 +68,11 @@ export function currentAdapter(): NotificationAdapter | null {
 const LEAD_EMAIL_COLUMNS = 'reference, full_name, mobile_e164, email, programme_label, learning_mode, city, callback_window, message, consent_given, created_at, source_form, source_route';
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/** Allow-listed, personal-data-free runtime event (visible in Vercel logs). Never pass bodies, keys or contact details. */
+export function logNotify(event: string, fields: Record<string, string | number | boolean | undefined> = {}) {
+  console.info(JSON.stringify({ evt: `notify.${event}`, ...fields }));
+}
+
 /**
  * Claims due notification events (transactional lease), sends them one at a time to respect
  * the provider's 1 request/second limit, and records each outcome against its lease.
@@ -75,8 +81,34 @@ export async function dispatchNotifications(opts: { leadId?: string; limit?: num
   const db = opts.db ?? createServiceSupabase();
   const adapter = opts.adapter === undefined ? currentAdapter() : opts.adapter;
   const summary = { claimed: 0, sent: 0, retry: 0, failed: 0, uncertain: 0, skipped: false };
-  if (!db || !adapter) return { ...summary, skipped: true };
+  if (!db || !adapter) {
+    // Makes "nothing was sent" diagnosable: names only, never values.
+    const cfg = emailConfig();
+    logNotify('skipped', { reason: !db ? 'no_database' : 'no_adapter', mode: cfg.mode, missing: cfg.missing.join(',') });
+    return { ...summary, skipped: true };
+  }
   const deadline = Date.now() + (opts.budgetMs ?? 20_000);
+
+  // Backlog guard (scheduled worker only). Jobs created before NOTIFY_BACKLOG_CUTOFF were queued while email
+  // was off, so they are parked as "suppressed" for owner review (admin Retry re-queues one) instead of being
+  // mailed to staff and past visitors. Without a valid cutoff the worker sends nothing; a new enquiry's own
+  // first attempt (leadId set) is unaffected.
+  if (!opts.leadId) {
+    const cutoff = Date.parse(process.env.NOTIFY_BACKLOG_CUTOFF?.trim() ?? '');
+    if (!Number.isFinite(cutoff)) {
+      logNotify('skipped', { reason: 'backlog_cutoff_not_set' });
+      return { ...summary, skipped: true };
+    }
+    const { error: holdError } = await db
+      .from('notification_outbox')
+      .update({ status: 'suppressed', last_error: 'Held: queued before the notification cutover. Review, then use Retry.' })
+      .eq('status', 'pending')
+      .lt('created_at', new Date(cutoff).toISOString());
+    if (holdError) {
+      logNotify('skipped', { reason: 'backlog_hold_failed' });
+      return { ...summary, skipped: true };
+    }
+  }
 
   const { data: claimed, error } = await db.rpc('claim_notifications', { p_limit: opts.limit ?? 10, p_lead_id: opts.leadId ?? undefined, p_lease_seconds: 90 });
   if (error || !claimed) return { ...summary, skipped: true };
@@ -93,7 +125,10 @@ export async function dispatchNotifications(opts: { leadId?: string; limit?: num
       else if (job.purpose === 'student_acknowledgement' && !lead.email) result = { outcome: 'failed', provider: adapter.name, error: 'No email address on the enquiry' };
       else {
         const params = job.purpose === 'staff_enquiry' ? staffTemplateParams(lead as StoredLeadForEmail) : studentTemplateParams(lead as StoredLeadForEmail);
+        const t0 = Date.now();
+        logNotify('attempt', { job: String(job.id).slice(0, 8), purpose: job.purpose, attempt: job.attempts });
         result = await adapter.send(job.purpose as Purpose, params);
+        logNotify('result', { job: String(job.id).slice(0, 8), purpose: job.purpose, attempt: job.attempts, outcome: result.outcome, status: result.status, ms: Date.now() - t0 });
       }
     }
     summary[result.outcome]++;

@@ -221,28 +221,36 @@ export interface StoredLeadForEmail {
 export const STAFF_RECIPIENT = 'training@hrremedyindia.com';
 export const FROM_NAME = 'HR Remedy India Education';
 const EMAIL_OK = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/;
+export const EMAIL_NOT_SURE_PROGRAMME = 'Not sure yet - Need counselling';
+export const EMAIL_NO_CITY = 'Not provided';
+const mailProgramme = (label: string | null | undefined) => (!label || label === NOT_SURE_PROGRAMME ? EMAIL_NOT_SURE_PROGRAMME : label);
+
 export function staffTemplateParams(l: StoredLeadForEmail): Record<string, string> {
-  const programme = l.programme_label || NOT_SURE_PROGRAMME;
+  const programme = mailProgramme(l.programme_label);
+  const mobile = tenDigitMobile(l.mobile_e164);
+  const hasEmail = Boolean(l.email && EMAIL_OK.test(l.email));
   return {
+    // Fixed server-side; never taken from the browser.
     to_email: STAFF_RECIPIENT,
     from_name: FROM_NAME,
-    reply_to: l.email && EMAIL_OK.test(l.email) ? l.email : '',
+    // A visitor's address when valid, otherwise the staff desk (trusted), so Reply To is never blank.
+    reply_to: hasEmail ? (l.email as string) : STAFF_RECIPIENT,
     // One line only: the subject becomes a mail header, so line breaks are removed.
     subject: `New Training Enquiry | ${programme} | ${l.full_name} | ${l.reference}`.replace(/[\r\n]+/g, ' '),
     reference: l.reference,
     name: l.full_name,
-    phone: tenDigitMobile(l.mobile_e164),
-    // Same value under the original field name: the dashboard template may use either {{phone}} or {{mobile}}.
-    mobile: tenDigitMobile(l.mobile_e164),
+    // Same validated number under both names: the dashboard template may use {{phone}} or {{mobile}}.
+    phone: mobile,
+    mobile,
     email: l.email ?? '',
-    programme: l.programme_label || NOT_SURE_PROGRAMME,
+    programme,
     learning_mode: l.learning_mode ?? NO_PREFERENCE,
-    city: l.city ?? '',
+    city: l.city || EMAIL_NO_CITY,
     callback_time: l.callback_window ? CALLBACK_WINDOWS[l.callback_window] : '',
     message: l.message ?? '',
     consent: l.consent_given ? 'Confirmed' : 'Not collected',
     time: formatIst(l.created_at),
-    // Where the enquiry came from: the form label and the page path (both stored server-side by the intake).
+    // The form label and the page path it was submitted from (both stored server-side by the intake).
     source: [l.source_form, l.source_route].filter(Boolean).join(' · '),
   };
 }
@@ -257,7 +265,7 @@ export function studentTemplateParams(l: StoredLeadForEmail): Record<string, str
     reference: l.reference,
     name: l.full_name,
     email: l.email ?? '',
-    programme: l.programme_label || NOT_SURE_PROGRAMME,
+    programme: mailProgramme(l.programme_label),
     callback_time: l.callback_window ? CALLBACK_WINDOWS[l.callback_window] : '',
     time: formatIst(l.created_at),
   };
