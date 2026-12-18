@@ -1,4 +1,4 @@
-# Project handover (2026-12-17)
+# Project handover (updated 2026-12-18)
 
 Read this first. Statuses: PASS, FAILED, PENDING, BLOCKED, NOT VERIFIED. "Live" means checked on `https://www.hrremedy-india.com`; "local" means checked only on a development machine.
 
@@ -7,16 +7,18 @@ Read this first. Statuses: PASS, FAILED, PENDING, BLOCKED, NOT VERIFIED. "Live" 
 | Area | Status | Evidence | Next action |
 |---|---|---|---|
 | PR #1 | PASS (live) | Merged as `fa98a23`. Vercel deployment succeeded. Last commit before it: `3b96927`. | None |
-| Live website | PASS (live) | 181 crawled pages return 200. 0 broken internal links, 0 canonical mismatches, 0 JSON-LD errors. 128 browser checks with no errors, broken images or overflow. | Recheck after each release |
-| robots.txt and sitemap | PASS (live) | Production origin, 84 sitemap URLs. | Submit the sitemap in Search Console |
-| Supabase content | PASS (live) | All nine migrations applied (owner confirmed). Anonymous reads return published content only; drafts, leads and revisions are denied. | Do not rerun migrations or the content import |
-| Full CMS coverage | PASS (local), PENDING release | Branch `feature/cms-completion`. 210 sections: 159 editable, 44 copy editable, 7 code-controlled. No database migration. | Review the follow-up PR. Merge only with the owner's approval |
-| Technology library | PASS (local), PENDING release | Add, edit, upload a logo, reorder, hide, assign to areas and programmes. | Same PR |
-| Admin sign-in and publishing on the live site | NOT VERIFIED | No staff credentials were used. Sign-in, publish, restore and the editor role were tested only against an in-memory stand-in for Supabase. | Owner signs in and publishes one small change |
-| RLS and database guard tests | BLOCKED | 18 tests in `tests/integration` need a local Supabase stack (Docker). | Run `npm run test` with a local stack |
+| PR #2 (full CMS) | PASS (live) | Merged as `cdd7c5c` on 2026-12-18. Vercel deployment succeeded for that commit. Rollback point: `fa98a23`. | None |
+| Live website after PR #2 | PASS (live) | 93 key URLs have the same text, titles, descriptions, canonicals, robots tags, links and images as before the merge. 128 browser checks (16 pages, 8 widths) found no console errors, broken images or overflow; each page has one h1, four social links and one footer. | Recheck after each release |
+| robots.txt, sitemap, Google file | PASS (live) | Production origin, 84 sitemap URLs, the two draft pages are absent and return 404. The Google verification file is byte-identical to the repository copy. | Submit the sitemap in Search Console |
+| Admin privacy | PASS (live) | Signed-out visits to every admin page redirect to `/admin/login`, which is `noindex`. The cron and revalidate endpoints return 401 without their secret. | None |
+| Supabase content | PASS (live) | All nine migrations applied (owner confirmed). PR #2 added no migration. | Do not rerun migrations or the content import |
+| Full CMS coverage | PASS (live code), editing NOT VERIFIED live | 210 sections: 159 editable, 44 copy editable, 7 code-controlled. | Owner test below |
+| Technology library | PASS (live code) | 81 tools; 16 use an icon because no approved logo exists. | Upload logos only with permission |
+| Admin sign-in and publishing on the live site | NOT VERIFIED | No staff credentials were used. Tested against an in-memory stand-in for Supabase (7 browser tests). | Owner test below |
+| RLS and database guards | PASS (local, PGlite) | All nine migrations applied to an in-process Postgres (PGlite) with stubbed auth and storage: 287 checks passed, 0 failed. The 18 tests in `tests/integration` still need a real local Supabase stack, which this machine cannot run. | Run `npm run test` with a local stack on a machine with Docker |
 | EmailJS | Code PASS, delivery NOT VERIFIED | Staff recipient is fixed on the server. No real message has been sent. | One approved live test enquiry |
 | Search Console | NOT VERIFIED | No access. | Follow [SEARCH-CONSOLE-SETUP.md](seo/SEARCH-CONSOLE-SETUP.md) |
-| Core Web Vitals, external links | NOT VERIFIED | Not measured. | Run PageSpeed Insights after the release |
+| Performance | Lab only (live) | Lighthouse 13.9 on this machine, see [TECHNICAL-SEO-AUDIT.md](seo/TECHNICAL-SEO-AUDIT.md). Accessibility 100, SEO 100, Best Practices 96, CLS 0, LCP 2.8 s or less on mobile. Total Blocking Time is high. No field data: the PageSpeed Insights quota ran out. | See open item 3 |
 
 ## How shared content works now
 
@@ -41,8 +43,15 @@ Read this first. Statuses: PASS, FAILED, PENDING, BLOCKED, NOT VERIFIED. "Live" 
 ## Open items
 
 1. One live test enquiry (needs the owner's approval, a student address and a test phone number).
-2. Live check of admin sign-in and publishing by an owner.
-3. 135 titles are over 60 characters, mostly because of the brand suffix. Shortening it is the owner's decision.
+2. Live check of admin sign-in and publishing by an owner. Steps:
+   1. Sign in at `/admin/login` with the owner account.
+   2. Open **CMS → Placements**, section **Placement questions**, and note the heading (built-in text: "Placement FAQs").
+   3. Add one word to the heading, select **Save draft**, then **Preview**. The live page must not change yet.
+   4. Select **Publish** and confirm. Within a minute the heading changes on `/placements`.
+   5. Open **History** and select **Restore version** on the version before your change, then confirm. Restoring publishes at once, and the heading returns to its original text. If History shows no earlier version (first edit of this page), type the original heading back and publish again.
+   6. Sign out and confirm that `/admin/cms` redirects to the sign-in page.
+3. Total Blocking Time is high (home page: 7.4 s mobile and 3.0 s desktop in the lab). With reduced motion forced, desktop TBT falls to 0.8 s, so the start-up of decorative animations causes most of it. Next step: start those effects after the page becomes idle or visible, then measure again. This changes the site, so it needs its own reviewed release.
+4. Titles: 67 of 93 key pages have titles over 60 characters, but the part before the brand is 61 characters or fewer on every page. Search results therefore show the full keyword part and cut only the brand suffix. Shortening the suffix would drop "Education" from the brand, so titles were left unchanged. Ten titles use the shorter suffix "| HR Remedy India" on purpose to stay within 60 characters.
 4. Two draft guide pages need review before publishing: `/training/hr/freshers` and `/training/clinical-research/life-science-graduates`.
 5. Tools without an approved logo show an icon and the full name. Upload logos only with permission.
 6. `VideoObject` structured data needs real upload dates for the videos, which are not recorded.
