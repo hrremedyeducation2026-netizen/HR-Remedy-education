@@ -75,6 +75,8 @@ async function loadRedirects() {
 }
 
 const config: NextConfig = {
+  // Inlined from Vercel's always-present VERCEL_ENV so a production build can never be demo mode (src/config/app.ts).
+  env: { NEXT_PUBLIC_VERCEL_ENV: process.env.VERCEL_ENV ?? '' },
   reactStrictMode: true,
   poweredByHeader: false,
   transpilePackages: ['@hrri/shared', '@hrri/content'],
