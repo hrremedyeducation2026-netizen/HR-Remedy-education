@@ -1,5 +1,6 @@
 import { timingSafeEqual } from 'node:crypto';
 import { dispatchNotifications } from '@/lib/leads/notifications';
+import { emailConfig } from '@/lib/server/config';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -22,7 +23,8 @@ function authorised(request: Request) {
 async function run(request: Request) {
   if (!authorised(request)) return Response.json({ ok: false }, { status: 401, headers: { 'Cache-Control': 'no-store' } });
   const summary = await dispatchNotifications({ limit: 25, budgetMs: 45_000 });
-  return Response.json({ ok: true, ...summary }, { headers: { 'Cache-Control': 'no-store' } });
+  const { mode, missing } = emailConfig(); // names only, never values
+  return Response.json({ ok: true, ...summary, email: { mode, missing } }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
 export const GET = run;

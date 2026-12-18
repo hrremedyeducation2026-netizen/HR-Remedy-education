@@ -4,7 +4,7 @@ import { PROGRAMMES } from '@hrri/content';
 import { emailConfig, leadStoreStatus } from '@/lib/server/config';
 import { createServiceSupabase, type ServiceSupabase } from '@/lib/supabase/service';
 import { CONSENT_TEXT_VERSION, NOT_SURE_PROGRAMME, normaliseSubmission, type FieldErrors, type NormalisedLead } from './contract';
-import { dispatchNotifications, type NotificationAdapter } from './notifications';
+import { dispatchNotifications, logNotify, type NotificationAdapter } from './notifications';
 
 export type IntakeResult =
   | { status: 201 | 200; body: { ok: true; reference: string; repeat: boolean } }
@@ -70,6 +70,7 @@ export async function processEnquiry(raw: unknown, ctx: IntakeContext): Promise<
     const email = emailConfig();
     // An adapter injected by a test is the only way to dispatch outside a production EmailJS setup.
     const sends = Boolean(ctx.adapter) || email.mode === 'emailjs';
+    if (!sends && email.mode === 'disabled') logNotify('config_incomplete', { mode: email.mode, missing: email.missing.join(',') });
     const { data, error } = await db.rpc('submit_lead', {
       p: {
         idempotency_key: lead.idempotencyKey,
