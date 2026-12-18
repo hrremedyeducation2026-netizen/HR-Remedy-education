@@ -85,3 +85,16 @@ Queued only when the learner gave a valid email and ticked consent. Variables: `
 ## First live test
 Needs separate approval. After approval: submit one enquiry with an address you control, confirm both
 emails arrive and the enquiry shows "sent".
+
+## Backlog guard: `NOTIFY_BACKLOG_CUTOFF` (required for the scheduled worker)
+
+Enquiries saved while email was off sit as `pending`. To stop the 15-minute worker mailing that backlog
+(to staff and to past visitors) the moment EmailJS is configured:
+
+1. Set `NOTIFY_BACKLOG_CUTOFF` in Vercel Production to the ISO time of the release, e.g. `2026-12-18T12:00:00Z`.
+2. On its first run the worker parks every `pending` job created before that time as `suppressed`
+   ("Held: queued before the notification cutover"). Nothing is sent or discarded.
+3. An owner reviews them in the admin enquiry page and uses **Retry** on the ones worth sending (staff alerts only).
+
+Without a valid cutoff the worker sends nothing (it logs `notify.skipped backlog_cutoff_not_set`).
+A brand-new enquiry is still emailed immediately by its own submission, independent of the worker.

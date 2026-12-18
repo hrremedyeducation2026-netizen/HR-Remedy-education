@@ -84,3 +84,37 @@ describe('EmailJS adapter failure modes', () => {
     expect(JSON.parse(String((f.mock.calls[0] as unknown as [string, RequestInit])[1].body)).accessToken).toBe('priv');
   });
 });
+
+describe('backlog guard (scheduled worker)', () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const fake = () => {
+    const calls: { op: string; args?: unknown }[] = [];
+    const q: any = { update: (v: unknown) => (calls.push({ op: 'update', args: v }), q), eq: (c: string, v: unknown) => (calls.push({ op: `eq ${c}`, args: v }), q), lt: (c: string, v: unknown) => (calls.push({ op: `lt ${c}`, args: v }), Promise.resolve({ error: null })) };
+    const db: any = { from: () => q, rpc: (fn: string) => (calls.push({ op: `rpc ${fn}` }), Promise.resolve({ data: [], error: null })) };
+    return { db, calls };
+  };
+  const adapter = { name: 'test', send: vi.fn() } as any;
+  it('sends nothing and claims nothing when no cutoff is set', async () => {
+    vi.stubEnv('NOTIFY_BACKLOG_CUTOFF', '');
+    const { dispatchNotifications } = await import('../../apps/web/src/lib/leads/notifications');
+    const { db, calls } = fake();
+    expect((await dispatchNotifications({ db, adapter })).skipped).toBe(true);
+    expect(calls).toHaveLength(0);
+  });
+  it('parks older pending jobs as suppressed, then claims only newer ones', async () => {
+    vi.stubEnv('NOTIFY_BACKLOG_CUTOFF', '2026-12-18T12:00:00Z');
+    const { dispatchNotifications } = await import('../../apps/web/src/lib/leads/notifications');
+    const { db, calls } = fake();
+    await dispatchNotifications({ db, adapter });
+    expect(calls.find((c) => c.op === 'update')?.args).toMatchObject({ status: 'suppressed' });
+    expect(calls.find((c) => c.op === 'lt created_at')?.args).toBe('2026-12-18T12:00:00.000Z');
+    expect(calls.map((c) => c.op).indexOf('lt created_at')).toBeLessThan(calls.map((c) => c.op).indexOf('rpc claim_notifications'));
+  });
+  it("a new enquiry's own dispatch is not blocked by the guard", async () => {
+    vi.stubEnv('NOTIFY_BACKLOG_CUTOFF', '');
+    const { dispatchNotifications } = await import('../../apps/web/src/lib/leads/notifications');
+    const { db, calls } = fake();
+    await dispatchNotifications({ db, adapter, leadId: 'lead-1' });
+    expect(calls.some((c) => c.op === 'rpc claim_notifications')).toBe(true);
+  });
+});

@@ -89,6 +89,27 @@ export async function dispatchNotifications(opts: { leadId?: string; limit?: num
   }
   const deadline = Date.now() + (opts.budgetMs ?? 20_000);
 
+  // Backlog guard (scheduled worker only). Jobs created before NOTIFY_BACKLOG_CUTOFF were queued while email
+  // was off, so they are parked as "suppressed" for owner review (admin Retry re-queues one) instead of being
+  // mailed to staff and past visitors. Without a valid cutoff the worker sends nothing; a new enquiry's own
+  // first attempt (leadId set) is unaffected.
+  if (!opts.leadId) {
+    const cutoff = Date.parse(process.env.NOTIFY_BACKLOG_CUTOFF?.trim() ?? '');
+    if (!Number.isFinite(cutoff)) {
+      logNotify('skipped', { reason: 'backlog_cutoff_not_set' });
+      return { ...summary, skipped: true };
+    }
+    const { error: holdError } = await db
+      .from('notification_outbox')
+      .update({ status: 'suppressed', last_error: 'Held: queued before the notification cutover. Review, then use Retry.' })
+      .eq('status', 'pending')
+      .lt('created_at', new Date(cutoff).toISOString());
+    if (holdError) {
+      logNotify('skipped', { reason: 'backlog_hold_failed' });
+      return { ...summary, skipped: true };
+    }
+  }
+
   const { data: claimed, error } = await db.rpc('claim_notifications', { p_limit: opts.limit ?? 10, p_lead_id: opts.leadId ?? undefined, p_lease_seconds: 90 });
   if (error || !claimed) return { ...summary, skipped: true };
   summary.claimed = claimed.length;
