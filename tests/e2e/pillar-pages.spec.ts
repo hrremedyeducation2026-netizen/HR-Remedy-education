@@ -13,7 +13,7 @@ for (const p of PILLARS) {
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('h1')).toContainText(p.keyword);
       await expect(page).toHaveTitle(p.keyword);
-      await expect(page).toHaveTitle(/HR Remedy India/);
+      await expect(page).not.toHaveTitle(/HR Remedy/i);
       expect(await page.locator('link[rel=canonical]').getAttribute('href')).toMatch(new RegExp(`${p.path}$`));
       expect(await page.locator('meta[name=robots]').getAttribute('content')).toContain('index');
       const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');

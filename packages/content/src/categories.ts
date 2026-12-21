@@ -34,7 +34,7 @@ export const CATEGORIES: TrainingCategory[] = [
     order: 1,
     officialUrl: `${OFFICIAL}hr-training-courses-in-pune/`,
     seo: {
-      title: 'HR Courses & Certifications in Pune | HR Remedy India',
+      title: 'HR Courses & Certifications in Pune',
       description:
         'Practical HR training since 2007: HR generalist, payroll, HR analytics, HR audit and HRBP certification. Classroom in Pune or live online. Talk to a counsellor.',
       h1: 'HR courses and certifications',
@@ -70,7 +70,7 @@ export const CATEGORIES: TrainingCategory[] = [
     order: 2,
     officialUrl: `${OFFICIAL}digital-marketing/`,
     seo: {
-      title: 'Digital Marketing Practical Training with AI | HR Remedy',
+      title: 'Digital Marketing Practical Training with AI',
       description:
         'Practical digital marketing training with AI tools: SEO, Google Ads, Meta Ads, social media and analytics. Classroom in Pune or live online with live projects.',
       h1: 'Practical digital marketing training with AI',
@@ -105,7 +105,7 @@ export const CATEGORIES: TrainingCategory[] = [
     order: 3,
     officialUrl: `${OFFICIAL}post-graduate-diploma-in-clinical-research/`,
     seo: {
-      title: 'Clinical Research Programmes & Specialisations | HR Remedy',
+      title: 'Clinical Research Programmes & Specialisations',
       description:
         'Practical clinical research training: clinical trials, CDM, pharmacovigilance, medical coding, regulatory affairs and medical writing. Pune classroom or online.',
       h1: 'Clinical research programmes and specialisations',
@@ -174,7 +174,7 @@ export const CATEGORIES: TrainingCategory[] = [
     order: 5,
     officialUrl: `${OFFICIAL}data-science/`,
     seo: {
-      title: 'Practical Data Science & AI Training | HR Remedy India',
+      title: 'Practical Data Science & AI Training',
       description:
         'Practical data science training: Python, data analytics, machine learning, deep learning and generative AI with projects. Classroom in Pune or live online.',
       h1: 'Practical data science and AI training',
@@ -208,7 +208,7 @@ export const CATEGORIES: TrainingCategory[] = [
     order: 6,
     officialUrl: `${OFFICIAL}entrepreneurship-development-program/`,
     seo: {
-      title: 'Entrepreneurship Practical Training | HR Remedy India',
+      title: 'Entrepreneurship Practical Training',
       description:
         'A practical entrepreneurship development programme: business models, finance, legal setup, funding, marketing and a team business simulation. Pune or online.',
       h1: 'Entrepreneurship development training',
@@ -252,7 +252,7 @@ function proposedFamilies(): TrainingCategory[] {
     status: 'draft',
     order: 20 + i,
     seo: {
-      title: `${name} | HR Remedy India`,
+      title: `${name} Training Programmes`,
       description: intro,
       h1: name,
       primaryKeyword: `${shortName.toLowerCase()} training`,

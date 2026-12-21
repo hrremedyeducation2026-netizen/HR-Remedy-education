@@ -20,8 +20,8 @@ export const PILLAR_PAGES: LandingPage[] = [
     programmeSlugs: ['generalist', 'pg-diploma-hrm', 'payroll', 'analytics', 'hr-business-partner', 'advanced-hr-practices'],
     status: 'published',
     seo: {
-      title: 'HR Practical Training in Pune & Online | HR Remedy India',
-      description: 'HR practical training at HR Remedy India: practical HR training in recruitment, payroll, compliance and analytics since 2007. Classroom in Pune or live online.',
+      title: 'HR Practical Training in Pune & Online',
+      description: 'HR practical training in recruitment, payroll, compliance and analytics with real assignments. Classroom in Pune or live online.',
       h1: 'HR Practical Training: Practical HR Training Course by HR Remedy India',
       primaryKeyword: 'hr practical training',
       secondaryKeywords: ['practical hr training', 'hr training', 'hr training course', 'hr training institute in pune', 'hr course with practical training'],
@@ -125,8 +125,8 @@ export const PILLAR_PAGES: LandingPage[] = [
     programmeSlugs: ['pg-diploma-clinical-research', 'clinical-trials', 'clinical-data-management', 'pharmacovigilance', 'regulatory-affairs', 'medical-writing', 'medical-coding'],
     status: 'published',
     seo: {
-      title: 'Clinical Research Course & Practical Training | HR Remedy India',
-      description: 'Clinical research course at HR Remedy India: practical training in trials, data management, pharmacovigilance and medical coding. Pune classroom or online.',
+      title: 'Clinical Research Course & Practical Training',
+      description: 'Clinical research course with practical training in trials, data management, pharmacovigilance and medical coding. Pune classroom or online.',
       h1: 'Clinical Research Course: Practical Clinical Research Training at HR Remedy India',
       primaryKeyword: 'clinical research course',
       secondaryKeywords: ['clinical research training', 'clinical research practical training', 'pg diploma in clinical research', 'clinical research course after b pharm'],

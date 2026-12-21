@@ -212,7 +212,7 @@ const DEFS: Def[] = [
     short: 'HR Audit',
     kw: 'hr audit training',
     secondary: ['hr audit course', 'hr audit certification', 'hr audit training in pune'],
-    seoTitle: 'HR Audit Training & Certification | HR Remedy India',
+    seoTitle: 'HR Audit Training & Certification',
     desc: 'Master Certification in HR Audit: steps, types and methodologies of HR management audits, audit skills and writing the audit report. Pune or online.',
     summary: 'Learn how HR processes, records and compliance are reviewed, and how to present findings in a clear HR audit report.',
     intro: [
@@ -441,7 +441,7 @@ const DEFS: Def[] = [
     short: 'AI in HR',
     kw: 'ai in hr training',
     secondary: ['ai in hr course', 'ai for hr professionals', 'chatgpt for hr'],
-    seoTitle: 'AI in HR Training & Certification | HR Remedy India',
+    seoTitle: 'AI in HR Training & Certification',
     desc: 'AI in HR certification: where AI tools help with job descriptions, screening and HR reporting, how to prompt well and how to use employee data responsibly.',
     summary: 'See where AI tools can help with HR work such as writing job descriptions, screening and reporting, and where human judgement is still needed.',
     intro: [
@@ -622,7 +622,7 @@ const DEFS: Def[] = [
     short: 'Google Analytics',
     kw: 'google analytics course',
     secondary: ['ga4 training', 'google analytics training in pune', 'web analytics course'],
-    seoTitle: 'Google Analytics (GA4) Course | HR Remedy India',
+    seoTitle: 'Google Analytics (GA4) Course',
     desc: 'Google Analytics training: set up GA4, read traffic and conversion reports, build explorations and turn data into marketing decisions. Pune or online.',
     summary: 'Learn to read website traffic and conversions so you can explain what is working and what to change.',
     intro: [
@@ -706,7 +706,7 @@ const DEFS: Def[] = [
     short: 'Performance Marketing',
     kw: 'performance marketing course',
     secondary: ['performance marketing training', 'performance marketing with ai'],
-    seoTitle: 'Performance Marketing Course with AI | HR Remedy India',
+    seoTitle: 'Performance Marketing Course with AI',
     desc: 'Performance marketing with AI: CPA and ROAS, structured testing of creatives and audiences, budget allocation and AI tools for optimisation.',
     summary: 'Plan paid campaigns around measurable results, and use AI tools to test and improve them.',
     intro: [
@@ -1055,7 +1055,7 @@ const DEFS: Def[] = [
     short: 'Python',
     kw: 'python course in pune',
     secondary: ['python training in pune', 'python for data analysis', 'python classes'],
-    seoTitle: 'Python Course in Pune – Python for Data | HR Remedy India',
+    seoTitle: 'Python Course in Pune – Python for Data',
     desc: 'Python training from the basics: data types, functions, files and libraries such as Pandas and NumPy for working with data. Classroom in Pune or online.',
     summary: 'Learn Python from the basics and use it to clean, analyse and automate work with data.',
     intro: [
@@ -1171,7 +1171,7 @@ const DEFS: Def[] = [
     short: 'Deep Learning',
     kw: 'deep learning course',
     secondary: ['deep learning training in pune', 'neural networks course'],
-    seoTitle: 'Deep Learning Course – Neural Networks | HR Remedy India',
+    seoTitle: 'Deep Learning Course – Neural Networks',
     desc: 'Deep learning training: neural network basics, image and text models, training and evaluation, with practical projects. Pune or online.',
     summary: 'Learn how neural networks work and where deep learning is used for images, text and recommendations.',
     intro: [
@@ -1322,7 +1322,7 @@ const DEFS: Def[] = [
     short: 'Start Up India Scheme',
     kw: 'startup india scheme course',
     secondary: ['startup india registration guidance', 'startup india benefits'],
-    seoTitle: 'Start Up India Course & Scheme Guidance | HR Remedy India',
+    seoTitle: 'Start Up India Course & Scheme Guidance',
     desc: 'Start Up India course: what the Startup India initiative offers, recognition basics and how to prepare a new business to apply. Pune or online.',
     summary: 'Understand the Startup India initiative and how a new business can prepare to work with it.',
     intro: [

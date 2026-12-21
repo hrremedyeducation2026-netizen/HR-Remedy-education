@@ -239,7 +239,7 @@ export const LANDING_PAGES: LandingPage[] = [
     status: 'published',
     seo: {
       title: 'Online Practical Training – Live HR, Marketing & Data Classes',
-      description: 'Live online practical training from HR Remedy India: HR, digital marketing, clinical research, data science and more, taught by industry trainers across India.',
+      description: 'Live online practical training: HR, digital marketing, clinical research, data science and more, taught by industry trainers across India.',
       h1: 'Live online practical training',
       primaryKeyword: 'online hr training in india',
       secondaryKeywords: ['online practical training', 'live online hr classes', 'online digital marketing course'],
@@ -274,7 +274,7 @@ export const LANDING_PAGES: LandingPage[] = [
     status: 'published',
     seo: {
       title: 'Classroom Training in Pune – Practical Training Centre, Baner',
-      description: 'Classroom practical training at the HR Remedy India centre in Baner, Pune: HR, digital marketing, clinical research, pharma, data science and entrepreneurship.',
+      description: 'Classroom practical training at the Baner, Pune centre: HR, digital marketing, clinical research, pharma, data science and entrepreneurship.',
       h1: 'Classroom training in Pune',
       primaryKeyword: 'classroom training in pune',
       secondaryKeywords: ['offline hr classes in pune', 'practical training institute in pune'],

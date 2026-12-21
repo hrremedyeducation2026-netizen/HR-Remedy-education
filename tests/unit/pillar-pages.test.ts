@@ -8,12 +8,13 @@ describe('keyword pillar pages', () => {
     expect(PILLAR_PAGES.map((p) => p.path)).toEqual(['/hr-practical-training', '/clinical-research-practical-training']);
   });
 
-  it('puts the keyword in the URL, title, description, H1 and lead, with HR Remedy named', () => {
+  it('puts the keyword in the URL, title, description, H1 and lead, with the brand only in the H1', () => {
     for (const p of PILLAR_PAGES) {
       const kw = p.seo.primaryKeyword;
       expect(p.path.replace(/-/g, ' ')).toContain(kw.split(' ').slice(0, 2).join(' '));
       for (const [name, text] of [['title', p.seo.title], ['description', p.seo.description], ['h1', p.seo.h1], ['lead', p.hero.lead]] as const) expect(text.toLowerCase(), `${p.path} ${name}`).toContain(kw);
-      expect(p.seo.title).toMatch(/HR Remedy India/);
+      expect(p.seo.title).not.toMatch(/HR Remedy/i);
+      expect(p.seo.description).not.toMatch(/HR Remedy/i);
       expect(p.seo.h1).toMatch(/HR Remedy India/);
       expect(p.seo.title.length, p.path).toBeLessThanOrEqual(65);
       expect(p.seo.description.length, p.path).toBeLessThanOrEqual(160);
