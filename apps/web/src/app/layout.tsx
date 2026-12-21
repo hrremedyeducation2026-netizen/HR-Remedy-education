@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
-import { BRAND } from '@hrri/shared';
+import { BRAND, heritageLabel } from '@hrri/shared';
 import { INDEXABLE, SITE_URL } from '@/lib/site';
 import { MOTION_PREF_SCRIPT } from '@/animations/components/MotionPreference';
 import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: `${BRAND.siteName} – 19+ years of practical learning`,
+  title: `${BRAND.siteName} – ${heritageLabel()} of practical learning`,
   description: 'Practical training in HR, digital marketing, clinical research, pharmaceuticals, data science and entrepreneurship. Classroom training in Pune and live online.',
   applicationName: BRAND.siteName,
   robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },

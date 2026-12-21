@@ -1,4 +1,5 @@
 // Verified content migrated from hrremedyindia.com (see docs/content-migration-report.md).
+import { heritageLabel } from '@hrri/shared';
 import testimonials from './data/testimonials.json';
 
 export interface Video { id: string; area: 'hr' | 'cr' | 'dm'; n: number; thumb: string; }
@@ -18,7 +19,7 @@ export const STUDENT_NAMES = ['Luvtej Sandhu', 'Vanaja Goswami', 'Ramesh Walekar
 export const CLIENT_QUOTES: { name: string; text: string; source: string }[] = (testimonials as any).clients;
 
 export const GENERAL_FAQS = [
-  { q: 'How long has HR Remedy India been training learners?', a: 'HR Remedy India was founded in 2007 in Pune and has offered practical training alongside its HR services for 19+ years.' },
+  { q: 'How long has HR Remedy India been training learners?', a: `HR Remedy India was founded in 2007 in Pune and has offered practical training alongside its HR services for ${heritageLabel()}.` },
   { q: 'Are classes held in a classroom or online?', a: 'Most programmes are offered as classroom training and as live online sessions. Ask a counsellor which formats are open for the programme you want.' },
   { q: 'What are the fees?', a: 'Fees depend on the programme, batch and format. Contact the training desk for current training fees. This prototype does not publish fees.' },
   { q: 'Do I get a certificate?', a: 'Programmes include a certificate from HR Remedy India on completion. The exact certificate wording for each programme is confirmed by the training desk.' },

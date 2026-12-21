@@ -54,7 +54,7 @@ describe('content integrity', () => {
 
   it('computes heritage dynamically from the founding year', () => {
     expect(BRAND.foundingYear).toBe(2007);
-    expect(yearsOfHeritage(new Date('2026-06-01'))).toBe(19);
-    expect(heritageLabel(new Date('2026-06-01'))).toMatch(/19\+ years/);
+    expect(yearsOfHeritage(new Date('2026-06-01'))).toBe(20);
+    expect(heritageLabel(new Date('2026-06-01'))).toMatch(/20\+ years/);
   });
 });

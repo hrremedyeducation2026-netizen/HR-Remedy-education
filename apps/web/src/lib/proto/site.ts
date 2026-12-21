@@ -1,3 +1,4 @@
+import { yearsOfHeritage } from '@hrri/shared';
 import type { FamilyId } from './types';
 import { NEW_CATEGORY_INFO } from './families-new';
 
@@ -7,7 +8,7 @@ export const COMPANY = {
   edu: 'HR Remedy India Education',
   tagline: 'A perfect bridge',
   since: 2007,
-  years: '19+',
+  years: `${yearsOfHeritage()}+`,
   phone: '+91 9921004643',
   phoneHref: 'tel:+919921004643',
   email: 'training@hrremedyindia.com',

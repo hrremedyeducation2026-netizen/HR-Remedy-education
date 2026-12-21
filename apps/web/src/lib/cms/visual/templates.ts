@@ -303,7 +303,7 @@ const about: TemplateSpec = {
       control: 'partial',
       optional: true,
       codeNote: 'The statistic cards are counted from published records.',
-      fields: [text('heading', 'Heading', '19+ years in numbers', 90, { required: true }), link('primary', 'First button', { label: 'Explore our industry connections', href: '/industry-connections' }), link('secondary', 'Second button', { label: 'Awards & recognition', href: '/certifications-and-awards' })],
+      fields: [text('heading', 'Heading', '{heritage} in numbers', 90, { required: true }), link('primary', 'First button', { label: 'Explore our industry connections', href: '/industry-connections' }), link('secondary', 'Second button', { label: 'Awards & recognition', href: '/certifications-and-awards' })],
     },
     reused('leadership', 'Founder profile', 'People', 'components/proto/People.tsx', 'section.lead1', 't:shared-people', 'Name, role, photo and text.', true),
     reused('director', 'Training director', 'People', 'components/proto/People.tsx', 'section.lead2', 't:shared-people', 'Name, role, photo and focus areas.', true),

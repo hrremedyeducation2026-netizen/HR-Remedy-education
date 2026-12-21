@@ -21,11 +21,11 @@ export const BRAND = {
 } as const;
 
 /**
- * Whole years since founding. Uses the founding year only (no month is approved),
- * so 2026 → 19 and the label reads "19+ years". Pass `now` for deterministic tests.
+ * Year of operation, counting the founding year as year one (management: "now in our 20th year" in 2026),
+ * so 2026 → 20 and the label reads "20+ years". Pass `now` for deterministic tests.
  */
 export function yearsOfHeritage(now: Date = new Date()): number {
-  return Math.max(0, now.getUTCFullYear() - BRAND.foundingYear);
+  return Math.max(1, now.getUTCFullYear() - BRAND.foundingYear + 1);
 }
 
 export function heritageLabel(now: Date = new Date()): string {

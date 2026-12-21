@@ -185,7 +185,7 @@ export const sectionSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('hero'),
     visible: z.boolean().default(true),
-    // "{heritage}" in a heading line renders the gold "19+ years" label in the approved style.
+    // "{heritage}" in a heading line renders the gold "20+ years" label in the approved style.
     headingLines: z.array(plain(80)).min(1).max(4),
     lede: plain(600).default(''),
     primaryCta: cta,

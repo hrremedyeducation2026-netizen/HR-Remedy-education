@@ -5,7 +5,7 @@ describe('homepage statistics', () => {
   const stats = highlightStats({ programmeCount: 42, categoryCount: 6, now: new Date('2026-12-14T00:00:00Z') });
 
   it('shows four cards while the hours figure is pending', () => {
-    expect(stats.map((s) => `${s.value}${s.suffix}`)).toEqual(['19+', '65', '106', '42']);
+    expect(stats.map((s) => `${s.value}${s.suffix}`)).toEqual(['20+', '65', '106', '42']);
     expect(stats.map((s) => s.label)).toEqual([
       'years since HR Remedy India was founded',
       'organisations listed as clients',
@@ -21,7 +21,7 @@ describe('homepage statistics', () => {
   });
 
   it('rolls the years figure forward from the 2007 founding year', () => {
-    expect(highlightStats({ programmeCount: 42, categoryCount: 6, now: new Date('2027-06-01T00:00:00Z') })[0].value).toBe(20);
+    expect(highlightStats({ programmeCount: 42, categoryCount: 6, now: new Date('2027-06-01T00:00:00Z') })[0].value).toBe(21);
   });
 
   it('keeps client and alumni-employer counts separate (never a combined hiring-partner total)', () => {
