@@ -121,9 +121,15 @@ const config: NextConfig = {
       { source: '/hr-training', destination: '/hr-practical-training', permanent: true },
       { source: '/hr-training-course', destination: '/hr-practical-training', permanent: true },
       { source: '/hr-course', destination: '/hr-practical-training', permanent: true },
-      { source: '/clinical-research-training', destination: '/clinical-research-practical-training', permanent: true },
-      { source: '/clinical-research-course', destination: '/clinical-research-practical-training', permanent: true },
-      { source: '/practical-clinical-research-training', destination: '/clinical-research-practical-training', permanent: true },
+      { source: '/clinical-research-training', destination: '/clinical-research-course', permanent: true },
+      { source: '/clinical-research-practical-training', destination: '/clinical-research-course', permanent: true },
+      { source: '/practical-clinical-research-training', destination: '/clinical-research-course', permanent: true },
+      // Synonym and plural variants of the keyword pages (kept in step with KEYWORD_REDIRECTS in @hrri/content; unit-tested).
+      { source: '/post-graduate-diploma-in-clinical-research', destination: '/pg-diploma-in-clinical-research', permanent: true },
+      { source: '/clinical-research-courses-pune', destination: '/clinical-research-course-in-pune', permanent: true },
+      { source: '/courses-in-clinical-data-management', destination: '/clinical-data-management-courses', permanent: true },
+      { source: '/medical-coding-classes-in-pune', destination: '/medical-coding-course-in-pune', permanent: true },
+      { source: '/medical-coding-classes', destination: '/medical-coding-course', permanent: true },
     ];
     return [...legacy, ...(await loadRedirects())];
   },

@@ -2,6 +2,7 @@ export * from './categories';
 export * from './programmes';
 export * from './landing';
 export { PILLAR_PAGES, PILLAR_VARIANT_REDIRECTS } from './landing-pillars';
+export { KEYWORD_PAGES, KEYWORD_REDIRECTS } from './landing-keywords';
 export * from './articles';
 export * from './site';
 export * from './policies';

@@ -9,20 +9,25 @@ export interface PageSeo {
   path: string;
   image?: string;
   noindex?: boolean;
+  /** Append the brand to the title. Only for brand/identity pages (contact); keyword pages stay brand-free. */
+  brand?: boolean;
   type?: 'website' | 'article';
   publishedTime?: string;
   modifiedTime?: string;
 }
 
+const BRAND_SUFFIX = /\s*[|–-]\s*HR Remedy(?: India)?(?: Education)?\s*$/i;
+
 /** One place that builds titles, descriptions, canonicals, robots and social tags. */
 export function buildMetadata(p: PageSeo): Metadata {
+  const cleanTitle = p.title.replace(BRAND_SUFFIX, '');
+  const ogTitle = p.brand ? `${cleanTitle} | ${BRAND.siteName}` : cleanTitle;
   const url = canonicalUrl(SITE_URL, p.path);
   const image = p.image ?? '/media/photos/classroom-batch-1200.webp';
   const index = INDEXABLE && !p.noindex;
   return {
-    // CMS titles that already carry the brand must not get the “| HR Remedy India Education” suffix again.
-    // A short trailing “| HR Remedy” is replaced by the full suffix rather than doubled.
-    title: /hr remedy india/i.test(p.title) ? { absolute: p.title } : p.title.replace(/\s*[|–-]\s*HR Remedy\s*$/i, ''),
+    // Page titles are keyword-led and complete: no site-wide brand suffix. A trailing brand in a CMS or code title is dropped.
+    title: { absolute: ogTitle },
     description: truncate(p.description, 165),
     alternates: { canonical: url },
     robots: index ? { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } : { index: false, follow: !p.noindex },
@@ -30,13 +35,13 @@ export function buildMetadata(p: PageSeo): Metadata {
       type: p.type ?? 'website',
       url,
       siteName: BRAND.siteName,
-      title: p.title,
+      title: ogTitle,
       description: truncate(p.description, 200),
       locale: 'en_IN',
-      images: [{ url: image, width: 1200, height: 900, alt: p.title }],
+      images: [{ url: image, width: 1200, height: 900, alt: ogTitle }],
       ...(p.publishedTime ? { publishedTime: p.publishedTime, modifiedTime: p.modifiedTime } : {}),
     },
-    twitter: { card: 'summary_large_image', title: p.title, description: truncate(p.description, 200), images: [image] },
+    twitter: { card: 'summary_large_image', title: ogTitle, description: truncate(p.description, 200), images: [image] },
   };
 }
 

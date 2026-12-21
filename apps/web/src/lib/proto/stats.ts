@@ -1,5 +1,4 @@
 import { BRAND } from '@hrri/shared';
-import ACH from './data/achievements.json';
 import SHOW from './data/companies-showcase.json';
 
 /**
@@ -9,15 +8,18 @@ import SHOW from './data/companies-showcase.json';
  * - years: current year − founding year (2007, Pune). Rolls over automatically each January.
  * - clients / alumni employers: counts from the company-website showcase (scripts/legacy/build_companies.py).
  *   They are two different lists and are deliberately never added together.
- * - awards: entries in achievements.json; the note shows the first and last award year.
+ * - hours: pending until management supplies the training-hours source figure; hidden, never invented.
+ * Management-provided figures (verification "management") are shown but never labelled independently verified.
  * - programmes / areas: the published catalogue, passed in by the page.
  */
 export interface HighlightStat {
-  id: 'years' | 'clients' | 'alumni' | 'awards' | 'programmes';
+  id: 'years' | 'clients' | 'alumni' | 'hours' | 'programmes';
   value: number;
   suffix: string;
   label: string;
   note: string;
+  /** Hours card only: no source figure yet, so the card is not shown. */
+  pending?: true;
 }
 
 /** A published claim from the CMS claims register (content kind "metric"), matched by id = slug. */
@@ -29,7 +31,7 @@ export interface ClaimOverride {
   suffix?: string;
   label?: string;
   note?: string;
-  verification?: 'verified' | 'pending' | 'unverified';
+  verification?: 'verified' | 'management' | 'pending' | 'unverified';
   visible?: boolean;
   sortOrder?: number;
 }
@@ -39,7 +41,7 @@ export const CLAIM_USAGE: Record<HighlightStat['id'], string[]> = {
   years: ['/', '/about', '/placements'],
   clients: ['/', '/about', '/placements'],
   alumni: ['/', '/about', '/placements'],
-  awards: ['/', '/about', '/placements'],
+  hours: ['/'],
   programmes: ['/', '/about', '/placements'],
 };
 
@@ -57,8 +59,10 @@ export function applyClaims(stats: HighlightStat[], claims: ClaimOverride[] | nu
       if (!c) return { ...s, order: i };
       if (c.visible === false) return null;
       const n = Number(String(c.value ?? '').replace(/[,\s]/g, ''));
-      const value = c.mode === 'manual' && c.verification === 'verified' && Number.isFinite(n) && n >= 0 ? n : s.value;
-      return { ...s, value, prefix: c.prefix || undefined, suffix: c.suffix ?? s.suffix, label: c.label || s.label, note: c.note || s.note, order: c.sortOrder ?? i };
+      const accepted = c.mode === 'manual' && (c.verification === 'verified' || c.verification === 'management') && Number.isFinite(n) && n >= 0 && (s.id !== 'hours' || n > 0);
+      const value = accepted ? n : s.value;
+      const { pending: _p, ...rest } = s;
+      return { ...(accepted ? rest : s), value, prefix: c.prefix || undefined, suffix: c.suffix ?? s.suffix, label: c.label || s.label, note: c.note || s.note, order: c.sortOrder ?? i };
     })
     .filter((s): s is HighlightStat & { prefix?: string; order: number } => s !== null)
     .sort((a, b) => a.order - b.order)
@@ -76,20 +80,17 @@ export function highlightStats({
   now?: Date;
   claims?: ClaimOverride[] | null;
 }): (HighlightStat & { prefix?: string })[] {
-  return applyClaims(computedStats({ programmeCount, categoryCount, now }), claims);
+  return applyClaims(computedStats({ programmeCount, categoryCount, now }), claims).filter((s) => !s.pending);
 }
 
 function computedStats({ programmeCount, categoryCount, now }: { programmeCount: number; categoryCount: number; now: Date }): HighlightStat[] {
-  const awards = (ACH as { awards: { year: number }[] }).awards;
   const counts = (SHOW as { counts: { clients: number; alumni: number } }).counts;
-  const first = Math.min(...awards.map((a) => a.year));
-  const last = Math.max(...awards.map((a) => a.year));
   const years = Math.max(0, now.getFullYear() - BRAND.foundingYear);
   return [
     { id: 'years', value: years, suffix: '+', label: 'years since HR Remedy India was founded', note: `Founded in ${BRAND.foundingYear}, Pune` },
     { id: 'clients', value: counts.clients, suffix: '', label: 'organisations listed as clients', note: 'From the client showcase on hrremedyindia.com' },
     { id: 'alumni', value: counts.alumni, suffix: '', label: 'organisations where learners have worked', note: 'From “Our Students are working with”' },
-    { id: 'awards', value: awards.length, suffix: '', label: 'awards and recognitions listed', note: `${first}–${last}, as listed on the company website` },
+    { id: 'hours', value: 0, suffix: '', label: 'hours of training delivered', note: 'Awaiting management source figure', pending: true },
     { id: 'programmes', value: programmeCount, suffix: '', label: 'training programmes', note: `Across ${categoryCount} verified training areas` },
   ];
 }

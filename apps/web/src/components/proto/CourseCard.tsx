@@ -73,7 +73,7 @@ export function CourseCard({
     <article className="course-card" ref={tilt} style={{ ['--fam' as string]: cat.color }}>
       {photo ? (
         <div className="cc-img">
-          <Photo name={p.image || cat.photo} sizes="(max-width: 640px) 100vw, 380px" />
+          <Photo name={p.image || cat.photo} image={p.thumbnail ? { src: p.thumbnail.src, alt: p.thumbnail.alt, decorative: false, caption: '', focalX: 50, focalY: 50 } : undefined} sizes="(max-width: 640px) 100vw, 380px" />
         </div>
       ) : (
         <div className="cc-top" />

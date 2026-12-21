@@ -611,7 +611,7 @@ const header: TemplateSpec = {
         text('training', 'Practical training label', 'Practical Training', 30, { required: true }),
         text('placements', 'Placements label', 'Placements', 30, { required: true }),
         text('stories', 'Success stories label', 'Student Success Stories', 30, { required: true }),
-        text('tools', 'Tools label', 'Free Student Tools', 30, { required: true }),
+        text('tools', 'Tools label', 'Free Tools for Today', 30, { required: true }),
         text('contact', 'Contact label', 'Contact Us', 30, { required: true }),
         text('cta', 'Header button', 'Talk to a Counsellor', 30, { required: true }),
       ],
@@ -689,7 +689,7 @@ const footer: TemplateSpec = {
         text('heading', 'Heading', 'Discover', 40, { required: true }),
         linkItems('links', 'Links', [
           ['Find your career path', '/free-student-tools/career-path-finder'],
-          ['Free Student Tools', '/free-student-tools'],
+          ['Free Tools for Today', '/free-student-tools'],
           ['Placements', '/placements'],
           ['Student Success Stories', '/student-success-stories'],
           ['Compare Practical Training', '/compare'],

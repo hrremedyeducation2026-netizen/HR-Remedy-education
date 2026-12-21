@@ -585,7 +585,7 @@ export function SiteHeaderClient({ categories, searchDocs, copy }: { categories:
           Always mounted (one element): a conditional body-level sibling that mismatched during hydration was left
           orphaned by React and duplicated on client navigation. */}
       {(
-        <div className="strip">
+        <div className="strip" role="region" aria-label="Contact bar">
           <div className="wrap wrap-hdr">
             <ul className="strip-contact" aria-label="Contact the training desk">
               <li>

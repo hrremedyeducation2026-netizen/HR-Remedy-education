@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const PILLARS = [
   { path: '/hr-practical-training', keyword: /hr practical training/i, variants: ['/practical-hr-training', '/hr-training'] },
-  { path: '/clinical-research-practical-training', keyword: /clinical research course/i, variants: ['/clinical-research-training', '/clinical-research-course'] },
+  { path: '/clinical-research-course', keyword: /clinical research course/i, variants: ['/clinical-research-training', '/clinical-research-practical-training'] },
 ];
 
 for (const p of PILLARS) {
@@ -13,7 +13,7 @@ for (const p of PILLARS) {
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('h1')).toContainText(p.keyword);
       await expect(page).toHaveTitle(p.keyword);
-      await expect(page).toHaveTitle(/HR Remedy India/);
+      await expect(page).not.toHaveTitle(/HR Remedy/i);
       expect(await page.locator('link[rel=canonical]').getAttribute('href')).toMatch(new RegExp(`${p.path}$`));
       expect(await page.locator('meta[name=robots]').getAttribute('content')).toContain('index');
       const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');

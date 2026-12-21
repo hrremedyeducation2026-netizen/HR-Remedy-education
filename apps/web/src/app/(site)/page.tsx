@@ -14,7 +14,7 @@ import { Directors, ExpertModel } from '@/components/proto/People';
 import { StudentQuestions } from '@/components/proto/StudentQuestions';
 import { ToolGrid } from '@/components/proto/ToolGrid';
 import { Accordion } from '@/components/proto/ui';
-import { VideoCard } from '@/components/proto/VideoCard';
+import { VideoRows } from '@/components/proto/VideoRows';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { AnimatedHeading } from '@/animations/components/AnimatedHeading';
 import { HeroArtwork, HERO_ART_DEFAULT } from '@/components/home/HeroArtwork';
@@ -288,11 +288,7 @@ export default async function HomePage() {
               {c.stories.lede ? <p>{c.stories.lede}</p> : null}
             </div>
           </div>
-          <div className="grid g3">
-            {stories.slice(0, 3).map((v) => (
-              <VideoCard key={v.id} v={v} />
-            ))}
-          </div>
+          <VideoRows videos={stories} />
           {videos.playlistUrl === undefined ? <SuccessStoriesCta /> : <SuccessStoriesCta href={videos.playlistUrl || null} />}
           {c.stories.subheading ? <h3 style={{ marginTop: 32 }}>{c.stories.subheading}</h3> : null}
           <StudentSuccess />

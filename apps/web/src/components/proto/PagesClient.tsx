@@ -44,6 +44,7 @@ import { SuccessStoriesCta } from '@/components/home/SuccessStoriesCta';
 import type { ClaimOverride } from '@/lib/proto/stats';
 import { Accordion, Crumbs, DemoNote, Empty, Modal, PageHero, Photo, Tabs, Verify } from './ui';
 import { VideoCard } from './VideoCard';
+import { VideoRows } from './VideoRows';
 
 /* ───────────────────────── Placements ───────────────────────── */
 /** Section copy of a page from the visual CMS: copy[section][field] (defaults in lib/cms/visual/templates.ts). */
@@ -596,11 +597,7 @@ export function StoriesClient({ copy: c }: { copy: PageFields }) {
           {kind !== 'pictured' && (
             <>
               <h3>{c.list.videosHeading}</h3>
-              <div className="grid g3">
-                {vids.map((v) => (
-                  <VideoCard key={v.id} v={v} />
-                ))}
-              </div>
+              <VideoRows videos={vids} />
             </>
           )}
           {kind !== 'video' && (

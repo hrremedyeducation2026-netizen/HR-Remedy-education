@@ -144,7 +144,7 @@ export function LegacyStatistics({ programmeCount = 42, categoryCount = 6, id = 
 
   const counting = state === 'in' || state === 'in-quick';
   return (
-    <dl className="lstats" data-state={state} ref={box}>
+    <dl className="lstats" data-state={state} data-count={stats.length} style={{ ['--n' as string]: stats.length }} ref={box}>
       {stats.map((x, i) => (
         <div key={x.id} style={{ ['--i' as string]: i }}>
           <dt>{x.label}</dt>

@@ -1,0 +1,267 @@
+{
+  "hr/generalist": {
+    "file": "hr-generalist.webp",
+    "alt": "Illustration of an HR desk with four folders fanned out: hiring, administration, payroll and labour law",
+    "ready": true
+  },
+  "hr/pg-diploma-hrm": {
+    "file": "hr-pg-diploma-hrm.webp",
+    "alt": "Illustration of a staircase of landings with a graduation cap at the top, showing a path through HR management",
+    "ready": true
+  },
+  "hr/analytics": {
+    "file": "hr-analytics.webp",
+    "alt": "Illustration of employee icons flowing into a dashboard of bars and a trend line",
+    "ready": true
+  },
+  "hr/audit": {
+    "file": "hr-audit.webp",
+    "alt": "Illustration of an HR compliance checklist with a magnifying glass over one item",
+    "ready": true
+  },
+  "hr/payroll": {
+    "file": "hr-payroll.webp",
+    "alt": "Illustration of a payslip beside a coin stack and a pay-day calendar",
+    "ready": true
+  },
+  "hr/compensation-benefits": {
+    "file": "hr-compensation-benefits.webp",
+    "alt": "Illustration of a balance scale weighing coins against health and leave benefit icons",
+    "ready": true
+  },
+  "hr/performance-management": {
+    "file": "hr-performance-management.webp",
+    "alt": "Illustration of a three-arrow review cycle around a target with a rising arrow",
+    "ready": true
+  },
+  "hr/hr-business-partner": {
+    "file": "hr-hr-business-partner.webp",
+    "alt": "Illustration of a meeting table where one highlighted seat carries an HR badge in front of business charts",
+    "ready": true
+  },
+  "hr/advanced-hr-practices": {
+    "file": "hr-advanced-hr-practices.webp",
+    "alt": "Illustration of a chess board whose pieces are organisation-chart tiles, showing advanced HR strategy",
+    "ready": true
+  },
+  "hr/digital-hr": {
+    "file": "hr-digital-hr.webp",
+    "alt": "Illustration of a laptop and a phone showing an HR portal with a cloud symbol above",
+    "ready": true
+  },
+  "hr/ai-in-hr": {
+    "file": "hr-ai-in-hr.webp",
+    "alt": "Illustration of an AI chat bubble sorting a stack of CVs into two trays",
+    "ready": true
+  },
+  "hr/global-payroll": {
+    "file": "hr-global-payroll.webp",
+    "alt": "Illustration of a globe with payslips orbiting it, each marked with a different currency",
+    "ready": true
+  },
+  "digital-marketing/digital-marketing-with-ai": {
+    "file": "digital-marketing-digital-marketing-with-ai.webp",
+    "alt": "Illustration of a marketing funnel with an AI sparkle and channel icons dropping in",
+    "ready": true
+  },
+  "digital-marketing/seo": {
+    "file": "digital-marketing-seo.webp",
+    "alt": "Illustration of a search bar above three results with the top one highlighted and an upward arrow",
+    "ready": true
+  },
+  "digital-marketing/social-media-marketing": {
+    "file": "digital-marketing-social-media-marketing.webp",
+    "alt": "Illustration of a content calendar filled with post previews and floating like and share icons",
+    "ready": true
+  },
+  "digital-marketing/google-ads": {
+    "file": "digital-marketing-google-ads.webp",
+    "alt": "Illustration of a search ad card with a cursor clicking its button",
+    "ready": true
+  },
+  "digital-marketing/google-analytics": {
+    "file": "digital-marketing-google-analytics.webp",
+    "alt": "Illustration of a website traffic line chart above three metric tiles",
+    "ready": true
+  },
+  "digital-marketing/affiliate-marketing": {
+    "file": "digital-marketing-affiliate-marketing.webp",
+    "alt": "Illustration of two people joined by a link with coins travelling to the referrer",
+    "ready": true
+  },
+  "digital-marketing/meta-ads": {
+    "file": "digital-marketing-meta-ads.webp",
+    "alt": "Illustration of a phone showing an ad inside concentric audience-targeting rings",
+    "ready": true
+  },
+  "digital-marketing/performance-marketing": {
+    "file": "digital-marketing-performance-marketing.webp",
+    "alt": "Illustration of a pipeline from coin to ad to click to sale with a return-on-spend gauge",
+    "ready": true
+  },
+  "clinical-research/pg-diploma-clinical-research": {
+    "file": "clinical-research-pg-diploma-clinical-research.webp",
+    "alt": "Illustration of a timeline from lab flask to patient visit to final report ending in a graduation cap",
+    "ready": true
+  },
+  "clinical-research/clinical-trials": {
+    "file": "clinical-research-clinical-trials.webp",
+    "alt": "Illustration of a trial protocol clipboard beside a stethoscope and a visit schedule with phase markers",
+    "ready": true
+  },
+  "clinical-research/clinical-data-management": {
+    "file": "clinical-research-clinical-data-management.webp",
+    "alt": "Illustration of a case report form becoming a checked data grid and then a database",
+    "ready": true
+  },
+  "clinical-research/pharmacovigilance": {
+    "file": "clinical-research-pharmacovigilance.webp",
+    "alt": "Illustration of a pill bottle with a shield and a warning triangle over a safety case list",
+    "ready": true
+  },
+  "clinical-research/medical-coding": {
+    "file": "clinical-research-medical-coding.webp",
+    "alt": "Illustration of a medical report with arrows turning terms into short alphanumeric codes",
+    "ready": true
+  },
+  "clinical-research/regulatory-affairs": {
+    "file": "clinical-research-regulatory-affairs.webp",
+    "alt": "Illustration of a stack of submission binders with an approval stamp in front of an agency building",
+    "ready": true
+  },
+  "clinical-research/medical-writing": {
+    "file": "clinical-research-medical-writing.webp",
+    "alt": "Illustration of a study report with headings and a table, a pen and a journal cover behind it",
+    "ready": true
+  },
+  "pharmaceutical/sales-marketing": {
+    "file": "pharmaceutical-sales-marketing.webp",
+    "alt": "Illustration of a sales representative showing a product leaflet on a tablet to a doctor",
+    "ready": true
+  },
+  "pharmaceutical/brand-management": {
+    "file": "pharmaceutical-brand-management.webp",
+    "alt": "Illustration of a medicine pack in front of a brand positioning grid with a megaphone",
+    "ready": true
+  },
+  "pharmaceutical/quality-control-assurance": {
+    "file": "pharmaceutical-quality-control-assurance.webp",
+    "alt": "Illustration of a microscope and test tubes beside a batch certificate with a tick",
+    "ready": true
+  },
+  "pharmaceutical/production-manufacturing": {
+    "file": "pharmaceutical-production-manufacturing.webp",
+    "alt": "Illustration of a conveyor carrying tablets and blister packs past a plant operator",
+    "ready": true
+  },
+  "data-science/python": {
+    "file": "data-science-python.webp",
+    "alt": "Illustration of a code editor with a snake curling into a loop arrow",
+    "ready": true
+  },
+  "data-science/data-analytics": {
+    "file": "data-science-data-analytics.webp",
+    "alt": "Illustration of a spreadsheet turning into bar, line and pie charts",
+    "ready": true
+  },
+  "data-science/machine-learning": {
+    "file": "data-science-machine-learning.webp",
+    "alt": "Illustration of a scatter plot with a fitted curve and a training-loop arrow",
+    "ready": true
+  },
+  "data-science/artificial-intelligence": {
+    "file": "data-science-artificial-intelligence.webp",
+    "alt": "Illustration of a processor chip with a glowing core and circuit traces",
+    "ready": true
+  },
+  "data-science/deep-learning": {
+    "file": "data-science-deep-learning.webp",
+    "alt": "Illustration of a layered neural network with an image as input",
+    "ready": true
+  },
+  "data-science/generative-ai": {
+    "file": "data-science-generative-ai.webp",
+    "alt": "Illustration of a text prompt turning through sparkles into a generated picture",
+    "ready": true
+  },
+  "entrepreneurship/business-start-up": {
+    "file": "entrepreneurship-business-start-up.webp",
+    "alt": "Illustration of a lightbulb leading to a small open storefront",
+    "ready": true
+  },
+  "entrepreneurship/profitable-small-business": {
+    "file": "entrepreneurship-profitable-small-business.webp",
+    "alt": "Illustration of a shop ledger with a rising profit line over coins",
+    "ready": true
+  },
+  "entrepreneurship/entrepreneurship-training": {
+    "file": "entrepreneurship-entrepreneurship-training.webp",
+    "alt": "Illustration of a founder presenting a slide to three seated panel members",
+    "ready": true
+  },
+  "entrepreneurship/start-up-india-scheme": {
+    "file": "entrepreneurship-start-up-india-scheme.webp",
+    "alt": "Illustration of a scheme guidance document with a seal and flag over an outline map of India",
+    "ready": true
+  },
+  "entrepreneurship/start-up-india-learning-programme": {
+    "file": "entrepreneurship-start-up-india-learning-programme.webp",
+    "alt": "Illustration of a winding learning path with four milestone flags starting from a book",
+    "ready": true
+  },
+  "finance/finance": {
+    "file": "finance-finance.webp",
+    "alt": "Illustration of a balance sheet with a calculator and a stack of coins",
+    "ready": true
+  },
+  "supply-chain-management/scm": {
+    "file": "supply-chain-management-scm.webp",
+    "alt": "Illustration of a route linking a factory, a warehouse, a truck and a shop",
+    "ready": true
+  },
+  "marketing/marketing": {
+    "file": "marketing-marketing.webp",
+    "alt": "Illustration of a pin board with three customer persona cards joined to a brand mark",
+    "ready": true
+  },
+  "operations-management/operations": {
+    "file": "operations-management-operations.webp",
+    "alt": "Illustration of a process flowchart over a factory floor plan with a performance dial",
+    "ready": true
+  },
+  "healthcare-management/healthcare-mgmt": {
+    "file": "healthcare-management-healthcare-mgmt.webp",
+    "alt": "Illustration of a hospital reception desk with a dotted patient path through three rooms",
+    "ready": true
+  },
+  "international-business/intl-business": {
+    "file": "international-business-intl-business.webp",
+    "alt": "Illustration of a container ship below a globe with a trade document",
+    "ready": true
+  },
+  "information-technology/it": {
+    "file": "information-technology-it.webp",
+    "alt": "Illustration of a server rack beside a network diagram and a terminal prompt",
+    "ready": true
+  },
+  "artificial-intelligence/ai-tech": {
+    "file": "artificial-intelligence-ai-tech.webp",
+    "alt": "Illustration of a robotic hand touching a chat window with chip icons orbiting",
+    "ready": true
+  },
+  "cloud-technology/cloud": {
+    "file": "cloud-technology-cloud.webp",
+    "alt": "Illustration of a cloud with data arrows going to and from three servers",
+    "ready": true
+  },
+  "data-science/pg-diploma-data-science": {
+    "file": "data-science-pg-diploma-data-science.webp",
+    "alt": "Illustration of tables, a model graph and a dashboard in a row with a graduation cap above",
+    "ready": true
+  },
+  "pharmaceutical/pg-diploma-pharma-management": {
+    "file": "pharmaceutical-pg-diploma-pharma-management.webp",
+    "alt": "Illustration of the pharma value chain from pill to factory to truck to pharmacy ending in a graduation cap",
+    "ready": true
+  }
+}
