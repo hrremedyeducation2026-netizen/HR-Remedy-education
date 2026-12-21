@@ -1,11 +1,11 @@
-import { BRAND } from '@hrri/shared';
+import { BRAND, yearsOfHeritage } from '@hrri/shared';
 import SHOW from './data/companies-showcase.json';
 
 /**
  * Homepage statistics (the five green-and-gold cards below the hero). Single source of truth.
  *
  * Every number is derived from verified data, never typed in by hand:
- * - years: current year − founding year (2007, Pune). Rolls over automatically each January.
+ * - years: year of operation (founding year 2007 counts as year one, see yearsOfHeritage). Rolls over each January.
  * - clients / alumni employers: counts from the company-website showcase (scripts/legacy/build_companies.py).
  *   They are two different lists and are deliberately never added together.
  * - hours: pending until management supplies the training-hours source figure; hidden, never invented.
@@ -85,7 +85,7 @@ export function highlightStats({
 
 function computedStats({ programmeCount, categoryCount, now }: { programmeCount: number; categoryCount: number; now: Date }): HighlightStat[] {
   const counts = (SHOW as { counts: { clients: number; alumni: number } }).counts;
-  const years = Math.max(0, now.getFullYear() - BRAND.foundingYear);
+  const years = yearsOfHeritage(now);
   return [
     { id: 'years', value: years, suffix: '+', label: 'years since HR Remedy India was founded', note: `Founded in ${BRAND.foundingYear}, Pune` },
     { id: 'clients', value: counts.clients, suffix: '', label: 'organisations listed as clients', note: 'From the client showcase on hrremedyindia.com' },

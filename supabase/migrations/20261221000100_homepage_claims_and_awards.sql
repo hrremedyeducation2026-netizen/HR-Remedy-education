@@ -1,4 +1,4 @@
--- Homepage claims: management-provided figures (20 years, 1250 clients, 1 Lakh learner organisations), recorded as
+-- Homepage claims: management-provided figures (20+ years, 1250 clients, 1 Lakh learner organisations), recorded as
 -- verification "management" (never "verified"). The awards card leaves the homepage; a hidden, pending hours claim holds
 -- its place until management supplies the training-hours figure. Also replaces the 24-entry awards list with the 32 entries
 -- from management's "Awards & Recognition" document. NOT applied automatically: review, then run.
@@ -12,7 +12,7 @@ declare
 begin
   -- Repeatable: a claim that already contains the patch is skipped, so a second run changes nothing.
   for r in select * from (values
-    ('years', $p${"mode": "manual", "value": "20", "suffix": "", "label": "years of operation", "note": "Now in our 20th year (management-provided figure)", "verification": "management", "evidence": "Figure supplied by HR Remedy India management; no supporting documentation reviewed yet."}$p$::jsonb),
+    ('years', $p${"mode": "manual", "value": "20", "suffix": "+", "label": "years of operation", "note": "Management-provided figure", "verification": "management", "evidence": "Figure supplied by HR Remedy India management; no supporting documentation reviewed yet."}$p$::jsonb),
     ('clients', $p${"mode": "manual", "value": "1250", "suffix": "", "note": "Management-provided figure", "verification": "management", "evidence": "Figure supplied by HR Remedy India management; no supporting documentation reviewed yet."}$p$::jsonb),
     ('alumni', $p${"mode": "manual", "value": "1", "suffix": " Lakh", "note": "Management-provided figure", "verification": "management", "evidence": "Figure supplied by HR Remedy India management; no supporting documentation reviewed yet."}$p$::jsonb),
     ('awards', $p${"visible": false, "note": "Replaced on the homepage by the hours card; the awards list stays on its own page"}$p$::jsonb)

@@ -20,6 +20,8 @@ const PLAYED = new Set<string>();
  * by crawlers); GSAP writes straight to the text node, so there is no React re-render per frame.
  * Without `run`, it starts itself when scrolled into view; with `run`, the parent decides when.
  */
+const fmtNum = (n: number, group: boolean) => (group ? n.toLocaleString('en-IN') : String(n));
+
 export function CountUp({
   value,
   suffix = '',
@@ -27,8 +29,11 @@ export function CountUp({
   delay = 0,
   onceKey,
   from = 0,
+  group = false,
 }: {
   value: number;
+  /** Indian digit grouping (1,250). Off by default so years such as 2007 stay ungrouped. */
+  group?: boolean;
   suffix?: string;
   run?: boolean;
   delay?: number;
@@ -49,17 +54,17 @@ export function CountUp({
       animated.current = true;
       if (onceKey) PLAYED.add(onceKey);
       const counter = { v: from };
-      node.nodeValue = `${from}${suffix}`;
+      node.nodeValue = `${fmtNum(from, group)}${suffix}`;
       tween = gsap.to(counter, {
         v: value,
         delay,
         duration: DURATION.counter,
         ease: 'power3.out',
         onUpdate: () => {
-          node.nodeValue = `${Math.round(counter.v)}${suffix}`;
+          node.nodeValue = `${fmtNum(Math.round(counter.v), group)}${suffix}`;
         },
         onComplete: () => {
-          node.nodeValue = `${value}${suffix}`;
+          node.nodeValue = `${fmtNum(value, group)}${suffix}`;
         },
       });
     };
@@ -79,15 +84,15 @@ export function CountUp({
     return () => {
       io?.disconnect();
       tween?.kill();
-      node.nodeValue = `${value}${suffix}`;
+      node.nodeValue = `${fmtNum(value, group)}${suffix}`;
     };
-  }, [value, suffix, run, delay, onceKey, from]);
+  }, [value, suffix, run, delay, onceKey, from, group]);
 
   // Reserve the final width so counting never shifts the layout.
-  const widthCh = `${String(value).length + suffix.length}ch`;
+  const widthCh = `${fmtNum(value, group).length + suffix.length}ch`;
   return (
     <span ref={ref} aria-hidden="true" className="cu" style={{ display: 'inline-block', minWidth: widthCh, fontVariantNumeric: 'tabular-nums' }}>
-      {`${value}${suffix}`}
+      {`${fmtNum(value, group)}${suffix}`}
     </span>
   );
 }
@@ -150,10 +155,10 @@ export function LegacyStatistics({ programmeCount = 42, categoryCount = 6, id = 
           <dt>{x.label}</dt>
           <dd className="lstat-n" data-claim={x.id}>
             {x.prefix ? <span aria-hidden="true">{x.prefix}</span> : null}
-            <CountUp value={x.value} suffix={x.suffix} run={counting} delay={state === 'in' ? 0.15 + i * 0.1 : i * 0.08} />
+            <CountUp value={x.value} suffix={x.suffix} group run={counting} delay={state === 'in' ? 0.15 + i * 0.1 : i * 0.08} />
             <span className="sr-only">
               {x.prefix}
-              {x.value}
+              {x.value.toLocaleString('en-IN')}
               {x.suffix}
             </span>
           </dd>
