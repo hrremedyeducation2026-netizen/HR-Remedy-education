@@ -10,12 +10,12 @@ import {
   siHuggingface, siJavascript, siJenkins, siJira, siJupyter, siKubernetes, siLangchain, siLinkedin, siLinux, siLooker,
   siMailchimp, siMeta, siMongodb, siN8n, siNodedotjs, siNotion, siNumpy, siOdoo, siOpenai, siOpenjdk, siOracle, siPandas,
   siPostgresql, siPostman, siPython, siPytorch, siQuickbooks, siR, siReact, siSalesforce, siSap, siScikitlearn, siSemrush,
-  siGoogle, siTableau, siTensorflow, siTerraform, siTrello, siTypescript, siWordpress, siZoho, siMysql,
+  siGoogle, siTableau, siBuffer, siHootsuite, siYoast, siWoocommerce, siYoutube, siTensorflow, siTerraform, siTrello, siTypescript, siWordpress, siZoho, siMysql,
 } from 'simple-icons';
 import type { FamilyId } from './types';
 
 export interface Logo { path: string; hex: string; }
-export interface SoftwareTool { id: string; name: string; logo: Logo | null; purpose: string; application: string; activity: string; skills: string[]; }
+export interface SoftwareTool { id: string; name: string; logo: Logo | null; purpose: string; application: string; activity: string; skills: string[]; /** Grouping in the technology library. */ category?: string; /** Where the mark or icon comes from. */ source?: string; }
 
 const L = (i: { path: string; hex: string }): Logo => ({ path: i.path, hex: i.hex });
 const T = (id: string, name: string, logo: Logo | null, purpose: string, application: string, activity: string, skills: string[]): SoftwareTool => ({ id, name, logo, purpose, application, activity, skills });
@@ -102,6 +102,27 @@ export const SOFTWARE: Record<string, SoftwareTool> = Object.fromEntries([
   T('ghactions', 'GitHub Actions', L(siGithubactions), 'CI/CD automation.', 'Testing and deploying code automatically.', 'Building a test-and-deploy pipeline.', ['CI/CD', 'Automation']),
   T('jenkins', 'Jenkins', L(siJenkins), 'Automation server for CI/CD.', 'Build and deployment pipelines.', 'Running a build pipeline.', ['Pipelines']),
   T('grafana', 'Grafana', L(siGrafana), 'Monitoring dashboards.', 'Watching system health and alerts.', 'Building a monitoring dashboard.', ['Metrics', 'Alerts']),
+  // ── Tools named in the official brochures (2026). Marks are Simple Icons (CC0) where the collection has the brand;
+  // every other product shows a neutral semantic icon with its full name until management supplies approved artwork.
+  T('zohoapp', 'Zoho', L(siZoho), 'Business software suite.', 'CRM, marketing and operations workflows.', 'Using the suite as shown in the brochure.', ['CRM']),
+  T('buffer', 'Buffer', L(siBuffer), 'Social media scheduling.', 'Planning and publishing social posts.', 'Scheduling a month of posts.', ['Scheduling']),
+  T('hootsuite', 'Hootsuite', L(siHootsuite), 'Social media management.', 'Publishing and monitoring several social accounts.', 'Managing a content calendar.', ['Scheduling', 'Monitoring']),
+  T('yoast', 'Yoast SEO', L(siYoast), 'WordPress SEO plugin.', 'Optimising page titles, descriptions and readability.', 'Optimising a page in WordPress.', ['On-page SEO']),
+  T('woocommerce', 'WooCommerce', L(siWoocommerce), 'Online store plugin for WordPress.', 'Running a small online shop.', 'Setting up a product page.', ['E-commerce']),
+  T('youtubestudio', 'YouTube Studio', L(siYoutube), 'Channel management for YouTube.', 'Uploading, optimising and measuring videos.', 'Reviewing channel analytics.', ['Video SEO']),
+  T('screamingfrog', 'Screaming Frog', null, 'Website crawler for SEO audits.', 'Finding broken links and missing tags.', 'Crawling a sample site.', ['Technical SEO']),
+  T('woorank', 'WooRank', null, 'Website SEO review.', 'Quick SEO scoring of a site.', 'Reviewing a sample site.', ['SEO audit']),
+  T('ubersuggest', 'Ubersuggest', null, 'Keyword research.', 'Finding keyword ideas and volumes.', 'Building a keyword list.', ['Keywords']),
+  T('spyfu', 'SpyFu', null, 'Competitor keyword research.', 'Seeing which keywords competitors use.', 'Comparing two competitors.', ['Competitor research']),
+  T('seoquake', 'SEOquake', null, 'Browser SEO toolbar.', 'Checking SEO signals on any page.', 'Auditing a page.', ['On-page SEO']),
+  T('seoptimer', 'SEOptimer', null, 'Website SEO audit.', 'Generating a site audit report.', 'Running an audit.', ['SEO audit']),
+  T('gtmetrix', 'GTmetrix', null, 'Page speed testing.', 'Measuring and improving page load speed.', 'Testing a page.', ['Performance']),
+  T('matplotlib', 'Matplotlib', null, 'Python charting library.', 'Plotting data in Python.', 'Drawing charts from a dataset.', ['Charts']),
+  T('seaborn', 'Seaborn', null, 'Python statistical charts.', 'Drawing statistical charts in Python.', 'Charting a dataset.', ['Charts']),
+  T('naukri', 'Naukri', null, 'Job portal.', 'Sourcing candidates.', 'Practising candidate search.', ['Sourcing']),
+  T('foundit', 'Foundit', null, 'Job portal.', 'Sourcing candidates.', 'Practising candidate search.', ['Sourcing']),
+  T('darwinbox', 'Darwinbox', null, 'HRMS platform.', 'Core HR, leave and payroll workflows.', 'Working through sample HRMS workflows.', ['HRMS']),
+  T('copilot', 'Microsoft Copilot', null, 'AI assistant.', 'Drafting and analysing with AI.', 'Using AI assistance on HR tasks.', ['AI assistance']),
 ].map((t) => [t.id, t]));
 
 /** Tools per training area. `named` must appear on an HR Remedy India programme page. */
@@ -124,6 +145,20 @@ export const FAMILY_TOOLS: Record<FamilyId, { named: string[]; common: string[] 
 };
 
 /**
+ * Tools taught per programme, from the official brochures. Ids point into SOFTWARE; names printed in the
+ * brochure but not software (MedDRA, WHODD dictionaries; techniques such as Boolean search) stay in the page's text list.
+ * "Google Data Studio" (brochure) is Looker Studio today; "Facebook Ads" is Meta Ads Manager. The CMS can override any of this.
+ */
+export const PROGRAMME_TOOLS: Record<string, { named: string[]; common: string[] }> = {
+  'advanced-hr-practices': { named: ['excel', 'powerbi'], common: [] },
+  'data-analytics': { named: ['excel', 'sql', 'python', 'pandas', 'numpy', 'matplotlib', 'seaborn', 'powerbi', 'tableau'], common: [] },
+  'digital-marketing-with-ai': { named: ['buffer', 'zohoapp', 'canva', 'semrush', 'mailchimp', 'ahrefs', 'gtrends', 'hubspot', 'hootsuite', 'yoast', 'googleads', 'screamingfrog', 'wordpress', 'woorank', 'ubersuggest', 'spyfu', 'gsc', 'looker', 'seoquake', 'meta', 'youtubestudio', 'woocommerce', 'seoptimer', 'ga', 'gtmetrix'], common: [] },
+  generalist: { named: ['naukri', 'foundit', 'keka', 'darwinbox', 'excel'], common: [] },
+  'pg-diploma-hrm': { named: ['naukri', 'foundit', 'keka', 'darwinbox', 'excel', 'powerbi', 'chatgpt', 'copilot'], common: [] },
+  'pg-diploma-data-science': { named: ['excel', 'sql', 'python', 'pandas', 'numpy', 'matplotlib', 'seaborn', 'powerbi', 'tensorflow', 'pytorch', 'chatgpt', 'aws', 'azure', 'gcp'], common: [] },
+};
+
+/**
  * Professional semantic icons (lucide-react, ISC licence) for products whose official marks are not in the
  * open Simple Icons collection (Microsoft, Workday, Keka, greytHR, Tally, SAS, REDCap, Medidata, Ahrefs) and for
  * generic technologies (SQL). The tile always shows the full product name, and the CMS technology library
@@ -134,6 +169,8 @@ export const SEMANTIC_ICON: Record<string, SemanticIcon> = {
   excel: 'sheet', powerbi: 'chart', teams: 'meeting', dynamics: 'erp', msproject: 'timeline', azure: 'cloud', vscode: 'code',
   workday: 'people', keka: 'payroll', greythr: 'payroll', ahrefs: 'search', tally: 'ledger', sas: 'stats', redcap: 'form',
   medidata: 'trial', sql: 'database',
+  screamingfrog: 'search', woorank: 'search', ubersuggest: 'search', spyfu: 'search', seoquake: 'search', seoptimer: 'search', gtmetrix: 'stats',
+  matplotlib: 'chart', seaborn: 'chart', naukri: 'people', foundit: 'people', darwinbox: 'payroll', copilot: 'code',
 };
 
 /** Tool ids whose official artwork still has to be supplied (for the management checklist). */

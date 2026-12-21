@@ -1,6 +1,7 @@
 import type { Faq, ModuleOutline, Programme, VerificationLevel } from '@hrri/shared';
 import { CATEGORIES } from './categories';
 import proposed from '../data/proposed-programmes.json' with { type: 'json' };
+import { applyBrochure, BROCHURE_OVERLAYS } from './brochures';
 
 const OFFICIAL = 'https://www.hrremedyindia.com/';
 const VERIFIED_ON = '2026-12-14';
@@ -1463,7 +1464,62 @@ function buildProposed(p: ProposedRaw, i: number): Programme {
   };
 }
 
-export const PROGRAMMES: Programme[] = [...DEFS.map(build), ...(proposed as ProposedRaw[]).map(buildProposed)];
+const BASE: Programme[] = [...DEFS.map(build), ...(proposed as ProposedRaw[]).map(buildProposed)];
+
+// New brochure programmes start as drafts: unambiguous in the brochure, but an editor publishes them.
+const NEW_RELATED: Record<string, string[]> = {
+  'pg-diploma-data-science': ['data-analytics', 'machine-learning', 'generative-ai'],
+  'pg-diploma-pharma-management': ['sales-marketing', 'production-manufacturing', 'quality-control-assurance', 'brand-management'],
+};
+function buildFromBrochure(o: (typeof BROCHURE_OVERLAYS)[number], i: number): Programme {
+  const fam = FAMILY_DEFAULTS[o.categorySlug];
+  const cat = CATEGORIES.find((c) => c.slug === o.categorySlug)!;
+  const f = o.fields;
+  const base: Programme = {
+    slug: o.slug,
+    code: `BRO-${i + 1}`,
+    categorySlug: o.categorySlug,
+    title: f.title ?? o.slug,
+    shortTitle: f.shortTitle ?? f.title ?? o.slug,
+    summary: f.summary ?? '',
+    intro: f.summary ? [f.summary] : [],
+    learn: [],
+    suits: [],
+    practise: [],
+    modules: [],
+    tools: [],
+    projects: [],
+    careers: cat.careers,
+    eligibility: cat.eligibility,
+    duration: f.duration ?? null,
+    modes: fam.modes,
+    delivery: fam.delivery,
+    certificate: f.certificate ?? fam.certificate,
+    fee: null,
+    faqs: [FEE_FAQ],
+    keywords: [f.title ?? o.slug],
+    image: fam.image[0],
+    verification: 'source_checked',
+    status: 'draft',
+    featured: false,
+    officialUrl: null,
+    sourceNotes: `Imported from the official brochure (${o.source}). Draft: review and publish in the CMS.`,
+    missingInfo: ['Management approval to publish', 'Eligibility', 'Fee', 'Mode and timings'],
+    relatedSlugs: NEW_RELATED[o.slug] ?? [],
+    updatedAt: VERIFIED_ON,
+    seo: { title: f.title ?? o.slug, description: f.seoDescription ?? f.summary ?? '', h1: f.title ?? o.slug, primaryKeyword: (f.title ?? o.slug).toLowerCase(), secondaryKeywords: [], noindex: true },
+  };
+  return applyBrochure(base, o);
+}
+
+const NEW_OVERLAYS = BROCHURE_OVERLAYS.filter((o) => o.action === 'new');
+export const PROGRAMMES: Programme[] = [
+  ...BASE.map((p) => {
+    const o = BROCHURE_OVERLAYS.find((x) => x.action === 'enrich' && x.slug === p.slug && x.categorySlug === p.categorySlug);
+    return o ? applyBrochure(p, o) : p;
+  }),
+  ...NEW_OVERLAYS.map(buildFromBrochure),
+];
 export const PUBLISHED_PROGRAMMES = PROGRAMMES.filter((p) => p.status === 'published');
 export const getProgramme = (category: string, slug: string) => PROGRAMMES.find((p) => p.categorySlug === category && p.slug === slug);
 export const programmePath = (p: Pick<Programme, 'categorySlug' | 'slug'>) => `/training/${p.categorySlug}/${p.slug}`;

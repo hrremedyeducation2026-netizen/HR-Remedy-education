@@ -8,9 +8,11 @@ import { LandingView } from '@/components/landing/LandingView';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
 import { CompareButton, SaveButton } from '@/components/proto/CourseCard';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
+import { Curriculum } from '@/components/proto/Curriculum';
 import { Accordion, Crumbs, Photo } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ToolLogos } from '@/components/proto/ToolLogos';
+import { PROGRAMME_TOOLS } from '@/lib/proto/software';
 import { getSiteContent } from '@/lib/cms/site-content';
 import { fillDeep, getPageCopy, getSharedCopy } from '@/lib/cms/visual/server';
 import { getCatalogue, getCategoryPage, getLanding, getLandingPages, getProgrammePage } from '@/lib/data';
@@ -97,8 +99,8 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
   const fam = { ...familyDefaults(famId, { EXPERTISE, STAGE_EXAMPLES }), ...content?.copy[`fam-${famId}`] };
   const t = fillDeep(labels.copy['programme-page'], { category: catName, programme: p.title, count: p.modules.length }) as Record<string, string>;
   const MODE_LABEL: Record<string, string> = { classroom: t.modeClassroom, online: t.modeOnline, hybrid: t.modeHybrid };
-  // Logos show here only once tools are assigned to this programme in the CMS.
-  const hasOwnTools = !!content?.tech?.areas?.some((a) => a.area === p.slug);
+  // Logos show for programmes with tools named in their brochure, or assigned in the CMS (CMS wins).
+  const hasOwnTools = !!content?.tech?.areas?.some((a) => a.area === p.slug) || !!PROGRAMME_TOOLS[p.slug];
   const key = `${p.categorySlug}/${p.slug}`;
   const verified = p.verification === 'source_checked';
 
@@ -246,20 +248,7 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
               </span>
             </div>
             {p.modules.length > 0 ? (
-              <Accordion
-                numbered
-                defaultOpen={0}
-                items={p.modules.map((m) => ({
-                  title: m.title,
-                  body: (
-                    <ul>
-                      {m.items.map((x) => (
-                        <li key={x}>{x}</li>
-                      ))}
-                    </ul>
-                  ),
-                }))}
-              />
+              <Curriculum modules={p.modules} expandLabel={t.expandAll ?? 'Expand all'} collapseLabel={t.collapseAll ?? 'Collapse all'} hoursLabel={t.hoursUnit ?? 'hours'} />
             ) : (
               <p className="muted">{t.modulesEmpty}</p>
             )}
@@ -274,6 +263,16 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
                 </span>
               ))}
             </div>
+            {p.highlights && p.highlights.length > 0 && (
+              <>
+                <h3>{t.highlightsHeading ?? 'What students will practise'}</h3>
+                <ul className="tick-list">
+                  {p.highlights.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </>
+            )}
             {p.practise.length > 0 ? (
               <ul className="tick-list" style={{ marginTop: 16 }}>
                 {p.practise.map((x) => (
@@ -305,6 +304,12 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
+              </>
+            )}
+            {p.assessment && (
+              <>
+                <h3>{t.assessmentHeading ?? 'Assessment and projects'}</h3>
+                <p>{p.assessment}</p>
               </>
             )}
             {hasOwnTools ? <ToolLogos fam={famId} slug={p.slug} /> : null}
@@ -356,6 +361,7 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
                 </div>
               ))}
             </div>
+            {p.careerNote && <p style={{ marginTop: 16 }}>{p.careerNote}</p>}
             <h3 style={{ marginTop: 24 }}>{t.placementHeading}</h3>
             <p>
               {t.placementText} <Link href="/placements">{t.placementLink}</Link>.

@@ -5,10 +5,20 @@ export interface Faq {
   q: string;
   a: string;
 }
+export interface ModuleGroup {
+  title: string;
+  items: string[];
+}
 export interface ModuleOutline {
   title: string;
   items: string[];
   hours?: number;
+  /** Brochure objective for the module, kept in the brochure's own words. */
+  objective?: string;
+  /** Titled sub-sections (sub-modules, sessions or phases) in brochure order. */
+  groups?: ModuleGroup[];
+  keyTopics?: string[];
+  tools?: string[];
 }
 export interface Career {
   role: string;
@@ -56,6 +66,10 @@ export interface Programme {
   suits: string[];
   practise: string[];
   modules: ModuleOutline[];
+  highlights?: string[];
+  careerNote?: string;
+  assessment?: string;
+  brochureSource?: string;
   tools: string[];
   projects: string[];
   careers: Career[];

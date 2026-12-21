@@ -15,3 +15,6 @@ tests/
 docs/
 *.log
 *.tsbuildinfo
+
+# Raw source brochures: never deploy
+courses data/

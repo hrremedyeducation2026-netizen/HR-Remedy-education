@@ -1,0 +1,307 @@
+{
+ "slug": "pg-diploma-hrm",
+ "categorySlug": "hr",
+ "action": "enrich",
+ "source": "PG Diploma brochure (29 pages), pages 11-26",
+ "fields": {
+  "modules": [
+   {
+    "title": "Strategic Human Resource Management (SHRM)",
+    "hours": 8,
+    "objective": "To introduce learners to HR fundamentals and explain how HR supports organisational goals.",
+    "items": [
+     "S1: Introduction to HRM, evolution of HR, HR department structure, HR roles and responsibilities (2h)",
+     "S2: Employee lifecycle, HR policies, HR processes and HR's role in organisational effectiveness (2h)",
+     "S3: Business objectives, organisational structure, vision, mission and alignment of basic HR objectives with business goals (2h)",
+     "S4: Introduction to workforce planning, HR planning, employee retention and HR metrics (2h)"
+    ],
+    "keyTopics": [
+     "Fundamentals of Human Resource Management",
+     "HR department structure and responsibilities",
+     "Employee lifecycle and HR policies",
+     "Business objectives and HR alignment",
+     "Basic workforce planning",
+     "Introduction to HR metrics",
+     "HR career ladder: HR Executive → HR Officer → HR Manager → HR Business Partner → CHRO"
+    ]
+   },
+   {
+    "title": "Recruitment & Selection",
+    "hours": 20,
+    "objective": "To enable learners to understand and execute the recruitment process, from vacancy approval to candidate joining.",
+    "items": [
+     "S1: Recruitment fundamentals, recruitment lifecycle and recruiter responsibilities (1h)",
+     "S2: Manpower planning, vacancy approval and Manpower Requisition Form (MRF) (1h)",
+     "S3: Job analysis, Job Description (JD) and Job Specification (1h)",
+     "S4: Recruitment sources: job portals, LinkedIn, referrals, consultants and campus hiring (1h)",
+     "S5: Sourcing strategies, Boolean search and keyword search (1h)",
+     "S6: Resume screening, shortlisting and candidate eligibility criteria (1h)",
+     "S7: Candidate calling, screening questions, salary expectations and notice period (1h)",
+     "S8: Interview scheduling and hiring-manager coordination (1h)",
+     "S9: Interview formats, behavioural questions and competency-based interviews (1h)",
+     "S10: Interview evaluation, selection decisions and candidate feedback (1h)",
+     "S11: Reference checks and background verification coordination (1h)",
+     "S12: Salary negotiation, offer approval and offer release (1h)",
+     "S13: Pre-joining follow-up, joining confirmation and candidate engagement (1h)",
+     "S14: ATS workflow, candidate status management and database maintenance (1h)",
+     "S15: Recruitment funnel, source effectiveness and vacancy ageing (1h)",
+     "S16: Recruitment MIS, time-to-hire and cost-per-hire (1h)",
+     "S17: Campus hiring, bulk recruitment and walk-in drives (1h)",
+     "S18: Recruitment agency coordination, client requirements and service-level expectations (1h)",
+     "S19: Recruitment ethics, candidate confidentiality and professional communication (1h)",
+     "S20: End-to-end recruitment workflow and process documentation (1h)"
+    ],
+    "keyTopics": [
+     "Recruitment lifecycle and hiring process",
+     "Manpower planning and requisitions",
+     "JD preparation and competencies",
+     "Selection, reference checks and offers",
+     "Candidate sourcing and Boolean search",
+     "Initial screening and interview coordination",
+     "Campus and bulk recruitment",
+     "Resume screening and shortlisting",
+     "ATS and recruitment reporting"
+    ],
+    "tools": [
+     "Software exposure: Naukri / Foundit",
+     "ATS (live client for recruitment)"
+    ]
+   },
+   {
+    "title": "HR Operations / HR Admin/ Core HR",
+    "hours": 22,
+    "objective": "To prepare learners for routine HR Generalist and HR Operations responsibilities across the employee lifecycle.",
+    "items": [
+     "S1: HR Operations and HR Generalist role, employee lifecycle and HR service delivery (2h)",
+     "S2: Pre-joining formalities, joining documentation, onboarding and induction (2h)",
+     "S3: Employee master data, employee files, HR letters and document management (2h)",
+     "S4: Attendance, leave, shift schedules, regularisation and absenteeism administration (2h)",
+     "S5: Employee queries, HR helpdesk, grievance recording and employee communication (2h)",
+     "S6: Employee engagement activities, HR calendar and employee communication (2h)",
+     "S7: Probation, confirmation, transfers, promotions and employee lifecycle changes (2h)",
+     "S8: Training Needs Analysis (TNA), training calendar and training coordination (2h)",
+     "S9: Training & Development: nominations, attendance, feedback and training records (2h)",
+     "S10: HR policies, employee handbook, HR SOPs and document control (2h)",
+     "S11: Resignation, notice period, exit interviews, clearance and employee file closure (2h)"
+    ],
+    "keyTopics": [
+     "HR Generalist responsibilities",
+     "Joining, onboarding and induction",
+     "Employee master data and files",
+     "HR letters and documentation",
+     "Attendance, leave and shift administration",
+     "Grievance recording and engagement",
+     "Probation, confirmation and changes",
+     "Training Needs Analysis and T&D",
+     "HR policies, SOPs and document control",
+     "Resignation and exit management"
+    ],
+    "tools": [
+     "HRMS/HRIS workflows (Keka & Darwinbox)",
+     "employee master data",
+     "leave and attendance trackers",
+     "employee documentation"
+    ]
+   },
+   {
+    "title": "Prevention of Sexual Harassment (POSH)",
+    "hours": 2,
+    "objective": "To develop awareness of workplace sexual harassment, employee rights and responsibilities, and complaint-handling procedures. Outcome: A safe, compliant workplace built on awareness, clear rights and a confidential complaint process",
+    "items": [
+     "S1: POSH Act overview, workplace harassment, examples of inappropriate conduct, employee rights and responsibilities, Internal Committee (IC), complaint procedure, confidentiality and employer responsibilities (2h)"
+    ],
+    "keyTopics": [
+     "Workplace sexual harassment and inappropriate conduct",
+     "POSH Act fundamentals",
+     "Employee and employer responsibilities",
+     "Internal Committee (IC)",
+     "Complaint reporting and handling process",
+     "Confidentiality and non-retaliation"
+    ]
+   },
+   {
+    "title": "Payroll & Statutory Compliance",
+    "hours": 24,
+    "objective": "To introduce learners to payroll processing, salary structures, statutory deductions and payroll compliance documentation.",
+    "items": [
+     "S1: Payroll fundamentals, payroll cycle, cut-off dates and payroll responsibilities (2h)",
+     "S2: CTC, fixed and variable pay, gross salary, net salary and employer cost (2h)",
+     "S3: Salary components: basic salary, HRA, allowances, incentives and benefits (2h)",
+     "S4: Salary structure preparation and annual-to-monthly calculations (2h)",
+     "S5: Payroll inputs: attendance, leave, new joiners, exits, increments and arrears (2h)",
+     "S6: Earnings, deductions, sample payroll calculations and gross-to-net salary (2h)",
+     "S7: Payslip, payroll register and employee payroll queries (2h)",
+     "S8: EPF fundamentals, applicability, contributions and employer responsibilities (2h)",
+     "S9: ESI fundamentals, applicability, contributions and documentation (2h)",
+     "S10: Professional tax and TDS on salary: basic concepts and payroll coordination (2h)",
+     "S11: Bonus, gratuity, leave encashment and Full & Final Settlement (F&F) fundamentals (2h)",
+     "S12: Payroll reconciliation, payroll MIS, audit trail and statutory payment tracking (2h)"
+    ],
+    "keyTopics": [
+     "Payroll cycle and processing",
+     "CTC and salary structure",
+     "Gross-to-net calculations",
+     "Payroll inputs and reconciliation",
+     "Payslip and payroll register",
+     "EPF and ESI fundamentals",
+     "Professional tax and TDS on salary",
+     "Bonus, gratuity, leave encashment",
+     "Full & Final Settlement",
+     "Payroll audit, reconciliation and MIS"
+    ],
+    "tools": [
+     "Excel-based salary calculations",
+     "payroll registers",
+     "reconciliation and sample HRMS payroll workflows"
+    ]
+   },
+   {
+    "title": "Labour Laws",
+    "hours": 2,
+    "objective": "To introduce learners to the legal framework governing employment and common HR compliance responsibilities. Outcome: Confidence in the legal framework and the compliance records HR must maintain",
+    "items": [
+     "S1: Overview of Indian labour laws and Labour Codes, employment conditions, wages, working hours, leave, social security, contract labour and HR compliance records (2h)"
+    ],
+    "keyTopics": [
+     "Employment conditions and documentation",
+     "Overview of applicable labour legislation",
+     "Wages, working hours, weekly rest and leave",
+     "Social security and employee benefits",
+     "Statutory registers, notices and compliance records",
+     "Contract labour fundamentals",
+     "Compliance calendars and escalation of legal issues"
+    ]
+   },
+   {
+    "title": "HR Business Partner (HRBP) – Advanced",
+    "hours": 16,
+    "objective": "To develop an understanding of how HR supports business leaders through workforce strategy, talent management, succession planning and organisational effectiveness. Practical focus: HRBP scorecards, business reviews and strategic HR recommendations",
+    "items": [
+     "S1: HRBP role, HRBP operating model and business partnering versus HR Operations (2h)",
+     "S2: Understanding business strategy, department goals, business drivers and workforce requirements (2h)",
+     "S3: Strategic workforce planning, manpower forecasting, workforce productivity and people-cost planning (2h)",
+     "S4: Advanced talent management, talent reviews, high-potential employees and talent pipelines (2h)",
+     "S5: Succession planning, critical roles, successor identification, readiness assessment and development plans (2h)",
+     "S6: Organisational development, change management, culture and leadership development (2h)",
+     "S7: Strategic employee relations, retention interventions, engagement strategy and manager consultation (2h)",
+     "S8: HRBP scorecards, business reviews, workforce risks and strategic HR recommendations (2h)"
+    ],
+    "keyTopics": [
+     "HRBP role and operating model",
+     "Business strategy and workforce alignment",
+     "Workforce planning and manpower budgeting",
+     "Advanced talent management",
+     "Succession planning and readiness",
+     "Organisational development and change",
+     "Leadership development and culture",
+     "Strategic employee relations and retention",
+     "HRBP scorecards and business reviews"
+    ]
+   },
+   {
+    "title": "HR Analytics",
+    "hours": 18,
+    "objective": "To equip learners to organise HR data, calculate workforce metrics, prepare reports and develop dashboards using Excel and introductory Power BI.",
+    "items": [
+     "S1: Introduction to HR Analytics, HR metrics, analytics types and HR data sources (2h)",
+     "S2: HR data management, data cleaning, validation, duplicate checks and data confidentiality (2h)",
+     "S3: Excel for HR: tables, sorting, filtering, data validation and essential formulas (2h)",
+     "S4: HR Excel functions: IF, COUNTIF/COUNTIFS, SUMIF/SUMIFS, IFERROR and lookup functions (2h)",
+     "S5: PivotTables, PivotCharts, conditional formatting and summarising HR datasets (2h)",
+     "S6: Recruitment Analytics: sourcing effectiveness, time-to-hire, cost-per-hire, conversion and offer-to-joining ratios (2h)",
+     "S7: Workforce Analytics: headcount, attrition, retention, tenure and absenteeism (2h)",
+     "S8: HR dashboards: KPI selection, trend analysis, charts, filters and management reporting (2h)",
+     "S9: Introduction to Power BI: importing data, basic visuals, dashboard interpretation and communicating insights (2h)"
+    ],
+    "keyTopics": [
+     "HR data collection, cleaning and validation",
+     "Excel formulas and lookup functions",
+     "PivotTables and PivotCharts",
+     "Recruitment Analytics",
+     "Headcount and workforce analytics",
+     "Attrition, retention and absenteeism",
+     "HR KPI reporting",
+     "Dashboard design and interpretation",
+     "Introduction to Power BI"
+    ],
+    "tools": [
+     "Microsoft Excel and introductory Power BI"
+    ]
+   },
+   {
+    "title": "Performance Management System (PMS) – Advanced",
+    "hours": 12,
+    "objective": "To develop a deeper understanding of goal design, performance evaluation, feedback, improvement planning and performance reporting. Outcome: Goal design, fair evaluation, feedback, improvement planning and performance reporting",
+    "items": [
+     "S1: PMS framework, performance cycle, continuous performance management and appraisal models (2h)",
+     "S2: KRA, KPI, SMART objectives, competency frameworks and measurable goal design (2h)",
+     "S3: Department-wise KPIs, cascading goals, performance standards and target setting (2h)",
+     "S4: Performance evaluation methods, rating scales, self-appraisal and manager assessment (2h)",
+     "S5: 180-degree and 360-degree feedback, feedback quality, rating calibration and review discussions (2h)",
+     "S6: Performance Improvement Plan (PIP), performance gaps, coaching, development actions and review timelines (2h)"
+    ],
+    "keyTopics": [
+     "PMS framework and appraisal cycle",
+     "KRA, KPI and SMART goal setting",
+     "Department-wise performance indicators",
+     "Evaluation and rating scales",
+     "Self-appraisal and manager evaluation",
+     "180-degree and 360-degree feedback",
+     "Rating calibration and review discussions",
+     "Performance Improvement Plans",
+     "Linking performance with rewards and development",
+     "PMS analytics and reporting"
+    ]
+   },
+   {
+    "title": "Artificial Intelligence (AI) in HR",
+    "hours": 6,
+    "objective": "To introduce learners to AI applications in HR and develop practical skills to use AI tools for recruitment, HR operations, engagement, analytics and documentation.",
+    "items": [],
+    "keyTopics": [
+     "Introduction to AI and Generative AI in HR",
+     "Applications of AI across the employee lifecycle",
+     "AI-powered recruitment and talent acquisition",
+     "ChatGPT for JD creation and resume screening",
+     "AI-assisted sourcing and interview questions",
+     "AI for HR documentation, policies and SOPs",
+     "AI-assisted performance management and feedback",
+     "AI in onboarding and employee engagement",
+     "AI for HR analytics, reporting and insights",
+     "AI-powered learning and development",
+     "Ethical AI, data privacy, bias and responsible decisions",
+     "Practical activities: HR documentation and content generation; AI-based JD creation and competency mapping; Resume analysis and shortlisting using AI; Interview question bank generation; AI-assisted HR policy and SOP drafting; Employee engagement survey analysis; AI-assisted HR MIS and report preparation; HR dashboard insights and data interpretation; Practical HR case study using AI tools"
+    ],
+    "tools": [
+     "ChatGPT and Microsoft Copilot"
+    ]
+   }
+  ],
+  "highlights": [
+   "10 modules, 130 hours of core curriculum",
+   "3 months of conceptual and practical learning followed by 3 months of live corporate implementation / internship",
+   "Hybrid learning model: offline classroom training or online live training",
+   "Complimentary benefit: 3-month live corporate internship",
+   "Live projects, case studies and assignments"
+  ],
+  "tools": [
+   "Naukri",
+   "Foundit",
+   "ATS (live client)",
+   "Boolean search",
+   "Keka",
+   "Darwinbox",
+   "Leave and attendance trackers",
+   "Excel salary calculations",
+   "Payroll registers",
+   "Sample HRMS payroll",
+   "Excel formulas",
+   "PivotTables and PivotCharts",
+   "Power BI (intro)",
+   "ChatGPT",
+   "Microsoft Copilot"
+  ],
+  "careerNote": "Industry-oriented HR Diploma certification, practical HR projects and assignments, corporate internship exposure, placement assistance and interview preparation. Resume & CV: Crafting standout resumes and CVs to boost interview chances. Interviews: Arranging interviews with suitable companies based on your profile. Offer Letter: Guidance on the offer letter process. Joining Company: Support for a smooth transition into your new role.",
+  "brochureSource": "PG Diploma brochure, pages 11-26"
+ }
+}

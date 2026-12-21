@@ -44,3 +44,6 @@ npm-debug.log*
 
 # SEO crawl raw data (large; regenerate with npm run seo:audit)
 docs/seo-audit/data/
+
+# Raw source brochures and private extraction: never commit or deploy
+courses data/

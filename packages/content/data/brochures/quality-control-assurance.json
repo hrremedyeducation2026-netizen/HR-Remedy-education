@@ -1,0 +1,68 @@
+{
+ "slug": "quality-control-assurance",
+ "categorySlug": "pharmaceutical",
+ "action": "enrich",
+ "source": "PG Diploma in Pharma Management brochure, page 14",
+ "fields": {
+  "modules": [
+   {
+    "title": "Principles of Pharma Management",
+    "items": [
+     "Overview of quality roles and organizational structure."
+    ]
+   },
+   {
+    "title": "Introduction to Quality Concepts",
+    "items": [
+     "Definitions, differences between QA & QC, TQM principles."
+    ]
+   },
+   {
+    "title": "Roles and Responsibilities in QC",
+    "items": [
+     "Team structure, documentation, compliance protocols."
+    ]
+   },
+   {
+    "title": "Establishing a QC Laboratory",
+    "items": [
+     "Equipment setup, calibration, and validation."
+    ]
+   },
+   {
+    "title": "Functions of Quality Control",
+    "items": [
+     "Raw material testing, finished product inspection, stability studies."
+    ]
+   },
+   {
+    "title": "GMP and Quality Integration",
+    "items": [
+     "Global standards, validation protocols, audit readiness."
+    ]
+   },
+   {
+    "title": "Safety Testing",
+    "items": [
+     "Microbiological testing, pyrogen testing, and stability protocols."
+    ]
+   },
+   {
+    "title": "ISO-9000 Standards",
+    "items": [
+     "Documentation, audits, and packaging material evaluation."
+    ]
+   },
+   {
+    "title": "Quality Audits",
+    "items": [
+     "SOP creation, CAPA, internal and external audits."
+    ]
+   }
+  ],
+  "brochureSource": "PG Diploma in Pharma Management brochure, page 14"
+ },
+ "fillIfEmpty": {
+  "duration": "3 Months"
+ }
+}

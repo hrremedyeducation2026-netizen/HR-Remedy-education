@@ -1,0 +1,102 @@
+{
+ "slug": "pg-diploma-pharma-management",
+ "categorySlug": "pharmaceutical",
+ "action": "new",
+ "source": "PG Diploma in Pharma Management brochure (21 pages), pages 1-17",
+ "fields": {
+  "seoDescription": "Advance Diploma Certification in Pharmaceutical Management: six 3-month certifications from production and marketing to quality, export and regulatory affairs.",
+  "title": "PG Diploma in Pharma Management",
+  "shortTitle": "PG Diploma in Pharma Management",
+  "summary": "Advance Diploma Certification in Pharmaceutical Management: six certifications of 3 months each covering production, marketing, quality control and quality assurance, import and export, drug regulatory affairs, and product and brand management.",
+  "modules": [
+   {
+    "title": "Certification in Pharmaceutical Production Management",
+    "items": [
+     "Fundamentals of Pharmaceutical Management – Concepts, scope, and importance in pharma production.",
+     "History and Structure of the Pharmaceutical Industry – Evolution, key milestones, and present-day organization.",
+     "Technical Operations in Pharmaceutical Manufacturing – Overview of manufacturing processes, machinery, and technology.",
+     "Good Manufacturing Practices (GMP) – Guidelines, SOPs, audits, and global compliance.",
+     "Production Management in Pharma – Planning, scheduling, resource allocation, and performance metrics.",
+     "Regulatory Framework – Drug Laws, regulatory bodies, and the impact of new drug policies on production.",
+     "Miscellaneous Topics – Environmental safety, waste disposal, productivity analysis, and cost control in production."
+    ]
+   },
+   {
+    "title": "Certification in Pharmaceutical Marketing Management",
+    "items": [
+     "Introduction to Pharmaceutical Management – Roles and responsibilities in marketing.",
+     "Pharmaceutical Marketing Structure – Types of markets, product lifecycle, B2B and B2C frameworks.",
+     "Promotional Strategies – Detailing, sampling, CME, KOL management, and digital promotions.",
+     "Pharma Market Research & Analysis – Data interpretation, market segmentation, targeting, and positioning.",
+     "Pharma Distribution Networks – Wholesalers, stockists, chemists, and hospital supply chains.",
+     "Sales Monitoring & Control – KPI tracking, field force productivity, and territory management.",
+     "General Marketing Functions – Product management, pricing strategies, and brand positioning.",
+     "Technical Aspects in Marketing – Basic human anatomy, physiology, pathology, pharmacology relevant to product promotion."
+    ]
+   },
+   {
+    "title": "Certification in Pharmaceutical Quality Control and Quality Assurance Management",
+    "items": [
+     "Principles of Pharma Management – Overview of quality roles and organizational structure.",
+     "Introduction to Quality Concepts – Definitions, differences between QA & QC, TQM principles.",
+     "Roles and Responsibilities in QC – Team structure, documentation, compliance protocols.",
+     "Establishing a QC Laboratory – Equipment setup, calibration, and validation.",
+     "Functions of Quality Control – Raw material testing, finished product inspection, stability studies.",
+     "GMP and Quality Integration – Global standards, validation protocols, audit readiness.",
+     "Safety Testing – Microbiological testing, pyrogen testing, and stability protocols.",
+     "ISO-9000 Standards – Documentation, audits, and packaging material evaluation.",
+     "Quality Audits – SOP creation, CAPA, internal and external audits."
+    ]
+   },
+   {
+    "title": "Certification in Pharmaceutical Import and Export Management",
+    "items": [
+     "Overview of Pharma Management – Importance of global trade in pharmaceuticals.",
+     "Evolution of the Pharma Industry – Focus on India’s emergence as a pharma export hub.",
+     "Regulatory Landscape – Import/export laws, licensing, and compliance (DGFT, CDSCO, etc.).",
+     "Pharmaceutical Import Operations – Sourcing APIs, import documentation, and handling.",
+     "Basics of Export Management – Export channels, INCOTERMS, international pricing models.",
+     "Costing & Financial Aspects – Export costing sheets, forex management, and working capital.",
+     "Pharma Export Documentation – Invoices, COA, shipping bills, customs clearance.",
+     "Packaging & Logistics – Packaging materials, labeling regulations, and cold chain logistics.",
+     "Project Report Preparation – Practical export plan with feasibility study and market analysis."
+    ]
+   },
+   {
+    "title": "Certification in Drug Regulatory Affairs",
+    "items": [
+     "Overview of Quality Systems – GMP, QA systems, and regulatory roles.",
+     "SOPs, GLP & Documentation – SOP writing, quality manuals, lab documentation.",
+     "Drug Master Files (DMFs) – Structure, submission process, USFDA and EU requirements.",
+     "Drug Licensing Procedures – Applications for new drugs, renewal, fast-track approvals.",
+     "USFDA Guidelines – NDA, ANDA, 21 CFR compliance, electronic submissions.",
+     "MHRA & EMEA (EU) Guidelines – Marketing Authorization Applications (MAA), inspections.",
+     "Australian Therapeutic Goods (TGA) – GMP compliance, product registration.",
+     "ICH Guidelines – Efficacy, quality, and safety modules (Q, S, E, M).",
+     "General Overview – Global regulatory landscape and harmonization efforts."
+    ]
+   },
+   {
+    "title": "Certification in Pharmaceutical Product and Brand Management",
+    "items": [
+     "Foundation in Pharma Management – Core principles of brand and product oversight.",
+     "Organizational Structure – Key departments in a pharmaceutical marketing setup.",
+     "Advertising & Promotion – ATL/BTL activities, medico- marketing, and compliance.",
+     "Designing Promotional Material – Concepts of brand recall, scientific communication, printing standards.",
+     "Pharma Marketing Strategy – STP, marketing mix, competitor analysis, campaign planning.",
+     "Costing and Budgeting – Allocation for marketing aids, ROI measurement.",
+     "Impact Analysis – Consumer behavior, doctor engagement strategies, brand loyalty drivers."
+    ]
+   }
+  ],
+  "highlights": [
+   "Certification in Pharmaceutical Production Management: Course Duration 3 Months",
+   "Certification in Pharmaceutical Marketing Management: Course Duration 3 Months",
+   "Certification in Pharmaceutical Quality Control and Quality Assurance Management: Course Duration 3 Months",
+   "Certification in Pharmaceutical Import and Export Management: Course Duration 3 Months",
+   "Certification in Drug Regulatory Affairs: Course Duration 3 Months",
+   "Certification in Pharmaceutical Product and Brand Management: Course Duration 3 Months"
+  ],
+  "brochureSource": "PG Diploma in Pharma Management brochure, pages 1-17"
+ }
+}

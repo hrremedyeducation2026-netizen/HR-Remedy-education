@@ -1,0 +1,495 @@
+{
+ "slug": "advanced-hr-practices",
+ "categorySlug": "hr",
+ "action": "enrich",
+ "source": "Master Certification brochure (44 pages), pages 3-43",
+ "fields": {
+  "modules": [
+   {
+    "title": "Module 1: HR Analytics & AI for Modern HR Professionals",
+    "items": [
+     "•Power Query •Power BI Desktop •Power BI Service •Creating Bin’s •Speaking the language of managers using KPIs",
+     "Real-tiime case scenarios",
+     "Build an HR Dashboard",
+     "Use HR data to advise on performance strategy"
+    ],
+    "groups": [
+     {
+      "title": "Sub-Module 1.1: The Strategic Evolution of People Analytics",
+      "items": [
+       "Why People Analytics is the Future of HR?",
+       "Driving evidence-based decision-making Replacing intuition with intelligence Use cases in talent acquisition, retention, engagement, DEI, and performance",
+       "Modern Use Cases of Analytics in HR",
+       "Workforce planning Predictive attrition models Diversity & inclusion tracking Culture & sentiment analysis using AI tools",
+       "Role of HR in Data-Driven Organizations"
+      ]
+     },
+     {
+      "title": "Sub-Module 1.2: Creating Business Value Through HR Data & Metrics",
+      "items": [
+       "Understanding HR Metrics & KPIs: Beyond Basics",
+       "Talent analytics, engagement metrics, competency analytics Business-aligned HR metrics",
+       "The HR Value Chain Framework",
+       "Linking HR activities to business outcomes HR ROI calculations and cost-to-value analysis",
+       "AI-Driven Dashboards: Real-time Analytics in Action",
+       "Creating actionable insights Reporting for different stakeholders (CXOs, managers, teams)"
+      ]
+     },
+     {
+      "title": "Sub-Module 1:3: The People Analytics Maturity Pyramid",
+      "items": [
+       "Phases of People Analytics",
+       "Phase 1: Define Strategic Questions (using OKRs and Business KPIs) Phase 2: Analyze & Interpret Data (Excel, Python, Power BI, ChatGPT) Phase 3: Drive Implementation & Change",
+       "Analytics Maturity Levels: Descriptive to Predictive to Prescriptive",
+       "Case studies: How Google,",
+       "IBM, and Unilever transformed HR",
+       "through analytics"
+      ]
+     },
+     {
+      "title": "Sub-Module 1:4: Building Strategic Impact Through Analytics Projects",
+      "items": [
+       "Stakeholder Management in Analytics Projects",
+       "Key roles: HRBP, HR Analyst, Data Scientist, Business Head",
+       "Building a Business Case for HR Analytics",
+       "Linking analytics to revenue, retention, and productivity",
+       "Evidence-Based HR: Moving from Gut-Feel to Data-Driven Decisions",
+       "Integrating external benchmarks (e.g., LinkedIn Insights, Gallup, Glassdoor)"
+      ]
+     },
+     {
+      "title": "Sub-Module 1.5: Critical HR Analytics Competencies for HRM",
+      "items": [
+       "Future-Ready Capabilities Every HRM Must Master:",
+       "Strategic business acumen using data Consulting & influencing through insights Building trust via data storytelling Leveraging analytics for change Championing innovation using HR Tech",
+       "Must-Know AI Tools:",
+       "ChatGPT, Microsoft Copilot, Reejig, Eightfold.ai, Lattice, Humantic AI, Pymetrics"
+      ]
+     },
+     {
+      "title": "Sub-Module 1.6: Excel for HR Analytics",
+      "items": [
+       "– Practical and Advanced",
+       "Data Preparation & Analysis",
+       "Clean, standardize & validate HR data",
+       "Use conditional formatting, pivot tables, slicers Create Excel dashboard"
+      ]
+     },
+     {
+      "title": "Sub-Module 1.7: Must-Have HR Analytics",
+      "items": [
+       "Skills in 2026 and Beyond – Power BI",
+       "•Introduction to Power BI •Building clean, reliable datasets •Visualizing data through dashboards •Using Design Thinking + Data to solve HR challenges"
+      ]
+     },
+     {
+      "title": "Sub-Module 1.8: Power BI for HR",
+      "items": [
+       "Professionals",
+       "Professionals",
+       "Share dashboards with leadership and cross- functional teams Embed HR reports into emails and mobile dashboards Automate monthly dashboards with real-time refreshes"
+      ]
+     },
+     {
+      "title": "Sub-Module 1.9: AI in HR – The Game Changer",
+      "items": [
+       "•ChatGPT / Gemini AI for drafting policies, creating job descriptions, writing emails •Power BI Copilot & Excel AI for automated insights and storytelling"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 2: Strategic HR Business Partner (HRBP) Mastery",
+    "items": [],
+    "groups": [
+     {
+      "title": "Sub -Module 2- 1: Modern Role of HR Business Partner",
+      "items": [
+       "Evolution of HRBP in Agile and Hybrid Work Models Ulrich's Revised HRBP Model (2024) HRBP vs. HR Generalist: Real-Time Role Simulation HRBP Competency Framework (SHRM + CIPD aligned) Leveraging AI (e.g., Talmundo, ChatGPT, Zoho People) to automate HRBP operations"
+      ]
+     },
+     {
+      "title": "Sub-Module 2- 2: Business Immersion for HRBPs",
+      "items": [
+       "Aligning with Vision, Mission, and Culture Learning Business Financials, Supply Chain & Sales Funnel Business Acumen Development using AI Simulation Tools Understanding Strategic Business Levers using HRTech (e.g., Workday, SAP SuccessFactors)"
+      ]
+     },
+     {
+      "title": "Sub – Module 2-3: Building Influence and Partnership",
+      "items": [
+       "Stakeholder Management & Influence without Authority Trust and Credibility through Data and Empathy Behavioral Science in HRBP Relations"
+      ]
+     },
+     {
+      "title": "Sub – Module 2-4: Strategic Consultant Role of HRBP",
+      "items": [
+       "HR as Internal Consultant: Case-Based Learning Facilitation of High-Impact Business Meetings Consulting Frameworks for HR Interventions Tools: Monday.com, Asana, MIRO, Notion"
+      ]
+     },
+     {
+      "title": "Sub- Module 2- 5: Strategic Planning Role of HRBP",
+      "items": [
+       "HRBP in Strategy Formation Scenario Planning and HR Forecasting"
+      ]
+     },
+     {
+      "title": "Sub- Module 2- 6: Change Champion & Transformation Leader",
+      "items": [
+       "Agile Change Management Models Use of Kotter's 8 Steps & ADKAR in Digital HR AI Tools: ChangeMap, Miro for Change Communication"
+      ]
+     },
+     {
+      "title": "Sub-Module 2-7: Designing World-Class Employee Experience",
+      "items": [
+       "Topic 1: Employee Experience in the Digital Age",
+       "From Engagement to EX: Modern Models Using AI to Monitor Employee Sentiment (e.g., OfficeVibe, Glint, CultureAmp)",
+       "Topic 2: Employee Journey Mapping",
+       "Touchpoints from Hire to Retire Tools: Empuls, Qualtrics, Empathy Mapping Canvas Mapping EX to Business Outcomes"
+      ]
+     },
+     {
+      "title": "Sub-Module 2-8: Business Acumen & Strategic Alignment for HR",
+      "items": [
+       "Topic 1: Business Model Understanding for HR",
+       "Understanding P&L, EBITDA, Revenue Levers Practice: Analyze Business Cases from HR Lens",
+       "Topic 2: Strategic HR Alignment",
+       "Creating Customer-Centric HR Strategies Aligning HR Roadmap with Corporate Strategy",
+       "Topic 3: Executive Communication for HRBPs",
+       "Business Storytelling with Data Boardroom Presentation Practice with AI Coaching Tools (e.g., Orai, Yoodli)"
+      ]
+     },
+     {
+      "title": "Sub -Module 2-9: Project Budgeting & Financial Literacy for HR",
+      "items": [
+       "Topic 3: Strategic Stakeholder Engagement",
+       "Understanding Financial Statements Key Ratios and Budgeting Terminology",
+       "Topic 2: HR Budgeting and ROI",
+       "HR Cost Planning: Hiring, L&D, Tech, Rewards Creating ROI Models for L&D, PMS, Engagement"
+      ]
+     },
+     {
+      "title": "Sub-Module 2-10: HR Consulting Skills",
+      "items": [
+       "Topic 1: Business & People Challenge Identification",
+       "Using Design Thinking to Solve HR Problems Tools: MURAL, Fishbone, Empathy Map",
+       "Topic 2: Data-Backed Research & Insight Extraction",
+       "Tools for External Benchmarking: Mercer, SHRM, Payscale, LinkedIn Talent Insights"
+      ]
+     },
+     {
+      "title": "Sub-Module 2-10: HR Consulting Skills",
+      "items": [
+       "Topic 3: Strategic Stakeholder Engagement",
+       "Communication Frameworks for Difficult Conversations Role Plays and Real-World Simulation Labs"
+      ]
+     },
+     {
+      "title": "Sub- Module 2-11: New Normal & Future of Work -10: HR Consulting Skills",
+      "items": [
+       "Topic 1: Understanding the New Normal",
+       "Gig Workforce, Flexi-work, AI-Driven HR",
+       "Topic 2: Hybrid Work Modelsl",
+       "Framework for Managing Remote + Office Teams Tools: Slack, Zoom, Asana, Time Doctor",
+       "Topic 3: Building Culture in Hybrid Systems",
+       "Digital Onboarding, Virtual Engagement Leadership in Remote Setup"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 3 – Strategic Benefits, Compensation & Total Rewards in the Age of AI",
+    "items": [],
+    "groups": [
+     {
+      "title": "Sub-Module 3-1: Reimagining Total Rewards in the Modern Workplace",
+      "items": [
+       "Evolution of Total Rewards: From traditional compensation to holistic employee experience.",
+       "The Modern Total Rewards Model: A dynamic blend of compensation,",
+       "benefits,",
+       "well-being,",
+       "development,",
+       "and",
+       "recognition.",
+       "External Drivers Shaping Total Rewards Today: Globalization, talent shortages, hybrid work models, gig economy.",
+       "Strategic Alignment of Rewards with Business Goals: Linking employee",
+       "value",
+       "proposition",
+       "(EVP)",
+       "with",
+       "organizational",
+       "performance.",
+       "AI Tools for Strategic Planning:",
+       "ChartHop, Workday & Gloat – for modeling and forecasting Total Rewards.",
+       "Pymetrics – for aligning rewards with behavior and cognitive fit.",
+       "Understanding “Rewards Personalization” – How top companies customize",
+       "rewards",
+       "based",
+       "on",
+       "data",
+       "insights",
+       "and",
+       "persona",
+       "segmentation.",
+       "Practical Exercise: Audit your existing reward system and identify gaps using AI-driven benchmarking tools."
+      ]
+     },
+     {
+      "title": "Sub-Module 3- 2: Modern Compensation Strategy & Structures",
+      "items": [
+       "Influencing Factors in Compensation: Market trends, inflation, skills premiums, pay transparency, DEI (Diversity, Equity & Inclusion).",
+       "Designing a Future-Ready Compensation Framework:",
+       "Skill-based pay vs role-based pay Pay bands vs pay ranges Geo-differentiated pay for remote/hybrid workforce Base Pay Structures and Benchmarking:",
+       "Salary Benchmarking using AI-powered platforms like Mercer WIN, Payscale, and CompAnalyst Real-time pay equity analysis with Syndio or Trusaic Variable Pay & Incentive Structures:",
+       "Bonus structures, ESOPs, profit sharing AI-driven performance-to-pay modeling using Betterworks and SuccessFactors Real-World Simulation: Build a complete pay structure from scratch using tools like Excel, Power BI, and Salary.com data sets"
+      ]
+     },
+     {
+      "title": "Sub-Module 3-3 : Strategic Benefits in a Post- Pandemic World",
+      "items": [
+       "Benefits Beyond Basics: Mental health, financial wellness, caregiving support, pet insurance, education reimbursement.",
+       "Designing Competitive Benefit Packages:",
+       "Wellness, health insurance, voluntary benefits Personalized benefits selection with AI-based tools like Benepass, Nayya, and League Case Study: How top firms are reengineering benefits to support a global, hybrid workforce.",
+       "Practical Project: Create a customized benefits strategy for a mid- size organization using persona-based segmentation."
+      ]
+     },
+     {
+      "title": "Sub-Module 3- 4: Work-Life Effectiveness & Employee Well-Being",
+      "items": [
+       "The Modern Role of Work-Life Professionals Designing a Work-Life Portfolio:",
+       "Flexible work policies, sabbaticals, childcare solutions, fitness subsidies Leveraging AI to track work-life sentiment via Peakon or CultureAmp Data-Driven Wellness: Using analytics to understand burnout, engagement, and time-off trends.",
+       "Building a Culture of Well-Being: Policies, metrics, and ROI analysis.",
+       "Hands-on Lab: Conduct a pulse survey and analyze the data using Power BI or Excel dashboards."
+      ]
+     },
+     {
+      "title": "Sub Module 3- 5: Recognition That Drives Results",
+      "items": [
+       "Creating Strategic Recognition Programs:",
+       "Instant recognition vs structured programs Monetary vs non-monetary recognition Building a Culture of Appreciation:",
+       "Peer-to-peer platforms like Bonusly, Kudos, or Mo Linking recognition with performance and values using data analytics Designing Gamified Recognition Programs Live Project: Design and present a company-wide recognition framework aligned with KPIs."
+      ]
+     },
+     {
+      "title": "Sub Module 3- 6: Building a Data-Driven Total Rewards Strategy",
+      "items": [
+       "Integrating All Elements of Total Rewards into One Framework Designing the Complete Total Rewards Package:",
+       "Workforce segmentation Compensation mix analysis (Fixed vs Variable vs Recognition) Communicating Total Rewards Value:",
+       "Creating Total Rewards Statements using Excel & PowerPoint AI-Driven Communication Tools: Lattice, Limeade, Darwinbox Case Studies from Global Leaders: Netflix, Adobe, Google, Salesforce Introduction to HR REMEDY’s Proprietary Total Reward Discovery Model:",
+       "Practical blueprint to redesign your organization’s rewards strategy.",
+       "Includes reward sentiment surveys, compensation fairness audit, and EVP mapping.",
+       "Capstone Project: Build a full-scale Total Rewards strategy and present it using PowerPoint + dashboard (Excel or Power BI)."
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 4 – Strategic HR Audit with AI, Analytics & HRMS Automation",
+    "items": [],
+    "groups": [
+     {
+      "title": "Sub Module 4 - 1: HR Audit — Strategic Introduction for Modern HR Leaders",
+      "items": [
+       "What is HR Audit? Moving beyond traditional compliance to a strategic business tool.",
+       "Purpose of HR Management Audits:",
+       "Risk mitigation Policy alignment Strategic workforce decisions Governance & ethical practices Types of Audits in modern HR environments:",
+       "Culture Audit DEI Audit (Diversity, Equity & Inclusion) Workforce Productivity & Engagement Audit Hybrid Work Compliance Audit Global Benchmarks in HR Auditing (SHRM, ISO 30414)"
+      ]
+     },
+     {
+      "title": "Sub- Module 4-2: 6-Step Process to Conduct a Comprehensive HR Management Audit",
+      "items": [
+       "Pre-Audit Planning: Defining scope, risks, and objectives.",
+       "Identifying Key Data Sources:",
+       "HRMS, Payroll, ATS, LMS, Engagement platforms Employee lifecycle and historical data Quality, Quantity, and Age of Data:",
+       "How",
+       "to",
+       "detect",
+       "data",
+       "duplication,",
+       "outdated",
+       "info,",
+       "and",
+       "inconsistencies.",
+       "Defining Audit Parameters:",
+       "Statutory parameters (PF, ESIC, Shops & Establishment, POSH, etc.) Strategic parameters (attrition, internal mobility, diversity, time- to-fill) Designing Audit Dashboards using Power BI or Excel with pivot tables & slicers"
+      ]
+     },
+     {
+      "title": "Sub Module 4- 3: Types of HR Management Audits (Advanced Level)",
+      "items": [
+       "Employee File & Records Audit:",
+       "Digital file management and storage audits using tools like Zoho People, GreytHR Functional Departmental Audits:",
+       "Audit performance of HR functions like payroll, recruitment, L&D, PMS Statutory Compliance Audit:",
+       "End-to-end PF, ESIC, Minimum Wages, Maternity, POSH compliance verification Using compliance AI tools like Simpliance, Avantis RegTech Non-Compliance Risk Assessment Generating heat maps to identify high-risk areas Vendor & Third-party Audits:",
+       "HR Outsourcing, contract labor, recruitment partners, and temp staffing audits"
+      ]
+     },
+     {
+      "title": "Sub -Module 4-4: HR Audit Methodologies & Automation Tools",
+      "items": [
+       "Traditional vs Modern Audit Approaches Maker & Checker System for process validation Digital Document Verification:",
+       "AI-enabled document recognition using tools like Docsumo, Adobe Sensei Introduction to HRMS Tools for Audits:",
+       "Platforms like BambooHR, Darwinbox, GreytHR, Zoho People, Keka Automated Notification & Alert Systems Data security, access control, and audit trail tracking"
+      ]
+     },
+     {
+      "title": "Sub Module 4- 5: Building HR Audit Skills in the Digital Era",
+      "items": [
+       "Data Collection Strategies (from multiple platforms: HRMS, Payroll, PMS, ATS) Data Mining & Cleansing Techniques using Excel/Power Query Communicating with Stakeholders:",
+       "Departmental Heads, Finance, Legal, Internal Auditors Leveraging AI tools like ChatGPT, Microsoft Copilot, and Tableau AI for insights and automation Understanding legal audit readiness and preparation for external audits"
+      ]
+     },
+     {
+      "title": "Sub-Module 4-6: HR Management Audit Reporting & Communication",
+      "items": [
+       "Types of Reports:",
+       "Red Flag Summary Monthly & Annual Compliance Tracker Risk Dashboard Reports Formats & Tools:",
+       "Report generation in Excel, HRMS dashboards, PDF auto- generators Infographic reporting using Canva + PowerPoint Creating Management-Ready Presentations of HR audit findings Communicating audit results effectively to CXOs Building an Annual HR Audit Calendar and integrating it with HR KPIs"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 5 – Strategic & Digital Performance Management System (PMS) for Future-Ready HR Professionals",
+    "items": [],
+    "groups": [
+     {
+      "title": "Sub- Module 5-1: Strategic Foundations of Modern Performance Management Systems",
+      "items": [
+       "Objectives of a World-Class PMS:",
+       "From the lens of business outcomes, employee engagement, and organizational agility Evolving Principles of Effective PMS:",
+       "Continuous feedback culture Agile goal setting (OKRs) Development-focused appraisals Understanding Outcomes vs Outputs vs Activities:",
+       "Business-aligned target setting HR’s Evolving Role in PMS:",
+       "From facilitator to performance coach Driving a high-performance culture Shift from annual reviews to real-time performance conversations"
+      ]
+     },
+     {
+      "title": "Sub Module 5- 2: Digital Role Scorecards & KPI Mapping",
+      "items": [
+       "Key Components of a Role Scorecard:",
+       "KRAs, KPIs, Competency Indicators, Behavioral Expectations Role Clarity vs Role Overlap – Audit techniques Checklist for Creating Role Scorecards:",
+       "Alignment with business goals, measurability, time-bound targets Calculating Individual Component Scores:",
+       "Use of automated KPI scoring models in Excel, Power BI Rating Scale Guidelines:",
+       "Bell curve vs continuous rating vs peer calibration Final Performance Aggregation Techniques Weighted average methodology AI-assisted performance rating predictions (using tools like HiBob or Darwinbox)"
+      ]
+     },
+     {
+      "title": "Sub Module 5- 3: Competency-Based Performance Mapping",
+      "items": [
+       "Defining Competencies in Modern HR:",
+       "Behavioral, Functional, Leadership, Digital competencies Core Competencies for HR Professionals:",
+       "Data fluency, strategic mindset, emotional intelligence, digital adaptability Building a Competency Dictionary:",
+       "Role-specific and level-specific Competency Rating Scales:",
+       "Behavioral indicators for each scale point Mapping Competencies to KPAs/KRAs:",
+       "Integrating into the role scorecard Using AI to recommend or benchmark competencies (ChatGPT, AI- powered LMS)"
+      ]
+     },
+     {
+      "title": "Sub-Module 5-4: Performance Development Plans (PDPs) & Growth Conversations",
+      "items": [
+       "Purpose of PDPs: Moving from appraisal to development Components of an Effective PDP:",
+       "Skill gap identification Short-term vs long-term development actions Support & enablement required Types of PDPs:",
+       "Under-performer recovery plan High-potential fast track plans Creating SMART PDPs using AI prompts PDP Tracking Systems:",
+       "Automated reminders via HRMS Integration with L&D portals and LMS Using AI chatbots and LMS platforms (like Udemy for Business, Coursera",
+       "for",
+       "Teams,",
+       "AI-powered",
+       "Looop",
+       "LMS)",
+       "to",
+       "support",
+       "development"
+      ]
+     },
+     {
+      "title": "Sub-Module5- 5: Modern Reward, Recognition & Impact on Performance",
+      "items": [
+       "Objectives of Strategic Reward & Recognition:",
+       "Driving motivation, retention, innovation Principles of “Strategic Reward”:",
+       "Fairness, transparency, differentiation, equity vs equality Total Reward System:",
+       "Financial + Non-financial + Psychological + Developmental rewards Application of Towers Watson – Total Reward Model in Indian and Global Organizations Criteria for an Effective Recognition Program:",
+       "Personalization, Timeliness, Relevance Types of Reward Strategies:",
+       "Spot",
+       "awards,",
+       "gamification-based",
+       "rewards,",
+       "value-based",
+       "recognition Technology-Driven Execution:",
+       "Using Empuls, Bonusly, Vantage Circle for real-time recognition Measuring ROI of Recognition:",
+       "Linking R&R with engagement surveys and attrition reduction"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 6 – Salary Benchmarking",
+    "items": [
+     "Practical Activities & Case Studies (Throughout Training)",
+     "Live salary survey analysis using real data Job role matching exercise Designing a sample salary structure Preparing a salary benchmarking report for a sample company"
+    ],
+    "groups": [
+     {
+      "title": "Module 6.1: Introduction to Salary Benchmarking",
+      "items": [
+       "What is Salary Benchmarking and why it matters Benefits for HR, Management, and Employees Types of benchmarking – Internal vs External Key stakeholders in the process (HR, Finance, Department Heads)"
+      ]
+     },
+     {
+      "title": "Module 6.2 : Planning the Salary Benchmarking Project",
+      "items": [
+       "Defining objectives – hiring budget, retention, pay parity Choosing benchmarking methodology – Market Pricing, Regression, Percentiles Identifying relevant job roles & job families Setting job levels (junior, mid, senior, leadership)"
+      ]
+     },
+     {
+      "title": "Module 6.3: Data Collection Methods",
+      "items": [
+       "Primary Data:",
+       "Internal employee salary database Salary surveys & questionnaires",
+       "Secondary Data:",
+       "Salary survey reports (Mercer, Aon, Hay, LinkedIn, Glassdoor, Naukri) Government reports & industry associations",
+       "Ensuring data confidentiality and accuracy"
+      ]
+     },
+     {
+      "title": "Module 6.4: Data Normalization & Analysis",
+      "items": [
+       "Job matching & leveling for accurate comparison Adjusting salaries for:",
+       "Location Industry Company size Skills in demand",
+       "Statistical tools for analysis: Mean, Median, Percentile, Range Spread Using Excel, Pivot Tables, and HR Analytics tools"
+      ]
+     },
+     {
+      "title": "Module 6.5: Building Salary Structures",
+      "items": [
+       "Designing pay grades and bands Setting minimum, midpoint, and maximum salary ranges Incorporating allowances, bonuses, and benefits Aligning with company compensation philosophy"
+      ]
+     },
+     {
+      "title": "Module 6.7:Reporting & Presenting Results",
+      "items": [
+       "Creating salary benchmarking dashboards Presenting findings to management with visuals & graphs Recommendations for:",
+       "Salary corrections Hiring offers Annual increments",
+       "Maintaining updated market data for future reviews"
+      ]
+     }
+    ]
+   }
+  ],
+  "highlights": [
+   "Real-life case studies and tools",
+   "Practical assignments and simulations",
+   "Live problem-solving with industry experts",
+   "Application-focused modules instead of textbook theory"
+  ],
+  "tools": [
+   "Excel",
+   "Power BI",
+   "HRMS / HRIS systems",
+   "OKRs, Balanced Scorecards and 9-box grids"
+  ],
+  "brochureSource": "Master Certification brochure, pages 3-43"
+ },
+ "appendSuits": [
+  "HR professionals with 3 to 8 years of experience"
+ ]
+}

@@ -40,7 +40,16 @@ export const seoSchema = z
 
 const faq = z.object({ q: req(300, 'Question'), a: req(2000, 'Answer') });
 const career = z.object({ role: req(120, 'Role'), work: plain(600).default('') });
-const moduleOutline = z.object({ title: req(200, 'Module title'), items: lines(60, 300), hours: z.coerce.number().min(0).max(1000).optional() });
+const moduleGroup = z.object({ title: req(240, 'Section title'), items: lines(80, 500) });
+const moduleOutline = z.object({
+  title: req(240, 'Module title'),
+  items: lines(80, 500),
+  hours: z.preprocess((v) => (v === null || v === '' ? undefined : v), z.coerce.number().min(0).max(1000).optional()),
+  objective: plain(600).optional(),
+  groups: z.array(moduleGroup).max(40).optional(),
+  keyTopics: lines(40, 800).optional(),
+  tools: lines(40, 200).optional(),
+});
 const base = { slug: slugSchema, sortOrder, featured: z.boolean().default(false) };
 
 // Catalogue documents keep any additional imported fields (loose), but every known field is typed.
@@ -72,6 +81,11 @@ export const programmeSchema = z.looseObject({
   suits: lines(30),
   practise: lines(40),
   modules: z.array(moduleOutline).max(60).default([]),
+  // Brochure-sourced extras (all optional, all editable): headline facts and the source note shown to editors only.
+  highlights: lines(12, 300).optional(),
+  careerNote: plain(800).optional(),
+  assessment: plain(800).optional(),
+  brochureSource: plain(300).optional(),
   tools: lines(60, 120),
   projects: lines(40),
   careers: z.array(career).max(30).default([]),
@@ -322,7 +336,10 @@ export const KIND_META: Record<ContentKind, { label: string; singular: string; g
       { name: 'relatedSlugs', label: 'Related training (slugs)', type: 'lines' },
       { name: 'ctaHref', label: 'Enquiry button destination', type: 'href', hint: 'Default: the enquiry form on this page.' },
       { name: 'image', label: 'Image', type: 'image' },
-      { name: 'modules', label: 'Modules [{ title, items[], hours? }]', type: 'json', wide: true, hint: JSON_HINT },
+      { name: 'highlights', label: 'Key highlights (3 to 6 short lines)', type: 'lines' },
+      { name: 'assessment', label: 'Assessment and projects note', type: 'textarea' },
+      { name: 'careerNote', label: 'Careers note', type: 'textarea' },
+      { name: 'modules', label: 'Modules [{ title, hours?, objective?, items[], groups[{ title, items[] }], keyTopics[], tools[] }]', type: 'json', wide: true, hint: JSON_HINT },
       { name: 'careers', label: 'Careers [{ role, work }]', type: 'json', wide: true, hint: JSON_HINT },
       { name: 'faqs', label: 'FAQs [{ q, a }]', type: 'json', wide: true, hint: JSON_HINT },
       { name: 'fee', label: 'Verified fee { amountInr, note }', type: 'json', hint: 'Only a fee confirmed by management. Use null to show “Request fee details”.' },

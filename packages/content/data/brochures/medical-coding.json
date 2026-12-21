@@ -1,0 +1,143 @@
+{
+ "slug": "medical-coding",
+ "categorySlug": "clinical-research",
+ "action": "enrich",
+ "source": "Medical Coding brochure (13 pages), pages 1-12",
+ "fields": {
+  "modules": [
+   {
+    "title": "Introduction to Clinical Trial",
+    "items": [
+     "Introduction to Clinical Trial",
+     "Clinical Trial in India",
+     "Different Departments in Clinical trials",
+     "Importance and significance of coding in today’s world"
+    ]
+   },
+   {
+    "title": "Anatomy, Terminology and Pathophysiology",
+    "items": [
+     "Terminology – Root word, suffix, prefixes, combining forms",
+     "Human body – Anatomical Position, Body Cavities",
+     "Dermatology",
+     "Ophthalmology",
+     "Otorhinolaryngology",
+     "Pulmonology",
+     "Cardiology",
+     "Gastroenterology",
+     "Genitourinary system",
+     "Gynaecology and Obstetrics",
+     "Orthopaedics",
+     "Endocrinology",
+     "Immunology, Lymphatics, and Hematology"
+    ]
+   },
+   {
+    "title": "MedDRA",
+    "items": [
+     "History, Volumes",
+     "Conventions",
+     "General Coding Guidelines",
+     "Query raising & Query Management"
+    ]
+   },
+   {
+    "title": "MedDRA Hierarchy",
+    "items": [
+     "Infections and Parasitic Diseases",
+     "Neoplasms",
+     "Endocrine, Nutritional and metabolic diseases, and immunity disorders",
+     "Diseases of blood and blood forming organs",
+     "Mental disorders",
+     "Diseases of Nervous system",
+     "Diseases of Sense organs",
+     "Diseases of Circulatory System",
+     "Diseases of Respiratory system",
+     "Diseases of Digestive system",
+     "Diseases of Genitourinary system",
+     "Complications of Pregnancy, Childbirth and Puerperium",
+     "Diseases of the skin and subcutaneous tissue",
+     "Diseases of musculoskeletal system and connective tissue",
+     "Congenital anomalies",
+     "Injury and Poisoning",
+     "External causes of Injury"
+    ]
+   },
+   {
+    "title": "Examples, case studies and demo on the MedDRA website",
+    "items": [
+     "Examples",
+     "Case studies",
+     "Demo on MedDRA website"
+    ]
+   },
+   {
+    "title": "WHODD",
+    "items": [
+     "History, Volumes",
+     "Conventions",
+     "General Coding Guidelines",
+     "Query raising & Query Management",
+     "B3 & C3 Coding",
+     "Drug class & coding",
+     "Examples",
+     "Demo on Coding website for WHODD"
+    ]
+   },
+   {
+    "title": "Mock Tests",
+    "items": [
+     "Mock Test 1",
+     "Mock Test 2"
+    ]
+   },
+   {
+    "title": "Week-wise session plan",
+    "items": [],
+    "groups": [
+     {
+      "title": "Week 1-3: Introduction to Medical Coding",
+      "items": [
+       "Session 1: Introduction to the course and medical coding",
+       "Session 2: Medical terminology basics",
+       "Session 3: Introduction to MedDRA coding",
+       "Session 4: Practical exercises and coding guidelines",
+       "Session 5: Overview of coding",
+       "Session 6: Practical exercises in MedDRA coding/Demo"
+      ]
+     },
+     {
+      "title": "Week 3-5: Introduction to WHODD",
+      "items": [
+       "Session 7: Detailed WHODD coding guidelines",
+       "Session 8: Advanced coding exercises and case studies",
+       "Session 9: Special coding scenarios (e.g., obstetrics, pediatrics)",
+       "Session 10: Demo",
+       "Session 11: B3/C3 Coding interface"
+      ]
+     },
+     {
+      "title": "Week 6-7: Practical Experience",
+      "items": [
+       "Session 16: Mock certification exams and review",
+       "Session 17: Practical experience, internships, or case studies",
+       "Session 18: Final review and certification exam preparation"
+      ]
+     }
+    ]
+   }
+  ],
+  "highlights": [
+   "CPC Certified Trainer",
+   "Mock test",
+   "Preparations for Exams",
+   "International Guest Lecture",
+   "Comprehensive curriculum (ICD-10, CPT, HCPCS, medical terminology, anatomy)"
+  ],
+  "tools": [
+   "MedDRA",
+   "WHODD"
+  ],
+  "brochureSource": "Medical Coding brochure, pages 1-12"
+ }
+}

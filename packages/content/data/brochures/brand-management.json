@@ -1,0 +1,56 @@
+{
+ "slug": "brand-management",
+ "categorySlug": "pharmaceutical",
+ "action": "enrich",
+ "source": "PG Diploma in Pharma Management brochure, page 17",
+ "fields": {
+  "modules": [
+   {
+    "title": "Foundation in Pharma Management",
+    "items": [
+     "Core principles of brand and product oversight."
+    ]
+   },
+   {
+    "title": "Organizational Structure",
+    "items": [
+     "Key departments in a pharmaceutical marketing setup."
+    ]
+   },
+   {
+    "title": "Advertising & Promotion",
+    "items": [
+     "ATL/BTL activities, medico- marketing, and compliance."
+    ]
+   },
+   {
+    "title": "Designing Promotional Material",
+    "items": [
+     "Concepts of brand recall, scientific communication, printing standards."
+    ]
+   },
+   {
+    "title": "Pharma Marketing Strategy",
+    "items": [
+     "STP, marketing mix, competitor analysis, campaign planning."
+    ]
+   },
+   {
+    "title": "Costing and Budgeting",
+    "items": [
+     "Allocation for marketing aids, ROI measurement."
+    ]
+   },
+   {
+    "title": "Impact Analysis",
+    "items": [
+     "Consumer behavior, doctor engagement strategies, brand loyalty drivers."
+    ]
+   }
+  ],
+  "brochureSource": "PG Diploma in Pharma Management brochure, page 17"
+ },
+ "fillIfEmpty": {
+  "duration": "3 Months"
+ }
+}

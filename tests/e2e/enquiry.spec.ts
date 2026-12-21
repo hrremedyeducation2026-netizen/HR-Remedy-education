@@ -10,6 +10,7 @@ test.describe('counselling enquiry', () => {
     await form.getByLabel(/^Full name/).fill('Playwright Test Learner');
     await form.getByLabel(/^Mobile number/).fill(`98${String(Date.now()).slice(-8)}`);
     await form.getByLabel(/^Email address/).fill(`e2e-${Date.now()}@example.test`);
+    await form.getByRole('radio', { name: /morning/i }).check({ force: true });
     await form.getByRole('checkbox').check();
     await page.waitForTimeout(3000); // spam heuristic ignores sub-2.5 s submissions
     await form.getByRole('button', { name: /send|request|book/i }).click();

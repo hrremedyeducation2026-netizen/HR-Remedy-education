@@ -1,0 +1,56 @@
+{
+ "slug": "production-manufacturing",
+ "categorySlug": "pharmaceutical",
+ "action": "enrich",
+ "source": "PG Diploma in Pharma Management brochure, page 12",
+ "fields": {
+  "modules": [
+   {
+    "title": "Fundamentals of Pharmaceutical Management",
+    "items": [
+     "Concepts, scope, and importance in pharma production."
+    ]
+   },
+   {
+    "title": "History and Structure of the Pharmaceutical Industry",
+    "items": [
+     "Evolution, key milestones, and present-day organization."
+    ]
+   },
+   {
+    "title": "Technical Operations in Pharmaceutical Manufacturing",
+    "items": [
+     "Overview of manufacturing processes, machinery, and technology."
+    ]
+   },
+   {
+    "title": "Good Manufacturing Practices (GMP)",
+    "items": [
+     "Guidelines, SOPs, audits, and global compliance."
+    ]
+   },
+   {
+    "title": "Production Management in Pharma",
+    "items": [
+     "Planning, scheduling, resource allocation, and performance metrics."
+    ]
+   },
+   {
+    "title": "Regulatory Framework",
+    "items": [
+     "Drug Laws, regulatory bodies, and the impact of new drug policies on production."
+    ]
+   },
+   {
+    "title": "Miscellaneous Topics",
+    "items": [
+     "Environmental safety, waste disposal, productivity analysis, and cost control in production."
+    ]
+   }
+  ],
+  "brochureSource": "PG Diploma in Pharma Management brochure, page 12"
+ },
+ "fillIfEmpty": {
+  "duration": "3 Months"
+ }
+}
