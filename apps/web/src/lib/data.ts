@@ -75,8 +75,19 @@ async function cmsOrThrow<T>(p: Promise<T | null>): Promise<T> {
   return v;
 }
 
+/**
+ * Course thumbnails are repository artwork, not CMS fields: add the verified (ready) thumbnail to CMS programmes too.
+ * A programme the CMS already gives a thumbnail keeps it.
+ */
+const THUMBNAILS = new Map(PROGRAMMES.filter((p) => p.thumbnail).map((p) => [`${p.categorySlug}/${p.slug}`, p.thumbnail!]));
+const withThumbnails = <T extends { categorySlug: string; slug: string; thumbnail?: { src: string; alt: string } }>(ps: T[]): T[] =>
+  ps.map((p) => (p.thumbnail || !THUMBNAILS.has(`${p.categorySlug}/${p.slug}`) ? p : { ...p, thumbnail: THUMBNAILS.get(`${p.categorySlug}/${p.slug}`) }));
+
 export async function getCatalogue(): Promise<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }> {
-  if (await fromCms()) return cmsOrThrow(cmsCatalogue());
+  if (await fromCms()) {
+    const c = await cmsOrThrow(cmsCatalogue());
+    return { ...c, programmes: withThumbnails(c.programmes) };
+  }
   const r = await api<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }>('/catalogue', ['catalogue']);
   if (r?.categories?.length) return r;
   return { categories: published(CATEGORIES).sort((a, b) => a.order - b.order), programmes: published(PROGRAMMES) };
