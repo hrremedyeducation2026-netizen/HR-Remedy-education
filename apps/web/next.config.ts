@@ -116,6 +116,14 @@ const config: NextConfig = {
       { source: '/about/industry-expert-trainers', destination: '/industry-expert-trainers', permanent: true },
       { source: '/placement-assistance', destination: '/placements', permanent: true },
       { source: '/student-stories', destination: '/student-success-stories', permanent: true },
+      // Keyword variants → one pillar URL per intent (kept in step with PILLAR_VARIANT_REDIRECTS in @hrri/content; unit-tested).
+      { source: '/practical-hr-training', destination: '/hr-practical-training', permanent: true },
+      { source: '/hr-training', destination: '/hr-practical-training', permanent: true },
+      { source: '/hr-training-course', destination: '/hr-practical-training', permanent: true },
+      { source: '/hr-course', destination: '/hr-practical-training', permanent: true },
+      { source: '/clinical-research-training', destination: '/clinical-research-practical-training', permanent: true },
+      { source: '/clinical-research-course', destination: '/clinical-research-practical-training', permanent: true },
+      { source: '/practical-clinical-research-training', destination: '/clinical-research-practical-training', permanent: true },
     ];
     return [...legacy, ...(await loadRedirects())];
   },

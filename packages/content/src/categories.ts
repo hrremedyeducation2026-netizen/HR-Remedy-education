@@ -34,12 +34,12 @@ export const CATEGORIES: TrainingCategory[] = [
     order: 1,
     officialUrl: `${OFFICIAL}hr-training-courses-in-pune/`,
     seo: {
-      title: 'HR Practical Training & Certification | HR Remedy India',
+      title: 'HR Courses & Certifications in Pune | HR Remedy India',
       description:
         'Practical HR training since 2007: HR generalist, payroll, HR analytics, HR audit and HRBP certification. Classroom in Pune or live online. Talk to a counsellor.',
-      h1: 'Practical HR training in Pune and online',
-      primaryKeyword: 'practical hr training',
-      secondaryKeywords: ['hr training', 'hr courses', 'hr certification courses', 'online hr training in india', 'hr courses with placement assistance'],
+      h1: 'HR courses and certifications',
+      primaryKeyword: 'hr courses',
+      secondaryKeywords: ['hr certification courses', 'online hr training in india', 'hr courses with placement assistance'],
     },
     faqs: [
       { q: 'Do I need an MBA in HR to join practical HR training?', a: 'No. The official programme pages state that graduates with or without an MBA can join, as can working professionals moving into HR.' },
@@ -105,12 +105,12 @@ export const CATEGORIES: TrainingCategory[] = [
     order: 3,
     officialUrl: `${OFFICIAL}post-graduate-diploma-in-clinical-research/`,
     seo: {
-      title: 'Clinical Research Training & Certification | HR Remedy',
+      title: 'Clinical Research Programmes & Specialisations | HR Remedy',
       description:
         'Practical clinical research training: clinical trials, CDM, pharmacovigilance, medical coding, regulatory affairs and medical writing. Pune classroom or online.',
-      h1: 'Practical clinical research training',
-      primaryKeyword: 'clinical research training',
-      secondaryKeywords: ['clinical research course', 'clinical research certification', 'clinical research course online'],
+      h1: 'Clinical research programmes and specialisations',
+      primaryKeyword: 'clinical research certification',
+      secondaryKeywords: ['clinical research specialisations', 'pharmacovigilance and medical coding courses'],
     },
     faqs: [
       { q: 'Who usually joins clinical research training?', a: 'Pharmacy, life-science, nursing, medical and allied-health graduates. Some roles, such as medical coding, also accept other science graduates; employers set their own requirements.' },
