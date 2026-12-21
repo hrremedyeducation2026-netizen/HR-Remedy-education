@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('free student tools (keyboard)', () => {
   test('readiness assessment radios show a visible focus ring and results take focus', async ({ page }) => {
-    await page.goto('/free-student-tools/industry-readiness-assessment');
+    await page.goto('/free-student-tools/industry-readiness');
     const firstRadio = page.getByRole('radio').first();
     await firstRadio.focus();
     await page.keyboard.press('ArrowRight');
