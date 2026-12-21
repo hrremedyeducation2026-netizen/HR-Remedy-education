@@ -19,7 +19,7 @@ describe('keyword pillar pages', () => {
       expect(p.seo.description.length, p.path).toBeLessThanOrEqual(160);
       expect(p.seo.description.length, p.path).toBeGreaterThanOrEqual(120);
       expect(p.faqs.length).toBeGreaterThanOrEqual(5);
-      expect(JSON.stringify(p.sections).split(/\s+/).length, `${p.path} depth`).toBeGreaterThan(350);
+      expect([p.hero.lead, JSON.stringify(p.sections), JSON.stringify(p.faqs)].join(' ').split(/\s+/).length, `${p.path} depth`).toBeGreaterThan(1000);
     }
   });
 
