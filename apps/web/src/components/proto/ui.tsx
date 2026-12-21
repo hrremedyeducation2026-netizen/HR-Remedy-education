@@ -226,7 +226,9 @@ export function useTrap(open: boolean, onClose: () => void) {
     const prev = document.activeElement as HTMLElement | null;
     const el = ref.current;
     trapStack.push(el);
-    const root = document.getElementById('main')?.parentElement;
+    // Everything behind the dialog becomes inert (no focus, no screen-reader access, no clicks) until it closes.
+    const dimmed = [...document.body.children].filter((n): n is HTMLElement => n instanceof HTMLElement && !n.contains(el) && !n.hasAttribute('inert') && !/^(SCRIPT|STYLE|LINK|NEXT-ROUTE-ANNOUNCER)$/.test(n.tagName));
+    dimmed.forEach((n) => n.setAttribute('inert', ''));
     const focusables = () =>
       [...el.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])')].filter(
         (x) => x.offsetParent !== null,
@@ -264,7 +266,7 @@ export function useTrap(open: boolean, onClose: () => void) {
       release();
       const idx = trapStack.indexOf(el);
       if (idx >= 0) trapStack.splice(idx, 1);
-      void root;
+      dimmed.forEach((n) => n.removeAttribute('inert'));
       prev?.focus?.();
     };
   }, [open, onClose]);
