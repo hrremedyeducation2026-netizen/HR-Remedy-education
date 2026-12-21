@@ -1,6 +1,7 @@
 import type { Faq, ModuleOutline, Programme, VerificationLevel } from '@hrri/shared';
 import { CATEGORIES } from './categories';
 import proposed from '../data/proposed-programmes.json' with { type: 'json' };
+import thumbs from '../data/course-thumbnails.json' with { type: 'json' };
 import { applyBrochure, BROCHURE_OVERLAYS } from './brochures';
 
 const OFFICIAL = 'https://www.hrremedyindia.com/';
@@ -854,10 +855,10 @@ const DEFS: Def[] = [
     cat: 'clinical-research',
     title: 'Medical Coding Practical Training',
     short: 'Medical Coding',
-    kw: 'medical coding course in pune',
+    kw: 'medical coding practical training',
     secondary: ['medical coding training', 'medical coding course for freshers'],
-    seoTitle: 'Medical Coding Course in Pune – Practical Training',
-    desc: 'Medical coding training: reading clinical documentation, diagnosis and procedure code sets, coding guidelines and accuracy checks. Pune or online.',
+    seoTitle: 'Medical Coding Practical Training – MedDRA & WHODD',
+    desc: 'Medical coding practical training: reading clinical documentation, diagnosis and procedure code sets, coding guidelines and accuracy checks. Pune or online.',
     summary: 'Learn to turn clinical documentation into standard medical codes used for records, research and billing.',
     intro: [
       'Medical coders read clinical documents and assign standard codes for diagnoses and procedures. Accuracy matters because codes drive records, research data and insurance claims.',
@@ -1513,13 +1514,20 @@ function buildFromBrochure(o: (typeof BROCHURE_OVERLAYS)[number], i: number): Pr
 }
 
 const NEW_OVERLAYS = BROCHURE_OVERLAYS.filter((o) => o.action === 'new');
+const THUMBS = thumbs as Record<string, { file: string; alt: string; ready: boolean }>;
+/** Thumbnail only when the artwork is delivered and verified (ready); the gallery keeps the original family photos. */
+const withImages = (p: Programme): Programme => {
+  const t = THUMBS[`${p.categorySlug}/${p.slug}`];
+  const gallery = FAMILY_DEFAULTS[p.categorySlug]?.image;
+  return { ...p, ...(t?.ready ? { thumbnail: { src: `/assets/course-thumbs/${t.file}`, alt: t.alt } } : {}), ...(gallery ? { gallery } : {}) };
+};
 export const PROGRAMMES: Programme[] = [
   ...BASE.map((p) => {
     const o = BROCHURE_OVERLAYS.find((x) => x.action === 'enrich' && x.slug === p.slug && x.categorySlug === p.categorySlug);
     return o ? applyBrochure(p, o) : p;
   }),
   ...NEW_OVERLAYS.map(buildFromBrochure),
-];
+].map(withImages);
 export const PUBLISHED_PROGRAMMES = PROGRAMMES.filter((p) => p.status === 'published');
 export const getProgramme = (category: string, slug: string) => PROGRAMMES.find((p) => p.categorySlug === category && p.slug === slug);
 export const programmePath = (p: Pick<Programme, 'categorySlug' | 'slug'>) => `/training/${p.categorySlug}/${p.slug}`;

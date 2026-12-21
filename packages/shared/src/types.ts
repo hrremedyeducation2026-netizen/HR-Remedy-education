@@ -82,6 +82,10 @@ export interface Programme {
   faqs: Faq[];
   keywords: string[];
   image: string;
+  /** Unique 2D course thumbnail for cards. Set only once the artwork file exists (see data/course-thumbnails.json). */
+  thumbnail?: { src: string; alt: string };
+  /** Original photo names (public/assets/images) shown in the course detail gallery; separate from the thumbnail. */
+  gallery?: string[];
   verification: VerificationLevel;
   status: PublicationStatus;
   featured: boolean;
@@ -105,6 +109,8 @@ export interface LandingPage {
   hero: { eyebrow: string; lead: string };
   sections: { heading: string; body: string[]; bullets?: string[] }[];
   faqs: Faq[];
+  /** Paths of closely related pages, shown as an internal-link block (label = that page's H1). */
+  related?: string[];
   updatedAt: string;
 }
 

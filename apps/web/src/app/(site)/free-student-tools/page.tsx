@@ -18,7 +18,7 @@ export default async function ToolsPage() {
   return (
     <>
       <JsonLd data={itemListJsonLd(STUDENT_TOOLS.map((t) => ({ name: t.title, path: toolHref(t.slug) })))} />
-      <Crumbs items={[{ label: 'Free Student Tools' }]} />
+      <Crumbs items={[{ label: 'Free Tools for Today' }]} />
       <PageHero eyebrow={L.copy.hero.eyebrow} title={L.copy.hero.title} lede={L.copy.hero.lede} />
       <section className="section-tight">
         <div className="wrap">

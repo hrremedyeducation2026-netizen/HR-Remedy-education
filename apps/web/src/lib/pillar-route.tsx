@@ -1,11 +1,11 @@
 import { notFound } from 'next/navigation';
-import { PILLAR_PAGES } from '@hrri/content';
+import { KEYWORD_PAGES, PILLAR_PAGES } from '@hrri/content';
 import { LandingView } from '@/components/landing/LandingView';
 import { getCatalogue, getLanding } from '@/lib/data';
 import { buildMetadata } from '@/lib/seo';
 
 // The CMS copy wins once the page has been imported; until then the repository copy serves, so a deploy never 404s.
-const load = async (path: string) => (await getLanding(path)) ?? PILLAR_PAGES.find((p) => p.path === path) ?? null;
+const load = async (path: string) => (await getLanding(path)) ?? [...PILLAR_PAGES, ...KEYWORD_PAGES].find((p) => p.path === path) ?? null;
 
 export async function pillarMetadata(path: string) {
   const page = await load(path);

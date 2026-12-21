@@ -9,6 +9,7 @@ import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
 import { CompareButton, SaveButton } from '@/components/proto/CourseCard';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
 import { Curriculum } from '@/components/proto/Curriculum';
+import { CourseGallery } from '@/components/proto/CourseGallery';
 import { Accordion, Crumbs, Photo } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ToolLogos } from '@/components/proto/ToolLogos';
@@ -335,6 +336,17 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
               <Link href="/training-methodology">{t.methodLink} →</Link>
             </p>
           </section>
+
+          {(() => {
+            const names = p.gallery ?? PROGRAMMES.find((x) => x.categorySlug === p.categorySlug && x.slug === p.slug)?.gallery ?? [];
+            return names.length ? (
+              <section id="gallery" aria-labelledby="gal-h">
+                <h2 id="gal-h">Training photos</h2>
+                <p>Photos from HR Remedy India training batches. Select a photo to view it larger.</p>
+                <CourseGallery names={names} title={p.title} />
+              </section>
+            ) : null;
+          })()}
 
           <section id="experts" aria-labelledby="ex-h">
             <h2 id="ex-h">{t.expertsHeading}</h2>

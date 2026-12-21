@@ -30,7 +30,7 @@
    gold divider 60 × 3, white bold heading ≈ 20 px, light note ≈ 17 px. */
 .hstats { padding-block: clamp(28px, 3vw, 48px) clamp(40px, 4vw, 64px); }
 .hstats-wrap { width: min(1520px, 100% - 48px); }
-.lstats { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 17px; margin: 0; padding: 0; border: 0; }
+.lstats { list-style: none; display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 17px; margin: 0; padding: 0; border: 0; }
 .lstats > div {
   position: relative;
   display: flex;
@@ -78,12 +78,14 @@
   .lstats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .lstats > div { grid-column: span 2; min-height: 220px; }
   .lstats > div:nth-child(n + 4) { grid-column: span 3; }
+  .lstats[data-count='4'] > div, .lstats[data-count='4'] > div:nth-child(n + 4) { grid-column: span 3; }
 }
 /* Large phones: two per row, the fifth card spans the row as a horizontal feature card. */
 @media (max-width: 700px) {
   .lstats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .lstats > div, .lstats > div:nth-child(n + 4) { grid-column: auto; min-height: 0; padding: 20px 18px; border-radius: 18px; }
   .lstats > div:last-child { grid-column: 1 / -1; }
+  .lstats[data-count='4'] > div:last-child { grid-column: auto; }
   .lstats .lstat-n { font-size: clamp(2.9rem, 13vw, 3.6rem); margin-bottom: 22px; }
   .lstats .lstat-n::after { width: 48px; bottom: -12px; }
   .lstats dt { font-size: 1rem; }
@@ -128,3 +130,33 @@
 :is([data-tone='deep'], [data-tone='dark'], .bridge2, .cta-band) .btn:focus-visible { box-shadow: none; }
 /* Printing never captures a card mid-entrance. */
 @media print { .lstats > div, .lstats .lstat-note { animation: none !important; opacity: 1 !important; transform: none !important; } .lstats .lstat-n::after { animation: none !important; transform: none !important; } }
+
+/* Student success videos: one independently scrollable row per training area (3 across, 2 on tablet, 1 on phones). */
+.vrows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; min-width: 0; }
+.vrow { min-width: 0; }
+.vrow-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.vrow-head h3 { margin: 0; }
+.vrow-count { font-size: .85rem; opacity: .75; }
+.vrow-nav { margin-left: auto; display: flex; gap: 8px; }
+.vrow-strip { --gap: 16px; list-style: none; margin: 0; padding: 4px 2px 10px; display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.vrow-strip > li { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); min-width: 0; scroll-snap-align: start; }
+.vrow-strip:focus-visible { outline: 2px solid var(--accent-gold, currentColor); outline-offset: 2px; }
+@media (max-width: 960px) { .vrow-strip > li { flex-basis: calc((100% - var(--gap)) / 2); } }
+@media (max-width: 600px) { .vrow-strip > li { flex-basis: 86%; } }
+
+/* Real YouTube titles can be long: two lines on the card, full title in the player dialog and aria-label. */
+.video-card .vc-title { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.3; font-size: .98rem; }
+
+/* Video dialog text sits on the dark player background: readable colours, visible focus, no motion when reduced. */
+.vmodal-hint, .vmodal-link { margin: 0; padding: 10px 18px; font-size: .88rem; color: #c9ddd3; }
+.vmodal-link { padding-top: 0; padding-bottom: 14px; }
+.vmodal-link a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.vmodal-link a:focus-visible { outline: 3px solid var(--c-gold); outline-offset: 3px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .vmodal, .vmodal-scrim { animation: none; }
+  .vmodal-x { transition: none; }
+  .vmodal-x:hover { transform: none; }
+}
+html[data-motion='reduce'] .vmodal, html[data-motion='reduce'] .vmodal-scrim { animation: none; }
+html[data-motion='reduce'] .vmodal-x { transition: none; }
+html[data-motion='reduce'] .vmodal-x:hover { transform: none; }

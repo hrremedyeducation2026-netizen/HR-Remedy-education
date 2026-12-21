@@ -40,7 +40,7 @@ export default async function ToolPage({ params }: { params: Promise<{ tool: str
   const L = await getPageCopy(`tool-${t.slug}`);
   return (
     <Section>
-      <Breadcrumbs items={[{ name: 'Free student tools', path: '/free-student-tools' }, { name: t.title, path: `/free-student-tools/${t.slug}` }]} />
+      <Breadcrumbs items={[{ name: 'Free Tools for Today', path: '/free-student-tools' }, { name: t.title, path: `/free-student-tools/${t.slug}` }]} />
       <h1 className="mt-5 text-4xl sm:text-5xl">{L.copy.intro.title}</h1>
       <p className="mt-3 mb-10 max-w-2xl text-lg text-ink-soft">{L.copy.intro.blurb}</p>
       <View />

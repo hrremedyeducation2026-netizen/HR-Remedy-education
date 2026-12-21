@@ -8,7 +8,7 @@ import SHOW from './data/companies-showcase.json';
 export interface LogoItem { id: string; name: string; logo: string; dispW: number; dispH: number }
 export const SHOWCASE = SHOW as { counts: { all: number; clients: number; alumni: number }; rows: LogoItem[][] };
 
-export interface Award { id: string; year: number; title: string; issuer: string; area: 'training' | 'recruitment' | 'hr-consulting'; panel: number }
+export interface Award { id: string; year: number; title: string; issuer: string; area: 'training' | 'recruitment' | 'hr-consulting'; panel?: number }
 export const ACHIEVEMENTS = ACH as { source: string; status: string; panels: string[]; awards: Award[] };
 export const AWARD_AREAS = [
   { id: 'all', label: 'All' }, { id: 'training', label: 'Training' }, { id: 'recruitment', label: 'Recruitment' }, { id: 'hr-consulting', label: 'HR consulting' },

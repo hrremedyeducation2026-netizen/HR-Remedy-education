@@ -1,5 +1,11 @@
 import { expect, test } from '@playwright/test';
 
+/**
+ * Reads the repository's brochure curriculum, which includes module hours. Run it against a server started with
+ * CMS_READ_SOURCE=static. A server reading a live Supabase CMS shows whatever curriculum is published there; until the
+ * brochure import is published, that copy has no module hours and the `.curric-hours` check fails (not a code fault).
+ */
+
 const PAGES = ['/training/hr/generalist', '/training/hr/pg-diploma-hrm', '/training/digital-marketing/digital-marketing-with-ai'];
 
 test.describe('brochure curriculum', () => {

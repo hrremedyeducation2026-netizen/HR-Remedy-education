@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { STUDENT_TOOLS } from '@hrri/content';
+import { KEYWORD_PAGES, STUDENT_TOOLS } from '@hrri/content';
 import { getSitemapData } from '@/lib/data';
 import { SITE_URL } from '@/lib/site';
 
@@ -9,7 +9,7 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const d = await getSitemapData();
   const u = (path: string, lastModified?: string, priority = 0.6): MetadataRoute.Sitemap[number] => ({ url: `${SITE_URL}${path}`, lastModified: lastModified ? new Date(lastModified) : undefined, priority });
-  const statics = ['/', '/hr-practical-training', '/clinical-research-practical-training', '/training', '/online-training', '/classroom-training', '/blog', '/free-student-tools', '/about', '/contact', '/counselling', '/faq', '/industry-connections', '/student-success-stories', '/placements', '/training-methodology', '/industry-expert-trainers', '/certifications-and-awards', '/leadership'];
+  const statics = ['/', '/hr-practical-training', '/clinical-research-course', ...KEYWORD_PAGES.map((k) => k.path), '/training', '/online-training', '/classroom-training', '/blog', '/free-student-tools', '/about', '/contact', '/counselling', '/faq', '/industry-connections', '/student-success-stories', '/placements', '/training-methodology', '/industry-expert-trainers', '/certifications-and-awards', '/leadership'];
   const tools = STUDENT_TOOLS.filter((t) => !['compare', 'saved'].includes(t.slug)).map((t) => `/free-student-tools/${t.slug}`);
   const pagePaths = new Set(d.pages.map((p) => p.path));
   const seen = new Set<string>();

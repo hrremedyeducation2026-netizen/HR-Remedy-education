@@ -1,5 +1,6 @@
 import type { LandingPage } from '@hrri/shared';
 import { PILLAR_PAGES } from './landing-pillars';
+import { KEYWORD_PAGES } from './landing-keywords';
 
 const UPDATED = '2026-12-14';
 const VENUE = 'Classroom batches run from the HR Remedy India training centre in Baner, Pune. Learners who cannot travel can join the same programmes as live online sessions.';
@@ -95,11 +96,11 @@ export const LANDING_PAGES: LandingPage[] = [
     programmeSlugs: ['pg-diploma-clinical-research', 'pharmacovigilance', 'clinical-data-management', 'medical-coding'],
     status: 'published',
     seo: {
-      title: 'Clinical Research Course in Pune – Practical Training',
-      description: 'Clinical research course in Pune: trials, CDM, pharmacovigilance, medical coding and regulatory affairs, with a practical phase. For pharmacy and life-science graduates.',
-      h1: 'Clinical research course in Pune',
-      primaryKeyword: 'clinical research course in pune',
-      secondaryKeywords: ['clinical research training in pune', 'clinical research institute in pune', 'clinical research classes in pune'],
+      title: 'Clinical Research Training in Pune – Baner Classroom',
+      description: 'Clinical research training in Pune: trials, CDM, pharmacovigilance and medical coding in a Baner classroom, with a practical phase. For pharmacy and life-science graduates.',
+      h1: 'Clinical research training in Pune',
+      primaryKeyword: 'clinical research training in pune',
+      secondaryKeywords: ['clinical research training in baner', 'clinical research practical training in pune'],
     },
     hero: { eyebrow: 'Clinical research · Baner, Pune', lead: 'Clinical research training in Pune for pharmacy, life-science and nursing graduates, with theory followed by a practical phase.' },
     sections: [
@@ -376,8 +377,8 @@ LANDING_PAGES.push(
   },
 );
 
-// Keyword pillar pages (hr-practical-training, clinical-research-practical-training, ...).
-LANDING_PAGES.push(...PILLAR_PAGES);
+// Keyword pillar pages (hr-practical-training, clinical-research-course, ...).
+LANDING_PAGES.push(...PILLAR_PAGES, ...KEYWORD_PAGES);
 
 export const PUBLISHED_LANDING_PAGES = LANDING_PAGES.filter((p) => p.status === 'published');
 export const getLandingPage = (path: string) => LANDING_PAGES.find((p) => p.path === path);

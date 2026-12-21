@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { CATEGORIES, PILLAR_PAGES } from '@hrri/content';
+import { CATEGORIES, KEYWORD_PAGES, PILLAR_PAGES } from '@hrri/content';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
 import { Accordion, Crumbs, Photo } from '@/components/proto/ui';
@@ -218,6 +218,24 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                   </li>
                 );
               })}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {KEYWORD_PAGES.some((x) => x.categorySlug === c.slug) && (
+        <section className="section" aria-labelledby="kw-h">
+          <div className="wrap">
+            <h2 id="kw-h">Guides and course pages</h2>
+            <ul className="cat-related-list">
+              {KEYWORD_PAGES.filter((x) => x.categorySlug === c.slug).map((x) => (
+                <li key={x.path}>
+                  <Link href={x.path} className="cat-related-card">
+                    <span>{x.seo.h1}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </section>

@@ -109,7 +109,7 @@ export const CATEGORIES: TrainingCategory[] = [
       description:
         'Practical clinical research training: clinical trials, CDM, pharmacovigilance, medical coding, regulatory affairs and medical writing. Pune classroom or online.',
       h1: 'Clinical research programmes and specialisations',
-      primaryKeyword: 'clinical research certification',
+      primaryKeyword: 'clinical research programmes',
       secondaryKeywords: ['clinical research specialisations', 'pharmacovigilance and medical coding courses'],
     },
     faqs: [

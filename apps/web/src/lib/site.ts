@@ -56,7 +56,7 @@ export const PRIMARY_NAV: NavItem[] = [
   { label: 'Practical Training', href: '/training' },
   { label: 'Placements', href: '/placements' },
   { label: 'Student Success Stories', href: '/student-success-stories' },
-  { label: 'Free Student Tools', href: '/free-student-tools' },
+  { label: 'Free Tools for Today', href: '/free-student-tools' },
   { label: 'Contact Us', href: '/contact' },
 ];
 
@@ -78,7 +78,7 @@ export const FOOTER_LINKS: { heading: string; links: NavItem[] }[] = [
       { label: 'Online training', href: '/online-training' },
       { label: 'Classroom training in Pune', href: '/classroom-training' },
       { label: 'Compare programmes', href: '/compare' },
-      { label: 'Free student tools', href: '/free-student-tools' },
+      { label: 'Free Tools for Today', href: '/free-student-tools' },
       { label: 'Placement assistance', href: '/placements' },
     ],
   },

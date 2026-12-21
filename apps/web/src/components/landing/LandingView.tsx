@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { LandingPage } from '@hrri/shared';
 import { BRAND } from '@hrri/shared';
-import { CATEGORIES, PILLAR_PAGES } from '@hrri/content';
+import { CATEGORIES, PILLAR_PAGES, getLandingPage } from '@hrri/content';
 import { EnquiryForm } from '../forms/EnquiryForm';
 import { ProgrammeCard } from '../programme/ProgrammeCard';
 import { Breadcrumbs } from '../seo/Breadcrumbs';
@@ -123,6 +123,24 @@ export async function LandingView({ page, programmes, crumbs }: { page: LandingP
                 </Link>
               </li>
             ))}
+          </ul>
+        </Section>
+      )}
+
+      {page.related && page.related.length > 0 && (
+        <Section tone="white">
+          <SectionHeading id="related-title" title="Related pages" />
+          <ul className="grid max-w-4xl gap-3 sm:grid-cols-2">
+            {page.related.map((path) => {
+              const o = getLandingPage(path);
+              return o ? (
+                <li key={path}>
+                  <Link className="text-brand-700 underline" href={path}>
+                    {o.seo.h1}
+                  </Link>
+                </li>
+              ) : null;
+            })}
           </ul>
         </Section>
       )}

@@ -22,7 +22,7 @@ export const PILLAR_PAGES: LandingPage[] = [
     seo: {
       title: 'HR Practical Training in Pune & Online',
       description: 'HR practical training in recruitment, payroll, compliance and analytics with real assignments. Classroom in Pune or live online.',
-      h1: 'HR Practical Training: Practical HR Training Course by HR Remedy India',
+      h1: 'HR Practical Training',
       primaryKeyword: 'hr practical training',
       secondaryKeywords: ['practical hr training', 'hr training', 'hr training course', 'hr training institute in pune', 'hr course with practical training'],
     },
@@ -118,7 +118,7 @@ export const PILLAR_PAGES: LandingPage[] = [
     updatedAt: UPDATED,
   },
   {
-    path: '/clinical-research-practical-training',
+    path: '/clinical-research-course',
     type: 'hub',
     intent: 'commercial',
     categorySlug: 'clinical-research',
@@ -127,7 +127,7 @@ export const PILLAR_PAGES: LandingPage[] = [
     seo: {
       title: 'Clinical Research Course & Practical Training',
       description: 'Clinical research course with practical training in trials, data management, pharmacovigilance and medical coding. Pune classroom or online.',
-      h1: 'Clinical Research Course: Practical Clinical Research Training at HR Remedy India',
+      h1: 'Clinical Research Course',
       primaryKeyword: 'clinical research course',
       secondaryKeywords: ['clinical research training', 'clinical research practical training', 'pg diploma in clinical research', 'clinical research course after b pharm'],
     },
@@ -235,7 +235,7 @@ export const PILLAR_VARIANT_REDIRECTS: { source: string; destination: string }[]
   { source: '/hr-training', destination: '/hr-practical-training' },
   { source: '/hr-training-course', destination: '/hr-practical-training' },
   { source: '/hr-course', destination: '/hr-practical-training' },
-  { source: '/clinical-research-training', destination: '/clinical-research-practical-training' },
-  { source: '/clinical-research-course', destination: '/clinical-research-practical-training' },
-  { source: '/practical-clinical-research-training', destination: '/clinical-research-practical-training' },
+  { source: '/clinical-research-training', destination: '/clinical-research-course' },
+  { source: '/clinical-research-practical-training', destination: '/clinical-research-course' },
+  { source: '/practical-clinical-research-training', destination: '/clinical-research-course' },
 ];

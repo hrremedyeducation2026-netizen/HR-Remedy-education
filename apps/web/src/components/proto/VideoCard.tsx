@@ -4,7 +4,11 @@ import { useEffect, useId, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Play, X } from 'lucide-react';
 import { AREA_LABEL, type Video } from '@/lib/proto/content';
+import titles from '@/lib/proto/data/video-titles.json';
 import { useTrap } from './ui';
+
+/** Real YouTube titles (scripts/youtube/fetch-titles.ts). A video without one falls back to the area label; nothing is invented. */
+const TITLES = titles as Record<string, { title: string | null; display?: string }>;
 
 /** Thumbnails taller than wide (phone recordings) are framed, never cropped or stretched. */
 const PORTRAIT = new Set(['cr-5']);
@@ -21,7 +25,7 @@ function VideoDialog({ v, label, onClose }: { v: Video; label: string; onClose: 
   return createPortal(
     <div className="vmodal-wrap">
       <div className="vmodal-scrim" onClick={onClose} />
-      <div className="vmodal" role="dialog" aria-modal="true" aria-labelledby={id} ref={ref} tabIndex={-1}>
+      <div className="vmodal" role="dialog" aria-modal="true" aria-labelledby={id} aria-describedby={`${id}-hint`} ref={ref} tabIndex={-1}>
         <div className="vmodal-h">
           <h2 id={id}>{label}</h2>
           <button type="button" className="vmodal-x" onClick={onClose} aria-label="Close video" data-autofocus>
@@ -37,6 +41,14 @@ function VideoDialog({ v, label, onClose }: { v: Video; label: string; onClose: 
             allowFullScreen
           />
         </div>
+        <p className="vmodal-hint" id={`${id}-hint`}>
+          Press Esc to close. If the keyboard is inside the player, press Shift+Tab to reach the Close button.
+        </p>
+        <p className="vmodal-link">
+          <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer">
+            Watch on YouTube<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
       </div>
     </div>,
     document.body,
@@ -46,7 +58,9 @@ function VideoDialog({ v, label, onClose }: { v: Video; label: string; onClose: 
 export function VideoCard({ v }: { v: Video }) {
   const [open, setOpen] = useState(false);
   const area = AREA_LABEL[v.area] ?? (String(v.area) || 'Practical training');
-  const label = `${area} student testimonial ${v.n}`;
+  // `display` replaces a YouTube title that carries an unverified placement claim; the original stays in the JSON.
+  const title = TITLES[v.id]?.display ?? TITLES[v.id]?.title ?? null;
+  const label = title ?? `${area} student testimonial ${v.n}`;
   const portrait = PORTRAIT.has(`${v.area}-${v.n}`);
   return (
     <figure className={`video-card vc-${v.area}`}>
@@ -62,8 +76,8 @@ export function VideoCard({ v }: { v: Video }) {
         </span>
       </button>
       <figcaption>
-        <b>{area} learner</b>
-        <span>Video testimonial · from hrremedyindia.com</span>
+        <b className="vc-title">{title ?? `${area} learner`}</b>
+        <span>{area} · video testimonial</span>
       </figcaption>
       {open && <VideoDialog v={v} label={label} onClose={() => setOpen(false)} />}
     </figure>
