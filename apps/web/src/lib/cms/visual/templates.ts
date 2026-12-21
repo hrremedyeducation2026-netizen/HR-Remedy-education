@@ -489,7 +489,7 @@ const programme: TemplateSpec = {
       { ...lines('keyTopics', 'Key topics', [], 40), optional: true },
       { ...lines('tools', 'Tools for this module', [], 40), optional: true },
     ], [], 60)] },
-    { id: 'skills', label: 'Skills and practical work', kind: 'Lists', component: P, selector: '#skills', control: 'editable', fields: [lines('practise', 'Practical skills', [], 40), lines('tools', 'Tools', [], 60), lines('projects', 'Projects', [], 40)] },
+    { id: 'skills', label: 'Skills and practical work', kind: 'Lists', component: P, selector: '#skills', control: 'editable', fields: [lines('practise', 'Practical skills', [], 40), lines('tools', 'Tools', [], 60), lines('projects', 'Projects', [], 40), lines('highlights', 'Training highlights', [], 12, { hint: 'Three to six short lines.' }), area('assessment', 'Assessment and projects note', '', 800), area('careerNote', 'Careers note', '', 800)] },
     reused('method', 'Training methodology', 'List', P, '#method', 't:shared-expertise', 'Examples come from the training area, stage names from the Training methodology page and the heading from Programme and category page wording.'),
     reused('experts', 'Expert trainers', 'People', P, '#experts', 't:shared-expertise', 'Module names come from the training area, the heading from Programme and category page wording.'),
     { id: 'careers', label: 'Career information', kind: 'Cards', component: P, selector: '#careers', control: 'editable', fields: [items('careers', 'Roles', 'role', [text('role', 'Role', '', 120, { required: true }), area('work', 'What the work involves', '', 600)], [], 30)] },

@@ -12,6 +12,7 @@ import { Curriculum } from '@/components/proto/Curriculum';
 import { Accordion, Crumbs, Photo } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ToolLogos } from '@/components/proto/ToolLogos';
+import { PROGRAMME_TOOLS } from '@/lib/proto/software';
 import { getSiteContent } from '@/lib/cms/site-content';
 import { fillDeep, getPageCopy, getSharedCopy } from '@/lib/cms/visual/server';
 import { getCatalogue, getCategoryPage, getLanding, getLandingPages, getProgrammePage } from '@/lib/data';
@@ -98,8 +99,8 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
   const fam = { ...familyDefaults(famId, { EXPERTISE, STAGE_EXAMPLES }), ...content?.copy[`fam-${famId}`] };
   const t = fillDeep(labels.copy['programme-page'], { category: catName, programme: p.title, count: p.modules.length }) as Record<string, string>;
   const MODE_LABEL: Record<string, string> = { classroom: t.modeClassroom, online: t.modeOnline, hybrid: t.modeHybrid };
-  // Logos show here only once tools are assigned to this programme in the CMS.
-  const hasOwnTools = !!content?.tech?.areas?.some((a) => a.area === p.slug);
+  // Logos show for programmes with tools named in their brochure, or assigned in the CMS (CMS wins).
+  const hasOwnTools = !!content?.tech?.areas?.some((a) => a.area === p.slug) || !!PROGRAMME_TOOLS[p.slug];
   const key = `${p.categorySlug}/${p.slug}`;
   const verified = p.verification === 'source_checked';
 

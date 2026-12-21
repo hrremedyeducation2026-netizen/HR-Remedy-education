@@ -1,6 +1,6 @@
 // The technology library: built-in tools and marks with CMS changes applied.
 import { FAMILY_IDS } from './family-copy';
-import { FAMILY_TOOLS, SEMANTIC_ICON, SOFTWARE, type Logo, type SemanticIcon, type SoftwareTool } from './software';
+import { FAMILY_TOOLS, PROGRAMME_TOOLS, SEMANTIC_ICON, SOFTWARE, type Logo, type SemanticIcon, type SoftwareTool } from './software';
 import { sameValue as same } from '../same-value';
 import type { FamilyId } from './types';
 
@@ -68,7 +68,7 @@ export interface ToolView extends Omit<SoftwareTool, 'logo'> {
 const asIcon = (v: string): SemanticIcon => (SEMANTIC_ICON_NAMES.includes(v as SemanticIcon) ? (v as SemanticIcon) : 'database');
 /** The tools of one programme (its own assignment first) or training area, ready to render. Unknown ids are skipped. */
 export function toolsFor(fam: FamilyId, slug?: string, o?: TechOverride): { named: ToolView[]; common: ToolView[] } {
-  const set = (slug && o?.areas?.find((a) => a.area === slug)) || (o?.areas ? (o.areas.find((a) => a.area === fam) ?? { named: [], common: [] }) : FAMILY_TOOLS[fam]);
+  const set = (slug && (o?.areas?.find((a) => a.area === slug) ?? PROGRAMME_TOOLS[slug])) || (o?.areas ? (o.areas.find((a) => a.area === fam) ?? { named: [], common: [] }) : FAMILY_TOOLS[fam]);
   const view = (id: string): ToolView[] => {
     const c = o?.tools[id];
     const base = SOFTWARE[id] as SoftwareTool | undefined;

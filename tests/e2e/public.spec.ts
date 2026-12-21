@@ -6,7 +6,7 @@ test.describe('public site', () => {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page).toHaveTitle(/HR Remedy India/);
     if (isMobile) await page.getByRole('button', { name: /menu/i }).first().click();
-    const nav = page.getByRole('navigation', { name: /main|primary/i }).first();
+    const nav = page.getByRole('navigation', { name: /^(main|primary)$/i }).first();
     await expect(nav.getByText('Practical Training').first()).toBeVisible();
     await expect(nav.getByRole('link', { name: /^courses$/i })).toHaveCount(0);
   });

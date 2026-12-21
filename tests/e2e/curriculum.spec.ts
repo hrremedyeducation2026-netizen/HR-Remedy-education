@@ -25,4 +25,27 @@ test.describe('brochure curriculum', () => {
       for (const body of await page.locator('.curric-body').all()) expect(await body.isVisible()).toBe(true);
     });
   }
+
+  test('keyboard: summaries toggle with Enter and Space, focus is visible, bulk button label follows the page', async ({ page }) => {
+    await page.goto(PAGES[0]);
+    const first = page.locator('.curric summary').nth(1);
+    await first.focus();
+    const outline = await first.evaluate((el) => getComputedStyle(el).outlineStyle + ' ' + getComputedStyle(el).outlineWidth);
+    expect(outline).toMatch(/solid 3px/);
+    const d = page.locator('.curric details').nth(1);
+    expect(await d.evaluate((e: HTMLDetailsElement) => e.open)).toBe(false);
+    await page.keyboard.press('Enter');
+    expect(await d.evaluate((e: HTMLDetailsElement) => e.open)).toBe(true);
+    await page.keyboard.press('Space');
+    expect(await d.evaluate((e: HTMLDetailsElement) => e.open)).toBe(false);
+    const bulk = page.locator('.curric-all');
+    await expect(bulk).toHaveText(/expand all/i);
+    expect(await bulk.getAttribute('aria-pressed')).toBeNull();
+    await bulk.focus();
+    await page.keyboard.press('Enter');
+    await expect(bulk).toHaveText(/collapse all/i);
+    await page.locator('.curric summary').nth(2).click(); // close one by hand: the label must follow
+    await expect(bulk).toHaveText(/expand all/i);
+    expect(await page.locator('.curric-group h3, .curric h4').evaluateAll((n) => n.every((x) => x.tagName === 'H3'))).toBe(true);
+  });
 });
