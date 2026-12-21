@@ -1,4 +1,5 @@
 import type { LandingPage } from '@hrri/shared';
+import { PILLAR_PAGES } from './landing-pillars';
 
 const UPDATED = '2026-12-14';
 const VENUE = 'Classroom batches run from the HR Remedy India training centre in Baner, Pune. Learners who cannot travel can join the same programmes as live online sessions.';
@@ -374,6 +375,9 @@ LANDING_PAGES.push(
     updatedAt: '2026-12-17',
   },
 );
+
+// Keyword pillar pages (hr-practical-training, clinical-research-practical-training, ...).
+LANDING_PAGES.push(...PILLAR_PAGES);
 
 export const PUBLISHED_LANDING_PAGES = LANDING_PAGES.filter((p) => p.status === 'published');
 export const getLandingPage = (path: string) => LANDING_PAGES.find((p) => p.path === path);

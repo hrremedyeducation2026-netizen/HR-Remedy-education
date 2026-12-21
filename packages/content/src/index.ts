@@ -1,6 +1,7 @@
 export * from './categories';
 export * from './programmes';
 export * from './landing';
+export { PILLAR_PAGES, PILLAR_VARIANT_REDIRECTS } from './landing-pillars';
 export * from './articles';
 export * from './site';
 export * from './policies';

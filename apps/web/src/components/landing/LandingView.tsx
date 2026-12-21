@@ -1,5 +1,7 @@
+import Link from 'next/link';
 import type { LandingPage } from '@hrri/shared';
 import { BRAND } from '@hrri/shared';
+import { CATEGORIES, PILLAR_PAGES } from '@hrri/content';
 import { EnquiryForm } from '../forms/EnquiryForm';
 import { ProgrammeCard } from '../programme/ProgrammeCard';
 import { Breadcrumbs } from '../seo/Breadcrumbs';
@@ -10,6 +12,7 @@ import { IconCheck, IconMapPin, IconPhone } from '../ui/icons';
 import { Section, SectionHeading } from '../ui/Section';
 import type { ProgrammeView } from '@/lib/data';
 import { localBusinessJsonLd } from '@/lib/seo';
+import { SITE_URL } from '@/lib/site';
 import { getContact } from '@/lib/cms/site-content';
 
 /** Template for location and mode landing pages. Each page has its own copy from the CMS (no spun text). */
@@ -19,6 +22,16 @@ export async function LandingView({ page, programmes, crumbs }: { page: LandingP
   return (
     <>
       {isLocal && <JsonLd data={localBusinessJsonLd(contact)} />}
+      {page.type === 'hub' && programmes.length > 0 && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: page.seo.h1,
+            itemListElement: programmes.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: `${SITE_URL}/training/${p.categorySlug}/${p.slug}` })),
+          }}
+        />
+      )}
       <section aria-labelledby="landing-title" className="bg-brand-900 text-white">
         <div className="container-page py-12 lg:py-16">
           <Breadcrumbs dark items={crumbs} />
@@ -73,6 +86,41 @@ export async function LandingView({ page, programmes, crumbs }: { page: LandingP
             {programmes.map((p) => (
               <li key={p.code}>
                 <ProgrammeCard p={p} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      {page.type === 'hub' && page.categorySlug && (
+        <Section tone="white">
+          <SectionHeading id="explore-title" title="Explore more" />
+          <ul className="grid max-w-4xl gap-3 sm:grid-cols-2">
+            <li>
+              <Link className="text-brand-700 underline" href={`/training/${page.categorySlug}`}>
+                All {CATEGORIES.find((c) => c.slug === page.categorySlug)?.shortName ?? ''} programmes and certifications
+              </Link>
+            </li>
+            <li>
+              <Link className="text-brand-700 underline" href={`/training/${page.categorySlug}/pune`}>
+                {CATEGORIES.find((c) => c.slug === page.categorySlug)?.shortName ?? ''} training in Pune (Baner classroom)
+              </Link>
+            </li>
+            <li>
+              <Link className="text-brand-700 underline" href="/online-training">
+                Live online practical training
+              </Link>
+            </li>
+            <li>
+              <Link className="text-brand-700 underline" href="/free-student-tools/career-path-finder">
+                Free career path finder
+              </Link>
+            </li>
+            {PILLAR_PAGES.filter((o) => o.path !== page.path).map((o) => (
+              <li key={o.path}>
+                <Link className="text-brand-700 underline" href={o.path}>
+                  {o.seo.h1.split(':')[0].replace(/ at HR Remedy India$/, '')}
+                </Link>
               </li>
             ))}
           </ul>

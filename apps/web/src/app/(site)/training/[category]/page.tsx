@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { CATEGORIES } from '@hrri/content';
+import { CATEGORIES, PILLAR_PAGES } from '@hrri/content';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
 import { Accordion, Crumbs, Photo } from '@/components/proto/ui';
@@ -73,6 +73,11 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             </span>
             <h1>{c.seo.h1 || c.name}</h1>
             <p className="lede">{c.intro}</p>
+            {PILLAR_PAGES.filter((x) => x.categorySlug === c.slug).map((x) => (
+              <p key={x.path}>
+                <Link href={x.path}>{x.seo.h1.split(':')[0]}: what it is, what you learn and who can join</Link>
+              </p>
+            ))}
             <div className="row" style={{ marginTop: 20 }}>
               <a className="btn" href="#programmes" style={{ ['--bg' as string]: protoCat.color, ['--bd' as string]: protoCat.color }}>
                 {t.seeProgrammes}

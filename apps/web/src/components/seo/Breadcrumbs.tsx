@@ -16,7 +16,7 @@ export function Breadcrumbs({ items, dark = false }: { items: { name: string; pa
                   {it.name}
                 </span>
               ) : (
-                <Link href={it.path} className="underline-offset-4 hover:underline">
+                <Link href={it.path} className={`underline-offset-4 hover:underline ${dark ? 'text-white/85' : ''}`}>
                   {it.name}
                 </Link>
               )}
