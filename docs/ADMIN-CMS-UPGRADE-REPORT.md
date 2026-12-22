@@ -142,7 +142,8 @@ All in `docs/admin-cms-upgrade/`. Admin screenshots show the local stand-in with
 - Logos & branding: `admin-branding.png`
 - Safe delete: `admin-delete.png`
 - Statistics manager: `admin-statistics.jpg`, `admin-statistics-mobile.png`
-- Homepage statistics: `home-stats-1440.png`, `home-stats-1024.png`, `home-stats-414.png`, `home-stats-390.png`, `home-stats-320.png`
+- Live homepage statistics: `live-home-stats-1440.png`, `live-home-stats-390.png`
+- Homepage statistics (local): `home-stats-1440.png`, `home-stats-1024.png`, `home-stats-414.png`, `home-stats-390.png`, `home-stats-320.png`
 
 ## 17. Files changed
 
@@ -152,7 +153,18 @@ All in `docs/admin-cms-upgrade/`. Admin screenshots show the local stand-in with
 
 ## 18. Deployment
 
-See section 20.
+1. The branch was pushed and opened as pull request #13. The Vercel preview build passed.
+2. The pull request was merged into `main`, and the Vercel Git integration deployed it to production.
+3. After the code was live, the data migration was applied through the Supabase REST API, the same method as the 21 December change, because direct SQL access is not available here:
+   - The patches were the same as in the migration file, each with a revision.
+   - The `students` claim was added through `cms_import_batch`.
+   - A second run reported every step as already applied.
+4. Backup: `backups/2026-12-22-pre-statistics-v2/` (gitignored).
+   - The first export was taken and checked before any change.
+   - A re-check run after the change wrote over that export with the post-change state, which is now kept as `post-change.*.json`.
+   - The pre-change state was rebuilt from `content_revisions`, which keeps every earlier published version, as `pre-change.reconstructed-from-revisions.json`. It matches the values read before the change.
+   - The rollback file restores that state.
+5. Environment variables, credentials and the database schema were not changed. Nothing was force-pushed, and no table was reset.
 
 ## 19. Known limitations
 
@@ -163,4 +175,20 @@ See section 20.
 
 ## 20. Commit, deployment and verification
 
-Filled in after release; see the end of this file.
+| Item | Value |
+|---|---|
+| Feature commit | `6d3bb32c32e4db7dbb19f4c2523afaf80fac94c3` |
+| Merge commit on `main` (production) | `dbe55349889359beebcbe215ab9462b8dbb3a789` |
+| Pull request | #13 |
+| Vercel production deployment | Success ("Deployment has completed") |
+| Data migration | Applied 22 December 2026; re-run is a no-op |
+
+Live checks on https://www.hrremedy-india.com after the CMS cache refreshed (up to about 10 minutes, the 300-second page and data caches):
+
+- `/`, `/about` and `/placements` show 20, 2.5 Lakh, 1 Lakh and 100+, in that order, with the approved headings.
+- None of the three pages contains "Management-provided" or "Unverified management" wording.
+- The years card reads "In our 20th year of operations."; the clients and hours cards are not shown.
+- `/training`, `/training/hr` and `/sitemap.xml` return 200. `/admin/statistics` and `/admin/manage` redirect to the sign-in page.
+- At 1440 and 390 px the digits are not clipped and every value fits its card: `live-home-stats-1440.png`, `live-home-stats-390.png`.
+
+Changes made in the admin panel publish immediately through tag revalidation. The data migration wrote to the database directly, so it waited for the timed cache refresh.
