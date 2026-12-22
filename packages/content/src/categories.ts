@@ -38,8 +38,9 @@ export const CATEGORIES: TrainingCategory[] = [
       description:
         'Practical HR training since 2007: HR generalist, payroll, HR analytics, HR audit and HRBP certification. Classroom in Pune or live online. Talk to a counsellor.',
       h1: 'HR courses and certifications',
-      primaryKeyword: 'hr courses',
-      secondaryKeywords: ['hr certification courses', 'online hr training in india', 'hr courses with placement assistance'],
+      // "hr courses" and "hr certification courses" now have their own keyword pages; the live CMS copy already uses this primary.
+      primaryKeyword: 'practical hr training',
+      secondaryKeywords: ['online hr training in india', 'hr courses with placement assistance'],
     },
     faqs: [
       { q: 'Do I need an MBA in HR to join practical HR training?', a: 'No. The official programme pages state that graduates with or without an MBA can join, as can working professionals moving into HR.' },

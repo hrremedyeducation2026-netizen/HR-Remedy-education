@@ -5,6 +5,8 @@
  *   npx tsx scripts/cms/import-content.ts --target local       # dry run against local Supabase (reads only)
  *   npx tsx scripts/cms/import-content.ts --target local --apply
  *   npx tsx scripts/cms/import-content.ts --target remote --apply --confirm-remote=kfruedjtlailujooriyo
+ *   add --kind=landing_page to import one content kind only (organisations are then skipped),
+ *   and --published-only to leave draft rows out
  *
  * - Source: the repository content currently rendered by the public site (@hrri/content and
  *   apps/web/src/lib/proto). Editorial content only: no credentials, test data or QA files.
@@ -29,6 +31,7 @@ const flag = (n: string) => args.includes(`--${n}`);
 const opt = (n: string) => args.find((a) => a.startsWith(`--${n}=`))?.split('=')[1] ?? (args.includes(`--${n}`) ? args[args.indexOf(`--${n}`) + 1] : undefined);
 const target = opt('target') as 'local' | 'remote' | undefined;
 const apply = flag('apply');
+const onlyKind = opt('kind') as ContentKind | undefined;
 
 interface Item {
   kind: ContentKind;
@@ -181,7 +184,9 @@ function loadEnv(file: string) {
 }
 
 async function main() {
-  const { items, orgs } = build();
+  const built = build();
+  const items = built.items.filter((i) => (!onlyKind || i.kind === onlyKind) && (!flag('published-only') || i.status === 'published'));
+  const orgs = onlyKind ? [] : built.orgs;
   const r = report(items, orgs);
   console.log(`\nCMS import ${apply ? 'APPLY' : 'DRY RUN'}${target ? ` → ${target}` : ' (offline)'}`);
   console.table(r.byKind);
@@ -194,8 +199,8 @@ async function main() {
   r.refs.slice(0, 20).forEach((x) => console.log(`  ? ${x}`));
   console.log(`routes still rendered from code (not imported): ${r.unmapped.join(', ')}`);
   if (!target) return;
-  if (r.invalid.length || r.conflicts.length) {
-    console.error('\nRefusing to continue: fix invalid documents and conflicts first.');
+  if (r.conflicts.length) {
+    console.error('\nRefusing to continue: fix conflicts first.');
     process.exit(1);
   }
 
@@ -212,6 +217,13 @@ async function main() {
   const have = new Set((existing ?? []).map((e) => e.source_key));
   const todo = items.filter((i) => !have.has(i.source_key));
   console.log(`\ntarget already has ${have.size} imported rows; ${todo.length} new, ${items.length - todo.length} kept as they are (never overwritten)`);
+  todo.forEach((i) => console.log(`  + ${i.kind} ${i.source_key} (${i.status})`));
+  // Only rows that would be inserted must be valid: a row the target already holds is never overwritten.
+  const badNew = r.invalid.filter((x) => todo.some((i) => x.startsWith(`${i.source_key}:`)));
+  if (badNew.length) {
+    console.error('\nRefusing to continue: fix the invalid documents that would be inserted first.');
+    process.exit(1);
+  }
   if (!apply) return;
 
   // Parents first (categories), then everything else, in transactional batches.

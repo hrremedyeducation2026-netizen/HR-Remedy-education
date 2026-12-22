@@ -24,7 +24,7 @@ export const PILLAR_PAGES: LandingPage[] = [
       description: 'HR practical training in recruitment, payroll, compliance and analytics with real assignments. Classroom in Pune or live online.',
       h1: 'HR Practical Training',
       primaryKeyword: 'hr practical training',
-      secondaryKeywords: ['practical hr training', 'hr training', 'hr training course', 'hr training institute in pune', 'hr course with practical training'],
+      secondaryKeywords: ['practical hr training', 'hr training', 'hr training course', 'hr training courses', 'hr course with practical training'],
     },
     hero: {
       eyebrow: 'HR practical training · HR Remedy India',

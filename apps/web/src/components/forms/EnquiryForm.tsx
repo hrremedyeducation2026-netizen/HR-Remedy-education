@@ -128,7 +128,7 @@ export function EnquiryForm({ type = 'enquiry', programme, programmeId, programm
 
   if (status === 'done')
     return (
-      <div ref={successRef} tabIndex={-1} role="status" className={`rounded-2xl p-6 outline-none ${dark ? 'bg-white/10 text-white' : 'border border-brand-700/20 bg-brand-50'}`}>
+      <div ref={successRef} tabIndex={-1} role="status" className={`rounded-2xl p-6 outline-none ${dark ? 'on-dark bg-white/10 text-white' : 'border border-brand-700/20 bg-brand-50'}`}>
         <p className="flex items-center gap-2 font-serif text-2xl">
           <IconCheck className={dark ? 'text-gold-300' : 'text-brand-700'} />{' '}
           {isDemoResult ? 'Demo complete. Your enquiry has been validated.' : 'Thank you for your enquiry!'}
@@ -144,13 +144,13 @@ export function EnquiryForm({ type = 'enquiry', programme, programmeId, programm
                 </>
               )}{' '}
               To reach our training desk directly, call{' '}
-              <ContactPhone className="font-semibold underline" />
+              <ContactPhone className={`font-semibold underline ${dark ? 'text-inherit' : ''}`} />
               .
             </>
           ) : (
             <>
               Your enquiry has been received successfully. Our training counsellor will contact you during your preferred callback time.{reference && <> Your enquiry reference: <strong>{reference}</strong>.</>} For anything urgent, call{' '}
-              <ContactPhone className="font-semibold underline" />
+              <ContactPhone className={`font-semibold underline ${dark ? 'text-inherit' : ''}`} />
               .
             </>
           )}
@@ -174,7 +174,7 @@ export function EnquiryForm({ type = 'enquiry', programme, programmeId, programm
   const errorList = Object.entries(errors) as [Fields, string][];
 
   return (
-    <form ref={formRef} noValidate onSubmit={onSubmit} onFocus={onFocus} className="space-y-4" aria-describedby={`${uid}-note`}>
+    <form ref={formRef} noValidate onSubmit={onSubmit} onFocus={onFocus} className={`space-y-4 ${dark ? 'on-dark' : ''}`} aria-describedby={`${uid}-note`}>
       {IS_DEMO_MODE && (
         <p className={`rounded-lg px-3 py-2 text-xs font-medium ${dark ? 'bg-white/10 text-gold-300' : 'bg-brand-50 text-brand-800'}`}>
           Frontend preview mode: validates inputs locally without transmitting personal details.
@@ -189,7 +189,7 @@ export function EnquiryForm({ type = 'enquiry', programme, programmeId, programm
             <ul className="mt-2 list-disc pl-6 text-sm">
               {errorList.map(([f, m]) => (
                 <li key={f}>
-                  <a href={`#${id(f)}`} className="underline">
+                  <a href={`#${id(f)}`} className={`underline ${dark ? 'text-inherit' : ''}`}>
                     {LABELS[f]}: {m}
                   </a>
                 </li>
@@ -287,7 +287,8 @@ export function EnquiryForm({ type = 'enquiry', programme, programmeId, programm
           <input {...fieldProps('consent')} type="checkbox" required className="mt-1 size-5 shrink-0 accent-brand-700" />
           <label htmlFor={id('consent')} className={`text-sm ${dark ? 'text-white/90' : 'text-ink-soft'}`}>
             I agree that HR Remedy India may contact me by phone, WhatsApp or email about this enquiry. See the{' '}
-            <Link href="/privacy-policy" className="underline">
+            {/* On the dark panel the global link colour (brand green) fails contrast (1.54:1), so it inherits the label colour. */}
+            <Link href="/privacy-policy" className={`underline ${dark ? 'text-inherit' : ''}`}>
               privacy policy
             </Link>
             .
@@ -305,7 +306,7 @@ export function EnquiryForm({ type = 'enquiry', programme, programmeId, programm
         {status === 'error' && (
           <>
             {serverMessage} You can also call{' '}
-            <ContactPhone className="font-semibold underline" />
+            <ContactPhone className={`font-semibold underline ${dark ? 'text-inherit' : ''}`} />
             .
           </>
         )}

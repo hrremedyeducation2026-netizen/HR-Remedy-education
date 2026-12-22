@@ -1,4 +1,5 @@
 import type { LandingPage } from '@hrri/shared';
+import { HR_KEYWORD_PAGES, HR_KEYWORD_REDIRECTS } from './landing-keywords-hr';
 
 const UPDATED = '2026-12-21';
 
@@ -959,3 +960,7 @@ export const KEYWORD_REDIRECTS: { source: string; destination: string; keyword: 
   { source: '/medical-coding-classes', destination: '/medical-coding-course', keyword: 'medical coding classes', reason: 'Same intent as "medical coding course"' },
   { source: '/clinical-research-practical-training', destination: '/clinical-research-course', keyword: '(previous pillar URL)', reason: 'The clinical research pillar now lives at the keyword URL' },
 ];
+
+// The HR clusters live in their own file; every consumer (route, sitemap, category links, tests) reads these two lists.
+KEYWORD_PAGES.push(...HR_KEYWORD_PAGES);
+KEYWORD_REDIRECTS.push(...HR_KEYWORD_REDIRECTS);
