@@ -64,7 +64,8 @@ export function VideoCard({ v }: { v: Video }) {
   const portrait = PORTRAIT.has(`${v.area}-${v.n}`);
   return (
     <figure className={`video-card vc-${v.area}`}>
-      <button type="button" className={`vc-thumb ${portrait ? 'is-portrait' : ''}`} onClick={() => setOpen(true)} aria-label={`Play video: ${label} (opens a player, loads YouTube)`}>
+      {/* The name starts with the visible area tag so speech users can say what they see (WCAG 2.5.3). */}
+      <button type="button" className={`vc-thumb ${portrait ? 'is-portrait' : ''}`} onClick={() => setOpen(true)} aria-label={`${area}: play video, ${label} (opens a player, loads YouTube)`}>
         {portrait && <img className="vc-blur" src={v.thumb} alt="" aria-hidden loading="lazy" />}
         {v.thumb && <img className="vc-img" src={v.thumb} alt="" width={720} height={405} loading="lazy" decoding="async" />}
         <span className="vc-shade" aria-hidden />

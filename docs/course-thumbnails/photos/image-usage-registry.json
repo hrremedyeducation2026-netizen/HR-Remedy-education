@@ -1,0 +1,3377 @@
+{
+ "about": "Central image usage registry. One photograph = one course = one use, across HR Remedy India, Kargar, Prezenti and Skill Guru. Before using a photo anywhere, compare its pHash and dHash with every entry here: a distance of 12 or less on either hash means the same or a near-identical image.",
+ "updated": "2026-12-22",
+ "hash": "imagehash 64-bit pHash and dHash of the image after EXIF rotation",
+ "uses": [
+  {
+   "course": "hr/generalist",
+   "title": "HR Generalist Practical Training",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "DSC03675.JPG",
+   "source_folder": "Riim phone pic",
+   "source_phash": "cce1190e76b5c26b",
+   "source_dhash": "f3f3c2a660607274",
+   "thumbnail_phash": "cce9190e76b5c24b",
+   "thumbnail_dhash": "f3f3c2a660607270",
+   "alt": "HR Remedy India trainer guiding learners seated around a training table, with HR terms on the wall behind"
+  },
+  {
+   "course": "hr/pg-diploma-hrm",
+   "title": "PG Diploma in Human Resource Management",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "DSC03494 - Copy.JPG",
+   "source_folder": "Riim phone pic",
+   "source_phash": "aff15807e3b0d461",
+   "source_dhash": "d83bb30f4f649798",
+   "thumbnail_phash": "afabd80c43239e66",
+   "thumbnail_dhash": "3bb32f4b6e6493b8",
+   "alt": "A batch of learners in an HR Remedy India classroom"
+  },
+  {
+   "course": "hr/payroll",
+   "title": "Master Certification in Advanced Payroll Management",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "DSC03242.JPG",
+   "source_folder": "Riim phone pic",
+   "source_phash": "92f1144b486f39b7",
+   "source_dhash": "ecae9e8dc9696d6c",
+   "thumbnail_phash": "b2b41fca443b29d6",
+   "thumbnail_dhash": "ecae9e9fcd49696d",
+   "alt": "Learners in formal wear standing in front of a payroll training slide"
+  },
+  {
+   "course": "hr/performance-management",
+   "title": "Master Certification in Performance Management System",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "IMG-20230422-WA0015 - Copy.jpg",
+   "source_folder": "Riim phone pic",
+   "source_phash": "afc2e8305cb63a55",
+   "source_dhash": "93436767563b3733",
+   "thumbnail_phash": "afcaf850e0b4564b",
+   "thumbnail_dhash": "c343676752763b1b",
+   "alt": "Trainer explaining a concept to professionals seated at a meeting table with laptops"
+  },
+  {
+   "course": "hr/hr-business-partner",
+   "title": "Master HR Business Partner Certification",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "DSC03226.JPG",
+   "source_folder": "Riim phone pic",
+   "source_phash": "faa786327d1ac0e2",
+   "source_dhash": "49ddc93131999918",
+   "thumbnail_phash": "fac7823d1fc0e681",
+   "thumbnail_dhash": "4959c90933319919",
+   "alt": "A team of corporate professionals standing together in an open-plan office"
+  },
+  {
+   "course": "hr/compensation-benefits",
+   "title": "Master Certification in Compensation and Benefits",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "DSC03309.JPG",
+   "source_folder": "Riim phone pic",
+   "source_phash": "b08bcf5c295a2537",
+   "source_dhash": "734fdd951e360d96",
+   "thumbnail_phash": "b18f4cd84cf00fb3",
+   "thumbnail_dhash": "f7cbcddd9d959517",
+   "alt": "Learner holding an HR Remedy India course book beside a wall of HR terms such as salary components and compliance"
+  },
+  {
+   "course": "hr/audit",
+   "title": "Master Certification in HR Audit",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "DSC03634.JPG",
+   "source_folder": "Riim phone pic",
+   "source_phash": "def5091670ca8796",
+   "source_dhash": "383030b534687939",
+   "thumbnail_phash": "dee589977068c392",
+   "thumbnail_dhash": "3030b1347c687979",
+   "alt": "Two professionals in a one-to-one review meeting across a conference table"
+  },
+  {
+   "course": "hr/advanced-hr-practices",
+   "title": "Executive Master Certification in Advanced HR Practices",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "DSC01298 - Copy.JPG",
+   "source_folder": "Riim phone pic",
+   "source_phash": "ce9589764659ab94",
+   "source_dhash": "d0ec63282c2f2373",
+   "thumbnail_phash": "ce9509765649af94",
+   "thumbnail_dhash": "d0ec63202c2f2373",
+   "alt": "Senior speaker in a suit addressing learners in a classroom"
+  },
+  {
+   "course": "hr/digital-hr",
+   "title": "Digital HR Practical Training",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "IMG-20230524-WA0035 - Copy.jpg",
+   "source_folder": "Riim phone pic",
+   "source_phash": "b6e82d173550e84f",
+   "source_dhash": "2c2493946ccd6c2c",
+   "thumbnail_phash": "b6e80f36702a4f2d",
+   "thumbnail_dhash": "3c24b394146ccd4c",
+   "alt": "Trainer presenting on a large digital screen to a classroom of learners"
+  },
+  {
+   "course": "entrepreneurship/start-up-india-learning-programme",
+   "title": "Start Up India Learning Programme",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "DSC03217.JPG",
+   "source_folder": "Riim phone pic",
+   "source_phash": "b78888bd3ee0da46",
+   "source_dhash": "b3dacc4c4d5cc44c",
+   "thumbnail_phash": "b7880cbf22d45ed4",
+   "thumbnail_dhash": "b3dacccc4d4c5cc4",
+   "alt": "Panel of business experts seated for a discussion session"
+  },
+  {
+   "course": "entrepreneurship/entrepreneurship-training",
+   "title": "Entrepreneurship Development Programme",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "IMG-20230524-WA0015 - Copy.jpg",
+   "source_folder": "Riim phone pic",
+   "source_phash": "af92500fd326dc99",
+   "source_dhash": "294f052553734f01",
+   "thumbnail_phash": "afd2208f7326d9a1",
+   "thumbnail_dhash": "4e0705275b73670f",
+   "alt": "Programme cohort in formal wear with mentors and trophies after a business presentation"
+  },
+  {
+   "course": "entrepreneurship/profitable-small-business",
+   "title": "How to Run a Profitable Small Business",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "IMG-20230524-WA0033 - Copy.jpg",
+   "source_folder": "Riim phone pic",
+   "source_phash": "90b34d89227df66a",
+   "source_dhash": "d39e2c2cbdb0b2c4",
+   "thumbnail_phash": "b0e3418277aa37bc",
+   "thumbnail_dhash": "dbd63c2d2ebdb5b0",
+   "alt": "Panel discussion in front of a screen listing growth, sales plan, budgeting and revenue"
+  },
+  {
+   "course": "entrepreneurship/business-start-up",
+   "title": "Business Start-up Practical Training",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "IMG-20230524-WA0031 - Copy.jpg",
+   "source_folder": "Riim phone pic",
+   "source_phash": "fca01dc3b49c834f",
+   "source_dhash": "0f1793974b6b3634",
+   "thumbnail_phash": "faa00f87b4cbd892",
+   "thumbnail_dhash": "1f1f13971f13493b",
+   "alt": "Learners presenting a joint business plan and channel partner performance on a digital board"
+  },
+  {
+   "course": "digital-marketing/performance-marketing",
+   "title": "Performance Marketing with AI",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "IMG-20230524-WA0040 - Copy.jpg",
+   "source_folder": "Riim phone pic",
+   "source_phash": "de84603965d13aee",
+   "source_dhash": "e6ec69607879d9c9",
+   "thumbnail_phash": "de862225c51f6e9a",
+   "thumbnail_dhash": "e4ec696068717999",
+   "alt": "Two learners presenting a product promotion plan on a large screen"
+  },
+  {
+   "course": "digital-marketing/digital-marketing-with-ai",
+   "title": "Digital Marketing with AI",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "IMG-20230524-WA0011 - Copy.jpg",
+   "source_folder": "Riim phone pic",
+   "source_phash": "e5f269964e807f11",
+   "source_dhash": "0c8292d464a6c653",
+   "thumbnail_phash": "e5712fd640ba11ec",
+   "thumbnail_dhash": "8e821297c46426e6",
+   "alt": "Trainer and award-winning learner in front of a board explaining the 4 Ps of marketing"
+  },
+  {
+   "course": "hr/global-payroll",
+   "title": "Global Payroll Certification",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "HR-Remedy-HR-Certification.jpg",
+   "source_folder": "A final group photos",
+   "source_phash": "a034d397cd8f7c09",
+   "source_dhash": "dc9c1f27b32acbf1",
+   "thumbnail_phash": "eab5d082c9c31f59",
+   "thumbnail_dhash": "9c0e3f67254dc9b9",
+   "alt": "HR Remedy India learners and trainers with certificates in front of HR training boards"
+  },
+  {
+   "course": "hr/analytics",
+   "title": "Master Certification in HR Analytics",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "5_20240129_181712_0004 - Copy.png",
+   "source_folder": "A final group photos",
+   "source_phash": "aab6c335023fd0b5",
+   "source_dhash": "6c6c3139963b3bc9",
+   "thumbnail_phash": "babcc3bd80a5c872",
+   "thumbnail_dhash": "313935961f3b4bc9",
+   "alt": "Working professionals and their trainer standing together in an HR Remedy India classroom"
+  },
+  {
+   "course": "hr/ai-in-hr",
+   "title": "AI in HR Certification",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "4_20240129_181712_0003 - Copy.png",
+   "source_folder": "A final group photos",
+   "source_phash": "cab51124df2916ed",
+   "source_dhash": "66c8495323a51369",
+   "thumbnail_phash": "ead39106cdb19e29",
+   "thumbnail_dhash": "c849514327259933",
+   "alt": "A batch of learners with their trainer in a classroom with a presentation screen"
+  },
+  {
+   "course": "pharmaceutical/sales-marketing",
+   "title": "Pharma Sales and Marketing Management",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "10_20240129_181712_0009.png",
+   "source_folder": "A final group photos",
+   "source_phash": "e09310bfeab4db0c",
+   "source_dhash": "79cb8387239696c7",
+   "thumbnail_phash": "e0d215d90e35d73a",
+   "thumbnail_dhash": "82938707239296f6",
+   "alt": "Learners in formal white shirts and ties gathered in a training room"
+  },
+  {
+   "course": "pharmaceutical/brand-management",
+   "title": "Pharmaceutical Brand Management",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "11_20240129_181712_0010.png",
+   "source_folder": "A final group photos",
+   "source_phash": "ffea0140956af12d",
+   "source_dhash": "6929332b36282b5e",
+   "thumbnail_phash": "ffaf22d08d42d225",
+   "thumbnail_dhash": "2b332b2936a82a5f",
+   "alt": "A large batch in formal white shirts and ties seated and standing in an auditorium"
+  },
+  {
+   "course": "clinical-research/pg-diploma-clinical-research",
+   "title": "PG Diploma in Clinical Research",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "9_20240129_181712_0008.png",
+   "source_folder": "A final group photos",
+   "source_phash": "a1d42a8bbe432cf3",
+   "source_dhash": "fc949e4a7ed3db2b",
+   "thumbnail_phash": "a3f4208abecb2d3a",
+   "thumbnail_dhash": "9c8e0a423dd3dbcb",
+   "alt": "A batch in formal white shirts and ties at the institute entrance"
+  },
+  {
+   "course": "data-science/data-analytics",
+   "title": "Data Analytics and Visualisation Practical Training",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "IMG_20230518_142613.jpg",
+   "source_folder": "A final group photos",
+   "source_phash": "acc0611f213fd66b",
+   "source_dhash": "939787a737373f87",
+   "thumbnail_phash": "aef0711b4837d64a",
+   "thumbnail_dhash": "1383272777775b0b",
+   "alt": "Learners with ID lanyards standing behind desks with laptops in a training room"
+  },
+  {
+   "course": "data-science/python",
+   "title": "Python Practical Training",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "24309190425_3d7226e0af_o.jpg",
+   "source_folder": "A final group photos",
+   "source_phash": "c8c1162e76c7a9dc",
+   "source_dhash": "c19093c933b3610c",
+   "thumbnail_phash": "c8c106365627dd5f",
+   "thumbnail_dhash": "819293c311b3b3b3",
+   "alt": "Learners in a lecture room following a session on a projected screen"
+  },
+  {
+   "course": "data-science/machine-learning",
+   "title": "Machine Learning Practical Training",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "8_20240129_181712_0007.png",
+   "source_folder": "A final group photos",
+   "source_phash": "83afd40fb45ae154",
+   "source_dhash": "ce6fc9a96a4bd98c",
+   "thumbnail_phash": "8beae0af144abf30",
+   "thumbnail_dhash": "6fc99969fe4be994",
+   "alt": "A batch of learners standing together in a classroom with a digital screen"
+  },
+  {
+   "course": "digital-marketing/seo",
+   "title": "SEO Practical Training",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "CZKdq_eWAAAwsO2.jpeg",
+   "source_folder": "A final group photos",
+   "source_phash": "8ecdd86ba7623826",
+   "source_dhash": "737373656f3565f5",
+   "thumbnail_phash": "8e8d587ba73238a6",
+   "thumbnail_dhash": "737373656f3565f5",
+   "alt": "Learners standing behind computers in a training lab"
+  },
+  {
+   "course": "digital-marketing/social-media-marketing",
+   "title": "Social Media Marketing Practical Training",
+   "project": "HR Remedy India",
+   "use": "course card thumbnail (CMS programme thumbnail, media library bucket training-images)",
+   "source_file": "6_20240129_181712_0005.png",
+   "source_folder": "A final group photos",
+   "source_phash": "cab7816c9a6d6893",
+   "source_dhash": "4ecccd614ba363e9",
+   "thumbnail_phash": "eab683649297ea91",
+   "thumbnail_dhash": "cd4d614ba32362c9",
+   "alt": "A batch of learners standing together in a classroom"
+  }
+ ],
+ "existing_assets": [
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/course-thumbs/data-science-deep-learning.webp",
+   "phash": "a92d5652e8ad0757",
+   "dhash": "af71f2b3b2f0f39e"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/course-thumbs/hr-global-payroll.webp",
+   "phash": "8936746d67c3923c",
+   "dhash": "ceb6f5c9b3f2f2e2"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/course-thumbs/information-technology-it.webp",
+   "phash": "c1e21e1d3e3de14a",
+   "dhash": "37ccc8cac9ced179"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/course-thumbs/international-business-intl-business.webp",
+   "phash": "953c60c36bcb3596",
+   "dhash": "51b6b67268f8e869"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/batch-group-hall-1200.webp",
+   "phash": "abc0d472937c6c95",
+   "dhash": "a8e9736bdf3373c6"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/batch-group-hall-640.webp",
+   "phash": "abc0d472937c6c95",
+   "dhash": "a8e9736bdf3373c6"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/batch-group-office-1200.webp",
+   "phash": "bceb8716ad62c930",
+   "dhash": "035b932336b4b466"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/batch-group-office-640.webp",
+   "phash": "bceb8716ad62c930",
+   "dhash": "035b932336b4b466"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/batch-group-selfie-1200.webp",
+   "phash": "ad52d82dc8fa706c",
+   "dhash": "995a2e6d76763332"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/batch-group-selfie-640.webp",
+   "phash": "ad52d82dc8fa706c",
+   "dhash": "995a2e6d76763332"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/celebration-office-1200.webp",
+   "phash": "ad94d23d61926dd2",
+   "dhash": "36be535b137321d3"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/celebration-office-640.webp",
+   "phash": "ad94d23d61926dd2",
+   "dhash": "36be535b137331d3"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/classroom-batch-1200.webp",
+   "phash": "a7c8d22fb0d40f71",
+   "dhash": "709dcc8e17672e4d"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/classroom-batch-640.webp",
+   "phash": "a7c8d22fb0d40f71",
+   "dhash": "709dcc8e17672e4d"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/festive-day-team-1200.webp",
+   "phash": "eef0956a7058259b",
+   "dhash": "a7c627adab637178"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/festive-day-team-640.webp",
+   "phash": "eef0956a7058259b",
+   "dhash": "a7c627adab637178"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/learners-office-group-1200.webp",
+   "phash": "fae0a42a2bee8999",
+   "dhash": "a73c381999b9656c"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/learners-office-group-640.webp",
+   "phash": "fae0a42a2bee8999",
+   "dhash": "a73c381999b9656c"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/learners-with-certificates-1200.webp",
+   "phash": "9af42a358cad7a32",
+   "dhash": "b0a81930ec1a7bf1"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/learners-with-certificates-640.webp",
+   "phash": "9af42a358cad7a32",
+   "dhash": "b0a81930ec1a7bf1"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/workshop-venue-group-1200.webp",
+   "phash": "aeb0d14e0cb0facb",
+   "dhash": "95d43d77636db64f"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/workshop-venue-group-640.webp",
+   "phash": "aeb0d14e0cb0facb",
+   "dhash": "95d43d37636db64f"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/testimonials/cr-review-2.webp",
+   "phash": "f064a7724f83e2e8",
+   "dhash": "8c94b2b3919d9c9a"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/testimonials/cr-review-5.webp",
+   "phash": "b8c266dc1e78037d",
+   "dhash": "a5999db938b41757"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/testimonials/dm-review-4.webp",
+   "phash": "f7a33c5d0a7c430c",
+   "dhash": "cccccccc8e96368e"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/testimonials/hr-review-1.webp",
+   "phash": "b4f1db468f6185d0",
+   "dhash": "9a1e16362464f47e"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/testimonials/hr-review-2.webp",
+   "phash": "aee8913b8c06cf1d",
+   "dhash": "0387a7a72f0b5d74"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/testimonials/hr-review-3.webp",
+   "phash": "c07d3e027f56334a",
+   "dhash": "d492929291ada591"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/images/testimonials/hr-review-4.webp",
+   "phash": "c7e83c476299651e",
+   "dhash": "6ee76249cc4e7022"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/legacy/awards/award-01.webp",
+   "phash": "ae2f1f1f1f849112",
+   "dhash": "5555555555555554"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/legacy/awards/award-02.webp",
+   "phash": "bb3133313be0c44f",
+   "dhash": "5955655555555555"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/legacy/awards/award-doc-1-thumb.webp",
+   "phash": "ae2bb5f0d0e0e90e",
+   "dhash": "2b55555555555454"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/legacy/awards/award-doc-1.webp",
+   "phash": "ae2bb5f0d0e0e90e",
+   "dhash": "2b55555555555454"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/legacy/awards/award-doc-2-thumb.webp",
+   "phash": "bb31b1f1c6c4c44e",
+   "dhash": "195d555555555555"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/legacy/awards/award-doc-2.webp",
+   "phash": "bb31b1f1c6c4c44e",
+   "dhash": "195d555555555555"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/legacy/history/our-history.webp",
+   "phash": "afd0879287d8d0cd",
+   "dhash": "6f0d232f2b2f634f"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/legacy/leadership/sachin-patle.webp",
+   "phash": "b3cf3c1c61339296",
+   "dhash": "6a23ccccce9c8c8e"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/assets/legacy/student-success/suman-kumar.webp",
+   "phash": "a58212bd6ce9669e",
+   "dhash": "cdcccf92965212da"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/career-journey/ribbon-art-1090.avif",
+   "phash": "bff09e8394c80b65",
+   "dhash": "3e3a03334ecb197b"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/career-journey/ribbon-art-1090.webp",
+   "phash": "bff09e8394c80b65",
+   "dhash": "3e3a03334ecb197a"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/career-journey/ribbon-art-720.avif",
+   "phash": "95425ad3fce007a7",
+   "dhash": "e9f8c2b24eca9976"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/career-journey/ribbon-art-720.webp",
+   "phash": "91425ad3fce807a7",
+   "dhash": "e8b8c2b24e4a9976"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/career-journey/ribbon-gold.png",
+   "phash": "d4274bb568943dca",
+   "dhash": "80c86294881ef890"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/images/home/practical-training-hero-800.webp",
+   "phash": "d11f76ad68523d48",
+   "dhash": "cce4f898b2f2d489"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/images/home/practical-training-hero.webp",
+   "phash": "bf68f415d24ac3c4",
+   "dhash": "3b330b3b52537774"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/leadership/sachin-patle.webp",
+   "phash": "b3cf3c1c61339296",
+   "dhash": "6a23ccccce9c8c8e"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/photos/batch-group-office-1200.webp",
+   "phash": "bceb8716ad62c930",
+   "dhash": "035b932336b4b466"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/photos/batch-group-office-640.webp",
+   "phash": "bceb8716ad62c930",
+   "dhash": "035b932336b4b466"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/photos/batch-group-selfie-1200.webp",
+   "phash": "ad52d82dc8fa706c",
+   "dhash": "995a2e6d76763332"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/photos/batch-group-selfie-640.webp",
+   "phash": "ad52d82dc8fa706c",
+   "dhash": "995a2e6d76763332"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/photos/classroom-batch-1200.webp",
+   "phash": "a7c8d22fb0d40f71",
+   "dhash": "709dcc8e17672e4d"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/photos/classroom-batch-640.webp",
+   "phash": "a7c8d22fb0d40f71",
+   "dhash": "709dcc8e17672e4d"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/photos/learners-office-group-1200.webp",
+   "phash": "fae0a42a2bee8999",
+   "dhash": "a73c381999b9656c"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/photos/learners-office-group-640.webp",
+   "phash": "fae0a42a2bee8999",
+   "dhash": "a73c381999b9656c"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/photos/learners-with-certificates-1200.webp",
+   "phash": "9af42a358cad7a32",
+   "dhash": "b0a81930ec1a7bf1"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/photos/learners-with-certificates-640.webp",
+   "phash": "9af42a358cad7a32",
+   "dhash": "b0a81930ec1a7bf1"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/photos/workshop-venue-group-1200.webp",
+   "phash": "aeb0d14e0cb0facb",
+   "dhash": "95d43d77636db64f"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/photos/workshop-venue-group-640.webp",
+   "phash": "aeb0d14e0cb0facb",
+   "dhash": "95d43d37636db64f"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/students/suman-kumar.webp",
+   "phash": "a58212bd6ce9669e",
+   "dhash": "cdcccf92965212da"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/testimonials/hr-review-1.webp",
+   "phash": "b4f1db468f6185d0",
+   "dhash": "9a1e16362464f47e"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/testimonials/hr-review-2.webp",
+   "phash": "aee8913b8c06cf1d",
+   "dhash": "0387a7a72f0b5d74"
+  },
+  {
+   "project": "HR Remedy India (website)",
+   "path": "apps/web/public/media/testimonials/hr-review-3.webp",
+   "phash": "c07d3e027f56334a",
+   "dhash": "d492929291ada591"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/element-2026-09-24T11-30-22-664Z.png",
+   "phash": "9f5660501f1fe1e1",
+   "dhash": "c88c6668684040c0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/element-2026-10-07T10-58-46-234Z.png",
+   "phash": "c933b6ccb34c8c71",
+   "dhash": "6751511303633348"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/element-2026-10-07T10-59-18-763Z.png",
+   "phash": "bb99cc42916eccb1",
+   "dhash": "677d1f1b180d0d78"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/element-2026-10-07T10-59-48-969Z.png",
+   "phash": "bbb3c444c2373b8a",
+   "dhash": "4edf1f19010646bd"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/element-2026-10-07T11-00-04-761Z.png",
+   "phash": "ef8b9490896bb634",
+   "dhash": "dd464e5b520f467d"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/element-2026-10-07T11-00-16-083Z.png",
+   "phash": "ff80b07e80316b3b",
+   "dhash": "3f474b7c7741115f"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-24T11-30-11-613Z.png",
+   "phash": "cb29b552320e366f",
+   "dhash": "c902637141616180"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-24T11-30-56-786Z.png",
+   "phash": "fbc45a4ac43b443d",
+   "dhash": "c1018e8e96595155"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-24T11-31-06-384Z.png",
+   "phash": "ae72d55a0a85736a",
+   "dhash": "d00f0bf555556666"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-24T11-31-15-810Z.png",
+   "phash": "fcf43670c82487da",
+   "dhash": "0e0f4cb333841769"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-24T11-31-26-332Z.png",
+   "phash": "afc4d06b0fd15a0e",
+   "dhash": "8417314f61515c3e"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-24T11-32-07-414Z.png",
+   "phash": "b1971117711ff04e",
+   "dhash": "989e144b1f007192"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-24T12-08-12-327Z.png",
+   "phash": "bb40c41b5bc4733b",
+   "dhash": "c80c8e1d51555555"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-25T09-11-00-609Z.png",
+   "phash": "bc7ac64743175361",
+   "dhash": "c9333b3b33363681"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-25T09-11-13-515Z.png",
+   "phash": "fcd2426949523e3d",
+   "dhash": "c9012c3333333333"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-25T09-11-24-405Z.png",
+   "phash": "d41919466e666e67",
+   "dhash": "f0d8cccccccccc86"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-25T09-12-03-618Z.png",
+   "phash": "fa4ba37847033a0f",
+   "dhash": "c1216140213f868e"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-25T09-12-09-816Z.png",
+   "phash": "ee7ad4d4507b0507",
+   "dhash": "8165571325646464"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-25T09-12-16-270Z.png",
+   "phash": "ea4b955634116b2f",
+   "dhash": "cd43531727274466"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-28T05-11-41-429Z.png",
+   "phash": "cb29b552320e366f",
+   "dhash": "c902637141616180"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-28T05-11-51-356Z.png",
+   "phash": "fad0527a6835542f",
+   "dhash": "c1012617557d5d55"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-28T05-12-00-437Z.png",
+   "phash": "fa4ba37847033a0f",
+   "dhash": "c1216140213f868e"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-28T05-12-10-182Z.png",
+   "phash": "ec7852d253792707",
+   "dhash": "c133333333646664"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-28T05-12-21-519Z.png",
+   "phash": "91cbeab493d11d64",
+   "dhash": "c9c5da98cc9e9c31"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-28T05-12-34-329Z.png",
+   "phash": "bc4ac7475315493d",
+   "dhash": "c923333b3b331e3e"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-28T05-12-43-505Z.png",
+   "phash": "bc68d3524336c33d",
+   "dhash": "c933333333331e36"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-28T05-12-54-031Z.png",
+   "phash": "d41959466e666e66",
+   "dhash": "f0d8cccccccccccc"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-28T05-13-10-656Z.png",
+   "phash": "aa2a6ad495872f0f",
+   "dhash": "1113454500000000"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-28T05-13-19-270Z.png",
+   "phash": "ca1ab544b5b748d6",
+   "dhash": "7de3a99981a12d16"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-28T06-00-05-152Z.png",
+   "phash": "c01ee09f60bf613b",
+   "dhash": "c1b14b6131871e85"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-28T06-07-47-746Z.png",
+   "phash": "f7515e5b34330e09",
+   "dhash": "c900219e16694b65"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-09-28T06-08-11-027Z.png",
+   "phash": "fac0537a6c31542f",
+   "dhash": "c101261775795d55"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-10-07T10-58-38-030Z.png",
+   "phash": "ca4fb55556723a0a",
+   "dhash": "c0636161e1c18041"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/.playwright-mcp/page-2026-10-07T11-00-10-966Z.png",
+   "phash": "bd6c9692d03d2d2c",
+   "dhash": "2c2e233b3c1c1c18"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/docs/seo/2026-11-24/qa/security-mobile-enquiry-sent.png",
+   "phash": "be946e946b856ec0",
+   "dhash": "233d371f193f2833"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/docs/seo/2026-11-24/qa/security-mobile-landing.png",
+   "phash": "d052af15bf9652c2",
+   "dhash": "7c11c9aca0805353"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/gallery_1.png",
+   "phash": "b193ce6c91336c93",
+   "dhash": "d0e8cc8e96a613e0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/gallery_2.png",
+   "phash": "b193ce6c91336c93",
+   "dhash": "d0e8cc8e96a613e0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/gallery_3.png",
+   "phash": "b193ce6c91336c93",
+   "dhash": "d0e8cc8e96a613e0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/gallery_4.png",
+   "phash": "b193ce6c91336c93",
+   "dhash": "d0e8cc8e96a613e0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/gallery_5.png",
+   "phash": "b193ce6c91336c93",
+   "dhash": "d0e8cc8e96a613e0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/.playwright-mcp/card-video.png",
+   "phash": "dd79c9ac2424a7c3",
+   "dhash": "9632483669606460"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/.playwright-mcp/cta.png",
+   "phash": "cc9b3366647331cc",
+   "dhash": "06617060b4506224"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/.playwright-mcp/gallery.png",
+   "phash": "eb95506b744b903b",
+   "dhash": "8041581713132b17"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/.playwright-mcp/lightbox.png",
+   "phash": "e46c9ed24bc13a6c",
+   "dhash": "c0b69692a29eaecc"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/.playwright-mcp/lightbox2.png",
+   "phash": "e56d96924b413a6e",
+   "dhash": "e0b69692a29eae9c"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/.playwright-mcp/mobile-cta.png",
+   "phash": "8af5bd950a102bdd",
+   "dhash": "2e0009f5f1a9b131"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/.playwright-mcp/mobile-gallery.png",
+   "phash": "ae1054787894bd6f",
+   "dhash": "b2556a551317656d"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/.playwright-mcp/mobile-housekeeping.png",
+   "phash": "ea3f9037914fc01b",
+   "dhash": "7d15c981b9a5e1b1"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/.playwright-mcp/mobile-housekeeping2.png",
+   "phash": "ea9785969bc2c133",
+   "dhash": "7d978981b9a5a5c3"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/.playwright-mcp/security-hero.png",
+   "phash": "9153ee5cf1ca3191",
+   "dhash": "805c98989a9a610c"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/.playwright-mcp/services-desktop.png",
+   "phash": "ffd07a5c58466903",
+   "dhash": "010f8e6c33335555"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/brand/kargar-logo.png",
+   "phash": "bb3896948d9e70c3",
+   "dhash": "7a15992b53b96050"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/brand/kargar-logo.webp",
+   "phash": "bb3896948d9e70c3",
+   "dhash": "7a15996b53b96050"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/page/card-facility-support.webp",
+   "phash": "c59896734ed9019f",
+   "dhash": "e46676a2c7822266"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/page/card-hard-services.webp",
+   "phash": "bc9e2d6458dc9626",
+   "dhash": "242a2c2426262626"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/page/card-housekeeping-services.webp",
+   "phash": "c9ecf61f32829a49",
+   "dhash": "1532b3d2d2f2d399"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/page/card-security-services.webp",
+   "phash": "a5d55c28715e1e36",
+   "dhash": "b2ca4eca8e9696a6"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/page/card-soft-services.webp",
+   "phash": "f8e74363b506dd08",
+   "dhash": "023232369694b1b1"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/page/contact-building-1024w.webp",
+   "phash": "eefc01d22f0d2ccc",
+   "dhash": "480c26270507e0e6"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/page/contact-building-640w.webp",
+   "phash": "eefc01d22f0d2ccc",
+   "dhash": "480c26270507e0e6"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/page/contact-building.webp",
+   "phash": "eefc01d22f0d2ccc",
+   "dhash": "480c26270507e0e6"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/page/hero-building-1024w.webp",
+   "phash": "ebec1dd114f206b8",
+   "dhash": "02030109111119b9"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/page/hero-building-640w.webp",
+   "phash": "ebec1dd114f206b8",
+   "dhash": "02030109111119b9"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/page/hero-building.webp",
+   "phash": "ebec1dd114f206b8",
+   "dhash": "02030109111119b9"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/page/services-hero-1024w.webp",
+   "phash": "da51b55465ba8a4d",
+   "dhash": "0000310980813001"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/page/services-hero-640w.webp",
+   "phash": "da51b55465ba8a4d",
+   "dhash": "0000310980812001"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/page/services-hero.webp",
+   "phash": "da51b55465ba8a4d",
+   "dhash": "0000310980812001"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/recognition/pm-award-2024-1128w.webp",
+   "phash": "c1a6c9e7125b26ba",
+   "dhash": "c286aed85cc25ad2"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/recognition/pm-award-2024-720w.webp",
+   "phash": "c1a6c9e7125b26ba",
+   "dhash": "c286aed85cc25ad2"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/services/facility-support-640w.webp",
+   "phash": "f8d7c22a7d1466a1",
+   "dhash": "8393143233b19192"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/services/facility-support.webp",
+   "phash": "f8d7c22a7d146683",
+   "dhash": "8393943233b19192"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/services/hard-services-640w.webp",
+   "phash": "cba2e168ccd879ca",
+   "dhash": "93c7497571519092"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/services/hard-services.webp",
+   "phash": "cba2e168ccd879ca",
+   "dhash": "93c7497575519092"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/services/housekeeping-services-640w.webp",
+   "phash": "ea8ee7780433bc94",
+   "dhash": "b1632331b19b1912"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/services/housekeeping-services.webp",
+   "phash": "ea8ee7780433bc94",
+   "dhash": "b1632331b19b1912"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/services/security-services-640w.webp",
+   "phash": "bc63d47ca5b8c388",
+   "dhash": "1307d337372b3134"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/services/security-services.webp",
+   "phash": "bc63d47ca5b8c388",
+   "dhash": "1307d337372b3134"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/services/soft-services-640w.webp",
+   "phash": "8ca9874e42e1bdda",
+   "dhash": "c37333b7b535f2f4"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/images/services/soft-services.webp",
+   "phash": "8ca9874e42e1bdda",
+   "dhash": "c37333b7b535f2f4"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/logos/companies/geneombio.png",
+   "phash": "f860798f0718636f",
+   "dhash": "809480a864743100"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/logos/companies/karnex.jpg",
+   "phash": "a020dbdbfcfc0694",
+   "dhash": "53deae9696cf4900"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/logos/companies/powercon.png",
+   "phash": "fe8a2060609d7f79",
+   "dhash": "012979302a262a00"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/logos/food/say-samosa.png",
+   "phash": "969212fa6e61b92d",
+   "dhash": "9dfcf8e265598a4c"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/logos/schools/imperial-business-college.png",
+   "phash": "939166ed4eb2790c",
+   "dhash": "5c5455593a1a8d65"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/public/logos/schools/isms.webp",
+   "phash": "bbb8c157c4c456c9",
+   "dhash": "191b1517135d53d2"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/1024-_.png",
+   "phash": "bb9f519f44cc40c6",
+   "dhash": "781f06337d0d0092"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/1024-_contact_us.png",
+   "phash": "e28f719fd01ee085",
+   "dhash": "7d4dc6e580757596"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/1024-_facility_management_company_pune.png",
+   "phash": "ebee50ff408f408c",
+   "dhash": "030f674f2b5f3f90"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/1024-_housekeeping_services_baner.png",
+   "phash": "faef408e419e601f",
+   "dhash": "000b1f0b0b273690"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/1024-_housekeeping_services_pune.png",
+   "phash": "eaee509f40ce411f",
+   "dhash": "071517272f4b2e90"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/1024-_resources_housekeeping_quotation_comparison_pune.png",
+   "phash": "ef8f409f410f601f",
+   "dhash": "c02f4f636b362c90"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/1024-_resources_security_guard_post_planning_pune.png",
+   "phash": "eb8f509f4187601f",
+   "dhash": "c80f27670b1e6c90"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/1024-_security_services_pune.png",
+   "phash": "ebae50bf50be4094",
+   "dhash": "032f070f0f0b3e90"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/1440-_.png",
+   "phash": "fbdb48cb48cc40ce",
+   "dhash": "411f87557919008b"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/1440-_contact_us.png",
+   "phash": "cc9f334e6833e464",
+   "dhash": "e077f59527259a96"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/1440-_facility_management_company_pune.png",
+   "phash": "f8ef40ef40c740c7",
+   "dhash": "c70e260e060f1fb2"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/1440-_housekeeping_services_baner.png",
+   "phash": "f0ef40cf40c7505f",
+   "dhash": "c00f1f0e0e0e1d90"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/1440-_housekeeping_services_pune.png",
+   "phash": "f8ef41c740c740bb",
+   "dhash": "c40e0f261f2e0c92"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/1440-_resources_housekeeping_quotation_comparison_pune.png",
+   "phash": "fcaf4197410f700f",
+   "dhash": "e00f2f232a1c4c92"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/1440-_resources_security_guard_post_planning_pune.png",
+   "phash": "f8af4197509f500f",
+   "dhash": "480f37270e1c4890"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/1440-_security_services_pune.png",
+   "phash": "f8ef50c740bb4097",
+   "dhash": "862e270f0f0e1c90"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/320-_.png",
+   "phash": "bebe4abc38b440f0",
+   "dhash": "1f07063f1f0e00c1"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/320-_contact_us.png",
+   "phash": "ffbe407f80011fe0",
+   "dhash": "5f051b3a357081c4"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/320-_facility_management_company_pune.png",
+   "phash": "bfef40be40fc4015",
+   "dhash": "83471f3f5f373fc0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/320-_housekeeping_services_baner.png",
+   "phash": "bfbe40bf40f45148",
+   "dhash": "8067271f1f5e26c0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/320-_housekeeping_services_pune.png",
+   "phash": "bfee40be40bd403a",
+   "dhash": "0727471f3f4f1ec0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/320-_resources_housekeeping_quotation_comparison_pune.png",
+   "phash": "bfbf40ad405d1748",
+   "dhash": "4a0f3d3f1f1ee0c0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/320-_resources_security_guard_post_planning_pune.png",
+   "phash": "bfbf40ab405d1750",
+   "dhash": "196f3f3f271e82c0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/320-_security_services_pune.png",
+   "phash": "bfbf40bc40ab40b5",
+   "dhash": "0f675f3337173fc0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/360-_.png",
+   "phash": "bbbe4abc38b450b0",
+   "dhash": "1b57127f171e00c1"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/360-_contact_us.png",
+   "phash": "abbd402f95451fe0",
+   "dhash": "7f0f173c3b7181d4"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/360-_facility_management_company_pune.png",
+   "phash": "bfbf40ae40fc4071",
+   "dhash": "434f3f1f5f7717c0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/360-_housekeeping_services_baner.png",
+   "phash": "bfbf40bf50f05140",
+   "dhash": "9067673b1f5e2ec0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/360-_housekeeping_services_pune.png",
+   "phash": "bffa40bd40bd406a",
+   "dhash": "090f471f7f5f5fc0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/360-_resources_housekeeping_quotation_comparison_pune.png",
+   "phash": "bfbf40ed40551760",
+   "dhash": "516f797f0736a0c0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/360-_resources_security_guard_post_planning_pune.png",
+   "phash": "bfbf40a940751f50",
+   "dhash": "594d7f3f2f3ea6c0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/360-_security_services_pune.png",
+   "phash": "bfbf40bc40ab40b5",
+   "dhash": "2d6f5773373f2fc0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/390-_.png",
+   "phash": "fabe4ab838b550b0",
+   "dhash": "1345086f171e00c1"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/390-_contact_us.png",
+   "phash": "aebd403f95441fe0",
+   "dhash": "5e0b17743d7183d0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/390-_facility_management_company_pune.png",
+   "phash": "bfbf40be40bc5031",
+   "dhash": "414f77675f672fc0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/390-_housekeeping_services_baner.png",
+   "phash": "bfbf40bd50745340",
+   "dhash": "896f4f3f735e2ac0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/390-_housekeeping_services_pune.png",
+   "phash": "bffa40b940bd406e",
+   "dhash": "194f4f1f775f5fc0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/390-_resources_housekeeping_quotation_comparison_pune.png",
+   "phash": "afbf40ed40551f60",
+   "dhash": "c10f7b750f76a2c0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/390-_resources_security_guard_post_planning_pune.png",
+   "phash": "bfbf40e940741f44",
+   "dhash": "417d7f3f2b3e86c0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/390-_security_services_pune.png",
+   "phash": "bfbf40bc40b850b5",
+   "dhash": "336f5f673f1f1fc0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/768-_.png",
+   "phash": "ef9f519d45945094",
+   "dhash": "704b2d7757042489"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/768-_contact_us.png",
+   "phash": "ea9d413bc7112ae9",
+   "dhash": "5e679774713998c0"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/768-_facility_management_company_pune.png",
+   "phash": "ebae50bf409d431c",
+   "dhash": "01477777634f3b88"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/768-_housekeeping_services_baner.png",
+   "phash": "ebbf409e425c661a",
+   "dhash": "415f6f7767243388"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/768-_housekeeping_services_pune.png",
+   "phash": "efbe508f419d4113",
+   "dhash": "4327557769673788"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/768-_resources_housekeeping_quotation_comparison_pune.png",
+   "phash": "efbf409c4115655c",
+   "dhash": "a04d675333489888"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/768-_resources_security_guard_post_planning_pune.png",
+   "phash": "eabf5097411de518",
+   "dhash": "044f7777330cb888"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/768-_security_services_pune.png",
+   "phash": "efae509d40bf601c",
+   "dhash": "0177374d77773b88"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/facility-maintenance-services-baner-1280.png",
+   "phash": "c042bc7f779646c2",
+   "dhash": "c093c5c4c8c1261e"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/facility-maintenance-services-baner-360.png",
+   "phash": "c1ab87be90dec426",
+   "dhash": "5853c09894a8b482"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/housekeeping-services-baner-1280.png",
+   "phash": "c052be3736be43c1",
+   "dhash": "c4d0c188c8c11616"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/housekeeping-services-baner-360.png",
+   "phash": "d05aaf15af05d652",
+   "dhash": "5c11888eac94b047"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/security-mobile-enquiry-sent.png",
+   "phash": "be9552b56a8116ad",
+   "dhash": "19192e33232f2975"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/security-mobile-landing.png",
+   "phash": "d056af15bf9740c2",
+   "dhash": "5c13a8a4a0904349"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/security-services-baner-1280.png",
+   "phash": "c052be3f47d642e1",
+   "dhash": "c89388c4c9c93636"
+  },
+  {
+   "project": "Kargar",
+   "path": "KargarWeb/frontend/qa-output/security-services-baner-360.png",
+   "phash": "d0bbaf07bf40c216",
+   "dhash": "5c118884b8888090"
+  },
+  {
+   "project": "Kargar",
+   "path": "Kargar Diwali phots/2c6c18c4-c89a-463b-ab4e-2600031bcfd0.jpg",
+   "phash": "eb066cc9cb7a11a6",
+   "dhash": "63644d49cb5b256e"
+  },
+  {
+   "project": "Kargar",
+   "path": "KARGAR Instagram Training Campaign Post/1.png",
+   "phash": "8c9db3e23368cc71",
+   "dhash": "fff6b2b3c8e0a39e"
+  },
+  {
+   "project": "Kargar",
+   "path": "KARGAR Instagram Training Campaign Post/2.png",
+   "phash": "909fbbaa6424277a",
+   "dhash": "bc787c9692e5a9a1"
+  },
+  {
+   "project": "Kargar",
+   "path": "KARGAR Instagram Training Campaign Post/3.png",
+   "phash": "849c9b3b6a61672e",
+   "dhash": "be74e684e4ccc4e4"
+  },
+  {
+   "project": "Kargar",
+   "path": "KARGAR Instagram Training Campaign Post/4.png",
+   "phash": "a0ba3ae4d5115757",
+   "dhash": "bf7f2a92c281929a"
+  },
+  {
+   "project": "Kargar",
+   "path": "KARGAR Instagram Training Campaign Post/5.png",
+   "phash": "98cc12936df6526b",
+   "dhash": "b8b1b19693989cc6"
+  },
+  {
+   "project": "Kargar",
+   "path": "KARGAR Instagram Training Campaign Post/6.png",
+   "phash": "d1c033be253fa949",
+   "dhash": "0e9192aaa0d969c8"
+  },
+  {
+   "project": "Kargar",
+   "path": "KARGAR Instagram Training Campaign Post/7.png",
+   "phash": "c0b13fc69a3f6c50",
+   "dhash": "fef89699a0c78681"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/admin-01-login.png",
+   "phash": "b389cc269b9b668c",
+   "dhash": "08100c4c4c4c3008"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/admin-02-login-invalid.png",
+   "phash": "b38ccc3399666699",
+   "dhash": "08104c4c4c4d0c10"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/admin-03-index.png",
+   "phash": "c17b520a95ad95bc",
+   "dhash": "c8c0a282c2c0c2c0"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/admin-04-customers.png",
+   "phash": "80313f3b37cb870d",
+   "dhash": "4baaa68880a16102"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/admin-05-customer-detail.png",
+   "phash": "b029cf8f33369632",
+   "dhash": "63b28a9c98e14902"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/admin-06-dashboard.png",
+   "phash": "851f56687e2d15b2",
+   "dhash": "6454526282a2a2f4"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/admin-07-customers-mobile.png",
+   "phash": "ed2994b6129bd329",
+   "dhash": "e966e3696c0c0334"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/admin-ops.png",
+   "phash": "850fd67d1e2c3d22",
+   "dhash": "6c5452e2c2828264"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/after-icici.png",
+   "phash": "b333cc8c3939368e",
+   "dhash": "33284c5c58582000"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/basket-1.png",
+   "phash": "eb8cb6886b88b6c9",
+   "dhash": "23322233930c314c"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/booking-360.png",
+   "phash": "af913a846ec56ad4",
+   "dhash": "703e6c6666667671"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/booking-step1.png",
+   "phash": "e99c966969929669",
+   "dhash": "3b22541313040100"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/contact-1.png",
+   "phash": "c99eb6696896c949",
+   "dhash": "3b22623413130c02"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/done-later.png",
+   "phash": "b931a7c7861c1cce",
+   "dhash": "5450909060000000"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/home-1440.png",
+   "phash": "ec6c92d3646c6a93",
+   "dhash": "21362727632b3c2d"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/home-390.png",
+   "phash": "bbc4c63bc0c63bd0",
+   "dhash": "665e3de4935b2d32"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/home-768.png",
+   "phash": "b9863879c638c73c",
+   "dhash": "683a7c6c2f121e1f"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/list.png",
+   "phash": "890b969625e5f2f2",
+   "dhash": "7c7bd3d2d2494102"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/loc-1.png",
+   "phash": "ed3c96494996b269",
+   "dhash": "3b662e33334a2000"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/loc-2.png",
+   "phash": "edbc964969b69049",
+   "dhash": "3b26a63b33624800"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/login-otp.png",
+   "phash": "e2eb5e48eae66248",
+   "dhash": "215a4c4c919d6d8d"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/manage.png",
+   "phash": "8f0f3e0730371b0f",
+   "dhash": "627171c2e2f24000"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/menu-390.png",
+   "phash": "bfc1913fc0b42ec8",
+   "dhash": "60706444716d3c20"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/new.png",
+   "phash": "8f193626192e1f3b",
+   "dhash": "72d17172d2e46410"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/payment-1.png",
+   "phash": "a63e9b9364649999",
+   "dhash": "646c3aa624180000"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/payment-icici.png",
+   "phash": "a63e9b9b6464c499",
+   "dhash": "6478666408040000"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/req-1.png",
+   "phash": "bc3cc3c3c33c3869",
+   "dhash": "3b623a34c3130c02"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/req-2.png",
+   "phash": "bc3cc3c3c33c3869",
+   "dhash": "3b623a34c3130c02"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/review-1.png",
+   "phash": "e6269b9966649999",
+   "dhash": "6c64646424000000"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/review-gst.png",
+   "phash": "e60e9b1b66649999",
+   "dhash": "6c64606664980400"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/sched-1.png",
+   "phash": "a93cb66bc3962869",
+   "dhash": "2b3232c413130c02"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/sched-2.png",
+   "phash": "eb36b649c9946163",
+   "dhash": "334e4e6013130c02"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/services-390.png",
+   "phash": "a699ddc83562cc93",
+   "dhash": "6c5a4c8c4c214d8e"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/.playwright-mcp/services-768.png",
+   "phash": "9c8d93c22c58f3c7",
+   "dhash": "727c2b332399197e"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/backend/static/favicon.png",
+   "phash": "94b56f4ad0b323a6",
+   "dhash": "08368e9cf0e26480"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/backend/static/admin/img/prezenti-favicon.png",
+   "phash": "94b56f4ad0b323a6",
+   "dhash": "08368e9cf0e26480"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/backend/static/admin/img/prezenti-logo.png",
+   "phash": "b0eccc4f9332dc94",
+   "dhash": "02b6960d0821d5cc"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/backend/static/brand/prezenti-favicon.png",
+   "phash": "94b56f4ad0b323a6",
+   "dhash": "08368e9cf0e26480"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/backend/static/brand/prezenti-logo.png",
+   "phash": "b0eccc4f9332dc94",
+   "dhash": "02b6960d0821d5cc"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/backend/staticfiles/favicon.png",
+   "phash": "94b56f4ad0b323a6",
+   "dhash": "08368e9cf0e26480"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/backend/staticfiles/admin/img/prezenti-favicon.png",
+   "phash": "94b56f4ad0b323a6",
+   "dhash": "08368e9cf0e26480"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/backend/staticfiles/admin/img/prezenti-logo.png",
+   "phash": "b0eccc4f9332dc94",
+   "dhash": "02b6960d0821d5cc"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/backend/staticfiles/brand/prezenti-favicon.png",
+   "phash": "94b56f4ad0b323a6",
+   "dhash": "08368e9cf0e26480"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/backend/staticfiles/brand/prezenti-logo.png",
+   "phash": "b0eccc4f9332dc94",
+   "dhash": "02b6960d0821d5cc"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/frontend/public/brand/prezenti-horizontal-logo.png",
+   "phash": "aff0900f63d09d69",
+   "dhash": "0033302d6b7a6002"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/frontend/public/brand/prezenti-logo.png",
+   "phash": "b0eccc4f9332dc94",
+   "dhash": "02b6960d0821d5cc"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/frontend/public/brand/prezenti-mark.png",
+   "phash": "becad0348f32cce1",
+   "dhash": "69116163762e9d5a"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/frontend/public/brand/prezenti-wordmark.png",
+   "phash": "805fd7b1fda8230a",
+   "dhash": "00b4a937d4dd8084"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/frontend/public/brand/pwa-512.png",
+   "phash": "bcccc3323ccd632c",
+   "dhash": "042a0327369d4224"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/frontend/public/hero/staff/facility-management-team-pune.png",
+   "phash": "cdcc383830c3c7e7",
+   "dhash": "30f0616060607050"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/frontend/public/hero/staff/housekeeping-staff-pune.png",
+   "phash": "cc6d30659663b267",
+   "dhash": "10b07160303070f1"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/frontend/public/hero/staff/office-boy-services-pune.png",
+   "phash": "cc986133679e9ab2",
+   "dhash": "30b2717160702070"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/frontend/public/hero/staff/receptionist4.png",
+   "phash": "9d5b6885a778d885",
+   "dhash": "0070b078eef2b486"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/frontend/public/og-images/og-about.jpg",
+   "phash": "e0603f0f0f3ff0e0",
+   "dhash": "6f9f9f87a79b8c8c"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/frontend/public/og-images/og-homepage.jpg",
+   "phash": "c0703cc79f0f2f16",
+   "dhash": "2f9797f9898d8e8c"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/frontend/public/og-images/og-housekeeping.jpg",
+   "phash": "e0e03e0f971f2f60",
+   "dhash": "6f9697e48c89bc8c"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti_website/frontend/public/og-images/og-office-boy.jpg",
+   "phash": "e0703f0f9f70f0d0",
+   "dhash": "4f6f9797a3c3848c"
+  },
+  {
+   "project": "Prezenti",
+   "path": "prezenti instargarm post/1.png",
+   "phash": "93a828398e37973e",
+   "dhash": "ff94c4ccdd98dec4"
+  },
+  {
+   "project": "Prezenti",
+   "path": "prezenti instargarm post/2.png",
+   "phash": "91aa3839ae37943e",
+   "dhash": "bdd0d4ccd998dcd4"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti Ad video/1.jpeg",
+   "phash": "dfd1a094456b966a",
+   "dhash": "c8987978687c0b87"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti Ad video/2.jpeg",
+   "phash": "d716293ad9513ce1",
+   "dhash": "1c4cccd0382d8992"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti Ad video/2.png",
+   "phash": "d7166b1ad9513c70",
+   "dhash": "684cccd0382d8992"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti Ad video/3.jpeg",
+   "phash": "d9cae145801aef75",
+   "dhash": "d99969f1b2721290"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti Ad video/4.jpeg",
+   "phash": "da02c155bc3adee8",
+   "dhash": "c8c9293130585890"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti Ad video/6.jpeg",
+   "phash": "d6c48fd178292ae6",
+   "dhash": "d0ec8d9480985e2c"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti Ad video/logo.png",
+   "phash": "b3c2cc2d93336ccc",
+   "dhash": "1004150c0b272f00"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti Ad video/WhatsApp Image 2026-05-16 at 12.47.57 PM.jpeg",
+   "phash": "d6c48fd178292ae6",
+   "dhash": "d0ec8d9480985e2c"
+  },
+  {
+   "project": "Prezenti",
+   "path": "Prezenti Ad video/words.png",
+   "phash": "d3739e8c3ec01aa6",
+   "dhash": "7848c8c80cb0c035"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/screen-desktop.png",
+   "phash": "d0e0cd97c3f0d0f8",
+   "dhash": "8c069c9c18bc3e1a"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/screen-mobile.png",
+   "phash": "c0e28c8db79db3d0",
+   "dhash": "728191aea0f0b094"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/.playwright-mcp/page-2026-07-31T06-41-05-628Z.png",
+   "phash": "837eff0bcb03030b",
+   "dhash": "d0f2d0d1fbdaf2d2"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/.playwright-mcp/page-2026-07-31T06-41-56-861Z.png",
+   "phash": "833cffc3c3861c1c",
+   "dhash": "d1d8f4d5d5d4d0d0"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/.playwright-mcp/page-2026-07-31T06-42-31-325Z.png",
+   "phash": "8379ee8ece432323",
+   "dhash": "d8dad8dcd2d4d6d6"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/.playwright-mcp/page-2026-07-31T06-43-03-072Z.png",
+   "phash": "a911d22dd22daf2d",
+   "dhash": "8b8b9b8b8b8b8bab"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/.playwright-mcp/page-2026-07-31T06-44-25-170Z.png",
+   "phash": "83333b8cee4c4753",
+   "dhash": "d9d8dcd4d6d6d0d0"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/.playwright-mcp/page-2026-07-31T06-44-38-003Z.png",
+   "phash": "835656038ba3faea",
+   "dhash": "d8fcd9d4d0d0d1d0"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/.playwright-mcp/page-2026-07-31T06-47-48-661Z.png",
+   "phash": "837d7e3cdb0a8303",
+   "dhash": "d0d6d2fbf0f2f1d1"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/.playwright-mcp/page-2026-07-31T06-48-09-978Z.png",
+   "phash": "80377e36db0bf070",
+   "dhash": "a8a6a2f2e2e6e3a1"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/.playwright-mcp/page-2026-07-31T07-13-03-943Z.png",
+   "phash": "805f7e8fcb48f070",
+   "dhash": "a0a2a4e2e2f6a0a0"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/.playwright-mcp/page-2026-07-31T07-42-11-821Z.png",
+   "phash": "805f7487dbd87470",
+   "dhash": "a0a086f1f186a0a0"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/.playwright-mcp/page-2026-07-31T09-20-10-540Z.png",
+   "phash": "837eff4be3030303",
+   "dhash": "d0f2d0d6fbf3d2f2"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/.playwright-mcp/page-2026-07-31T10-58-33-125Z.png",
+   "phash": "836a97a9552b54a7",
+   "dhash": "d7d5c5d3c2f6dbcc"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/.playwright-mcp/page-2026-07-31T11-01-44-756Z.png",
+   "phash": "832a97a9552b55a7",
+   "dhash": "d7d5c5d1c2f6dbcc"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/.playwright-mcp/page-2026-07-31T11-39-02-151Z.png",
+   "phash": "832a55a856ab55af",
+   "dhash": "d7d7c5c5e5fcd8cc"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/.playwright-mcp/page-2026-07-31T12-24-02-774Z.png",
+   "phash": "83dbfe08e69b4d04",
+   "dhash": "d9cadadac6f6cac6"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/.playwright-mcp/page-2026-07-31T12-24-16-861Z.png",
+   "phash": "83dbfe1b6e03c301",
+   "dhash": "d8dad2cadadad4c6"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/android-chrome-512.png",
+   "phash": "9a9c6d652732b293",
+   "dhash": "14f078cccc68b010"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/assets/home/avatar-anjali.png",
+   "phash": "9d927166d8c95933",
+   "dhash": "f8ccf0f0d68e73f0"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/assets/home/avatar-priya.png",
+   "phash": "9d927366ccc91933",
+   "dhash": "f8dcf0f0d68e71f0"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/assets/home/avatar-rahul.png",
+   "phash": "8c927267dcc95933",
+   "dhash": "f8ccf0f0d68e71f0"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/assets/home/career-counselling-hero.png",
+   "phash": "9aa394534cbacd99",
+   "dhash": "fdfffbfb7bf9b9b4"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/assets/home/career-counselling-hero.webp",
+   "phash": "9aa394534cbacd99",
+   "dhash": "fdfffbfbfbf9b9b4"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/assets/home/career-hero-reference.png",
+   "phash": "d01f73e80e6c07f2",
+   "dhash": "30d0dcb2b09292cc"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/assets/home/course-cloud.png",
+   "phash": "838bb43c3c9917c7",
+   "dhash": "bccbcaf9e5dcaaac"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/assets/home/course-data-ai.png",
+   "phash": "8387fe3c3c9225c3",
+   "dhash": "bcc3cef9e6da8c85"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/assets/home/course-full-stack.png",
+   "phash": "8383b49c3c9617e7",
+   "dhash": "bccbcaf9e3d88c8a"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/assets/home/course-ui-ux.png",
+   "phash": "9387b09c3cd197c3",
+   "dhash": "bccbcaf9ecd8d8ca"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/assets/home/cta-student.png",
+   "phash": "98986c6b4b96972d",
+   "dhash": "38383cf8f9f0f87c"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/assets/home/hero-career-roadmap-poster.jpg",
+   "phash": "d81b635c6c7a07f0",
+   "dhash": "f0d0d4b2b0b2b1d6"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/assets/home/hero-career-roadmap.png",
+   "phash": "95946a6f67995246",
+   "dhash": "f8fcfcf8ec74f078"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/assets/logo/official-skill-guru-icon.png",
+   "phash": "b0f04f0fb0b04f4f",
+   "dhash": "0004808c8c008000"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/assets/logo/official-skill-guru-navbar.png",
+   "phash": "f0f8485f870f83b4",
+   "dhash": "a8a08e8e8c9da2a6"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.claude/worktrees/enterprise-admin-redesign/public/assets/logo/skillguru-icon-mark.png",
+   "phash": "979d486c693435b3",
+   "dhash": "b270dc8cceec78b1"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.playwright-mcp/page-2026-07-31T05-04-47-662Z.png",
+   "phash": "815f374c9bb38d03",
+   "dhash": "d9d4f8f9f1f3dcd0"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.playwright-mcp/page-2026-07-31T05-06-02-934Z.png",
+   "phash": "815b770cbba38d13",
+   "dhash": "d9f0f8f1f1f1d0d6"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.playwright-mcp/page-2026-07-31T05-10-17-454Z.png",
+   "phash": "9fd2e08fe085a11f",
+   "dhash": "6975796268686860"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.playwright-mcp/page-2026-07-31T05-10-38-053Z.png",
+   "phash": "9ff0e08fe087e00f",
+   "dhash": "65716c6a787c6460"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.playwright-mcp/page-2026-07-31T05-13-49-097Z.png",
+   "phash": "da75252f2335c5c2",
+   "dhash": "463179393969614d"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/.playwright-mcp/page-2026-07-31T05-14-50-215Z.png",
+   "phash": "84f8d344fe03e5d1",
+   "dhash": "b4b1d8acf6c6d804"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/android-chrome-512.png",
+   "phash": "9a9c6d652732b293",
+   "dhash": "14f078cccc68b010"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/assets/home/avatar-anjali.png",
+   "phash": "9d927166d8c95933",
+   "dhash": "f8ccf0f0d68e73f0"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/assets/home/avatar-priya.png",
+   "phash": "9d927366ccc91933",
+   "dhash": "f8dcf0f0d68e71f0"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/assets/home/avatar-rahul.png",
+   "phash": "8c927267dcc95933",
+   "dhash": "f8ccf0f0d68e71f0"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/assets/home/career-counselling-hero.png",
+   "phash": "9aa394534cbacd99",
+   "dhash": "fdfffbfb7bf9b9b4"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/assets/home/career-counselling-hero.webp",
+   "phash": "9aa394534cbacd99",
+   "dhash": "fdfffbfbfbf9b9b4"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/assets/home/career-hero-reference.png",
+   "phash": "d01f73e80e6c07f2",
+   "dhash": "30d0dcb2b09292cc"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/assets/home/course-cloud.png",
+   "phash": "838bb43c3c9917c7",
+   "dhash": "bccbcaf9e5dcaaac"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/assets/home/course-data-ai.png",
+   "phash": "8387fe3c3c9225c3",
+   "dhash": "bcc3cef9e6da8c85"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/assets/home/course-full-stack.png",
+   "phash": "8383b49c3c9617e7",
+   "dhash": "bccbcaf9e3d88c8a"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/assets/home/course-ui-ux.png",
+   "phash": "9387b09c3cd197c3",
+   "dhash": "bccbcaf9ecd8d8ca"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/assets/home/cta-student.png",
+   "phash": "98986c6b4b96972d",
+   "dhash": "38383cf8f9f0f87c"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/assets/home/hero-career-roadmap-poster.jpg",
+   "phash": "d81b635c6c7a07f0",
+   "dhash": "f0d0d4b2b0b2b1d6"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/assets/home/hero-career-roadmap.png",
+   "phash": "95946a6f67995246",
+   "dhash": "f8fcfcf8ec74f078"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/assets/logo/official-skill-guru-icon.png",
+   "phash": "b0f04f0fb0b04f4f",
+   "dhash": "0004808c8c008000"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/assets/logo/official-skill-guru-navbar.png",
+   "phash": "f0f8485f870f83b4",
+   "dhash": "a8a08e8e8c9da2a6"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/assets/logo/skillguru-icon-mark.png",
+   "phash": "979d486c693435b3",
+   "dhash": "b270dc8cceec78b1"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/resume-templates/classic-ats.png",
+   "phash": "bf62e060e0f39687",
+   "dhash": "0f6d7c797b7c7979"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/resume-templates/modern-lato.png",
+   "phash": "bf62e060e0f3868f",
+   "dhash": "0f6d6c797b747978"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/public/resume-templates/simple-cv.png",
+   "phash": "bf73c066e01bd095",
+   "dhash": "0d5d595b6d6d7918"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/accessibility-first-design.png",
+   "phash": "b0a03cc2c23f3f9b",
+   "dhash": "9e867ed9c97e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/advanced-javascript-typescript.png",
+   "phash": "a0843fe1c01f3f73",
+   "dhash": "9e967eb989de3a3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/agile-scrum-project-management.png",
+   "phash": "a0923fe2c01d3f67",
+   "dhash": "8e8e7eb989ce3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/ai-for-business-leaders.png",
+   "phash": "a1a034c1c93f3f9b",
+   "dhash": "9e867e9ada7e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/angular-enterprise-applications.png",
+   "phash": "a0803fe2c01f3f77",
+   "dhash": "96967eb28ace3a3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/aws-cloud-engineering.png",
+   "phash": "a0a035c5ca373f9b",
+   "dhash": "96967ebbb97e3e3b"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/b2b-sales-fundamentals.png",
+   "phash": "b0a22dc2d23d3f9c",
+   "dhash": "8e8e7e9cf47e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/backend-node-postgresql.png",
+   "phash": "80a037cdc83f379d",
+   "dhash": "96967eaab2de3a3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/big-data-apache-spark.png",
+   "phash": "b0822f78d0972f3d",
+   "dhash": "9e867fbcbc5e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/brand-strategy-positioning.png",
+   "phash": "a0b03ee2c01f3f37",
+   "dhash": "9e965eb286cf3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/business-analysis-requirements.png",
+   "phash": "80a237d1c83f3f99",
+   "dhash": "8e8e5ea2b1de3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/business-communication-writing.png",
+   "phash": "a0b03fe4c03b3f4d",
+   "dhash": "aeae5eb9a5de2e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/business-strategy-competitive-analysis.png",
+   "phash": "a0b237c0c83f3fcc",
+   "dhash": "8e8e5ea2a6fe3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/c-programming-beginners.png",
+   "phash": "a0a43ff0c01f3f33",
+   "dhash": "ae8e7ea6969e3f3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/career-planning-fresh-graduates.png",
+   "phash": "a0b03fe1c01f3f71",
+   "dhash": "aeae5ee98dde3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/cicd-github-actions.png",
+   "phash": "b0822f60d29f3f39",
+   "dhash": "9e967ecc9c9e3e3b"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/clean-code-craftsmanship.png",
+   "phash": "a0903ee2c11d3f77",
+   "dhash": "9e867eb2cace3f3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/cloud-security-aws.png",
+   "phash": "a0a234c0ca3f3fdb",
+   "dhash": "ae8e7e9aab7e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/competitive-programming.png",
+   "phash": "a0b03fe6c01b3f66",
+   "dhash": "aeae7e99a0ee3f3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/computer-vision-opencv.png",
+   "phash": "a0923ff0c81f3f32",
+   "dhash": "96967eb2929e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/content-marketing-copywriting.png",
+   "phash": "a0b03ce2c21f3f37",
+   "dhash": "9e9e7ef0ca8f3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/corporate-finance-essentials.png",
+   "phash": "b0806dc0d23f3f9e",
+   "dhash": "9e967efcac5e3e3f"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/cybersecurity-awareness.png",
+   "phash": "b0822f61d09f2f79",
+   "dhash": "8e8e7ebc9c9e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/data-engineering-airflow.png",
+   "phash": "b0922f70d09f3f38",
+   "dhash": "96967e9c9cfe3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/data-structures-algorithms-cpp.png",
+   "phash": "b0802f6cd0972f3f",
+   "dhash": "9e867e9cbc7f3f3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/data-visualization-power-bi.png",
+   "phash": "a0923f70c11f3f33",
+   "dhash": "9e867ee89a9e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/deep-learning-pytorch.png",
+   "phash": "b0806dc0d23f3f9e",
+   "dhash": "96967ebcac5e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/design-thinking-innovation.png",
+   "phash": "a0923fe1c01f3f33",
+   "dhash": "8eae5ea286de3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/designing-dashboards.png",
+   "phash": "a0903de4c21d3f6f",
+   "dhash": "aeae7eac84fe3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/digital-forensics-incident-response.png",
+   "phash": "b0922fe0d01f3f39",
+   "dhash": "aeae7eb999de3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/digital-marketing-strategy-analytics.png",
+   "phash": "b0b02f60d01f3f3d",
+   "dhash": "9e9e7ebc9cdf3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/docker-kubernetes-developers.png",
+   "phash": "a0903fe1c21e3f73",
+   "dhash": "9e967ea888ce3e3b"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/ecommerce-growth-marketing.png",
+   "phash": "a0b03ee3c01f3f33",
+   "dhash": "9e967eb286cf3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/email-marketing-automation.png",
+   "phash": "a0b03ee2c01f3f37",
+   "dhash": "9e967e92c2cf3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/emotional-intelligence-work.png",
+   "phash": "b0902770d88f3f3d",
+   "dhash": "aeae7eb1b9ae3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/ethical-hacking-penetration-testing.png",
+   "phash": "b0922f60d09f3f39",
+   "dhash": "9e867e9c9cde3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/excel-business-professionals.png",
+   "phash": "a0903be3c01f3f37",
+   "dhash": "96967ea686ce3e3f"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/financial-accounting-fundamentals.png",
+   "phash": "a0913fe6c01d3f36",
+   "dhash": "9e967e9282ce3e3f"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/financial-modeling-valuation-excel.png",
+   "phash": "a0903fe4c03f3f36",
+   "dhash": "9e967ee2a6ee3e3f"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/full-stack-react-node.png",
+   "phash": "80a13fe4c03b3f6d",
+   "dhash": "96967ea9a55e3a3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/generative-ai-app-development.png",
+   "phash": "a0903ee2c01f3f77",
+   "dhash": "96967eb28ace3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/git-github-developers.png",
+   "phash": "a0843fe3c01f3f33",
+   "dhash": "8eae7ee686de3f3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/golang-backend-developers.png",
+   "phash": "a0903ce1c11f3f77",
+   "dhash": "9e867ed9c8de3f3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/google-ads-performance-marketing.png",
+   "phash": "b0902fe1d01f3f63",
+   "dhash": "9e967e9c8ccf3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/google-cloud-platform-essentials.png",
+   "phash": "a09a3ee1c01f3f33",
+   "dhash": "8e867eb29ade3e3b"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/governance-risk-compliance.png",
+   "phash": "a4903be4c03f3f66",
+   "dhash": "9e867eb6a6de3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/html-css-beginners.png",
+   "phash": "b0842f61d09f3f71",
+   "dhash": "9e867eac9c9e3a3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/influencer-creator-marketing.png",
+   "phash": "a0b03ee1c01f3f37",
+   "dhash": "9e9e7eb28acf3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/interaction-design-microinteractions.png",
+   "phash": "a0923de1c21f3f71",
+   "dhash": "9e867ea988de3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/interview-preparation-tech.png",
+   "phash": "a0943fe1c01f3f33",
+   "dhash": "aeae7eb989de3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/java-programming-masterclass.png",
+   "phash": "a0903fe3c01f3f33",
+   "dhash": "aeae7ef6c6ce3f3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/kotlin-android-development.png",
+   "phash": "a0983fe3c01d3f33",
+   "dhash": "aea65eb686ce3f3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/leadership-people-management.png",
+   "phash": "a0923ee6c01d3f67",
+   "dhash": "8e8e7e928ace3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/linux-administration-devops.png",
+   "phash": "a0823ff0c09f3f39",
+   "dhash": "8e867ef9989e3e3b"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/linux-security-hardening.png",
+   "phash": "a0923fe1c01f3f33",
+   "dhash": "9e865ea686de3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/machine-learning-scikit-learn.png",
+   "phash": "a0903de6c21b3f67",
+   "dhash": "96967eb88c6e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/marketing-analytics-ga4.png",
+   "phash": "b0b02f60d01f3f3b",
+   "dhash": "9e967eac9cdf3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/micro-frontends-monorepos.png",
+   "phash": "b0802fe1d21f3f63",
+   "dhash": "9e967ebc8cde3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/microsoft-azure-fundamentals.png",
+   "phash": "a4903de1c23f1f33",
+   "dhash": "8e867ea68ece3e3b"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/mlops-deploying-ml-models.png",
+   "phash": "a0903de6c21b3f67",
+   "dhash": "9e865eb9e0de3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/mobile-app-ui-design.png",
+   "phash": "a0a236c1c83f3f9b",
+   "dhash": "9e867eb2927e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/modern-ui-ux-figma.png",
+   "phash": "b0822f70d09f3f39",
+   "dhash": "ae8e7ebc98be3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/network-security-essentials.png",
+   "phash": "b0a06dc0d23f3f9a",
+   "dhash": "9e867ebcbc5e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/nextjs-app-router-production.png",
+   "phash": "a08c3ee3c01f3f33",
+   "dhash": "96967eb28ade3a3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/nlp-fundamentals.png",
+   "phash": "a0903de1c21f3f67",
+   "dhash": "96965ea989de3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/object-oriented-design-patterns.png",
+   "phash": "a0b03de2c01f3f67",
+   "dhash": "aeae7eb988ee3f3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/operations-supply-chain.png",
+   "phash": "a0923fe1c01f3f65",
+   "dhash": "8e8e7eb989ce3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/personal-finance-investing.png",
+   "phash": "b0802f68d29f3f3c",
+   "dhash": "9e967edcbcfe3e3f"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/practical-cybersecurity-fundamentals.png",
+   "phash": "a0903fe6c21d3f66",
+   "dhash": "aeae5eba8ace3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/product-design-design-systems.png",
+   "phash": "b0822f60d29f3f39",
+   "dhash": "aeae5ea89c9e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/product-management-essentials.png",
+   "phash": "a0863ff1c01f3f31",
+   "dhash": "8e8e5eb292de3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/progressive-web-apps.png",
+   "phash": "b0842f70d09f3f39",
+   "dhash": "96967ebc9c9e3a3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/project-management-foundations.png",
+   "phash": "80a037c9c83f3f9b",
+   "dhash": "9e967ea6b2de2e3f"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/prompt-engineering-professionals.png",
+   "phash": "a0903de6c01f3f67",
+   "dhash": "9e867eb98ace3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/public-speaking-presentations.png",
+   "phash": "a4b03be4c43f3b0e",
+   "dhash": "aeae5ea6a6de3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/python-for-data-science.png",
+   "phash": "a0a237c0c83f3f9b",
+   "dhash": "9e867ebab95e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/python-programming-bootcamp.png",
+   "phash": "a0903ee2c91f3f33",
+   "dhash": "aeae5eb28ade3f3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/responsive-design-tailwind.png",
+   "phash": "a0a03fe1c01f3f73",
+   "dhash": "9e867eb989de3a3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/rest-graphql-apis.png",
+   "phash": "b0802f7cd0972f3d",
+   "dhash": "96967e8c9c3e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/resume-linkedin-branding.png",
+   "phash": "a0b237c4c83f3f4c",
+   "dhash": "aeae5ea2b2fe3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/rust-programming-fundamentals.png",
+   "phash": "a0b03fe2c01d3f37",
+   "dhash": "ae867eb6c6ce3f3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/seo-masterclass.png",
+   "phash": "a0b03de4c21f3f27",
+   "dhash": "9e967e99806f3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/site-reliability-engineering.png",
+   "phash": "b0822f61d09f3f39",
+   "dhash": "9e867fd49cde3e3b"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/soc-analyst.png",
+   "phash": "b0822f60d09f3f79",
+   "dhash": "ae867fac9cbe3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/social-media-marketing.png",
+   "phash": "a0b034c0ca3f3f9f",
+   "dhash": "9e9e7edad97f3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/sql-for-data-analysis.png",
+   "phash": "a1a036c0c93f379f",
+   "dhash": "9e867e92b27e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/startup-fundamentals.png",
+   "phash": "b0822f61d09f3f39",
+   "dhash": "8e8e7fb49cde3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/statistics-probability-data-science.png",
+   "phash": "a0903fe1c01e3f77",
+   "dhash": "96967eb989de3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/swift-ios-app-development.png",
+   "phash": "a0903fe3c01f3f33",
+   "dhash": "ae867ea6c6ce3f3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/terraform-infrastructure-as-code.png",
+   "phash": "b0802f61d09f3f3b",
+   "dhash": "9e967fbc9c9e3e3b"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/testing-web-apps-playwright.png",
+   "phash": "b0803fe1c01f3f73",
+   "dhash": "96967edc9cde3a3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/time-series-forecasting.png",
+   "phash": "a1a034c2c93f3f9b",
+   "dhash": "9e867e9a997e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/ux-research-methods.png",
+   "phash": "a0a236c5c83f379b",
+   "dhash": "9e865eb2925e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/ux-writing-content-design.png",
+   "phash": "b0823f70c09f3f3c",
+   "dhash": "9e867ed99a9e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/visual-design-typography.png",
+   "phash": "a0903de1c21f3f67",
+   "dhash": "8eae7ed8c8de3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/vuejs-3-essentials.png",
+   "phash": "a4a033c4cc3f3f9c",
+   "dhash": "9e867ee6a65e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/web-accessibility-wcag.png",
+   "phash": "b0843fe1c21f3f31",
+   "dhash": "96965ea988de3a3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/web-application-security-owasp.png",
+   "phash": "a0903fe4c01f3f76",
+   "dhash": "9e867ed2826e3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/web-performance-optimization.png",
+   "phash": "a0a43fe3c01d3f33",
+   "dhash": "9e965ea686ce3e2e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-seed/.thumbs/wordpress-custom-themes.png",
+   "phash": "a0a03de6c21b3f67",
+   "dhash": "9e867eb989ee3a3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-sim/.thumbs/sim-data-analytics-python-power-bi.png",
+   "phash": "b0922f60d01f3f3d",
+   "dhash": "9e967ed998fe3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-sim/.thumbs/sim-full-stack-react-node.png",
+   "phash": "80a13fccc03b3f6d",
+   "dhash": "96967ea9a1de3a3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-sim/.thumbs/sim-python-for-beginners.png",
+   "phash": "b0923fe0c01f3f71",
+   "dhash": "aeae5eb9889e3f3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/scripts/demo-sim/.thumbs/sim-ui-ux-figma-fundamentals.png",
+   "phash": "a0923fe1c21e3f63",
+   "dhash": "aeae5ebcccde3e3e"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/01-counsellor-draft-after-refresh.png",
+   "phash": "87735ac3fcc30c43",
+   "dhash": "d0dadef4d8d0d8fc"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/02-counsellor-checklist.png",
+   "phash": "87633cc3fcc31c43",
+   "dhash": "d0dedef4d8d0d0f4"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/03-counsellor-class-scheduled.png",
+   "phash": "8778ad8bdad28529",
+   "dhash": "d9dfd6fcd9c2d0d0"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/04-teacher-sees-class.png",
+   "phash": "875053f8ac8beba8",
+   "dhash": "d0dcd8f4f4f8f4e4"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/05-student-course-detail.png",
+   "phash": "9fe2c61b156a55c2",
+   "dhash": "d410277b7f7b790c"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/06-checkout-invalid-details.png",
+   "phash": "d70a549a569b56c9",
+   "dhash": "ccc65373d25dd8ec"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/07-checkout-payment-step.png",
+   "phash": "d78b543a562a5566",
+   "dhash": "ccc153536a790cc4"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/08-checkout-declined.png",
+   "phash": "cfd270969f50c0c7",
+   "dhash": "ccd1c3734262e213"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/09-checkout-success.png",
+   "phash": "d02a573a578a7167",
+   "dhash": "c4349ca49c9c9810"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/10-duplicate-confirmation-ignored.png",
+   "phash": "f0ce570a578a5473",
+   "dhash": "c4349ca49c9c9c9c"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/11-payments-and-receipts.png",
+   "phash": "8130d697cdc7c666",
+   "dhash": "e89c95d6d2c8c080"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/12-my-learning.png",
+   "phash": "9106ce78fec73107",
+   "dhash": "acf2d898989ae490"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/13-student-waiting.png",
+   "phash": "8131f0d60707fcfc",
+   "dhash": "ec9b9bf0f0a4e484"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/14-teacher-start-confirm.png",
+   "phash": "871239c93c6dc7b2",
+   "dhash": "d6f8e9e0e9e0e0ce"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/15-student-sees-live.png",
+   "phash": "9031f2d40e07f3fc",
+   "dhash": "ec9b9bf8b0c4e484"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/16-teacher-room-attendance-chat.png",
+   "phash": "a287878787378778",
+   "dhash": "d8d19595959595dd"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/17-student-room.png",
+   "phash": "f887878787079578",
+   "dhash": "c091939995959599"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/18-outsider-refused.png",
+   "phash": "8444fadb0707f8f8",
+   "dhash": "a8f4a6e6c4c8c080"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/19-teacher-attendance.png",
+   "phash": "87117afafc08f8d0",
+   "dhash": "d9deded6d2c0d0d0"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/20-student-class-ended.png",
+   "phash": "8404fbdb0707f8f8",
+   "dhash": "a8f4a6e6e6c8c080"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/21-counsellor-enrollments.png",
+   "phash": "877459cbfad98320",
+   "dhash": "d8ded6cecfd0d0d0"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/22-mobile-schedule.png",
+   "phash": "bf4b6b694bc0c10b",
+   "dhash": "0b7f47693b56693f"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/23-mobile-payments.png",
+   "phash": "ae2b69c1c9cbcac8",
+   "dhash": "2375716798000000"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/24-mobile-course-detail.png",
+   "phash": "af3bc095c03b6a95",
+   "dhash": "f80b5723644f6a31"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "Skill_Guru/test-results/simulation/25-mobile-checkout.png",
+   "phash": "9eb542b552a9916e",
+   "dhash": "78e6377076384725"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "skillguru/COLOR_EXPLORATION_STRATEGY_Do_NOT_202605301148.jpeg",
+   "phash": "e7d89927184e5327",
+   "dhash": "968e69a14f4ecf8f"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "skillguru/COLOR_EXPLORATION_STRATEGY_Do_NOT_202605301149.jpeg",
+   "phash": "e798906591d82f67",
+   "dhash": "96ababa94e0e0d4c"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "skillguru/Gemini_Generated_Image_7tuiz37tuiz37tui.png",
+   "phash": "aad8a78c082fd733",
+   "dhash": "73555555d5555555"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "skillguru/Gemini_Generated_Image_huz8amhuz8amhuz8 (1).png",
+   "phash": "ee91641c9b0fd9c4",
+   "dhash": "189e566b2b232727"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "skillguru/Gemini_Generated_Image_huz8amhuz8amhuz8.png",
+   "phash": "ee91645c9b0ed9c4",
+   "dhash": "189e566b2b232727"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "skillguru/Gemini_Generated_Image_nvhhnmnvhhnmnvhh (1).png",
+   "phash": "ade99e90921fe416",
+   "dhash": "f393435b7252736d"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "skillguru/Gemini_Generated_Image_nvhhnmnvhhnmnvhh.png",
+   "phash": "ade99e90921fe416",
+   "dhash": "f393435b7252736d"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "skillguru/Gemini_Generated_Image_ok6uvok6uvok6uvo.png",
+   "phash": "d3a48c59f8a57a52",
+   "dhash": "60654d4d49595861"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "skillguru/Primary_Logo_Brand_Identity_for_202605301317.jpeg",
+   "phash": "be90c127639c9ccb",
+   "dhash": "2081202f2f248000"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "skillguru/Professional_brand_identity_presentation_board_202605301148.jpeg",
+   "phash": "87f2c80df00f72da",
+   "dhash": "aa614d4d8d4d69a9"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "skill guru logo's/1.png",
+   "phash": "bee5471cc045e13e",
+   "dhash": "605f4fa12d297175"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "skill guru logo's/2.png",
+   "phash": "afdaf825c020f4ce",
+   "dhash": "725d6dcec64e6f61"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "skill guru logo's/5ca9c48c-4063-4371-9a67-5549aa6f19f2.png",
+   "phash": "bf3bc0c03f33c08e",
+   "dhash": "1000595d65002000"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "skill guru logo's/final logo.png",
+   "phash": "91d16f2f9391686c",
+   "dhash": "84009cdcdc800800"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "skill guru logo's/official skill guru icon.png",
+   "phash": "bc9cc3619e879968",
+   "dhash": "4d8e337333934e2d"
+  },
+  {
+   "project": "Skill Guru",
+   "path": "skill guru logo's/skill guru icon.png",
+   "phash": "bc98c3619e867966",
+   "dhash": "2a0c173333934e29"
+  }
+ ],
+ "excluded_candidates": [
+  {
+   "source_folder": "A final group photos",
+   "source_file": "1_20240129_181711_0000.png",
+   "reason": "already on the website (classroom batch)",
+   "phash": "a7c8522fb1d40f71",
+   "dhash": "70cd8c8e17672e4d"
+  },
+  {
+   "source_folder": "A final group photos",
+   "source_file": "2_20240129_181712_0001 - Copy.png",
+   "reason": "already on the website (workshop venue)",
+   "phash": "aea1d14f0cb0faca",
+   "dhash": "d6f43536636d364b"
+  },
+  {
+   "source_folder": "A final group photos",
+   "source_file": "4_20240129_181712_0003.png",
+   "reason": "exact copy of 4_20240129_181712_0003 - Copy.png",
+   "phash": "cab51124df2916ed",
+   "dhash": "66c8495323a51369"
+  },
+  {
+   "source_folder": "A final group photos",
+   "source_file": "7_20240129_181712_0006.png",
+   "reason": "edited copy of the hr/pg-diploma-hrm session",
+   "phash": "97a5929465ceb195",
+   "dhash": "ccf873c2d63869cc"
+  },
+  {
+   "source_folder": "A final group photos",
+   "source_file": "DSC01292.JPG",
+   "reason": "same seminar as hr/advanced-hr-practices",
+   "phash": "aad74a31ce211ead",
+   "dhash": "cca82ba6379c9629"
+  },
+  {
+   "source_folder": "A final group photos",
+   "source_file": "DSC01298.JPG",
+   "reason": "same file as hr/advanced-hr-practices source",
+   "phash": "ce9589764659ab94",
+   "dhash": "d0ec63282c2f2373"
+  },
+  {
+   "source_folder": "A final group photos",
+   "source_file": "DSC01316.JPG",
+   "reason": "same seminar as hr/advanced-hr-practices",
+   "phash": "9a95e030926f339f",
+   "dhash": "916179797d196161"
+  },
+  {
+   "source_folder": "A final group photos",
+   "source_file": "DSC03492.JPG",
+   "reason": "same session as hr/pg-diploma-hrm",
+   "phash": "f7a8d30b6731b441",
+   "dhash": "c93b962f6636d848"
+  },
+  {
+   "source_folder": "A final group photos",
+   "source_file": "DSC03493.JPG",
+   "reason": "same session as hr/pg-diploma-hrm",
+   "phash": "e3911147f2b4dc2b",
+   "dhash": "d8c9b3866f6636da"
+  },
+  {
+   "source_folder": "A final group photos",
+   "source_file": "DSC03494.JPG",
+   "reason": "same file as hr/pg-diploma-hrm source",
+   "phash": "aff15807e3b0d461",
+   "dhash": "d83bb30f4f649798"
+  },
+  {
+   "source_folder": "A final group photos",
+   "source_file": "DSC03495.JPG",
+   "reason": "same session as hr/pg-diploma-hrm",
+   "phash": "9ea6c39e26c9e132",
+   "dhash": "ec694905753369cc"
+  },
+  {
+   "source_folder": "A final group photos",
+   "source_file": "DSC03496.JPG",
+   "reason": "same session as hr/pg-diploma-hrm",
+   "phash": "8bb4d33ce26dc432",
+   "dhash": "e8697347553369c8"
+  },
+  {
+   "source_folder": "A final group photos",
+   "source_file": "DSC03676.JPG",
+   "reason": "same session as hr/generalist",
+   "phash": "98bd9093741b6cce",
+   "dhash": "3c7873f0f279f8b4"
+  },
+  {
+   "source_folder": "A final group photos",
+   "source_file": "DSC03677.JPG",
+   "reason": "same session as hr/generalist",
+   "phash": "ce97c619716f08f0",
+   "dhash": "e4e4e44a98f060e4"
+  },
+  {
+   "source_folder": "A final group photos",
+   "source_file": "DSCN0473_1.JPG",
+   "reason": "casual crouching and peace-sign poses",
+   "phash": "f9e6f0943026e62d",
+   "dhash": "1c3b635b533a3a12"
+  },
+  {
+   "source_folder": "A final group photos",
+   "source_file": "IMG_20230518_142609.jpg",
+   "reason": "same scene as data-science/data-analytics (#26)",
+   "phash": "a7c249b859e699c6",
+   "dhash": "d3574f4f171f4452"
+  }
+ ]
+}
