@@ -20,7 +20,9 @@ const PLAYED = new Set<string>();
  * by crawlers); GSAP writes straight to the text node, so there is no React re-render per frame.
  * Without `run`, it starts itself when scrolled into view; with `run`, the parent decides when.
  */
-const fmtNum = (n: number, group: boolean) => (group ? n.toLocaleString('en-IN') : String(n));
+const fmtNum = (n: number, group: boolean, dp = 0) => (group ? n.toLocaleString('en-IN', { minimumFractionDigits: dp, maximumFractionDigits: dp }) : n.toFixed(dp));
+/** Decimal places of a figure such as 2.5 (Lakh), kept while counting so the card never shows 3. */
+const decimals = (n: number) => (String(n).split('.')[1] ?? '').length;
 
 export function CountUp({
   value,
@@ -50,21 +52,22 @@ export function CountUp({
     if (!el || !node || animated.current || run === false || prefersReduced() || !('IntersectionObserver' in window)) return;
     if (onceKey && PLAYED.has(onceKey) && !run) return;
     let tween: gsap.core.Tween | null = null;
+    const dp = decimals(value);
     const play = () => {
       animated.current = true;
       if (onceKey) PLAYED.add(onceKey);
       const counter = { v: from };
-      node.nodeValue = `${fmtNum(from, group)}${suffix}`;
+      node.nodeValue = `${fmtNum(from, group, dp)}${suffix}`;
       tween = gsap.to(counter, {
         v: value,
         delay,
         duration: DURATION.counter,
         ease: 'power3.out',
         onUpdate: () => {
-          node.nodeValue = `${fmtNum(Math.round(counter.v), group)}${suffix}`;
+          node.nodeValue = `${fmtNum(Number(counter.v.toFixed(dp)), group, dp)}${suffix}`;
         },
         onComplete: () => {
-          node.nodeValue = `${fmtNum(value, group)}${suffix}`;
+          node.nodeValue = `${fmtNum(value, group, dp)}${suffix}`;
         },
       });
     };
@@ -84,15 +87,18 @@ export function CountUp({
     return () => {
       io?.disconnect();
       tween?.kill();
-      node.nodeValue = `${fmtNum(value, group)}${suffix}`;
+      node.nodeValue = `${fmtNum(value, group, decimals(value))}${suffix}`;
     };
   }, [value, suffix, run, delay, onceKey, from, group]);
 
   // Reserve the final width so counting never shifts the layout.
-  const widthCh = `${fmtNum(value, group).length + suffix.length}ch`;
+  const shown = fmtNum(value, group, decimals(value));
+  // A digit is 1ch in tabular figures; a separator (. or ,) is far narrower, so it counts as a third.
+  const text = `${shown}${suffix}`;
+  const widthCh = `${text.length - (text.match(/[.,]/g)?.length ?? 0) * (2 / 3)}ch`;
   return (
     <span ref={ref} aria-hidden="true" className="cu" style={{ display: 'inline-block', minWidth: widthCh, fontVariantNumeric: 'tabular-nums' }}>
-      {`${fmtNum(value, group)}${suffix}`}
+      {`${shown}${suffix}`}
     </span>
   );
 }
@@ -155,7 +161,9 @@ export function LegacyStatistics({ programmeCount = 42, categoryCount = 6, id = 
           <dt>{x.label}</dt>
           <dd className="lstat-n" data-claim={x.id}>
             {x.prefix ? <span aria-hidden="true">{x.prefix}</span> : null}
-            <CountUp value={x.value} suffix={x.suffix} group run={counting} delay={state === 'in' ? 0.15 + i * 0.1 : i * 0.08} />
+            {/* A word unit (Lakh) is set smaller beside the figure so long values fit the card; symbols (+) stay inline. */}
+            <CountUp value={x.value} suffix={/[a-z]/i.test(x.suffix) ? '' : x.suffix} group run={counting} delay={state === 'in' ? 0.15 + i * 0.1 : i * 0.08} />
+            {/[a-z]/i.test(x.suffix) ? <span className="lstat-unit" aria-hidden="true">{x.suffix.trim()}</span> : null}
             <span className="sr-only">
               {x.prefix}
               {x.value.toLocaleString('en-IN')}

@@ -9,32 +9,60 @@ const NAV: { label: string; items: { href: string; label: string; perm: Permissi
     label: 'Overview',
     items: [
       { href: '/admin', label: 'Dashboard', perm: 'content.view' },
-      { href: '/admin/cms', label: 'CMS', perm: 'content.view' },
+      { href: '/admin/manage', label: 'Website Content Manager', perm: 'content.view' },
     ],
   },
   { label: 'Enquiries', items: [{ href: '/admin/enquiries', label: 'Enquiry inbox', perm: 'leads.view' }] },
   {
-    label: 'Website content',
+    label: 'Website management',
     items: [
-      { href: '/admin/pages', label: 'Pages', perm: 'content.view' },
-      { href: '/admin/training', label: 'Training', perm: 'content.view' },
-      { href: '/admin/content', label: 'Stories, FAQs & more', perm: 'content.view' },
+      { href: '/admin/cms/edit?page=t%3Ahome', label: 'Homepage', perm: 'content.view' },
+      { href: '/admin/cms', label: 'All pages', perm: 'content.view' },
+      { href: '/admin/cms/edit?page=t%3Ashared-header', label: 'Navigation', perm: 'content.view' },
+      { href: '/admin/statistics', label: 'Statistics', perm: 'content.view' },
+    ],
+  },
+  {
+    label: 'Training management',
+    items: [
+      { href: '/admin/training', label: 'All programmes', perm: 'content.view' },
+      { href: '/admin/training#list-category', label: 'Categories', perm: 'content.view' },
+      { href: '/admin/entries/new?kind=programme', label: 'Add programme', perm: 'content.edit' },
+    ],
+  },
+  {
+    label: 'Media management',
+    items: [
+      { href: '/admin/media', label: 'Media library', perm: 'media.upload' },
+      { href: '/admin/training/thumbnails', label: 'Thumbnails', perm: 'content.view' },
+      { href: '/admin/training/galleries', label: 'Galleries', perm: 'content.view' },
+      { href: '/admin/branding', label: 'Logos & branding', perm: 'content.view' },
+    ],
+  },
+  {
+    label: 'Content management',
+    items: [
+      { href: '/admin/content?kind=success_story', label: 'Success stories & videos', perm: 'content.view' },
+      { href: '/admin/content?kind=testimonial', label: 'Testimonials', perm: 'content.view' },
+      { href: '/admin/content', label: 'FAQs, awards & more', perm: 'content.view' },
       { href: '/admin/organisations', label: 'Organisations', perm: 'content.view' },
-      { href: '/admin/media', label: 'Media library', perm: 'content.view' },
+      { href: '/admin/pages', label: 'Landing pages', perm: 'content.view' },
     ],
   },
   {
-    label: 'Search & settings',
+    label: 'SEO management',
     items: [
-      { href: '/admin/seo', label: 'SEO & redirects', perm: 'content.view' },
-      { href: '/admin/settings', label: 'Site settings', perm: 'settings.edit' },
+      { href: '/admin/seo', label: 'SEO pages & redirects', perm: 'content.view' },
+      { href: '/sitemap.xml', label: 'Sitemap', perm: 'content.view' },
     ],
   },
   {
-    label: 'Administration',
+    label: 'System',
     items: [
+      { href: '/admin/audit', label: 'Activity history', perm: 'audit.view' },
+      { href: '/admin/settings', label: 'Settings', perm: 'settings.edit' },
       { href: '/admin/staff', label: 'Staff', perm: 'staff.manage' },
-      { href: '/admin/audit', label: 'Audit trail', perm: 'audit.view' },
+      { href: '/admin/account', label: 'Admin profile', perm: 'content.view' },
     ],
   },
 ];
@@ -80,7 +108,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           </div>
         </div>
       </aside>
-      <main id="admin-main" tabIndex={-1} className="min-w-0 px-4 py-6 outline-none sm:px-6 lg:px-10 lg:py-8">
+      <main id="admin-main" tabIndex={-1} className="min-w-0 [&_:focus]:scroll-mb-24 px-4 py-6 outline-none sm:px-6 lg:px-10 lg:py-8">
         {children}
       </main>
     </div>

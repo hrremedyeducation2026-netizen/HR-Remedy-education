@@ -37,7 +37,7 @@ type Device = keyof typeof DEVICES;
 const show = (v: unknown) => (typeof v === 'string' ? v || '(empty)' : Array.isArray(v) ? `${v.length} item${v.length === 1 ? '' : 's'}${v.length && typeof v[0] === 'string' ? `: ${(v as string[]).slice(0, 3).join(' / ')}` : ''}` : v && typeof v === 'object' ? Object.values(v as object).filter((x) => typeof x === 'string' && x).join(' · ') || '(empty)' : String(v));
 
 /** Native modal dialog: focus is trapped and restored by the browser, Escape closes it. */
-function Dialog({ open, onClose, title, children, wide }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; wide?: boolean }) {
+export function Dialog({ open, onClose, title, children, wide }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;
@@ -71,6 +71,7 @@ const TEMPLATE_LABELS: Record<string, string> = {
   't:shared-people': 'Leadership, milestones and recognition',
   't:shared-contact': 'Contact details',
   't:shared-training': 'Programme and category page wording',
+  't:shared-branding': 'Logos & branding',
 };
 
 export function VisualEditor(p: EditorProps) {
@@ -846,7 +847,7 @@ function PublishDialog({ open, onClose, onPublish, changes, shared, dirty, busy 
   );
 }
 
-function MediaDialog({ open, onClose, onPick }: { open: boolean; onClose: () => void; onPick: (m: MediaItem) => void }) {
+export function MediaDialog({ open, onClose, onPick }: { open: boolean; onClose: () => void; onPick: (m: MediaItem) => void }) {
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
   const [res, setRes] = useState<{ items: MediaItem[]; total: number } | { error: string } | null>(null);

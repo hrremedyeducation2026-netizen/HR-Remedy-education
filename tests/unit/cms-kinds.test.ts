@@ -60,3 +60,17 @@ describe('role permissions', () => {
     expect(isStaffRole('service_role')).toBe(false);
   });
 });
+
+describe('programme media (thumbnail and gallery)', () => {
+  const base = { slug: 'x', title: 'X', seo: {} };
+  const img = { src: '/assets/course-thumbs/x.webp', alt: 'A', decorative: false, caption: '', focalX: 30, focalY: 70 };
+  it('accepts a thumbnail, a removed thumbnail and a gallery of names and media-library images', () => {
+    expect(validateDocument('programme', { ...base, thumbnail: img, gallery: ['classroom-batch', { ...img, src: 'https://example.supabase.co/storage/v1/object/public/website-media/a.webp' }] }).ok).toBe(true);
+    expect(validateDocument('programme', { ...base, thumbnail: null }).ok).toBe(true);
+  });
+  it('rejects scripts and out-of-range focal points', () => {
+    expect(validateDocument('programme', { ...base, thumbnail: { ...img, src: 'javascript:alert(1)' } }).ok).toBe(false);
+    expect(validateDocument('programme', { ...base, thumbnail: { ...img, focalX: 140 } }).ok).toBe(false);
+    expect(validateDocument('programme', { ...base, gallery: Array.from({ length: 31 }, () => img) }).ok).toBe(false);
+  });
+});

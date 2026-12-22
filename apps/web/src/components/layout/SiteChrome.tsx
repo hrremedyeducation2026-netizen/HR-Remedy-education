@@ -746,7 +746,7 @@ export function SiteFooterClient({ categories, copy }: { categories: ChromeCateg
           <div className="ftr-grid">
             <div>
               <span className="logo-box">
-                <Logo height={44} />
+                <Logo height={44} place="footer" />
               </span>
               <p>{copy.about.text}</p>
               <p className="small" style={{ display: 'flex', gap: 8 }}>

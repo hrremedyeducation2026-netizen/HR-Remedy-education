@@ -35,7 +35,8 @@ export function AdminNav({ groups, footer }: { groups: AdminNavGroup[]; footer: 
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const active = (href: string) => (href === '/admin' ? pathname === '/admin' : pathname === href || pathname.startsWith(`${href}/`));
+  // Links with a query or fragment (one editor page, one list section) are never marked as the current page.
+  const active = (href: string) => (href === '/admin' ? pathname === '/admin' : /[?#]/.test(href) ? false : pathname === href || (pathname.startsWith(`${href}/`) && !['/admin/training', '/admin/cms'].includes(href)));
 
   return (
     <>

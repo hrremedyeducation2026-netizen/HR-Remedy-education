@@ -333,7 +333,8 @@ export default async function CmsPage({ searchParams }: { searchParams: Promise<
         <h2 id="cms-libraries" className="mb-2 text-sm font-semibold text-ink">Libraries used across pages</h2>
         <ul className="flex flex-wrap gap-2">
           {[
-            ['/admin/content?kind=metric', 'Claims & statistics', 'Every public number, with evidence and review state'],
+            ['/admin/statistics', 'Homepage statistics', 'The numbers on the green cards, with preview and publish'],
+            ['/admin/branding', 'Logos & branding', 'Header and footer logos, client and partner logos'],
             ['/admin/cms/technology', 'Technology library', 'Tools, logos, descriptions and where each one is shown'],
             ['/admin/media', 'Media library', 'Images, alt text and where they are used'],
             ['/admin/organisations', 'Organisations', 'Client and employer logos'],

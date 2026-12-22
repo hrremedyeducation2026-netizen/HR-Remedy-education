@@ -1,55 +1,61 @@
 import { describe, expect, it } from 'vitest';
-import { highlightStats } from '../../apps/web/src/lib/proto/stats';
+import { highlightStats, ordinal, type ClaimOverride } from '../../apps/web/src/lib/proto/stats';
 
 describe('homepage statistics', () => {
   const stats = highlightStats({ programmeCount: 42, categoryCount: 6, now: new Date('2026-12-14T00:00:00Z') });
 
-  it('shows four cards while the hours figure is pending', () => {
-    expect(stats.map((s) => `${s.value}${s.suffix}`)).toEqual(['20+', '65', '106', '42']);
-    expect(stats.map((s) => s.label)).toEqual([
-      'years since HR Remedy India was founded',
-      'organisations listed as clients',
-      'organisations where learners have worked',
-      'training programmes',
-    ]);
-    expect(stats.map((s) => s.note)).toEqual([
-      'Founded in 2007, Pune',
-      'From the client showcase on hrremedyindia.com',
-      'From “Our Students are working with”',
-      'Across 6 verified training areas',
-    ]);
+  it('without CMS figures shows only computed cards: students and hours wait for a supplied figure', () => {
+    expect(stats.map((s) => `${s.value}${s.suffix}`)).toEqual(['20', '106', '42']);
+    expect(stats.map((s) => s.label)).toEqual(['Years of Operation', 'Organisations Where Learners Have Worked', 'Training Programmes']);
+    expect(stats[0].note).toBe('In our 20th year of operations.');
+    expect(stats.some((s) => s.id === 'students' || s.id === 'hours')).toBe(false);
   });
 
-  it('rolls the years figure forward from the 2007 founding year', () => {
-    expect(highlightStats({ programmeCount: 42, categoryCount: 6, now: new Date('2027-06-01T00:00:00Z') })[0].value).toBe(21);
+  it('rolls the years figure and its wording forward from the 2007 founding year', () => {
+    const next = highlightStats({ programmeCount: 42, categoryCount: 6, now: new Date('2027-06-01T00:00:00Z') })[0];
+    expect(next.value).toBe(21);
+    expect(next.note).toBe('In our 21st year of operations.');
   });
 
-  it('keeps client and alumni-employer counts separate (never a combined hiring-partner total)', () => {
-    expect(stats.some((s) => s.value === 65 + 106)).toBe(false);
+  it('writes ordinals correctly', () => {
+    expect([1, 2, 3, 4, 11, 12, 13, 20, 21, 22, 23, 101, 111, 112].map(ordinal)).toEqual(['1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '20th', '21st', '22nd', '23rd', '101st', '111th', '112th']);
   });
 });
 
-describe('management-provided figures', () => {
-  const claims = [
-    { slug: 'years', mode: 'manual' as const, value: '20', suffix: '', verification: 'management' as const },
-    { slug: 'clients', mode: 'manual' as const, value: '1250', verification: 'management' as const },
-    { slug: 'alumni', mode: 'manual' as const, value: '1', suffix: ' Lakh', verification: 'management' as const },
+describe('approved homepage figures (December 2026)', () => {
+  const claims: ClaimOverride[] = [
+    { slug: 'years', mode: 'computed', label: 'Years of Operation', note: '', suffix: '', verification: 'verified', sortOrder: 0 },
+    { slug: 'students', mode: 'manual', value: '2.5', suffix: ' Lakh', label: 'Students Trained', note: '', verification: 'management', sortOrder: 1 },
+    { slug: 'alumni', mode: 'manual', value: '1', suffix: ' Lakh', label: 'Organisations Where Learners Have Worked', note: '', verification: 'management', sortOrder: 2 },
+    { slug: 'hours', mode: 'manual', value: '', verification: 'pending', visible: false, sortOrder: 3 },
+    { slug: 'programmes', mode: 'manual', value: '100', suffix: '+', label: 'Training Programmes', note: '', verification: 'management', sortOrder: 4 },
   ];
-  it('shows 20, 1250 and 1 Lakh, and still hides the hours card', () => {
-    const out = highlightStats({ programmeCount: 42, categoryCount: 6, claims });
-    expect(out.map((s) => `${s.value}${s.suffix}`)).toEqual(['20', '1250', '1 Lakh', '42']);
-    expect(out.some((s) => s.id === 'hours')).toBe(false);
+  const out = highlightStats({ programmeCount: 42, categoryCount: 6, now: new Date('2026-12-22T00:00:00Z'), claims });
+
+  it('shows 20, 2.5 Lakh, 1 Lakh and 100+ in order, with the hours card hidden', () => {
+    expect(out.map((s) => `${s.value}${s.suffix}`)).toEqual(['20', '2.5 Lakh', '1 Lakh', '100+']);
+    expect(out.map((s) => s.label)).toEqual(['Years of Operation', 'Students Trained', 'Organisations Where Learners Have Worked', 'Training Programmes']);
+    expect(out[0].note).toBe('In our 20th year of operations.');
   });
-  it('uses the 20th-year wording from the claim and never calls management figures verified', () => {
-    const years = { ...claims[0], label: 'years of operation', note: 'Now in our 20th year (management-provided figure)' };
-    const out = highlightStats({ programmeCount: 42, categoryCount: 6, claims: [years, claims[1], claims[2]] });
-    expect(out[0]).toMatchObject({ id: 'years', label: 'years of operation' });
-    for (const s of out.slice(0, 3)) expect(`${s.label} ${s.note}`).not.toMatch(/verified/i);
+
+  it('keeps the headline programmes figure separate from the catalogue count', () => {
+    expect(out.find((s) => s.id === 'programmes')!.value).toBe(100);
+    expect(highlightStats({ programmeCount: 42, categoryCount: 6, claims: claims.filter((c) => c.slug !== 'programmes') }).find((s) => s.id === 'programmes')!.value).toBe(42);
   });
-  it('shows hours only once a positive manual figure is supplied', () => {
-    const hours = (v: string) => highlightStats({ programmeCount: 42, categoryCount: 6, claims: [{ slug: 'hours', mode: 'manual', value: v, verification: 'management' }] }).some((s) => s.id === 'hours');
-    expect(hours('')).toBe(false);
-    expect(hours('0')).toBe(false);
-    expect(hours('5000')).toBe(true);
+
+  it('never shows review wording on a public card', () => {
+    const leaky = claims.map((c) => ({ ...c, note: 'Management-provided figure' }));
+    const shown = highlightStats({ programmeCount: 42, categoryCount: 6, claims: leaky });
+    for (const s of shown) expect(`${s.label} ${s.note}`).not.toMatch(/management|verified|evidence/i);
+    expect(shown.find((s) => s.id === 'students')!.note).toBe('');
+  });
+
+  it('shows students and hours only once a positive manual figure is supplied', () => {
+    const has = (slug: 'students' | 'hours', v: string) => highlightStats({ programmeCount: 42, categoryCount: 6, claims: [{ slug, mode: 'manual', value: v, verification: 'management' }] }).some((s) => s.id === slug);
+    expect(has('hours', '')).toBe(false);
+    expect(has('hours', '0')).toBe(false);
+    expect(has('hours', '5000')).toBe(true);
+    expect(has('students', '')).toBe(false);
+    expect(has('students', '2.5')).toBe(true);
   });
 });

@@ -6,6 +6,8 @@ import { duplicateAction, restoreAction, rollbackAction, setStatusAction } from 
 import { requireStaff, getStaff } from '@/lib/admin/auth';
 import { can } from '@/lib/admin/permissions';
 import { docTitle, isContentKind, KIND_META } from '@/lib/cms/kinds';
+import { builtInProgrammeMedia } from '@/lib/admin/programme-media';
+import { DevicePreview } from '@/components/admin/DevicePreview';
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -18,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 }
 
 const HUB: Record<string, string> = { page: '/admin/pages', landing_page: '/admin/pages', category: '/admin/training', programme: '/admin/training', setting: '/admin/settings' };
-const DONE: Record<string, string> = { archived: 'Archived. It is no longer on the website.', unpublished: 'Unpublished. The page is no longer on the website; the draft is kept.', restored: 'Restored as a draft.', 'rolled-back': 'Rolled back and published the selected version.' };
+const DONE: Record<string, string> = { archived: 'Archived. It is no longer on the website.', unpublished: 'Unpublished. The page is no longer on the website; the draft is kept.', restored: 'Restored as a draft.', 'rolled-back': 'Rolled back and published the selected version.', 'archived-redirected': 'Archived. Its old address now redirects to the page you chose.', 'archived-no-redirect': 'Archived, but the redirect could not be added (your role may not include SEO). Add it under SEO & redirects.' };
 
 export default async function EntryPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ created?: string; done?: string; error?: string }> }) {
   const staff = await requireStaff('content.view');
@@ -30,6 +32,15 @@ export default async function EntryPage({ params, searchParams }: { params: Prom
   const draft = (e as any).content_drafts;
   const d = (Array.isArray(draft) ? draft[0] : draft) as { data: Record<string, unknown>; version: number; updated_at: string };
   const meta = KIND_META[e.kind];
+  // A programme without its own thumbnail or gallery shows the built-in ones: load those, so the editor shows what is live.
+  let initial = d.data;
+  let mediaNote: string | null = null;
+  if (e.kind === 'programme') {
+    const { data: parent } = e.parent_id ? await staff.db.from('content_entries').select('slug').eq('id', e.parent_id).maybeSingle() : { data: null };
+    const m = builtInProgrammeMedia(parent?.slug ?? '', d.data);
+    initial = m.data;
+    if (m.filled.length) mediaNote = `The ${m.filled.join(' and ')} below ${m.filled.length > 1 ? 'are' : 'is'} the built-in one${m.filled.length > 1 ? 's' : ''} currently on the website. Saving keeps ${m.filled.length > 1 ? 'them' : 'it'} unless you change ${m.filled.length > 1 ? 'them' : 'it'}.`;
+  }
   const { data: revisions } = await staff.db.from('content_revisions').select('id, version, action, note, created_at, path').eq('entry_id', id).order('created_at', { ascending: false }).limit(20);
   const canEdit = can(staff.roles, e.kind === 'setting' ? 'settings.edit' : 'content.edit') && e.status !== 'archived';
   const canPublish = can(staff.roles, 'content.publish');
@@ -75,9 +86,10 @@ export default async function EntryPage({ params, searchParams }: { params: Prom
         {sp.done && DONE[sp.done] ? <Notice kind="success" role="status">{DONE[sp.done]}</Notice> : null}
         {sp.error ? <Notice kind="error" role="alert">{sp.error.slice(0, 300)}</Notice> : null}
         {e.status === 'archived' ? <Notice kind="warning">This item is archived. Restore it to edit or publish it again.</Notice> : null}
+        {mediaNote ? <Notice kind="info">{mediaNote}</Notice> : null}
       </div>
       <div className="grid gap-8 xl:grid-cols-[1fr_20rem]">
-        <EntryEditor mode="edit" id={e.id} kind={e.kind} fields={meta.fields} initial={d.data} version={d.version} canEdit={canEdit} canPublish={canPublish && e.status !== 'archived'} hasUnpublished={d.version !== e.published_version} />
+        <EntryEditor mode="edit" id={e.id} kind={e.kind} fields={meta.fields} initial={initial} version={d.version} canEdit={canEdit} canPublish={canPublish && e.status !== 'archived'} hasUnpublished={d.version !== e.published_version} />
         <aside className="space-y-6" aria-label="Status and history">
           {canPublish ? (
             <div className="space-y-2 rounded-lg border border-line bg-white p-4">
@@ -108,8 +120,14 @@ export default async function EntryPage({ params, searchParams }: { params: Prom
                 </form>
               )}
               <p className="text-xs text-ink-muted">Archiving keeps all versions. Nothing is deleted.</p>
+              {e.status !== 'archived' && e.kind !== 'setting' ? (
+                <Link href={`/admin/entries/${e.id}/delete`} className={btn('ghost', 'sm')}>
+                  Delete…
+                </Link>
+              ) : null}
             </div>
           ) : null}
+          {previewable && e.status !== 'archived' ? <DevicePreview src={`/admin/preview?id=${e.id}`} title={docTitle(e.kind, d.data)} /> : null}
           <div className="rounded-lg border border-line bg-white p-4">
             <h2 className="font-sans text-base font-semibold leading-snug text-brand-950">Published versions</h2>
             {revisions?.length ? (

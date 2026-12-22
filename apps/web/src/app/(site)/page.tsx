@@ -147,7 +147,7 @@ export default async function HomePage() {
     ),
     stats: () => (
       /* 2. STATISTICS (five green-and-gold cards; values from lib/proto/stats.ts) */
-      <section className="hstats" aria-labelledby="hstats-h" data-surface="dark-royal">
+      <section id="statistics" className="hstats" aria-labelledby="hstats-h" data-surface="dark-royal">
         <div className="wrap hstats-wrap">
           <h2 id="hstats-h" className="sr-only">
             {c.stats.heading}

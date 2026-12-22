@@ -7,6 +7,11 @@ import { EXPERT_INTRO } from './trainers';
 
 const img = (src: string, alt = '') => ({ src, alt, decorative: false, caption: '', focalX: 50, focalY: 50 });
 
+/** Site logos (header and footer). Each is replaced on its own in the CMS (Logos & Branding). */
+const SITE_LOGO = { src: '/assets/logos/hr-remedy-logo-transparent.png', alt: 'HR Remedy India – A perfect bridge', decorative: false, caption: '', focalX: 50, focalY: 50 };
+export const BRANDING_COPY = { headerLogo: SITE_LOGO, footerLogo: SITE_LOGO };
+export const DEFAULT_LOGO_SRC = SITE_LOGO.src;
+
 export const LOGOS_COPY = {
   eyebrow: 'Our industry connections',
   heading: 'Since 2007, a legacy built across industries.',
