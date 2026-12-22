@@ -171,3 +171,16 @@ html[data-motion='reduce'] .vmodal-x:hover { transform: none; }
 /* Course gallery thumbnails: plain buttons with a visible keyboard focus ring. */
 .gal-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 12px; }
 .gal-btn:focus-visible { outline: 3px solid var(--hr-gold-400, #c99a3f); outline-offset: 3px; }
+
+/* 1361-1480px: the full header nav plus the counsellor button overflowed the viewport (by 23px at 1361px). Tighten nav spacing in this band only. */
+@media (min-width: 1361px) and (max-width: 1480px) {
+  .hdr .wrap { gap: 12px; }
+  .hdr .nav-link { padding: 0 8px; font-size: .9rem; }
+  .hdr .nav-split .nav-link { padding-right: 4px; }
+  .hdr .nav-link::after { left: 8px; right: 8px; }
+}
+
+/* `#main .wrap { position: relative }` above beat `.jump { position: sticky }`, so its `top` pushed the category jump nav 72px down onto the "Programmes in ..." heading. Restore sticky. */
+#main .jump { position: sticky; z-index: 20; }
+/* Keep focused and jumped-to content clear of the 55px sticky jump bar (WCAG 2.4.11), as base.css does for .course-nav. */
+html:has(#main .jump) { scroll-padding-top: calc(var(--header-h) + 72px); }
