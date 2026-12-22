@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { area as areaSpec, image as imageSpec, items as itemsSpec, lines as linesSpec, num as numSpec, text as textSpec } from './visual/builders';
+import type { FieldSpec } from './visual/spec';
 
 /**
  * CMS content model. Each kind has a server-side zod schema (the payload contract) and a
@@ -19,6 +21,9 @@ const lines = (maxItems: number, maxLen = 400) => z.array(plain(maxLen)).max(max
 export const hrefSchema = plain(500).refine((v) => v === '' || /^\/[A-Za-z0-9/_\-#?=&.]*$/.test(v) || /^https:\/\/[^\s<>"]+$/.test(v), 'Use a site path like /training or a full https:// link.');
 // Existing photo names (e.g. "hr-office"), site image paths, or approved media-library URLs.
 const imageRef = plain(500).refine((v) => v === '' || /^[a-z0-9][a-z0-9-]{0,80}$/.test(v) || /^\/(media|assets)\/[A-Za-z0-9/_.-]+$/.test(v) || /^https:\/\/[^\s<>"]+$/.test(v) || (process.env.NODE_ENV !== 'production' && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/storage\/v1\/object\/public\/[^\s<>"']+$/.test(v)), 'Use an image from the media library, an existing /media/ path or a photo name.');
+/** A media-library image with accessibility and crop data (same shape as the visual CMS ImageValue). */
+const pct = z.coerce.number().min(0).max(100).default(50);
+export const imageValueSchema = z.object({ src: imageRef, alt: plain(300).default(''), decorative: z.boolean().default(false), caption: plain(500).default(''), focalX: pct, focalY: pct });
 export const slugSchema = z.string().trim().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Use lowercase letters, numbers and single hyphens.').max(120);
 const sortOrder = z.coerce.number().int().min(-100000).max(100000).default(0);
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -99,6 +104,10 @@ export const programmeSchema = z.looseObject({
   faqs: z.array(faq).max(30).default([]),
   keywords: lines(30, 80),
   image: imageRef.default(''),
+  // Card thumbnail (programme cards, related programmes, category listings). Independent of the gallery.
+  thumbnail: imageValueSchema.nullable().optional(),
+  // Training photos on the programme page. Independent of the thumbnail; order is the display order.
+  gallery: z.array(z.union([plain(80), imageValueSchema])).max(30).optional(),
   verification: plain(40).default('unverified'),
   officialUrl: hrefSchema.nullable().optional(),
   relatedSlugs: lines(12, 120),
@@ -269,11 +278,13 @@ export function publishBlockers(kind: ContentKind, d: Record<string, any>): stri
 }
 
 // ── Editor field definitions ───────────────────────────────────────────────
-export type FieldType = 'text' | 'textarea' | 'lines' | 'number' | 'bool' | 'select' | 'json' | 'href' | 'image';
+export type FieldType = 'text' | 'textarea' | 'lines' | 'number' | 'bool' | 'select' | 'json' | 'href' | 'image' | 'visual';
 export interface FieldDef {
   name: string;
   label: string;
   type: FieldType;
+  /** type "visual": edited with the visual CMS input for this spec (image picker, repeatable list). */
+  spec?: FieldSpec;
   hint?: string;
   options?: readonly string[];
   wide?: boolean;
@@ -295,6 +306,23 @@ const BASE_FIELDS: FieldDef[] = [
   { name: 'featured', label: 'Featured', type: 'bool' },
 ];
 const JSON_HINT = 'Structured list. Edit carefully; the server checks the format before saving.';
+// Friendly list inputs (same as the visual editor) for the structured lists of programmes and categories.
+const FAQ_FIELD: FieldDef = { name: 'faqs', label: 'Questions', type: 'visual', spec: itemsSpec('faqs', 'Frequently asked questions', 'question', [textSpec('q', 'Question', '', 300, { required: true }), areaSpec('a', 'Answer', '', 2000, { required: true })], [], 30) };
+const CAREERS_FIELD: FieldDef = { name: 'careers', label: 'Career opportunities', type: 'visual', spec: itemsSpec('careers', 'Career opportunities', 'role', [textSpec('role', 'Role', '', 120, { required: true }), areaSpec('work', 'What the work involves', '', 600)], [], 30) };
+const MODULES_FIELD: FieldDef = {
+  name: 'modules',
+  label: 'Modules',
+  type: 'visual',
+  spec: itemsSpec('modules', 'Course structure (modules)', 'module', [
+    textSpec('title', 'Module title', '', 240, { required: true }),
+    { ...numSpec('hours', 'Hours (optional)', null, 1000), optional: true },
+    { ...areaSpec('objective', 'Objective (optional)', '', 600), optional: true },
+    linesSpec('items', 'Topics (one per line)', [], 80),
+    { ...itemsSpec('groups', 'Sub-sections (optional)', 'sub-section', [textSpec('title', 'Sub-section title', '', 240, { required: true }), linesSpec('items', 'Topics', [], 80)], [], 40), optional: true },
+    { ...linesSpec('keyTopics', 'Key topics (optional)', [], 40), optional: true },
+    { ...linesSpec('tools', 'Tools for this module (optional)', [], 40), optional: true },
+  ], [], 60, { hint: 'Each module with its topics. Reorder with the arrows.' }),
+};
 
 export const KIND_META: Record<ContentKind, { label: string; singular: string; group: 'Training' | 'Pages' | 'Content' | 'Settings'; titleField: string; fields: FieldDef[] }> = {
   page: {
@@ -309,7 +337,7 @@ export const KIND_META: Record<ContentKind, { label: string; singular: string; g
     singular: 'category',
     group: 'Training',
     titleField: 'name',
-    fields: [{ name: 'name', label: 'Name', type: 'text' }, { name: 'shortName', label: 'Short name', type: 'text' }, { name: 'code', label: 'Code', type: 'text' }, ...BASE_FIELDS, { name: 'intro', label: 'Introduction', type: 'textarea', wide: true }, { name: 'description', label: 'Description', type: 'textarea', wide: true }, { name: 'eligibility', label: 'Eligibility', type: 'textarea' }, { name: 'methods', label: 'Training methods', type: 'lines' }, { name: 'image', label: 'Image', type: 'image' }, { name: 'careers', label: 'Careers [{ role, work }]', type: 'json', wide: true, hint: JSON_HINT }, { name: 'faqs', label: 'FAQs [{ q, a }]', type: 'json', wide: true, hint: JSON_HINT }, ...SEO_FIELDS],
+    fields: [{ name: 'name', label: 'Name', type: 'text' }, { name: 'shortName', label: 'Short name', type: 'text' }, { name: 'code', label: 'Code', type: 'text' }, ...BASE_FIELDS, { name: 'intro', label: 'Introduction', type: 'textarea', wide: true }, { name: 'description', label: 'Description', type: 'textarea', wide: true }, { name: 'eligibility', label: 'Eligibility', type: 'textarea' }, { name: 'methods', label: 'Training methods', type: 'lines' }, { name: 'image', label: 'Image', type: 'image' }, CAREERS_FIELD, FAQ_FIELD, ...SEO_FIELDS],
   },
   programme: {
     label: 'Programmes',
@@ -317,48 +345,59 @@ export const KIND_META: Record<ContentKind, { label: string; singular: string; g
     group: 'Training',
     titleField: 'title',
     fields: [
-      { name: 'title', label: 'Title', type: 'text' },
-      { name: 'shortTitle', label: 'Short title', type: 'text' },
+      { name: 'title', label: 'Programme name', type: 'text' },
+      { name: 'shortTitle', label: 'Short name', type: 'text' },
       { name: 'code', label: 'Programme code', type: 'text' },
       ...BASE_FIELDS,
-      { name: 'summary', label: 'Summary', type: 'textarea', wide: true },
-      { name: 'intro', label: 'Introduction paragraphs', type: 'lines', wide: true },
-      { name: 'learn', label: 'What you will learn', type: 'lines' },
+      { name: 'summary', label: 'Short description', type: 'textarea', wide: true },
+      { name: 'intro', label: 'Full description (one paragraph per line)', type: 'lines', wide: true },
+      { name: 'learn', label: 'Learning outcomes', type: 'lines' },
       { name: 'practise', label: 'Practical skills', type: 'lines' },
       { name: 'suits', label: 'Who it suits', type: 'lines' },
       { name: 'eligibility', label: 'Eligibility', type: 'textarea' },
       { name: 'duration', label: 'Duration', type: 'text', hint: 'Leave empty if not confirmed.' },
-      { name: 'modes', label: 'Delivery modes', type: 'lines', hint: 'e.g. Classroom, Live online' },
+      { name: 'modes', label: 'Training mode', type: 'lines', hint: 'One per line, e.g. Classroom, Live online' },
       { name: 'delivery', label: 'Delivery notes', type: 'textarea' },
       { name: 'certificate', label: 'Certification', type: 'textarea' },
       { name: 'tools', label: 'Tools', type: 'lines' },
       { name: 'projects', label: 'Projects', type: 'lines' },
       { name: 'relatedSlugs', label: 'Related training (slugs)', type: 'lines' },
       { name: 'ctaHref', label: 'Enquiry button destination', type: 'href', hint: 'Default: the enquiry form on this page.' },
-      { name: 'image', label: 'Image', type: 'image' },
+      { name: 'image', label: 'Fallback photo name', type: 'image', hint: 'Used only when no thumbnail is set.' },
+      { name: 'thumbnail', label: 'Course thumbnail', type: 'visual', spec: imageSpec('thumbnail', 'Course thumbnail', '', '', { hint: 'Shown on programme cards, related programmes and category listings. Use a 16:9 image made for this course only; set the focal point so the subject stays in view. Changing it does not change the gallery.' }) },
+      { name: 'gallery', label: 'Course gallery', type: 'visual', spec: itemsSpec('gallery', 'Course gallery', 'photo', [imageSpec('image', 'Photo', '', '')], [], 30, { hint: 'Training photos shown on this programme page. Reorder with the arrows. Visitors can enlarge each photo and step through them.' }) },
       { name: 'highlights', label: 'Key highlights (3 to 6 short lines)', type: 'lines' },
       { name: 'assessment', label: 'Assessment and projects note', type: 'textarea' },
-      { name: 'careerNote', label: 'Careers note', type: 'textarea' },
-      { name: 'modules', label: 'Modules [{ title, hours?, objective?, items[], groups[{ title, items[] }], keyTopics[], tools[] }]', type: 'json', wide: true, hint: JSON_HINT },
-      { name: 'careers', label: 'Careers [{ role, work }]', type: 'json', wide: true, hint: JSON_HINT },
-      { name: 'faqs', label: 'FAQs [{ q, a }]', type: 'json', wide: true, hint: JSON_HINT },
+      { name: 'careerNote', label: 'Placement information (verified wording only)', type: 'textarea', hint: 'Placement assistance may be described; never a guarantee.' },
+      MODULES_FIELD,
+      CAREERS_FIELD,
+      FAQ_FIELD,
       { name: 'fee', label: 'Verified fee { amountInr, note }', type: 'json', hint: 'Only a fee confirmed by management. Use null to show “Request fee details”.' },
       ...SEO_FIELDS,
     ],
   },
   landing_page: {
-    label: 'SEO landing pages',
-    singular: 'landing page',
+    label: 'Landing pages & new pages',
+    singular: 'page',
     group: 'Pages',
     titleField: 'path',
-    fields: [{ name: 'path', label: 'URL path', type: 'text' }, ...BASE_FIELDS, { name: 'hero.eyebrow', label: 'Eyebrow', type: 'text' }, { name: 'hero.lead', label: 'Lead paragraph', type: 'textarea', wide: true }, { name: 'programmeSlugs', label: 'Programme slugs', type: 'lines' }, { name: 'sections', label: 'Sections [{ heading, body[], bullets[] }]', type: 'json', wide: true, hint: JSON_HINT }, { name: 'faqs', label: 'FAQs [{ q, a }]', type: 'json', wide: true, hint: JSON_HINT }, ...SEO_FIELDS],
+    fields: [
+      { name: 'path', label: 'Page address (URL)', type: 'text', hint: 'A new page: one lowercase word or words joined by hyphens after a slash, e.g. /hr-careers-guide. It must not be used by another page. Area pages may use /training/hr/pune.' },
+      ...BASE_FIELDS,
+      { name: 'hero.eyebrow', label: 'Small label above the heading', type: 'text' },
+      { name: 'hero.lead', label: 'Introduction paragraph', type: 'textarea', wide: true },
+      { name: 'sections', label: 'Sections', type: 'visual', spec: itemsSpec('sections', 'Sections', 'section', [textSpec('heading', 'Section heading', '', 160, { required: true }), linesSpec('body', 'Paragraphs (one per line)', [], 12), linesSpec('bullets', 'Bullet points (one per line)', [], 30)], [], 20, { hint: 'Each section has a heading, paragraphs and optional bullet points, in the website’s own style. Reorder with the arrows.' }) },
+      { name: 'faqs', label: 'Questions', type: 'visual', spec: itemsSpec('faqs', 'Frequently asked questions', 'question', [textSpec('q', 'Question', '', 300, { required: true }), areaSpec('a', 'Answer', '', 2000, { required: true })], [], 20) },
+      { name: 'programmeSlugs', label: 'Programmes to list (slugs, one per line)', type: 'lines' },
+      ...SEO_FIELDS,
+    ],
   },
   article: {
     label: 'Blog articles',
     singular: 'article',
     group: 'Content',
     titleField: 'title',
-    fields: [{ name: 'title', label: 'Title', type: 'text' }, ...BASE_FIELDS, { name: 'category', label: 'Category', type: 'text' }, { name: 'author', label: 'Author', type: 'text' }, { name: 'publishedAt', label: 'Publication date (YYYY-MM-DD)', type: 'text' }, { name: 'excerpt', label: 'Excerpt', type: 'textarea', wide: true }, { name: 'relatedProgrammes', label: 'Related programme slugs', type: 'lines' }, { name: 'body', label: 'Body [{ heading, paragraphs[], bullets[] }]', type: 'json', wide: true, hint: JSON_HINT }, { name: 'faqs', label: 'FAQs [{ q, a }]', type: 'json', wide: true, hint: JSON_HINT }, ...SEO_FIELDS],
+    fields: [{ name: 'title', label: 'Title', type: 'text' }, ...BASE_FIELDS, { name: 'category', label: 'Category', type: 'text' }, { name: 'author', label: 'Author', type: 'text' }, { name: 'publishedAt', label: 'Publication date (YYYY-MM-DD)', type: 'text' }, { name: 'excerpt', label: 'Excerpt', type: 'textarea', wide: true }, { name: 'relatedProgrammes', label: 'Related programme slugs', type: 'lines' }, { name: 'body', label: 'Article sections', type: 'visual', spec: itemsSpec('body', 'Article sections', 'section', [textSpec('heading', 'Section heading (optional)', '', 160), linesSpec('paragraphs', 'Paragraphs (one per line)', [], 20), linesSpec('bullets', 'Bullet points (one per line)', [], 30)], [], 40) }, { ...FAQ_FIELD, spec: { ...FAQ_FIELD.spec!, max: 20 } }, ...SEO_FIELDS],
   },
   article_category: { label: 'Blog categories', singular: 'blog category', group: 'Content', titleField: 'name', fields: [{ name: 'name', label: 'Name', type: 'text' }, ...BASE_FIELDS, { name: 'description', label: 'Description', type: 'textarea' }] },
   faq: { label: 'FAQs', singular: 'FAQ', group: 'Content', titleField: 'question', fields: [{ name: 'question', label: 'Question', type: 'text' }, { name: 'answer', label: 'Answer', type: 'textarea', wide: true }, { name: 'group', label: 'Shown on', type: 'select', options: ['home', 'general', 'placements', 'fees'] }, ...BASE_FIELDS] },

@@ -1,6 +1,16 @@
 import type { LeadStatus, PublicationStatus, VerificationLevel, SearchIntent, SeoPageType, OrgRelationship } from './enums';
 import type { Role } from './roles';
 
+/** A gallery photo chosen in the CMS (media-library URL or site photo name), with its own description and crop. */
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  decorative?: boolean;
+  caption?: string;
+  focalX?: number;
+  focalY?: number;
+}
+
 export interface Faq {
   q: string;
   a: string;
@@ -83,9 +93,9 @@ export interface Programme {
   keywords: string[];
   image: string;
   /** Unique 2D course thumbnail for cards. Set only once the artwork file exists (see data/course-thumbnails.json). */
-  thumbnail?: { src: string; alt: string };
+  thumbnail?: { src: string; alt: string; focalX?: number; focalY?: number };
   /** Original photo names (public/assets/images) shown in the course detail gallery; separate from the thumbnail. */
-  gallery?: string[];
+  gallery?: (string | GalleryImage)[];
   verification: VerificationLevel;
   status: PublicationStatus;
   featured: boolean;

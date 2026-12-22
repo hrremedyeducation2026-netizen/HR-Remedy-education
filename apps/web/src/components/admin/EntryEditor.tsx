@@ -4,6 +4,9 @@ import { startTransition, useActionState, useEffect, useRef, useState, type Form
 import { createEntryAction, publishAction, saveDraftAction, type EditorState } from '@/lib/admin/actions/content';
 import type { FieldDef } from '@/lib/cms/kinds';
 import { FormMessage, SubmitButton } from './forms';
+import { Field } from './cms/fields';
+import { MediaDialog } from './cms/VisualEditor';
+import type { MediaItem } from '@/lib/admin/actions/cms';
 import { btn, inputCls, labelCls } from './ui';
 
 type Doc = Record<string, any>;
@@ -24,6 +27,20 @@ const toText = (f: FieldDef, v: unknown) => {
   if (v === null || v === undefined) return '';
   return String(v);
 };
+
+const EMPTY_IMAGE = { src: '', alt: '', decorative: false, caption: '', focalX: 50, focalY: 50 };
+/** Gallery photos are stored as a plain list of images; the list input edits items of one image field. */
+const photoList = (f: FieldDef) => f.spec?.type === 'items' && f.spec.itemFields?.length === 1 && f.spec.itemFields[0].type === 'image';
+function toVisual(f: FieldDef, v: unknown) {
+  if (photoList(f)) return (Array.isArray(v) ? v : []).map((x) => ({ [f.spec!.itemFields![0].id]: typeof x === 'string' ? { ...EMPTY_IMAGE, src: x } : { ...EMPTY_IMAGE, ...(x as Doc) } }));
+  if (f.spec?.type === 'image') return v ? { ...EMPTY_IMAGE, ...(v as Doc) } : null;
+  return v;
+}
+function fromVisual(f: FieldDef, v: unknown) {
+  if (photoList(f)) return (Array.isArray(v) ? v : []).map((x: Doc) => x[f.spec!.itemFields![0].id]).filter((x: Doc | undefined) => x?.src);
+  if (f.spec?.type === 'image') return (v as Doc | null)?.src ? v : null;
+  return v;
+}
 
 export function EntryEditor({
   mode,
@@ -53,6 +70,9 @@ export function EntryEditor({
   const [dirty, setDirty] = useState(false);
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
   const formRef = useRef<HTMLFormElement>(null);
+  // Visual fields (thumbnail, gallery) are controlled; everything else stays an uncontrolled form input.
+  const [visual, setVisual] = useState<Doc>(() => Object.fromEntries(fields.filter((f) => f.type === 'visual').map((f) => [f.name, toVisual(f, get(initial, f.name))])));
+  const [picker, setPicker] = useState<null | ((m: MediaItem) => void)>(null);
   const currentVersion = Math.max(saveState.version ?? version ?? 1, pubState.version ?? 0);
 
   // The last successful save clears the unsaved-changes state.
@@ -87,6 +107,10 @@ export function EntryEditor({
       const key = `f:${f.name}`;
       if (f.type === 'bool') {
         set(doc, f.name, fd.get(key) === 'on');
+        continue;
+      }
+      if (f.type === 'visual') {
+        set(doc, f.name, fromVisual(f, visual[f.name]));
         continue;
       }
       const raw = String(fd.get(key) ?? '');
@@ -125,7 +149,35 @@ export function EntryEditor({
             const value = get(initial, f.name);
             const describedBy = [f.hint ? `${fid}-hint` : '', err ? `${fid}-err` : ''].filter(Boolean).join(' ') || undefined;
             const common = { id: fid, name: `f:${f.name}`, 'aria-invalid': err ? true : undefined, 'aria-describedby': describedBy } as const;
-            const wide = f.wide || f.type === 'json' || f.type === 'textarea' || f.type === 'lines';
+            const wide = f.wide || f.type === 'json' || f.type === 'textarea' || f.type === 'lines' || f.type === 'visual';
+            if (f.type === 'visual' && f.spec)
+              return (
+                <div key={f.name} id={`edit-${f.name}`} tabIndex={-1} className="scroll-mt-20 md:col-span-2">
+                  <Field
+                    spec={f.spec}
+                    value={visual[f.name]}
+                    path={f.name}
+                    errors={errors}
+                    disabled={!canEdit}
+                    onChange={(v) => {
+                      setVisual((cur) => ({ ...cur, [f.name]: v }));
+                      setDirty(true);
+                    }}
+                    onPickImage={(apply) => setPicker(() => (m: MediaItem) => apply({ url: m.url, alt: m.alt }))}
+                  />
+                  {f.spec.type === 'image' && visual[f.name]?.src && canEdit ? (
+                    <button type="button" className={`${btn('ghost', 'sm')} mt-2`} onClick={() => {
+                      setVisual((cur) => ({ ...cur, [f.name]: null }));
+                      setDirty(true);
+                      // The button disappears with the image: keep keyboard focus in this field.
+                      requestAnimationFrame(() => document.getElementById(`edit-${f.name}`)?.focus());
+                    }}>
+                      Remove {f.label.toLowerCase()}
+                    </button>
+                  ) : null}
+                  {err ? <p className="mt-1 text-sm font-medium text-[#9a3412]">{err}</p> : null}
+                </div>
+              );
             return (
               <div key={f.name} className={wide ? 'md:col-span-2' : ''}>
                 {f.type === 'bool' ? (
@@ -183,6 +235,14 @@ export function EntryEditor({
         )}
       </form>
 
+      <MediaDialog
+        open={picker !== null}
+        onClose={() => setPicker(null)}
+        onPick={(m) => {
+          picker?.(m);
+          setPicker(null);
+        }}
+      />
       {mode === 'edit' && canPublish ? (
         <form action={pubAct} className="space-y-3 rounded-lg border border-line bg-white p-4">
           <h2 className="font-sans text-base font-semibold leading-snug text-brand-950">Publish</h2>

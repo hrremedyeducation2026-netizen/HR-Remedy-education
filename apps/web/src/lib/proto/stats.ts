@@ -6,19 +6,21 @@ import SHOW from './data/companies-showcase.json';
  *
  * Every number is derived from verified data, never typed in by hand:
  * - years: year of operation (founding year 2007 counts as year one, see yearsOfHeritage). Rolls over each January.
- * - clients / alumni employers: counts from the company-website showcase (scripts/legacy/build_companies.py).
- *   They are two different lists and are deliberately never added together.
+ * - students: learners trained. No computed source exists, so the card is hidden until the CMS supplies a figure.
+ * - alumni employers: count from the company-website showcase (scripts/legacy/build_companies.py).
  * - hours: pending until management supplies the training-hours source figure; hidden, never invented.
  * Management-provided figures (verification "management") are shown but never labelled independently verified.
+ * Evidence and verification wording stay in the CMS: a public note never mentions them (see INTERNAL_NOTE).
+ * The programmes card is a headline figure: a CMS value replaces the catalogue count on the card only.
  * - programmes / areas: the published catalogue, passed in by the page.
  */
 export interface HighlightStat {
-  id: 'years' | 'clients' | 'alumni' | 'hours' | 'programmes';
+  id: 'years' | 'students' | 'alumni' | 'hours' | 'programmes';
   value: number;
   suffix: string;
   label: string;
   note: string;
-  /** Hours card only: no source figure yet, so the card is not shown. */
+  /** No source figure yet (students, hours), so the card is not shown until the CMS supplies one. */
   pending?: true;
 }
 
@@ -39,7 +41,7 @@ export interface ClaimOverride {
 /** Where each homepage claim appears (shown in the claims register before publishing). */
 export const CLAIM_USAGE: Record<HighlightStat['id'], string[]> = {
   years: ['/', '/about', '/placements'],
-  clients: ['/', '/about', '/placements'],
+  students: ['/', '/about', '/placements'],
   alumni: ['/', '/about', '/placements'],
   hours: ['/'],
   programmes: ['/', '/about', '/placements'],
@@ -50,8 +52,12 @@ export const CLAIM_USAGE: Record<HighlightStat['id'], string[]> = {
  * always apply. A typed value replaces the computed one only for a manual claim marked verified, so an
  * unverified or invented number can never reach the page.
  */
+/** Review wording that belongs in the CMS evidence field, never on the public card. */
+const INTERNAL_NOTE = /management[\s-]*(provided|supplied)|unverified|not (yet )?(independently )?verified|awaiting|evidence/i;
+const publicNote = (n: string) => (INTERNAL_NOTE.test(n) ? '' : n);
+
 export function applyClaims(stats: HighlightStat[], claims: ClaimOverride[] | null | undefined): (HighlightStat & { prefix?: string })[] {
-  if (!claims?.length) return stats;
+  if (!claims?.length) return stats.map((s) => ({ ...s, note: publicNote(s.note) }));
   const by = new Map(claims.map((c) => [c.slug, c]));
   return stats
     .map((s, i) => {
@@ -59,10 +65,10 @@ export function applyClaims(stats: HighlightStat[], claims: ClaimOverride[] | nu
       if (!c) return { ...s, order: i };
       if (c.visible === false) return null;
       const n = Number(String(c.value ?? '').replace(/[,\s]/g, ''));
-      const accepted = c.mode === 'manual' && (c.verification === 'verified' || c.verification === 'management') && Number.isFinite(n) && n >= 0 && (s.id !== 'hours' || n > 0);
+      const accepted = c.mode === 'manual' && (c.verification === 'verified' || c.verification === 'management') && Number.isFinite(n) && n >= 0 && (!s.pending || n > 0);
       const value = accepted ? n : s.value;
       const { pending: _p, ...rest } = s;
-      return { ...(accepted ? rest : s), value, prefix: c.prefix || undefined, suffix: c.suffix ?? s.suffix, label: c.label || s.label, note: c.note || s.note, order: c.sortOrder ?? i };
+      return { ...(accepted ? rest : s), value, prefix: c.prefix || undefined, suffix: c.suffix ?? s.suffix, label: c.label || s.label, note: publicNote(c.note || s.note), order: c.sortOrder ?? i };
     })
     .filter((s): s is HighlightStat & { prefix?: string; order: number } => s !== null)
     .sort((a, b) => a.order - b.order)
@@ -84,15 +90,22 @@ export function highlightStats({
 }
 
 function computedStats({ programmeCount, categoryCount, now }: { programmeCount: number; categoryCount: number; now: Date }): HighlightStat[] {
-  const counts = (SHOW as { counts: { clients: number; alumni: number } }).counts;
+  const counts = (SHOW as { counts: { alumni: number } }).counts;
   const years = yearsOfHeritage(now);
   return [
-    { id: 'years', value: years, suffix: '+', label: 'years since HR Remedy India was founded', note: `Founded in ${BRAND.foundingYear}, Pune` },
-    { id: 'clients', value: counts.clients, suffix: '', label: 'organisations listed as clients', note: 'From the client showcase on hrremedyindia.com' },
-    { id: 'alumni', value: counts.alumni, suffix: '', label: 'organisations where learners have worked', note: 'From “Our Students are working with”' },
-    { id: 'hours', value: 0, suffix: '', label: 'hours of training delivered', note: 'Awaiting management source figure', pending: true },
-    { id: 'programmes', value: programmeCount, suffix: '', label: 'training programmes', note: `Across ${categoryCount} verified training areas` },
+    { id: 'years', value: years, suffix: '', label: 'Years of Operation', note: `In our ${ordinal(years)} year of operations.` },
+    { id: 'students', value: 0, suffix: '', label: 'Students Trained', note: '', pending: true },
+    { id: 'alumni', value: counts.alumni, suffix: '', label: 'Organisations Where Learners Have Worked', note: '' },
+    { id: 'hours', value: 0, suffix: '', label: 'Hours of Training Delivered', note: '', pending: true },
+    { id: 'programmes', value: programmeCount, suffix: '', label: 'Training Programmes', note: `Across ${categoryCount} training areas` },
   ];
+}
+
+/** 20 → "20th", 21 → "21st", 112 → "112th". */
+export function ordinal(n: number): string {
+  const t = n % 100;
+  const suf = t >= 11 && t <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th';
+  return `${n}${suf}`;
 }
 
 export interface AreaStat {

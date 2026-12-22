@@ -147,9 +147,9 @@ const config: NextConfig = {
         { key: 'Content-Security-Policy', value: (securityHeaders.find((x) => x.key === 'Content-Security-Policy')!.value as string).replace("frame-ancestors 'none'", "frame-ancestors 'self'") },
       ],
     });
-    // The CMS editor itself may embed same-origin pages (its preview frame). Public pages keep the stricter frame-src.
+    // Admin editors may embed same-origin pages (their preview frames). Public pages keep the stricter frame-src.
     h.push({
-      source: '/admin/cms/:path*',
+      source: '/admin/:path*',
       headers: [{ key: 'Content-Security-Policy', value: (securityHeaders.find((x) => x.key === 'Content-Security-Policy')!.value as string).replace('frame-src ', "frame-src 'self' ") }],
     });
     return h;

@@ -6,6 +6,7 @@ import {
   DIRECTOR_COPY,
   EXPERTS_COPY,
   FOUNDER_COPY,
+  BRANDING_COPY,
   LOGOS_COPY,
   MILESTONES_COPY,
   QUESTIONS_COPY,
@@ -455,4 +456,19 @@ const training = shared('shared-training', 'Programme and category page wording'
   },
 ]);
 
-export const SHARED_TEMPLATES: TemplateSpec[] = [sections, technology, expertise, people, contact, training];
+const branding = shared('shared-branding', 'Logos & branding', 't:home', 'The HR Remedy India logo in the site header and footer. Replace each one on its own; the other stays as it is. Use a PNG or SVG with a transparent background, about 3:1 or wider.', [
+  {
+    id: 'branding',
+    label: 'Site logos',
+    kind: 'Logos',
+    component: 'components/proto/ui.tsx',
+    selector: '.hdr .brand',
+    control: 'editable',
+    fields: [
+      img('headerLogo', 'Header logo', BRANDING_COPY.headerLogo, 'Shown at the top of every page (about 46 px high).'),
+      img('footerLogo', 'Footer logo', BRANDING_COPY.footerLogo, 'Shown in the footer of every page (about 44 px high).'),
+    ],
+  },
+]);
+
+export const SHARED_TEMPLATES: TemplateSpec[] = [sections, technology, expertise, people, contact, training, branding];

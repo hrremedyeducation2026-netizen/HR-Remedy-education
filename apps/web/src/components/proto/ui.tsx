@@ -5,6 +5,8 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties
 import { createPortal } from 'react-dom';
 import { AlertCircle, Info, X } from 'lucide-react';
 import { PHOTOS } from '@/lib/proto/site';
+import { useSharedCopy } from '@/components/cms/SiteContent';
+import { BRANDING_COPY, DEFAULT_LOGO_SRC } from '@/lib/proto/shared-copy';
 import { lockScroll } from '@/animations/lib/smoothScroll';
 
 export function Photo({
@@ -50,13 +52,18 @@ export function Photo({
   );
 }
 
-export function Logo({ height = 46 }: { height?: number }) {
+/** Site logo. The header and footer logos are set separately in the CMS (Logos & Branding); a replacement keeps its own shape. */
+export function Logo({ height = 46, place = 'header' }: { height?: number; place?: 'header' | 'footer' }) {
+  const b = useSharedCopy('branding', BRANDING_COPY);
+  const logo = (place === 'footer' ? b.footerLogo : b.headerLogo) ?? BRANDING_COPY.headerLogo;
+  const builtIn = logo.src === DEFAULT_LOGO_SRC;
   return (
     <img
-      src="/assets/logos/hr-remedy-logo-transparent.png"
-      alt="HR Remedy India – A perfect bridge"
-      width={Math.round((height * 172) / 78)}
+      src={logo.src || DEFAULT_LOGO_SRC}
+      alt={logo.alt || BRANDING_COPY.headerLogo.alt}
+      width={builtIn ? Math.round((height * 172) / 78) : undefined}
       height={height}
+      style={builtIn ? undefined : { height, width: 'auto', maxWidth: 260, objectFit: 'contain' }}
     />
   );
 }

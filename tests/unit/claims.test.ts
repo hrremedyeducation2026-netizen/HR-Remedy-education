@@ -4,26 +4,26 @@ import { publishBlockers } from '../../apps/web/src/lib/cms/kinds';
 import { SOCIAL_DEFAULTS, safeSocial } from '../../apps/web/src/lib/social';
 
 const base = highlightStats({ programmeCount: 42, categoryCount: 6, now: new Date('2026-12-17') });
-const clients = (s: ReturnType<typeof highlightStats>) => s.find((x) => x.id === 'clients')!;
+const alumni = (s: ReturnType<typeof highlightStats>) => s.find((x) => x.id === 'alumni')!;
 
 describe('claims register', () => {
   it('keeps computed values without claims', () => {
-    expect(clients(base).value).toBe(65);
+    expect(alumni(base).value).toBe(106);
   });
 
   it('uses a typed figure only when manual and verified', () => {
-    expect(clients(applyClaims(base, [{ slug: 'clients', mode: 'manual', value: '70', verification: 'verified' }])).value).toBe(70);
-    expect(clients(applyClaims(base, [{ slug: 'clients', mode: 'manual', value: '70', verification: 'pending' }])).value).toBe(65);
-    expect(clients(applyClaims(base, [{ slug: 'clients', mode: 'computed', value: '70', verification: 'verified' }])).value).toBe(65);
-    expect(clients(applyClaims(base, [{ slug: 'clients', mode: 'manual', value: 'lots', verification: 'verified' }])).value).toBe(65);
+    expect(alumni(applyClaims(base, [{ slug: 'alumni', mode: 'manual', value: '70', verification: 'verified' }])).value).toBe(70);
+    expect(alumni(applyClaims(base, [{ slug: 'alumni', mode: 'manual', value: '70', verification: 'pending' }])).value).toBe(106);
+    expect(alumni(applyClaims(base, [{ slug: 'alumni', mode: 'computed', value: '70', verification: 'verified' }])).value).toBe(106);
+    expect(alumni(applyClaims(base, [{ slug: 'alumni', mode: 'manual', value: 'lots', verification: 'verified' }])).value).toBe(106);
   });
 
   it('applies wording, order and visibility', () => {
     const out = applyClaims(base, [
-      { slug: 'clients', label: 'client organisations', suffix: '+', sortOrder: -1 },
+      { slug: 'alumni', label: 'employer organisations', suffix: '+', sortOrder: -1 },
       { slug: 'awards', visible: false },
     ]);
-    expect(out[0]).toMatchObject({ id: 'clients', label: 'client organisations', suffix: '+' });
+    expect(out[0]).toMatchObject({ id: 'alumni', label: 'employer organisations', suffix: '+' });
     expect(out.some((s) => s.id === 'awards')).toBe(false);
   });
 

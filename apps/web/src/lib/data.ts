@@ -77,11 +77,12 @@ async function cmsOrThrow<T>(p: Promise<T | null>): Promise<T> {
 
 /**
  * Course thumbnails are repository artwork, not CMS fields: add the verified (ready) thumbnail to CMS programmes too.
- * A programme the CMS already gives a thumbnail keeps it.
+ * A programme the CMS already gives a thumbnail keeps it; one whose thumbnail was removed in the CMS gets none.
  */
 const THUMBNAILS = new Map(PROGRAMMES.filter((p) => p.thumbnail).map((p) => [`${p.categorySlug}/${p.slug}`, p.thumbnail!]));
-const withThumbnails = <T extends { categorySlug: string; slug: string; thumbnail?: { src: string; alt: string } }>(ps: T[]): T[] =>
-  ps.map((p) => (p.thumbnail || !THUMBNAILS.has(`${p.categorySlug}/${p.slug}`) ? p : { ...p, thumbnail: THUMBNAILS.get(`${p.categorySlug}/${p.slug}`) }));
+// A thumbnail removed in the CMS is stored as null: the card then shows its photo, not the built-in artwork.
+const withThumbnails = <T extends { categorySlug: string; slug: string; thumbnail?: { src: string; alt: string } | null }>(ps: T[]): T[] =>
+  ps.map((p) => (p.thumbnail === null ? { ...p, thumbnail: undefined } : p.thumbnail || !THUMBNAILS.has(`${p.categorySlug}/${p.slug}`) ? p : { ...p, thumbnail: THUMBNAILS.get(`${p.categorySlug}/${p.slug}`) }));
 
 export async function getCatalogue(): Promise<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }> {
   if (await fromCms()) {
