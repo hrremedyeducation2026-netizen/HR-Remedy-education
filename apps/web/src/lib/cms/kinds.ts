@@ -128,6 +128,7 @@ export const landingPageSchema = z.looseObject({
   hero: z.object({ eyebrow: plain(120).default(''), lead: plain(800).default('') }),
   sections: z.array(z.object({ heading: req(160, 'Heading'), body: lines(12, 2000), bullets: lines(30).optional() })).max(20).default([]),
   faqs: z.array(faq).max(20).default([]),
+  related: z.array(z.string().trim().regex(/^\/[a-z0-9/-]*$/, 'Use site paths such as /hr-courses.')).max(12).optional(),
   seo: seoSchema,
 });
 
@@ -389,6 +390,7 @@ export const KIND_META: Record<ContentKind, { label: string; singular: string; g
       { name: 'sections', label: 'Sections', type: 'visual', spec: itemsSpec('sections', 'Sections', 'section', [textSpec('heading', 'Section heading', '', 160, { required: true }), linesSpec('body', 'Paragraphs (one per line)', [], 12), linesSpec('bullets', 'Bullet points (one per line)', [], 30)], [], 20, { hint: 'Each section has a heading, paragraphs and optional bullet points, in the website’s own style. Reorder with the arrows.' }) },
       { name: 'faqs', label: 'Questions', type: 'visual', spec: itemsSpec('faqs', 'Frequently asked questions', 'question', [textSpec('q', 'Question', '', 300, { required: true }), areaSpec('a', 'Answer', '', 2000, { required: true })], [], 20) },
       { name: 'programmeSlugs', label: 'Programmes to list (slugs, one per line)', type: 'lines' },
+      { name: 'related', label: 'Related pages (internal links, one site path per line)', type: 'lines', hint: 'Shown as a "related pages" block, for example /hr-courses or /training/hr/pune. Up to 12.' },
       ...SEO_FIELDS,
     ],
   },

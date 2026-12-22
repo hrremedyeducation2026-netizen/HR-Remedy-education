@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { KEYWORD_PAGES, KEYWORD_REDIRECTS, LANDING_PAGES, PILLAR_PAGES, PROGRAMMES } from '@hrri/content';
+import { KEYWORD_PAGES, KEYWORD_REDIRECTS, LANDING_PAGES, PILLAR_PAGES, PILLAR_VARIANT_REDIRECTS, PROGRAMMES } from '@hrri/content';
 
-/** The 25 supplied target keywords: each is a page URL here, or a 301 to the page that owns its intent. */
+/** The 58 supplied target keywords (25 clinical, 33 HR): each is a page URL here, or a 301 to the page that owns its intent. */
 const TARGETS: Record<string, string> = {
   'post graduate diploma in clinical research': '/post-graduate-diploma-in-clinical-research',
   'pg diploma in clinical research': '/pg-diploma-in-clinical-research',
@@ -30,19 +30,55 @@ const TARGETS: Record<string, string> = {
   'medical coding classes': '/medical-coding-classes',
   'medical coding classes online': '/medical-coding-classes-online',
   'medical coding institute in pune': '/medical-coding-institute-in-pune',
+  // HR clusters A to D (33)
+  'hr training': '/hr-training',
+  'hr courses in pune': '/hr-courses-in-pune',
+  'hr classes in pune': '/hr-classes-in-pune',
+  'hr training courses in pune': '/hr-training-courses-in-pune',
+  'hr training institute in pune': '/hr-training-institute-in-pune',
+  'hr courses pune': '/hr-courses-pune',
+  'human resource management courses in pune': '/human-resource-management-courses-in-pune',
+  'hr training in pune': '/hr-training-in-pune',
+  'hr training courses': '/hr-training-courses',
+  'hr training online classes': '/hr-training-online-classes',
+  'human resource courses': '/human-resource-courses',
+  'hr courses': '/hr-courses',
+  'hr certification courses': '/hr-certification-courses',
+  'hr classes': '/hr-classes',
+  'hr certification classes': '/hr-certification-classes',
+  'hr certification': '/hr-certification',
+  'human resource certification': '/human-resource-certification',
+  'human resource classes': '/human-resource-classes',
+  'hr course in pune': '/hr-course-in-pune',
+  'pg diploma in hr': '/pg-diploma-in-hr',
+  'post graduate diploma in hr': '/post-graduate-diploma-in-hr',
+  'pg diploma in human resource': '/pg-diploma-in-human-resource',
+  'pg diploma in hrm': '/pg-diploma-in-hrm',
+  'pg diploma in human resource management': '/pg-diploma-in-human-resource-management',
+  'post graduate diploma in human resource management': '/post-graduate-diploma-in-human-resource-management',
+  'hr analytics course': '/hr-analytics-course',
+  'hr analytics certification course online': '/hr-analytics-certification-course-online',
+  'hr analytics certification': '/hr-analytics-certification',
+  'human resource analytics course': '/human-resource-analytics-course',
+  'hr audit course in pune': '/hr-audit-course-in-pune',
+  'hr audit course': '/hr-audit-course',
+  'hr audit training': '/hr-audit-training',
+  'certified hr auditor course': '/certified-hr-auditor-course',
 };
 
 const all = [...PILLAR_PAGES, ...KEYWORD_PAGES];
 const live = new Set(all.map((p) => p.path));
+// A keyword may also be owned by an existing area page such as /training/hr/pune.
+const owners = new Set([...live, ...LANDING_PAGES.map((p) => p.path)]);
 
 describe('keyword landing pages', () => {
-  it('covers all 25 target keywords: a page, or a 301 to the page that owns the intent', () => {
-    expect(Object.keys(TARGETS)).toHaveLength(25);
-    const redirects = new Map(KEYWORD_REDIRECTS.map((r) => [r.source, r.destination]));
+  it('covers all 58 target keywords: a page, or a 301 to the page that owns the intent', () => {
+    expect(Object.keys(TARGETS)).toHaveLength(58);
+    const redirects = new Map([...KEYWORD_REDIRECTS, ...PILLAR_VARIANT_REDIRECTS].map((r) => [r.source, r.destination]));
     for (const [kw, url] of Object.entries(TARGETS)) {
       const dest = live.has(url) ? url : redirects.get(url);
       expect(dest, kw).toBeDefined();
-      expect(live.has(dest!), `${kw} -> ${dest}`).toBe(true);
+      expect(owners.has(dest!), `${kw} -> ${dest}`).toBe(true);
     }
   });
 

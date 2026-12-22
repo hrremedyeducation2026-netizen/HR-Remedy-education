@@ -23,7 +23,7 @@ export const LANDING_PAGES: LandingPage[] = [
       description: 'Practical HR training in Pune since 2007: HR generalist, payroll, HR analytics and HRBP classes in Baner, with weekday and weekend batches. Talk to a counsellor.',
       h1: 'HR training in Pune',
       primaryKeyword: 'hr training in pune',
-      secondaryKeywords: ['hr classes in pune', 'hr courses in pune', 'hr training institute in pune', 'practical hr training in pune', 'hr certification in pune'],
+      secondaryKeywords: ['practical hr training in pune', 'hr certification in pune'],
     },
     hero: { eyebrow: 'Practical HR training · Baner, Pune', lead: 'Classroom HR training in Pune from a team that has worked in recruitment, payroll and HR services in the city since 2007.' },
     sections: [
