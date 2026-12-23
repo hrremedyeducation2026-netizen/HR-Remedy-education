@@ -1,5 +1,6 @@
 'use client';
 
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { useId, useRef, useState } from 'react';
 import { analyseSkillGap, buildRoadmap, ROLE_SKILLS } from '@hrri/content';
@@ -87,7 +88,7 @@ export function SkillGap({ mode }: { mode: 'gap' | 'roadmap' }) {
                         <>
                           {' '}
                           —{' '}
-                          <Link href={`/training/${g.programme}`} className="text-brand-700 underline">
+                          <Link href={publicPath(`/training/${g.programme}`)} className="text-brand-700 underline">
                             related training
                           </Link>
                         </>
@@ -114,7 +115,7 @@ export function SkillGap({ mode }: { mode: 'gap' | 'roadmap' }) {
                   </p>
                   <p>{s.skill}</p>
                   {s.programme && (
-                    <Link href={`/training/${s.programme}`} className="text-sm text-brand-700 underline">
+                    <Link href={publicPath(`/training/${s.programme}`)} className="text-sm text-brand-700 underline">
                       Related practical training
                     </Link>
                   )}

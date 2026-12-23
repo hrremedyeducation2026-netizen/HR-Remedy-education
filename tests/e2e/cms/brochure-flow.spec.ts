@@ -11,7 +11,7 @@ import { emailFor, ensureStaff, localEnv, PASSWORD } from './local-staff';
 test.skip(!localEnv() || !process.env.BASE_URL?.startsWith('http://localhost') || process.env.CMS_E2E_READ_SOURCE !== 'supabase', 'Local stack, local BASE_URL and CMS_READ_SOURCE=supabase only.');
 test.describe.configure({ mode: 'serial', timeout: 240_000 });
 
-const path = '/training/digital-marketing/digital-marketing-with-ai';
+const path = '/digital-marketing-course-with-ai';
 const moduleCount = (html: string) => (html.match(/<details/g) ?? []).length;
 const importer = () => execSync('npx tsx scripts/cms/import-brochures.ts --target local --apply', { encoding: 'utf8' });
 

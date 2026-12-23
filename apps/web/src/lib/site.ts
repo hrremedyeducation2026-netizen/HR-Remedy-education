@@ -1,3 +1,4 @@
+import { publicPath } from '@hrri/content/paths';
 import { BRAND } from '@hrri/shared';
 
 export const PRODUCTION_ORIGIN = 'https://www.hrremedy-india.com';
@@ -64,19 +65,19 @@ export const FOOTER_LINKS: { heading: string; links: NavItem[] }[] = [
   {
     heading: 'Practical training',
     links: [
-      { label: 'Human resources', href: '/training/hr' },
-      { label: 'Digital marketing', href: '/training/digital-marketing' },
-      { label: 'Clinical research', href: '/training/clinical-research' },
-      { label: 'Pharmaceutical', href: '/training/pharmaceutical' },
-      { label: 'Data science', href: '/training/data-science' },
-      { label: 'Entrepreneurship', href: '/training/entrepreneurship' },
+      { label: 'Human resources', href: publicPath('/training/hr') },
+      { label: 'Digital marketing', href: publicPath('/training/digital-marketing') },
+      { label: 'Clinical research', href: publicPath('/training/clinical-research') },
+      { label: 'Pharmaceutical', href: publicPath('/training/pharmaceutical') },
+      { label: 'Data science', href: publicPath('/training/data-science') },
+      { label: 'Entrepreneurship', href: publicPath('/training/entrepreneurship') },
     ],
   },
   {
     heading: 'Learn your way',
     links: [
       { label: 'Online training', href: '/online-training' },
-      { label: 'Classroom training in Pune', href: '/classroom-training' },
+      { label: 'Classroom training in Pune', href: publicPath('/classroom-training') },
       { label: 'Compare programmes', href: '/compare' },
       { label: 'Free Tools for Today', href: '/free-student-tools' },
       { label: 'Placement assistance', href: '/placements' },

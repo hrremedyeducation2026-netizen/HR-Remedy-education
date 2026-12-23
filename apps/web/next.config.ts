@@ -1,6 +1,7 @@
 import path from 'node:path';
 import type { NextConfig } from 'next';
 import { loadEnvConfig } from '@next/env';
+import { COURSE_KEYWORDS, MOVED_PAGES, publicPath } from '../../packages/content/src/paths';
 
 // One .env at the repository root serves the API, worker and web app.
 // forceReload is required: Next has already loaded (and cached) env files for apps/web, which would make this call a no-op.
@@ -74,6 +75,9 @@ async function loadRedirects() {
   }
 }
 
+/** Training areas with a keyword URL: listed one by one below, because the ":cat" rule cannot look up the new address. */
+const AREA_PATHS = Object.keys(COURSE_KEYWORDS).filter((p) => /^\/training\/[a-z-]+$/.test(p));
+
 const config: NextConfig = {
   // Inlined from Vercel's always-present VERCEL_ENV so a production build can never be demo mode (src/config/app.ts).
   env: { NEXT_PUBLIC_VERCEL_ENV: process.env.VERCEL_ENV ?? '' },
@@ -105,6 +109,7 @@ const config: NextConfig = {
       { source: '/practical-training', destination: '/training', permanent: true },
       { source: '/practical-training/category/human-resources', destination: '/training/hr', permanent: true },
       { source: '/practical-training/category/pharmaceutical-training', destination: '/training/pharmaceutical', permanent: true },
+      ...AREA_PATHS.map((p) => ({ source: p.replace('/training/', '/practical-training/category/'), destination: p, permanent: true })),
       { source: '/practical-training/category/:cat', destination: '/training/:cat', permanent: true },
       { source: '/batches', destination: '/counselling', permanent: true },
       { source: '/enquiry', destination: '/contact', permanent: true },
@@ -116,50 +121,15 @@ const config: NextConfig = {
       { source: '/about/industry-expert-trainers', destination: '/industry-expert-trainers', permanent: true },
       { source: '/placement-assistance', destination: '/placements', permanent: true },
       { source: '/student-stories', destination: '/student-success-stories', permanent: true },
-      // Keyword variants → one pillar URL per intent (kept in step with PILLAR_VARIANT_REDIRECTS in @hrri/content; unit-tested).
-      { source: '/practical-hr-training', destination: '/hr-practical-training', permanent: true },
-      { source: '/hr-training', destination: '/training/hr-training', permanent: true },
+      // Close keyword variants → the pillar page (kept in step with PILLAR_VARIANT_REDIRECTS in @hrri/content; unit-tested).
       { source: '/hr-training-course', destination: '/hr-practical-training', permanent: true },
       { source: '/hr-course', destination: '/hr-practical-training', permanent: true },
-      { source: '/clinical-research-training', destination: '/training/clinical-research-training', permanent: true },
-      { source: '/clinical-research-practical-training', destination: '/training/clinical-research-practical-training', permanent: true },
-      { source: '/practical-clinical-research-training', destination: '/training/practical-clinical-research-training', permanent: true },
-      // Synonym and plural variants of the keyword pages (kept in step with KEYWORD_REDIRECTS in @hrri/content; unit-tested).
-      { source: '/post-graduate-diploma-in-clinical-research', destination: '/training/post-graduate-diploma-in-clinical-research', permanent: true },
-      { source: '/clinical-research-courses-pune', destination: '/training/clinical-research-courses-pune', permanent: true },
-      { source: '/courses-in-clinical-data-management', destination: '/training/courses-in-clinical-data-management', permanent: true },
-      { source: '/medical-coding-classes-in-pune', destination: '/training/medical-coding-classes-in-pune', permanent: true },
-      { source: '/medical-coding-classes', destination: '/training/medical-coding-classes', permanent: true },
-      // Pune area pages moved to their exact-keyword address (MOVED_LANDINGS in @hrri/content; unit-tested).
-      { source: '/training/hr/pune', destination: '/training/hr-training-in-pune', permanent: true },
-      { source: '/training/clinical-research/pune', destination: '/training/clinical-research-training-in-pune', permanent: true },
-      // HR keyword variants (HR_KEYWORD_REDIRECTS in @hrri/content).
-      { source: '/hr-training-courses', destination: '/training/hr-training-courses', permanent: true },
-      { source: '/hr-training-in-pune', destination: '/training/hr-training-in-pune', permanent: true },
-      { source: '/hr-courses-pune', destination: '/training/hr-courses-pune', permanent: true },
-      { source: '/hr-course-in-pune', destination: '/training/hr-course-in-pune', permanent: true },
-      { source: '/hr-classes-in-pune', destination: '/training/hr-classes-in-pune', permanent: true },
-      { source: '/hr-training-courses-in-pune', destination: '/training/hr-training-courses-in-pune', permanent: true },
-      { source: '/human-resource-management-courses-in-pune', destination: '/training/human-resource-management-courses-in-pune', permanent: true },
-      { source: '/human-resource-courses', destination: '/training/human-resource-courses', permanent: true },
-      { source: '/hr-classes', destination: '/training/hr-classes', permanent: true },
-      { source: '/human-resource-classes', destination: '/training/human-resource-classes', permanent: true },
-      { source: '/hr-certification', destination: '/training/hr-certification', permanent: true },
-      { source: '/hr-certification-classes', destination: '/training/hr-certification-classes', permanent: true },
-      { source: '/human-resource-certification', destination: '/training/human-resource-certification', permanent: true },
-      { source: '/post-graduate-diploma-in-hr', destination: '/training/post-graduate-diploma-in-hr', permanent: true },
-      { source: '/pg-diploma-in-human-resource', destination: '/training/pg-diploma-in-human-resource', permanent: true },
-      { source: '/pg-diploma-in-hrm', destination: '/training/pg-diploma-in-hrm', permanent: true },
-      { source: '/pg-diploma-in-human-resource-management', destination: '/training/pg-diploma-in-human-resource-management', permanent: true },
-      { source: '/post-graduate-diploma-in-human-resource-management', destination: '/training/post-graduate-diploma-in-human-resource-management', permanent: true },
-      { source: '/human-resource-analytics-course', destination: '/training/human-resource-analytics-course', permanent: true },
-      { source: '/hr-analytics-certification', destination: '/training/hr-analytics-certification', permanent: true },
-      { source: '/hr-audit-training', destination: '/training/hr-audit-training', permanent: true },
-      { source: '/certified-hr-auditor-course', destination: '/training/certified-hr-auditor-course', permanent: true },
-    ];
+      // Every old address of a page that moved (packages/content/src/paths.ts).
+      ...MOVED_PAGES.map((m) => ({ ...m, permanent: true })),
+    ].map((r) => ({ ...r, destination: publicPath(r.destination) }));
     // A CMS redirect may not repeat a rule above, nor take a visitor away from a page a rule above points to.
     const taken = new Set(legacy.flatMap((r) => [r.source, r.destination]));
-    return [...legacy, ...(await loadRedirects()).filter((r) => !taken.has(r.source))];
+    return [...legacy, ...(await loadRedirects()).filter((r) => !taken.has(r.source)).map((r) => ({ ...r, destination: publicPath(r.destination) }))];
   },
   async headers() {
     const h: { source: string; headers: { key: string; value: string }[]; has?: { type: 'cookie'; key: string }[] }[] = [{ source: '/:path*', headers: securityHeaders }];

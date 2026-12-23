@@ -1,5 +1,6 @@
 'use client';
 
+import { isTrainingPath, publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -95,7 +96,7 @@ function MegaMenu({ categories, onClose, feat }: { categories: ChromeCategory[];
           <li key={x.slug}>
             {/* The category name is a real link to its own page; hovering or focusing it previews its programmes. */}
             <Link
-              href={`/training/${x.slug}`}
+              href={publicPath(`/training/${x.slug}`)}
               className="mega-cat"
               data-active={x.slug === catSlug || undefined}
               style={{ ['--fam' as string]: x.color }}
@@ -126,7 +127,7 @@ function MegaMenu({ categories, onClose, feat }: { categories: ChromeCategory[];
       </ul>
       <div className="mega-progs" style={{ ['--fam' as string]: c.color, ['--fam-t' as string]: c.tint }}>
         <p className="mega-progs-h">
-          <Link href={`/training/${c.slug}`} onClick={onClose}>
+          <Link href={publicPath(`/training/${c.slug}`)} onClick={onClose}>
             {c.name}
           </Link>
           <span>
@@ -140,7 +141,7 @@ function MegaMenu({ categories, onClose, feat }: { categories: ChromeCategory[];
             </Link>
           ))}
         </div>
-        <Link href={`/training/${c.slug}`} onClick={onClose} className="mega-more">
+        <Link href={publicPath(`/training/${c.slug}`)} onClick={onClose} className="mega-more">
           Explore all {c.name} <ArrowRight size={15} aria-hidden />
         </Link>
       </div>
@@ -374,7 +375,7 @@ function MobileMenu({ open, onClose, categories, copy }: { open: boolean; onClos
                     onNavigate={onClose}
                     level={2}
                     label={c.name}
-                    href={`/training/${c.slug}`}
+                    href={publicPath(`/training/${c.slug}`)}
                     id={`msub-cat-${c.slug}`}
                     expanded={cat === c.slug}
                     onToggle={() => setCat(cat === c.slug ? null : c.slug)}
@@ -565,7 +566,8 @@ export function SiteHeaderClient({ categories, searchDocs, copy }: { categories:
     };
   }, []);
 
-  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`));
+  // Course and keyword pages live at the site root but belong to the training section.
+  const isActive = (href: string) => (href === '/' ? pathname === '/' : href === '/training' ? isTrainingPath(pathname) : pathname === href || pathname.startsWith(`${href}/`));
 
   return (
     <>
@@ -760,7 +762,7 @@ export function SiteFooterClient({ categories, copy }: { categories: ChromeCateg
               <ul>
                 {categories.map((c) => (
                   <li key={c.slug}>
-                    <Link href={`/training/${c.slug}`}>{c.name}</Link>
+                    <Link href={publicPath(`/training/${c.slug}`)}>{c.name}</Link>
                   </li>
                 ))}
                 <li>

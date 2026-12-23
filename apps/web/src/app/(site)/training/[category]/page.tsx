@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { CATEGORIES, KEYWORD_PAGES, LANDING_PAGES, PILLAR_PAGES, punePath } from '@hrri/content';
+import { CATEGORIES, KEYWORD_PAGES, PILLAR_PAGES, publicPath, punePath } from '@hrri/content';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
 import { Accordion, Crumbs, Photo } from '@/components/proto/ui';
@@ -13,7 +13,6 @@ import { buildMetadata, itemListJsonLd } from '@/lib/seo';
 import { photo } from '@/lib/site';
 import { fillDeep, getSharedCopy } from '@/lib/cms/visual/server';
 import { redirectOrNotFound } from '@/lib/cms/redirects';
-import { PillarPage, pillarMetadata } from '@/lib/pillar-route';
 
 export const revalidate = 300;
 
@@ -34,17 +33,13 @@ const CAT_ACCENT: Partial<Record<string, PaperVariant>> = {
 };
 export const dynamicParams = true;
 
-/** Exact-keyword landing pages share this segment with the training areas: /training/<keyword>. */
-const keywordPage = (slug: string) => LANDING_PAGES.find((p) => p.status === 'published' && p.path === `/training/${slug}`);
-
+/** Areas with a keyword URL are served by app/(site)/[keyword], which renders this page; next.config.ts redirects this address. */
 export function generateStaticParams() {
-  const keywords = LANDING_PAGES.filter((p) => p.status === 'published' && /^\/training\/[^/]+$/.test(p.path)).map((p) => ({ category: p.path.slice('/training/'.length) }));
-  return [...CATEGORIES.filter((c) => c.status === 'published').map((c) => ({ category: c.slug })), ...keywords];
+  return CATEGORIES.filter((c) => c.status === 'published' && publicPath(`/training/${c.slug}`) === `/training/${c.slug}`).map((c) => ({ category: c.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
-  if (keywordPage(category)) return pillarMetadata(`/training/${category}`);
   const data = await getCategoryPage(category);
   if (!data) return {};
   const c = data.category;
@@ -53,12 +48,9 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
-  const kw = keywordPage(category);
-  if (kw) return <PillarPage path={kw.path} name={kw.seo.h1} parents={[{ name: 'Practical training', path: '/training' }]} />;
   const [data, catalogue, labels] = await Promise.all([getCategoryPage(category), getCatalogue(), getSharedCopy('shared-training')]);
   if (!data) return redirectOrNotFound(`/training/${category}`);
   const { category: c, programmes } = data;
-  const path = `/training/${c.slug}`;
   const t = fillDeep(labels.copy['category-page'], { category: c.name, categoryLower: c.name.toLowerCase(), categoryShort: c.shortName || c.name, count: programmes.length });
   const famId = CAT_SLUG_TO_FAMILY[c.slug] ?? 'hr';
   const protoCat = catById(famId);
@@ -71,7 +63,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   return (
     <div style={{ ['--fam' as string]: protoCat.color }} className={`cat cat-${famId}`}>
       <JsonLd data={itemListJsonLd(programmes.map((p) => ({ name: p.title, path: `/training/${p.categorySlug}/${p.slug}` })))} />
-      <Crumbs items={[{ label: 'Practical Training', to: '/training' }, { label: c.name }]} />
+      <Crumbs items={[{ label: 'Practical Training', to: '/training' }, { label: c.seo.h1 || c.name }]} />
       <header className="cat-hero" style={{ background: protoCat.tint }}>
         <div className="wrap cat-hero-grid">
           <div>
@@ -218,7 +210,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                 const oc = catById(CAT_SLUG_TO_FAMILY[o.slug] ?? 'hr');
                 return (
                   <li key={o.slug}>
-                    <Link href={`/training/${o.slug}`} className="cat-related-card" style={{ ['--fam' as string]: oc.color, ['--fam-t' as string]: oc.tint }}>
+                    <Link href={publicPath(`/training/${o.slug}`)} className="cat-related-card" style={{ ['--fam' as string]: oc.color, ['--fam-t' as string]: oc.tint }}>
                       <span className="fam-dot" aria-hidden="true" />
                       <span>{o.name}</span>
                       <span aria-hidden="true">→</span>

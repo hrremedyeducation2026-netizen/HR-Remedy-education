@@ -71,10 +71,10 @@ export const CATEGORIES: TrainingCategory[] = [
     order: 2,
     officialUrl: `${OFFICIAL}digital-marketing/`,
     seo: {
-      title: 'Digital Marketing Practical Training with AI',
+      title: 'Practical Digital Marketing Training',
       description:
         'Practical digital marketing training with AI tools: SEO, Google Ads, Meta Ads, social media and analytics. Classroom in Pune or live online with live projects.',
-      h1: 'Practical digital marketing training with AI',
+      h1: 'Practical Digital Marketing Training',
       primaryKeyword: 'practical digital marketing training',
       secondaryKeywords: ['digital marketing training', 'digital marketing course online', 'digital marketing certification'],
     },
@@ -141,10 +141,10 @@ export const CATEGORIES: TrainingCategory[] = [
     order: 4,
     officialUrl: `${OFFICIAL}pharmaceutical-practical-training/`,
     seo: {
-      title: 'Pharmaceutical Training for Pharmacy & Science Graduates',
+      title: 'Pharmaceutical Training',
       description:
         'Practical pharmaceutical training in Pune and online: pharma sales and marketing, brand management, QC and QA, and production. For B.Pharm and science graduates.',
-      h1: 'Practical pharmaceutical training for pharmacy and science graduates',
+      h1: 'Pharmaceutical Training',
       primaryKeyword: 'pharmaceutical training',
       secondaryKeywords: ['pharma courses', 'pharmaceutical courses after b pharm', 'pharma industry training'],
     },
@@ -175,10 +175,10 @@ export const CATEGORIES: TrainingCategory[] = [
     order: 5,
     officialUrl: `${OFFICIAL}data-science/`,
     seo: {
-      title: 'Practical Data Science & AI Training',
+      title: 'Practical Data Science Training',
       description:
         'Practical data science training: Python, data analytics, machine learning, deep learning and generative AI with projects. Classroom in Pune or live online.',
-      h1: 'Practical data science and AI training',
+      h1: 'Practical Data Science Training',
       primaryKeyword: 'practical data science training',
       secondaryKeywords: ['data science course', 'data science course online', 'data science certification'],
     },
@@ -209,11 +209,11 @@ export const CATEGORIES: TrainingCategory[] = [
     order: 6,
     officialUrl: `${OFFICIAL}entrepreneurship-development-program/`,
     seo: {
-      title: 'Entrepreneurship Practical Training',
+      title: 'Entrepreneurship Development Training',
       description:
         'A practical entrepreneurship development programme: business models, finance, legal setup, funding, marketing and a team business simulation. Pune or online.',
-      h1: 'Entrepreneurship development training',
-      primaryKeyword: 'entrepreneurship development program',
+      h1: 'Entrepreneurship Development Training',
+      primaryKeyword: 'entrepreneurship development training',
       secondaryKeywords: ['business startup course in pune', 'entrepreneurship course', 'startup training'],
     },
     faqs: [

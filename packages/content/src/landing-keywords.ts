@@ -1,7 +1,7 @@
 import type { LandingPage } from '@hrri/shared';
 import { DEPTH_SECTIONS } from './landing-keywords-depth';
 import { EXACT_KEYWORD_PAGES } from './landing-keywords-exact';
-import { HR_KEYWORD_PAGES, HR_KEYWORD_REDIRECTS } from './landing-keywords-hr';
+import { HR_KEYWORD_PAGES } from './landing-keywords-hr';
 
 const UPDATED = '2026-12-21';
 
@@ -94,7 +94,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
       { q: 'Who can join the PG diploma in clinical research?', a: 'Usually life-science, pharmacy, nursing, medical and allied-health graduates. A counsellor confirms eligibility for your degree.' },
       { q: 'Can I study the PG diploma online?', a: 'Theory can be attended as live online sessions. The practical phase format is confirmed for each batch.' },
     ],
-    related: ['/diploma-in-clinical-research', '/clinical-research-course', '/clinical-research-certification', '/clinical-research-course-in-pune', '/clinical-research-courses'],
+    related: ['/diploma-in-clinical-research', '/clinical-research-course', '/clinical-research-certification', '/clinical-research-course-pune', '/clinical-research-courses'],
   }),
 
   page({
@@ -205,7 +205,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
   }),
 
   page({
-    path: '/clinical-research-course-in-pune',
+    path: '/clinical-research-course-pune',
     type: 'location',
     intent: 'local',
     location: 'pune',
@@ -249,7 +249,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
       { q: 'Can I attend from outside Pune?', a: 'Yes. The same programmes run as live online sessions.' },
       { q: 'Are "clinical research courses in Pune" and "clinical research course in Pune" different?', a: 'No. They describe the same local training.' },
     ],
-    related: ['/clinical-research-course', '/clinical-research-institute', '/pg-diploma-in-clinical-research', '/pharmacovigilance-courses-in-pune', '/medical-coding-course-in-pune'],
+    related: ['/clinical-research-course', '/clinical-research-institute', '/pg-diploma-in-clinical-research', '/pharmacovigilance-courses-pune', '/medical-coding-course-pune'],
   }),
 
   page({
@@ -304,11 +304,11 @@ export const KEYWORD_PAGES: LandingPage[] = [
       { q: 'How do I compare institutes fairly?', a: 'Use the same checklist for each: areas covered, practical work, trainers, certificate, fees in writing and honest placement help.' },
       { q: 'Is placement promised by the institute?', a: 'No. It provides placement assistance only: CV preparation, interview practice and job-portal guidance.' },
     ],
-    related: ['/best-clinical-research-institute-in-india', '/clinical-research-course-in-pune', '/clinical-research-course', '/clinical-research-certification'],
+    related: ['/best-clinical-research-institute-india', '/clinical-research-course-pune', '/clinical-research-course', '/clinical-research-certification'],
   }),
 
   page({
-    path: '/best-clinical-research-institute-in-india',
+    path: '/best-clinical-research-institute-india',
     type: 'guide',
     intent: 'commercial',
     programmeSlugs: ['pg-diploma-clinical-research', 'clinical-trials', 'clinical-data-management', 'pharmacovigilance'],
@@ -592,7 +592,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
       { q: 'Do I practise on real cases?', a: 'You practise on sample safety case forms and write case narratives.' },
       { q: 'Is pharmacovigilance available in Pune?', a: 'Yes, in Baner, Pune and as live online sessions.' },
     ],
-    related: ['/pharmacovigilance-courses-in-pune', '/pharmacovigilance-certificate-course', '/pharmacovigilance-course-with-placement', '/pharmacovigilance-training-online'],
+    related: ['/pharmacovigilance-courses-pune', '/pharmacovigilance-certificate-course', '/pharmacovigilance-course-with-placement', '/pharmacovigilance-training-online'],
   }),
 
   page({
@@ -719,11 +719,11 @@ export const KEYWORD_PAGES: LandingPage[] = [
       { q: 'Is the online certificate the same?', a: 'Yes. Completion is certified in the same way as the classroom programme.' },
       { q: 'Can I switch between online and classroom?', a: 'Ask the counsellor when you enquire; batch arrangements decide what is possible.' },
     ],
-    related: ['/pharmacovigilance-courses', '/pharmacovigilance-courses-in-pune', '/online-training'],
+    related: ['/pharmacovigilance-courses', '/pharmacovigilance-courses-pune', '/online-training'],
   }),
 
   page({
-    path: '/pharmacovigilance-courses-in-pune',
+    path: '/pharmacovigilance-courses-pune',
     type: 'location',
     intent: 'local',
     location: 'pune',
@@ -762,7 +762,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
       { q: 'Is there an online option?', a: 'Yes. The same programme runs as live online sessions.' },
       { q: 'Is pharmacovigilance suitable for B Pharm graduates?', a: 'Pharmacy graduates are among the usual eligible groups. A counsellor confirms eligibility for your degree.' },
     ],
-    related: ['/pharmacovigilance-courses', '/clinical-research-course-in-pune', '/medical-coding-course-in-pune'],
+    related: ['/pharmacovigilance-courses', '/clinical-research-course-pune', '/medical-coding-course-pune'],
   }),
 
   // ───────────────────────── Medical coding ─────────────────────────
@@ -820,11 +820,11 @@ export const KEYWORD_PAGES: LandingPage[] = [
       { q: 'Are "medical coding classes" and "medical coding course" different?', a: 'No. Both lead to the same medical coding programme.' },
       { q: 'Is there an online version?', a: 'Yes. Theory runs as live online sessions.' },
     ],
-    related: ['/medical-coding-course-in-pune', '/medical-coding-classes-online', '/medical-coding-institute-in-pune', '/pharmacovigilance-courses'],
+    related: ['/medical-coding-course-pune', '/medical-coding-classes-online', '/medical-coding-institute-pune', '/pharmacovigilance-courses'],
   }),
 
   page({
-    path: '/medical-coding-course-in-pune',
+    path: '/medical-coding-course-pune',
     type: 'location',
     intent: 'local',
     location: 'pune',
@@ -863,7 +863,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
       { q: 'Is the Pune course different from the online course?', a: 'The content is the same; the delivery differs.' },
       { q: 'Can freshers join?', a: 'Eligible graduates, including freshers, can join. A counsellor confirms eligibility for your degree.' },
     ],
-    related: ['/medical-coding-course', '/medical-coding-institute-in-pune', '/clinical-research-course-in-pune'],
+    related: ['/medical-coding-course', '/medical-coding-institute-pune', '/clinical-research-course-pune'],
   }),
 
   page({
@@ -905,11 +905,11 @@ export const KEYWORD_PAGES: LandingPage[] = [
       { q: 'Do online learners get the same certificate?', a: 'Yes, the programme completion certificate.' },
       { q: 'How do I practise online?', a: 'Through case studies, a demo on the MedDRA website and mock tests.' },
     ],
-    related: ['/medical-coding-course', '/medical-coding-course-in-pune', '/online-training'],
+    related: ['/medical-coding-course', '/medical-coding-course-pune', '/online-training'],
   }),
 
   page({
-    path: '/medical-coding-institute-in-pune',
+    path: '/medical-coding-institute-pune',
     type: 'guide',
     intent: 'commercial',
     location: 'pune',
@@ -949,24 +949,11 @@ export const KEYWORD_PAGES: LandingPage[] = [
       { q: 'How do I pick a medical coding institute?', a: 'Compare syllabus, practice time, trainers, certificate and honesty about placement and fees.' },
       { q: 'Do you claim to be the best institute?', a: 'No. The programme is published openly so you can judge it yourself.' },
     ],
-    related: ['/medical-coding-course-in-pune', '/medical-coding-course', '/clinical-research-institute'],
+    related: ['/medical-coding-course-pune', '/medical-coding-course', '/clinical-research-institute'],
   }),
 ];
 
-/** Former short addresses: each supplied keyword now has its own page at /training/<keyword>, and the old root address 301s to it. */
-export const KEYWORD_REDIRECTS: { source: string; destination: string; keyword: string }[] = [
-  { source: '/post-graduate-diploma-in-clinical-research', destination: '/training/post-graduate-diploma-in-clinical-research', keyword: 'post graduate diploma in clinical research' },
-  { source: '/clinical-research-courses-pune', destination: '/training/clinical-research-courses-pune', keyword: 'clinical research courses pune' },
-  { source: '/courses-in-clinical-data-management', destination: '/training/courses-in-clinical-data-management', keyword: 'courses in clinical data management' },
-  { source: '/medical-coding-classes-in-pune', destination: '/training/medical-coding-classes-in-pune', keyword: 'medical coding classes in pune' },
-  { source: '/medical-coding-classes', destination: '/training/medical-coding-classes', keyword: 'medical coding classes' },
-  { source: '/clinical-research-practical-training', destination: '/training/clinical-research-practical-training', keyword: 'clinical research practical training' },
-  { source: '/clinical-research-training', destination: '/training/clinical-research-training', keyword: 'clinical research training' },
-  { source: '/practical-clinical-research-training', destination: '/training/practical-clinical-research-training', keyword: 'practical clinical research training' },
-  { source: '/hr-training', destination: '/training/hr-training', keyword: 'hr training' },
-];
 
 // The HR clusters live in their own file; every consumer (route, sitemap, category links, tests) reads these two lists.
 KEYWORD_PAGES.push(...HR_KEYWORD_PAGES, ...EXACT_KEYWORD_PAGES);
 for (const p of KEYWORD_PAGES) if (DEPTH_SECTIONS[p.path]) p.sections.push(DEPTH_SECTIONS[p.path]);
-KEYWORD_REDIRECTS.push(...HR_KEYWORD_REDIRECTS);

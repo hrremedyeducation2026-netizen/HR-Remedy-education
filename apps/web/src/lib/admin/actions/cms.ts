@@ -1,5 +1,6 @@
 'use server';
 
+import { publicPath } from '@hrri/content/paths';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { publishBlockers, validateDocument, type ContentKind } from '@/lib/cms/kinds';
 import { tagFor } from '@/lib/cms/read';
@@ -79,7 +80,7 @@ function invalidate(binding: string, kind: string, paths: (string | null | undef
   // Only the affected consumers: this kind's cached reads and the page(s) that render it.
   revalidateTag(tagFor.kind(kind as ContentKind), { expire: 0 });
   if (binding === 'shared') revalidatePath('/', 'layout');
-  for (const p of paths) if (p && !p.includes('[')) revalidatePath(p);
+  for (const p of paths) if (p && !p.includes('[')) revalidatePath(publicPath(p));
   if (binding === 'entity') revalidatePath('/sitemap.xml');
 }
 

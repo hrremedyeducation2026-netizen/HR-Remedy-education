@@ -1,5 +1,6 @@
 'use client';
 
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
@@ -60,7 +61,7 @@ export function AreaBreakdown({ areas }: { areas: AreaStat[] }) {
       <ul className="areas-list" role="list" aria-labelledby="areas-h">
         {areas.map((a, i) => (
           <li key={a.slug} style={{ ['--i' as string]: i, ['--p' as string]: a.count / max, ['--c' as string]: a.accent }}>
-            <Link href={`/training/${a.slug}`}>
+            <Link href={publicPath(`/training/${a.slug}`)}>
               <span className="areas-name">
                 <i className="areas-dot" aria-hidden="true" />
                 {a.name}

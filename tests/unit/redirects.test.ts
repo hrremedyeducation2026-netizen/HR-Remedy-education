@@ -1,11 +1,12 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { LANDING_PAGES } from '@hrri/content';
+import { CATEGORIES, LANDING_PAGES, PROGRAMMES, programmePath, publicPath } from '@hrri/content';
 
 type Rule = { source: string; destination: string; permanent: boolean };
 const cmsRows = [
-  { source_path: '/hr-training', destination: '/hr-practical-training', status_code: 308 }, // repeats a fixed rule
-  { source_path: '/training/hr-training', destination: '/contact', status_code: 308 }, // hijacks a keyword page
+  { source_path: '/training/hr-training', destination: '/hr-practical-training', status_code: 308 }, // repeats a fixed rule
+  { source_path: '/hr-training', destination: '/contact', status_code: 308 }, // hijacks a keyword page
   { source_path: '/old-staff-page', destination: '/contact', status_code: 308 },
+  { source_path: '/old-payroll-page', destination: '/training/hr/payroll', status_code: 308 }, // saved before the page moved
 ];
 
 describe('redirect rules in next.config.ts', () => {
@@ -31,13 +32,16 @@ describe('redirect rules in next.config.ts', () => {
     for (const r of rules) expect([...sources, '/upcoming-batches'], r.source).not.toContain(r.destination);
   });
 
-  it('never redirects a published keyword or landing page away', () => {
-    const live = new Set(LANDING_PAGES.filter((p) => p.status === 'published').map((p) => p.path));
+  it('never redirects a published landing, area or course page away', () => {
+    const published = <T extends { status: string }>(xs: T[]) => xs.filter((x) => x.status === 'published');
+    const live = new Set([...published(LANDING_PAGES).map((p) => p.path), ...published(CATEGORIES).map((c) => publicPath(`/training/${c.slug}`)), ...published(PROGRAMMES).map(programmePath)]);
     for (const r of rules) expect(live.has(r.source), r.source).toBe(false);
   });
 
   it('keeps ordinary CMS redirects but drops ones that conflict with the fixed rules', () => {
     expect(rules.find((r) => r.source === '/old-staff-page')?.destination).toBe('/contact');
-    expect(rules.filter((r) => r.source === '/hr-training').map((r) => r.destination)).toEqual(['/training/hr-training']);
+    expect(rules.find((r) => r.source === '/old-payroll-page')?.destination).toBe('/master-certification-in-advanced-payroll-management');
+    expect(rules.filter((r) => r.source === '/training/hr-training').map((r) => r.destination)).toEqual(['/hr-training']);
+    expect(rules.some((r) => r.source === '/hr-training')).toBe(false);
   });
 });

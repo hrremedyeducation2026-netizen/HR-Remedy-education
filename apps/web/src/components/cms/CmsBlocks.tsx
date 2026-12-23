@@ -1,3 +1,4 @@
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Accordion } from '@/components/proto/ui';
@@ -16,7 +17,7 @@ function Btn({ link, soft }: { link?: { label?: string; href?: string }; soft?: 
       {link.label}
     </a>
   ) : (
-    <Link className={cls} href={link.href}>
+    <Link className={cls} href={publicPath(link.href)}>
       {link.label}
       <ArrowRight size={16} className="arr" aria-hidden />
     </Link>

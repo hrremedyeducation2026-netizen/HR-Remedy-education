@@ -1,5 +1,6 @@
 'use client';
 
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { useState } from 'react';
 import { FAMILY_LABELS, WORKPLACE_CHALLENGES } from '@hrri/content';
@@ -50,7 +51,7 @@ export function WorkplaceChallenge() {
               )}
             </div>
             {opt && (
-              <Link href={`/training/${c.family}`} className="mt-4 inline-block text-sm font-semibold text-brand-700 underline">
+              <Link href={publicPath(`/training/${c.family}`)} className="mt-4 inline-block text-sm font-semibold text-brand-700 underline">
                 Practise tasks like this in {FAMILY_LABELS[c.family]} training
               </Link>
             )}

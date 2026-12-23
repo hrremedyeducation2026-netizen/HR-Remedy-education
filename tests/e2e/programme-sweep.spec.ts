@@ -1,13 +1,13 @@
 /** All 14 brochure-affected programme pages, static content: layout, images, links, headings, console, noindex for drafts. */
 import { expect, test } from '@playwright/test';
-import { BROCHURE_OVERLAYS } from '@hrri/content';
+import { BROCHURE_OVERLAYS, programmePath } from '@hrri/content';
 
 const checked = new Set<string>(); // each internal link is fetched once for the whole run
 const WIDTHS = [320, 375, 768, 1366, 1920];
 test.describe.configure({ timeout: 420_000 });
 
 for (const o of BROCHURE_OVERLAYS) {
-  const url = `/training/${o.categorySlug}/${o.slug}`;
+  const url = programmePath(o);
   const draft = o.action === 'new';
   test(`${o.slug}${draft ? ' (draft)' : ''}`, async ({ browser, request }) => {
     const page = await browser.newPage();

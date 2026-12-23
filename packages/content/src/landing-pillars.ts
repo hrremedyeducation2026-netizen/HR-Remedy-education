@@ -81,7 +81,7 @@ export const PILLAR_PAGES: LandingPage[] = [
         ],
       },
       {
-        heading: 'How practical HR training works at HR Remedy India',
+        heading: 'How practical HR training works',
         body: [
           'HR Remedy India has worked with employers on recruitment, payroll and HR services since 2007, and that work feeds the classroom: trainers use real formats, and learners practise on tools such as Naukri, Foundit, Keka, Darwinbox and Excel where the programme includes them.',
           VENUE,
@@ -231,7 +231,6 @@ export const PILLAR_PAGES: LandingPage[] = [
 
 /** Close keyword variants that 301 to the pillar so one URL carries the ranking signals for each intent. */
 export const PILLAR_VARIANT_REDIRECTS: { source: string; destination: string }[] = [
-  { source: '/practical-hr-training', destination: '/hr-practical-training' },
   { source: '/hr-training-course', destination: '/hr-practical-training' },
   { source: '/hr-course', destination: '/hr-practical-training' },
 ];

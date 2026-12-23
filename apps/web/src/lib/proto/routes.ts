@@ -1,3 +1,4 @@
+import { publicPath } from '@hrri/content/paths';
 import type { FamilyId } from './types';
 
 /** Maps prototype FamilyId <-> @hrri/content published categorySlug */
@@ -32,9 +33,9 @@ export const PUBLISHED_FAMILIES = new Set<FamilyId>(['hr', 'dm', 'cr', 'pharma',
 
 export function categoryHref(fam: FamilyId): string {
   const slug = FAMILY_TO_CAT_SLUG[fam];
-  return slug ? `/training/${slug}` : `/counselling?area=${fam}`;
+  return slug ? publicPath(`/training/${slug}`) : `/counselling?area=${fam}`;
 }
 
 export function programmeHref(categorySlug: string, slug: string): string {
-  return `/training/${categorySlug}/${slug}`;
+  return publicPath(`/training/${categorySlug}/${slug}`);
 }

@@ -14,11 +14,11 @@ test.describe('public site', () => {
   });
 
   test('programme page: course schema, canonical, enrolment CTAs', async ({ page }) => {
-    await page.goto('/training/hr/generalist');
+    await page.goto('/hr-generalist-practical-training');
     await expect(page.locator('h1')).toHaveCount(1);
     const types = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(types.join(' ')).toContain('"Course"');
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/training\/hr\/generalist$/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/hr-generalist-practical-training$/);
     await expect(page.getByRole('link', { name: /talk to a counsellor/i }).first()).toBeVisible();
   });
 
@@ -35,7 +35,7 @@ test.describe('public site', () => {
     expect(robots.ok()).toBe(true);
     const sitemap = await request.get('/sitemap.xml');
     expect(sitemap.ok()).toBe(true);
-    expect(await sitemap.text()).toContain('/training/hr/generalist');
+    expect(await sitemap.text()).toContain('/hr-generalist-practical-training');
   });
 
   test('skip link moves focus to main content', async ({ page, isMobile }) => {

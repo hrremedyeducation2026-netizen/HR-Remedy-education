@@ -1,5 +1,6 @@
 'use client';
 
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import type { Programme } from '@hrri/shared';
 import { useList } from '@/lib/saved';
@@ -43,13 +44,13 @@ export function CompareView({ all, mode }: { all: Lite[]; mode: 'compare' | 'sav
         {chosen.map((p) => (
           <li key={p.slug} className="card flex flex-col p-6">
             <h2 className="text-xl">
-              <Link href={`/training/${p.categorySlug}/${p.slug}`} className="hover:underline">
+              <Link href={publicPath(`/training/${p.categorySlug}/${p.slug}`)} className="hover:underline">
                 {p.title}
               </Link>
             </h2>
             <p className="mt-2 flex-1 text-sm text-ink-soft">{p.summary}</p>
             <div className="mt-4 flex gap-2">
-              <Link href={`/training/${p.categorySlug}/${p.slug}`} className={buttonClass('primary', 'sm')}>
+              <Link href={publicPath(`/training/${p.categorySlug}/${p.slug}`)} className={buttonClass('primary', 'sm')}>
                 View<span className="sr-only"> {p.title}</span>
               </Link>
               <button type="button" onClick={() => remove(p)} className={buttonClass('secondary', 'sm')}>
@@ -83,7 +84,7 @@ export function CompareView({ all, mode }: { all: Lite[]; mode: 'compare' | 'sav
               </th>
               {chosen.map((p) => (
                 <th key={p.slug} scope="col" className="px-4 py-4 align-top">
-                  <Link href={`/training/${p.categorySlug}/${p.slug}`} className="font-serif text-lg text-ink hover:underline">
+                  <Link href={publicPath(`/training/${p.categorySlug}/${p.slug}`)} className="font-serif text-lg text-ink hover:underline">
                     {p.title}
                   </Link>
                   <button type="button" onClick={() => remove(p)} className="mt-2 block text-xs font-semibold text-accent underline">

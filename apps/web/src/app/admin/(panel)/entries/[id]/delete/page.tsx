@@ -1,3 +1,4 @@
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Badge, btn, inputCls, Notice, PageHeader } from '@/components/admin/ui';
@@ -18,12 +19,12 @@ export default async function DeletePage({ params, searchParams }: { params: Pro
   const draft = (e as any).content_drafts;
   const data = ((Array.isArray(draft) ? draft[0] : draft)?.data ?? {}) as Record<string, any>;
   const { data: parent } = e.parent_id ? await staff.db.from('content_entries').select('slug').eq('id', e.parent_id).maybeSingle() : { data: null };
-  const url = e.path ?? publicPathFor(e.kind, data, parent?.slug);
+  const url = e.path ? publicPath(e.path) : publicPathFor(e.kind, data, parent?.slug);
   const { data: deps } = await staff.db.rpc('cms_entry_dependencies', { p_entry_id: id });
   const media = e.kind === 'programme' ? effectiveMedia(parent?.slug ?? '', data) : null;
   const title = docTitle(e.kind, data);
   const neverPublished = !e.first_published_at;
-  const fallback = e.kind === 'programme' && parent?.slug ? `/training/${parent.slug}` : e.kind === 'article' ? '/blog' : '/';
+  const fallback = e.kind === 'programme' && parent?.slug ? publicPath(`/training/${parent.slug}`) : e.kind === 'article' ? '/blog' : '/';
   return (
     <>
       <PageHeader title={`Delete “${title}”?`} crumbs={[{ href: '/admin', label: 'Dashboard' }, { href: `/admin/entries/${id}`, label: title }]} description={`${KIND_META[e.kind].singular[0].toUpperCase()}${KIND_META[e.kind].singular.slice(1)} · check what this affects before you continue.`} />

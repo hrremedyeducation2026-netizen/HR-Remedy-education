@@ -80,11 +80,11 @@ export const STUDENT_TOOLS = [
 ] as const;
 
 export const CAREER_GOALS = [
-  { label: 'Start a career in HR', href: '/training/hr/generalist' },
-  { label: 'Move into HR analytics', href: '/training/hr/analytics' },
-  { label: 'Become a payroll executive', href: '/training/hr/payroll' },
-  { label: 'Get into digital marketing', href: '/training/digital-marketing/digital-marketing-with-ai' },
+  { label: 'Start a career in HR', href: '/hr-generalist-practical-training' },
+  { label: 'Move into HR analytics', href: '/master-certification-in-hr-analytics' },
+  { label: 'Become a payroll executive', href: '/master-certification-in-advanced-payroll-management' },
+  { label: 'Get into digital marketing', href: '/digital-marketing-course-with-ai' },
   { label: 'Work in clinical research', href: '/training/clinical-research/pg-diploma-clinical-research' },
-  { label: 'Learn data analytics', href: '/training/data-science/data-analytics' },
-  { label: 'Start a business', href: '/training/entrepreneurship/entrepreneurship-training' },
+  { label: 'Learn data analytics', href: '/data-analytics-course-pune' },
+  { label: 'Start a business', href: '/entrepreneurship-training-program' },
 ];

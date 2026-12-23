@@ -38,7 +38,7 @@ export const revalidate = 300;
 export async function generateMetadata() {
   const home = await getHomePage();
   const { seo } = (await getPageCopy('home', {}, home === HOME_PAGE_DEFAULT ? null : (home as Record<string, unknown>))).copy;
-  return buildMetadata({ title: seo.title, description: seo.description, path: '/', noindex: home.seo?.noindex });
+  return buildMetadata({ title: HOME_PAGE_DEFAULT.seo.title, description: seo.description, path: '/', noindex: home.seo?.noindex });
 }
 
 const PATH_ICONS: Record<string, LucideIcon> = { start: Compass, change: Repeat, upskill: TrendingUp, find: Search, interview: MessagesSquare, talk: Headphones };

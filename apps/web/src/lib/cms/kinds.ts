@@ -1,3 +1,4 @@
+import { publicPath } from '@hrri/content/paths';
 import { z } from 'zod';
 import { area as areaSpec, image as imageSpec, items as itemsSpec, lines as linesSpec, num as numSpec, text as textSpec } from './visual/builders';
 import type { FieldSpec } from './visual/spec';
@@ -419,11 +420,11 @@ export function publicPathFor(kind: ContentKind, d: Record<string, any>, parentS
   switch (kind) {
     case 'page':
     case 'landing_page':
-      return d.path ?? null;
+      return d.path ? publicPath(d.path) : null;
     case 'category':
-      return `/training/${d.slug}`;
+      return publicPath(`/training/${d.slug}`);
     case 'programme':
-      return parentSlug ? `/training/${parentSlug}/${d.slug}` : null;
+      return parentSlug ? publicPath(`/training/${parentSlug}/${d.slug}`) : null;
     case 'article':
       return `/blog/${d.slug}`;
     default:
@@ -468,7 +469,7 @@ export const HOME_PAGE_DEFAULT = {
   ],
   // {siteName}, {heritage} and {foundingYear} are filled in when the page renders, so the copy never goes stale.
   seo: {
-    title: '{siteName} – {heritage} of practical learning',
+    title: 'Practical Training Institute in Pune – HR Remedy India',
     description: 'Practical training in HR, digital marketing, clinical research, pharmaceuticals, data science and entrepreneurship. HR Remedy India, active since {foundingYear}.',
     h1: '',
     primaryKeyword: 'practical training',

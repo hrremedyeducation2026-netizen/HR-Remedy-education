@@ -1,5 +1,6 @@
 'use client';
 
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Check, Mail, Wand2 } from 'lucide-react';
@@ -198,7 +199,7 @@ export function EnquiryForm({
               Preview confirmation email
             </button>
           )}
-          <Link className="btn btn-sm" href={prog ? `/training/${prog.categorySlug}/${prog.slug}` : '/training'}>
+          <Link className="btn btn-sm" href={prog ? publicPath(`/training/${prog.categorySlug}/${prog.slug}`) : '/training'}>
             Continue browsing
           </Link>
         </div>

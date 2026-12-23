@@ -1,3 +1,4 @@
+import { publicPath } from '@hrri/content/paths';
 import { getSharedCopy } from '@/lib/cms/visual/server';
 import { STUDENT_TOOLS } from '@hrri/content';
 import { getArticles, getCatalogue } from '@/lib/data';
@@ -20,7 +21,7 @@ export async function Header() {
       intro: c.intro,
       color: catById(fam).color,
       tint: catById(fam).tint,
-      programmes: catProgs.map((p) => ({ title: p.shortTitle || p.title, href: `/training/${p.categorySlug}/${p.slug}` })),
+      programmes: catProgs.map((p) => ({ title: p.shortTitle || p.title, href: publicPath(`/training/${p.categorySlug}/${p.slug}`) })),
       total: catProgs.length,
     };
   });
@@ -29,14 +30,14 @@ export async function Header() {
     ...programmes.map((p) => ({
       type: 'course' as const,
       title: p.title,
-      to: `/training/${p.categorySlug}/${p.slug}`,
+      to: publicPath(`/training/${p.categorySlug}/${p.slug}`),
       sub: categories.find((c) => c.slug === p.categorySlug)?.name ?? 'Practical Training',
       keywords: `${p.summary} ${p.keywords.join(' ')} ${p.tools.join(' ')}`,
     })),
     ...categories.map((c) => ({
       type: 'category' as const,
       title: c.name,
-      to: `/training/${c.slug}`,
+      to: publicPath(`/training/${c.slug}`),
       sub: 'Practical Training Category',
       keywords: c.intro,
     })),
@@ -55,7 +56,7 @@ export async function Header() {
       keywords: t.blurb,
     })),
     { type: 'page', title: 'Placement Assistance', to: '/placements', sub: 'Page' },
-    { type: 'page', title: 'Classroom Training in Pune', to: '/classroom-training', sub: 'Page' },
+    { type: 'page', title: 'Classroom Training in Pune', to: '/classroom-training-pune', sub: 'Page' },
     { type: 'page', title: 'Live Online Training', to: '/online-training', sub: 'Page' },
     { type: 'page', title: 'Industry Connections', to: '/industry-connections', sub: 'Page' },
     { type: 'page', title: 'Leadership & Our Story', to: '/leadership', sub: 'Page' },

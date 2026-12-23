@@ -1,3 +1,4 @@
+import { publicPath } from '@hrri/content/paths';
 import 'server-only';
 import { BRAND, heritageLabel } from '@hrri/shared';
 import { cmsPage, listEntries } from '@/lib/cms/read';
@@ -52,7 +53,8 @@ export interface PageCopy {
 }
 
 export function fillDeep(v: unknown, vars: Record<string, string | number>): any {
-  if (typeof v === 'string') return fillTokens(v, vars);
+  // Links saved before a page moved go straight to its current address.
+  if (typeof v === 'string') return publicPath(fillTokens(v, vars));
   if (Array.isArray(v)) return v.map((x) => fillDeep(x, vars));
   if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fillDeep(x, vars)]));
   return v;

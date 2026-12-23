@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CATEGORIES, getLandingPage, PROGRAMMES } from '@hrri/content';
 
-const cms = vi.hoisted(() => ({ rows: [] as unknown[], categories: [] as unknown[], preview: false }));
+const cms = vi.hoisted(() => ({ rows: [] as unknown[], categories: [] as unknown[], programmes: [] as unknown[], preview: false }));
 vi.mock('server-only', () => ({}));
 vi.mock('@/config/app', () => ({ IS_DEMO_MODE: false }));
 vi.mock('@/lib/server/config', () => ({ cmsReadSource: () => 'supabase' }));
 vi.mock('@/lib/cms/read', () => ({
   cmsLandingPages: async () => cms.rows,
-  cmsCatalogue: async () => ({ categories: cms.categories, programmes: PROGRAMMES }),
+  cmsCatalogue: async () => ({ categories: cms.categories, programmes: cms.programmes }),
   cmsArticles: async () => [],
   cmsDocs: async () => [],
   cmsPage: async () => null,
@@ -15,7 +15,7 @@ vi.mock('@/lib/cms/read', () => ({
   isDraftPreview: async () => cms.preview,
 }));
 
-import { getCategoryPage, getLanding } from '../../apps/web/src/lib/data';
+import { getCategoryPage, getLanding, getProgrammePage } from '../../apps/web/src/lib/data';
 
 const repo = getLandingPage('/hr-courses')!;
 const row = (updatedAt: string) => ({ ...repo, updatedAt, hero: { ...repo.hero, lead: 'Staff copy' }, seo: { ...repo.seo, title: 'HR Courses: Best Online', h1: 'Best HR Courses', description: 'Staff description' } });
@@ -44,14 +44,24 @@ describe('CMS content on exact-keyword pages', () => {
     expect([p.hero.lead, p.seo.title]).toEqual(['Staff copy', 'HR Courses']);
   });
 
-  it('leaves other CMS pages alone', async () => {
-    cms.rows = [{ ...getLandingPage('/online-training')!, seo: { ...getLandingPage('/online-training')!.seo, title: 'Staff title' } }];
-    expect((await getLanding('/online-training'))!.seo.title).toBe('Staff title');
+  it('serves a row saved at an old address from the current one, with its staff copy and the exact title and H1', async () => {
+    const pune = getLandingPage('/data-science-course-pune')!;
+    cms.rows = [{ ...pune, path: '/training/data-science/pune', hero: { ...pune.hero, lead: 'Staff copy' }, seo: { ...pune.seo, title: 'Best Course', h1: 'Best Course' }, related: ['/training/hr'] }];
+    const p = (await getLanding('/data-science-course-pune'))!;
+    expect([p.seo.title, p.seo.h1, p.hero.lead]).toEqual(['Data Science Course in Pune', 'Data Science Course in Pune', 'Staff copy']);
+    expect(p.related).toEqual(['/practical-hr-training']);
+    expect(await getLanding('/training/data-science/pune')).toBeNull();
   });
 
-  it('fixes the title and H1 of the clinical research area page only', async () => {
+  it('leaves the title and H1 of a page created in the CMS alone', async () => {
+    cms.rows = [{ ...repo, path: '/staff-page', seo: { ...repo.seo, title: 'Staff title', h1: 'Staff heading' } }];
+    expect((await getLanding('/staff-page'))!.seo).toMatchObject({ title: 'Staff title', h1: 'Staff heading' });
+  });
+
+  it('fixes the title and H1 of area and course pages', async () => {
     cms.categories = CATEGORIES.map((c) => ({ ...c, seo: { ...c.seo, title: 'Staff title', h1: 'Staff heading' } }));
     expect((await getCategoryPage('clinical-research'))!.category.seo).toMatchObject({ title: 'Clinical Research Programmes', h1: 'Clinical Research Programmes' });
-    expect((await getCategoryPage('hr'))!.category.seo.title).toBe('Staff title');
+    cms.programmes = PROGRAMMES.map((p) => ({ ...p, seo: { ...p.seo, title: 'Staff title', h1: 'Staff heading' } }));
+    expect((await getProgrammePage('data-science', 'python'))!.programme.seo).toMatchObject({ title: 'Python Course in Pune', h1: 'Python Course in Pune' });
   });
 });

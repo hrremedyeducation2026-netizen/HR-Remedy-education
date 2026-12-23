@@ -1,5 +1,6 @@
 'use client';
 
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
@@ -231,7 +232,7 @@ export function PlacementsClient({
 
   return (
     <>
-      <Crumbs items={[{ label: 'Placements' }]} />
+      <Crumbs items={[{ label: hero.title }]} />
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}
@@ -385,7 +386,7 @@ export function PlacementsClient({
                 <ul className="spec-courses">
                   {recProgs.map((p) => (
                     <li key={p.slug}>
-                      <Link href={`/training/${p.categorySlug}/${p.slug}`}>{p.title}</Link>
+                      <Link href={publicPath(`/training/${p.categorySlug}/${p.slug}`)}>{p.title}</Link>
                     </li>
                   ))}
                 </ul>
@@ -636,7 +637,7 @@ export function MethodologyClient({ copy: c }: { copy: PageFields }) {
   const cat = catById(fam);
   return (
     <>
-      <Crumbs items={[{ label: 'About Us', to: '/about' }, { label: 'Training Methodology' }]} />
+      <Crumbs items={[{ label: 'About Us', to: '/about' }, { label: hero.title }]} />
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}
@@ -801,7 +802,7 @@ export function CertsClient({ copy: c }: { copy: PageFields }) {
   }, [type, documents, certs]);
   return (
     <>
-      <Crumbs items={[{ label: 'About Us', to: '/about' }, { label: 'Certifications & awards' }]} />
+      <Crumbs items={[{ label: 'About Us', to: '/about' }, { label: hero.title }]} />
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}
@@ -985,7 +986,7 @@ export function IndustryClient({ initialQ = '', initialRel = 'all', copy }: { in
 
   return (
     <>
-      <Crumbs items={[{ label: 'About us', to: '/about' }, { label: 'Industry connections' }]} />
+      <Crumbs items={[{ label: 'About us', to: '/about' }, { label: hero.title }]} />
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}
@@ -1187,7 +1188,7 @@ export function ContactClient({
   };
   return (
     <>
-      <Crumbs items={[{ label: 'Contact' }]} />
+      <Crumbs items={[{ label: hero.title }]} />
       <PageHero eyebrow={hero.eyebrow} title={hero.title} lede={hero.lede} />
       <section className="section-tight">
         <div className="wrap contact-grid">

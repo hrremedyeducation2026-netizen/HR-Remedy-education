@@ -1,3 +1,4 @@
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { BRAND } from '@hrri/shared';
@@ -20,8 +21,8 @@ export default async function TrainingHub() {
   const L = await getPageCopy('training', { programmeCount: programmes.length, categoryCount: categories.length });
   return (
     <>
-      <JsonLd data={itemListJsonLd(categories.map((c) => ({ name: c.name, path: `/training/${c.slug}` })))} />
-      <Crumbs items={[{ label: 'Practical Training' }]} />
+      <JsonLd data={itemListJsonLd(categories.map((c) => ({ name: c.name, path: publicPath(`/training/${c.slug}`) })))} />
+      <Crumbs items={[{ label: L.copy.hero.title }]} />
       <PageHero
         eyebrow={L.copy.hero.eyebrow}
         title={L.copy.hero.title}
@@ -49,7 +50,7 @@ export default async function TrainingHub() {
                 </div>
                 <div>
                   <p>{c.intro}</p>
-                  <Link href={`/training/${c.slug}`} className="btn-text" style={{ marginTop: 8 }}>
+                  <Link href={publicPath(`/training/${c.slug}`)} className="btn-text" style={{ marginTop: 8 }}>
                     {L.copy.categories.overviewLink.replace('{category}', c.name)} <ArrowRight size={15} aria-hidden />
                   </Link>
                 </div>
@@ -73,7 +74,7 @@ export default async function TrainingHub() {
               const color = catById(fam).color;
               const count = programmes.filter((p) => p.categorySlug === c.slug).length;
               return (
-                <Link key={c.slug} href={`/training/${c.slug}`} className="area-tile" style={{ ['--fam' as string]: color }}>
+                <Link key={c.slug} href={publicPath(`/training/${c.slug}`)} className="area-tile" style={{ ['--fam' as string]: color }}>
                   <span className="fam-dot" />
                   <h3>{c.name}</h3>
                   <p className="small muted">{c.intro}</p>

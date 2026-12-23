@@ -1,5 +1,6 @@
 'use client';
 
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { PaperAccent } from '@/components/paper/PaperAccent';
 import { useMemo, useState } from 'react';
@@ -132,7 +133,7 @@ export function ProgrammeExplorerProto({
         <div className="row" style={{ marginTop: 32, justifyContent: 'center' }}>
           <Link
             className="btn btn-ghost"
-            href={q ? `/search?q=${encodeURIComponent(q)}` : tab === 'all' ? '/training' : `/training/${tab}`}
+            href={q ? `/search?q=${encodeURIComponent(q)}` : tab === 'all' ? '/training' : publicPath(`/training/${tab}`)}
           >
             {q ? 'See all results' : tab === 'all' ? copy.all : `Explore ${activeCategory?.name ?? ''}`}
             <ArrowRight size={16} className="arr" />

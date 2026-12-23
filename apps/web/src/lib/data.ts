@@ -7,7 +7,8 @@ import {
   HOME_FAQS,
   KEYWORD_PAGES,
   LANDING_PAGES,
-  MOVED_LANDINGS,
+  exactSeo,
+  publicPath,
   PILLAR_PAGES,
   ORGANIZATIONS,
   PROGRAMMES,
@@ -87,45 +88,14 @@ const THUMBNAILS = new Map(PROGRAMMES.filter((p) => p.thumbnail).map((p) => [`${
 const withThumbnails = <T extends { categorySlug: string; slug: string; thumbnail?: { src: string; alt: string } | null }>(ps: T[]): T[] =>
   ps.map((p) => (p.thumbnail === null ? { ...p, thumbnail: undefined } : p.thumbnail || !THUMBNAILS.has(`${p.categorySlug}/${p.slug}`) ? p : { ...p, thumbnail: THUMBNAILS.get(`${p.categorySlug}/${p.slug}`) }));
 
-/**
- * SEO titles and H1s the CMS still stores from before the exact-keyword rule (2026-12-23), and what replaces them.
- * Only these exact old values are replaced: any other title saved in the admin is shown as it is.
- * shortcut: a code-side correction, remove once the CMS rows themselves have been updated.
- */
-const OLD_SEO: Record<string, string> = {
-  'HR Practical Training & Certification': 'Practical HR Training',
-  'Practical HR training in Pune and online': 'Practical HR Training',
-  'Clinical Research Training & Certification': 'Clinical Research Programmes',
-  'Practical clinical research training': 'Clinical Research Programmes',
-  'HR Generalist Training in Pune – Practical & Online': 'HR Generalist Practical Training',
-  'PG Diploma in Human Resource Management | Practical HR': 'PG Diploma in Human Resource Management Syllabus',
-  'HR Analytics Training & Certification in Pune | Power BI': 'Master Certification in HR Analytics',
-  'HR Audit Training & Certification': 'Master Certification in HR Audit',
-  'Payroll Training in Pune – Advanced Payroll Certification': 'Master Certification in Advanced Payroll Management',
-  'Compensation and Benefits Certification | Total Rewards': 'Master Certification in Compensation and Benefits',
-  'Performance Management System (PMS) Certification': 'Master Certification in Performance Management System',
-  'HR Business Partner (HRBP) Certification in Pune': 'Master HR Business Partner Certification',
-  'Digital HR Training – HRMS and HR Technology Skills': 'Digital HR Training',
-  'AI in HR Training & Certification': 'AI in HR Certification',
-  'Global Payroll Certification – International Payroll': 'Global Payroll Certification Syllabus',
-  'PG Diploma in Clinical Research in Pune | Practical': 'PG Diploma in Clinical Research Syllabus',
-  'Clinical Trials Course – Clinical Research Coordinator': 'Clinical Trials Training',
-  'Clinical Data Management Course in Pune | CDM Training': 'Clinical Data Management Training',
-  'Pharmacovigilance Course in Pune | Drug Safety Training': 'Pharmacovigilance Training',
-  'Medical Coding Course in Pune – Practical Training': 'Medical Coding Training',
-  'Regulatory Affairs Course – Pharma Regulatory Training': 'Regulatory Affairs Training',
-  'Medical Writing Course – Clinical & Scientific Writing': 'Medical Writing Training',
-};
-const exactText = (v: string) => OLD_SEO[v?.replace(/\s*\|\s*HR Remedy(?: India)?\s*$/i, '')] ?? v;
-/** The clinical research area page owns the keyword "clinical research programmes": its title and H1 are fixed too. */
-const lockHub = (c: TrainingCategory): TrainingCategory => (c.slug === 'clinical-research' ? { ...c, seo: { ...c.seo, title: HUB_KEYWORD, h1: HUB_KEYWORD } } : c);
-const HUB_KEYWORD = 'Clinical Research Programmes';
-const exactSeo = <T extends { seo: { title: string; h1: string } }>(x: T): T => (x.seo ? { ...x, seo: { ...x.seo, title: exactText(x.seo.title), h1: exactText(x.seo.h1) } } : x);
+/** Course and area pages: the SEO title and the H1 are the exact keyword (paths.ts), whatever the CMS row holds. */
+const exactCategory = (c: TrainingCategory): TrainingCategory => ({ ...c, seo: exactSeo(`/training/${c.slug}`, c.seo) });
+const exactProgramme = <T extends ProgrammeView>(p: T): T => ({ ...p, seo: exactSeo(`/training/${p.categorySlug}/${p.slug}`, p.seo) });
 
 export async function getCatalogue(): Promise<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }> {
   if (await fromCms()) {
     const c = await cmsOrThrow(cmsCatalogue());
-    return { categories: c.categories.map(exactSeo).map(lockHub), programmes: withThumbnails(c.programmes).map(exactSeo) };
+    return { categories: c.categories.map(exactCategory), programmes: withThumbnails(c.programmes).map(exactProgramme) };
   }
   const r = await api<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }>('/catalogue', ['catalogue']);
   if (r?.categories?.length) return r;
@@ -184,24 +154,27 @@ export async function getUpcomingBatches(): Promise<BatchView[]> {
   return getBatches();
 }
 
-const movedTo = (path: string) => MOVED_LANDINGS.find((m) => m.source === path)?.destination;
 const KEYWORD_LANDINGS = new Map([...PILLAR_PAGES, ...KEYWORD_PAGES].map((p) => [p.path, p]));
 /** The keyword rows were imported into the CMS up to this day and not edited since; a later date is a staff edit. */
 const KEYWORD_IMPORT_DAY = '2026-12-22';
 
+/** CMS rows of the two Pune pages that got a new repository page on 2026-12-23: the old rows are no longer shown. */
+const RETIRED_ROWS = new Set(['/training/hr/pune', '/training/clinical-research/pune']);
+
 /**
- * CMS landing pages. Rows of pages that moved stay in the database but are no longer addresses; links to them follow the move.
- * Keyword pages: the SEO title and the H1 are the exact keyword and always come from the repository, whatever the CMS holds.
- * The rest of the page is the repository copy until staff publish an edit (or preview a draft); then the CMS copy is shown.
+ * CMS landing pages. A row keeps the address it was saved with; the page is served at its current address (publicPath).
+ * The SEO title and the H1 are the exact keyword and always come from the repository, whatever the CMS holds.
+ * The rest of a keyword page is the repository copy until staff publish an edit (or preview a draft); then the CMS copy is shown.
  */
 const cmsLandings = async () => {
   const [rows, preview] = await Promise.all([cmsOrThrow(cmsLandingPages()), isDraftPreview()]);
   return rows
-    .filter((p) => !movedTo(p.path))
+    .filter((p) => !RETIRED_ROWS.has(p.path))
     .map((p) => {
-      const repo = KEYWORD_LANDINGS.get(p.path);
+      const path = publicPath(p.path);
+      const repo = KEYWORD_LANDINGS.get(path);
       if (repo && !preview && p.updatedAt <= KEYWORD_IMPORT_DAY) return repo;
-      return { ...p, ...(repo ? { seo: { ...p.seo, title: repo.seo.title, h1: repo.seo.h1 } } : {}), related: p.related?.map((r) => movedTo(r) ?? r) };
+      return { ...p, path, seo: repo ? { ...p.seo, title: repo.seo.title, h1: repo.seo.h1 } : exactSeo(path, p.seo), related: p.related?.map(publicPath) };
     });
 };
 
@@ -220,7 +193,7 @@ export async function getLandingPages(): Promise<LandingPage[]> {
 }
 
 export async function getArticles(): Promise<Article[]> {
-  if (await fromCms()) return (await cmsOrThrow(cmsArticles())).sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
+  if (await fromCms()) return (await cmsOrThrow(cmsArticles())).map((a) => (a.seo ? { ...a, seo: exactSeo(`/blog/${a.slug}`, a.seo) } : a)).sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
   const r = await api<{ items: Article[] }>('/articles?limit=100', ['articles']);
   if (r?.items?.length) return r.items;
   return published(ARTICLES).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
@@ -321,7 +294,7 @@ export async function getSitemapData() {
   return {
     categories: published(CATEGORIES).filter((c) => !c.seo.noindex).map((c) => ({ slug: c.slug, updatedAt: '2026-12-14' })),
     programmes: published(PROGRAMMES).filter((p) => !p.seo.noindex).map((p) => ({ slug: p.slug, categorySlug: p.categorySlug, updatedAt: p.updatedAt })),
-    pages: [],
+    pages: published(LANDING_PAGES).filter((p) => !p.seo.noindex).map((p) => ({ path: p.path, updatedAt: p.updatedAt })),
     articles: published(ARTICLES).map((a) => ({ slug: a.slug, updatedAt: a.updatedAt })),
   };
 }

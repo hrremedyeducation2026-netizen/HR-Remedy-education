@@ -2,9 +2,8 @@ import { CmsVideo } from '@/components/cms/CmsVideo';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Award, Clock, GraduationCap, Info, MonitorPlay } from 'lucide-react';
-import { CATEGORIES, MOVED_LANDINGS, PROGRAMMES, punePath } from '@hrri/content';
+import { PROGRAMMES, publicPath, punePath } from '@hrri/content';
 import { ContactPhone } from '@/components/cms/SiteContent';
-import { LandingView } from '@/components/landing/LandingView';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
 import { CompareButton, SaveButton } from '@/components/proto/CourseCard';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
@@ -16,7 +15,7 @@ import { ToolLogos } from '@/components/proto/ToolLogos';
 import { PROGRAMME_TOOLS } from '@/lib/proto/software';
 import { getSiteContent } from '@/lib/cms/site-content';
 import { fillDeep, getPageCopy, getSharedCopy } from '@/lib/cms/visual/server';
-import { getCatalogue, getCategoryPage, getLanding, getLandingPages, getProgrammePage } from '@/lib/data';
+import { getCatalogue, getLandingPages, getProgrammePage } from '@/lib/data';
 import { EXPERTISE } from '@/lib/proto/expertise';
 import { familyDefaults } from '@/lib/proto/family-copy';
 import { STAGE_EXAMPLES } from '@/lib/proto/methodology';
@@ -32,18 +31,13 @@ import { redirectOrNotFound } from '@/lib/cms/redirects';
 export const revalidate = 300;
 export const dynamicParams = true;
 
+/** Courses with a keyword URL are served by app/(site)/[keyword], which renders this page; next.config.ts redirects this address. */
 export function generateStaticParams() {
-  const progs = PROGRAMMES.filter((p) => p.status === 'published').map((p) => ({ category: p.categorySlug, slug: p.slug }));
-  const pune = CATEGORIES.filter((c) => c.status === 'published' && !MOVED_LANDINGS.some((m) => m.source === `/training/${c.slug}/pune`)).map((c) => ({ category: c.slug, slug: 'pune' }));
-  return [...progs, ...pune];
+  return PROGRAMMES.filter((p) => p.status === 'published' && publicPath(`/training/${p.categorySlug}/${p.slug}`) === `/training/${p.categorySlug}/${p.slug}`).map((p) => ({ category: p.categorySlug, slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string; slug: string }> }) {
   const { category, slug } = await params;
-  if (slug === 'pune') {
-    const page = await getLanding(`/training/${category}/pune`);
-    return page ? buildMetadata({ title: page.seo.title, description: page.seo.description, path: page.path, noindex: page.seo.noindex }) : {};
-  }
   const data = await getProgrammePage(category, slug);
   if (!data || data.redirect) return {};
   const p = data.programme;
@@ -56,28 +50,8 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   });
 }
 
-export default async function ProgrammeOrLocationPage({ params }: { params: Promise<{ category: string; slug: string }> }) {
+export default async function ProgrammePage({ params }: { params: Promise<{ category: string; slug: string }> }) {
   const { category, slug } = await params;
-
-  if (slug === 'pune') {
-    const [page, cat] = await Promise.all([getLanding(`/training/${category}/pune`), getCategoryPage(category)]);
-    if (!page || !cat) notFound();
-    const { programmes } = await getCatalogue();
-    const list = page.programmeSlugs.length
-      ? programmes.filter((p) => page.programmeSlugs.includes(p.slug) && p.categorySlug === category)
-      : cat.programmes;
-    return (
-      <LandingView
-        page={page}
-        programmes={list.length ? list : cat.programmes}
-        crumbs={[
-          { name: 'Practical training', path: '/training' },
-          { name: cat.category.name, path: `/training/${category}` },
-          { name: 'Pune', path: page.path },
-        ]}
-      />
-    );
-  }
 
   const [data, catalogue, labels, methodology, content, landings] = await Promise.all([
     getProgrammePage(category, slug),
@@ -90,7 +64,8 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
   if (!data) return redirectOrNotFound(`/training/${category}/${slug}`);
   if (data.redirect) permanentRedirect(data.redirect);
   const { programme: p, related, batches } = data;
-  const catName = catalogue.categories.find((c) => c.slug === p.categorySlug)?.name ?? p.categorySlug;
+  const cat = catalogue.categories.find((c) => c.slug === p.categorySlug);
+  const catName = cat?.name ?? p.categorySlug;
   const localPage = landings.find((l) => l.type === 'location' && l.categorySlug === p.categorySlug && l.programmeSlugs.includes(p.slug));
   const path = `/training/${p.categorySlug}/${p.slug}`;
   const openBatches = batches.filter((b) => b.enrolmentOpen && b.seatsTaken < b.capacity);
@@ -104,12 +79,13 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
   const hasOwnTools = !!content?.tech?.areas?.some((a) => a.area === p.slug) || !!PROGRAMME_TOOLS[p.slug];
   const key = `${p.categorySlug}/${p.slug}`;
   const verified = p.verification === 'source_checked';
+  const heading = p.seo.h1 || p.title;
 
   return (
     <div style={{ ['--fam' as string]: protoCat.color }}>
       <JsonLd
         data={courseJsonLd({
-          title: p.title,
+          title: heading,
           summary: p.summary,
           path,
           code: p.code,
@@ -122,16 +98,16 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
         })}
       />
 
-      <Crumbs items={[{ label: 'Practical Training', to: '/training' }, { label: catName, to: `/training/${p.categorySlug}` }, { label: p.title }]} />
+      <Crumbs items={[{ label: 'Practical Training', to: '/training' }, { label: cat?.seo.h1 || catName, to: publicPath(`/training/${p.categorySlug}`) }, { label: heading }]} />
 
       <header className="course-hero" style={{ background: protoCat.tint }}>
         <div className="wrap course-hero-grid">
           <div>
-            <Link href={`/training/${p.categorySlug}`} className="cc-fam" style={{ color: protoCat.color, textDecoration: 'none' }}>
+            <Link href={publicPath(`/training/${p.categorySlug}`)} className="cc-fam" style={{ color: protoCat.color, textDecoration: 'none' }}>
               <span className="fam-dot" />
               {catName}
             </Link>
-            <h1 style={{ marginTop: 12 }}>{p.seo.h1 || p.title}</h1>
+            <h1 style={{ marginTop: 12 }}>{heading}</h1>
             <p className="lede">{p.summary}</p>
             {!verified && (
               <p className="demo-note" style={{ maxWidth: 620 }}>

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const PILLARS = [
-  { path: '/hr-practical-training', keyword: /hr practical training/i, variants: ['/practical-hr-training', '/hr-training-course'] },
+  { path: '/hr-practical-training', keyword: /hr practical training/i, variants: ['/hr-course', '/hr-training-course'] },
   { path: '/clinical-research-course', keyword: /clinical research course/i, variants: [] },
 ];
 

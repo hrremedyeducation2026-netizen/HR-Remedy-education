@@ -13,7 +13,7 @@ import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
 export const revalidate = 3600;
 export const generateMetadata = async () => {
   const { phone, email } = await getContact();
-  return pageMetadata('contact', { phone, email }, { brand: true });
+  return pageMetadata('contact', { phone, email });
 };
 
 export default async function ContactPage() {
