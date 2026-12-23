@@ -1,4 +1,5 @@
 import type { LandingPage } from '@hrri/shared';
+import { DEPTH_SECTIONS } from './landing-keywords-depth';
 import { EXACT_KEYWORD_PAGES } from './landing-keywords-exact';
 import { HR_KEYWORD_PAGES, HR_KEYWORD_REDIRECTS } from './landing-keywords-hr';
 
@@ -162,7 +163,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: 'Compare programmes · Classroom and online',
-      lead: 'There is more than one clinical research course, and the right one depends on the job you want. Use this page to compare the seven programmes side by side, then open the one that fits.',
+      lead: 'Clinical research courses prepare you for different jobs, and the right one depends on the role you want. Use this page to compare the seven programmes side by side, then open the one that fits.',
     },
     sections: [
       {
@@ -218,7 +219,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: 'Baner, Pune · Weekday and weekend options',
-      lead: 'If you want to learn clinical research in Pune, you can attend the theory in the classroom at the Baner training centre and then continue into a practical phase. Learners who cannot travel can join the same programmes as live online sessions.',
+      lead: 'With a clinical research course in Pune, you can attend the theory in the classroom at the Baner training centre and then continue into a practical phase. Learners who cannot travel can join the same programmes as live online sessions.',
     },
     sections: [
       {
@@ -521,7 +522,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: 'Compare options · Classroom and online',
-      lead: 'There are two routes into clinical data management here: a focused CDM programme, or the PG diploma in clinical research where CDM is one of seven modules. This page compares them so you can pick the right course.',
+      lead: 'Clinical data management courses here follow two routes: a focused CDM programme, or the PG diploma in clinical research where CDM is one of seven modules. This page compares them so you can pick the right course.',
     },
     sections: [
       {
@@ -564,7 +565,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: 'Drug safety · Pune and live online',
-      lead: 'Pharmacovigilance is the monitoring of medicine safety after and during trials. These courses teach you how adverse events are reported, processed and assessed, and give you sample safety cases to practise on.',
+      lead: 'Pharmacovigilance is the monitoring of medicine safety during and after trials. Pharmacovigilance courses teach you how adverse events are reported, processed and assessed, and give you sample safety cases to practise on.',
     },
     sections: [
       {
@@ -693,7 +694,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: 'Live online · Join from anywhere',
-      lead: 'You can learn pharmacovigilance online in live sessions led by a trainer, so you can ask questions as you go. The content matches the classroom programme in Pune.',
+      lead: 'Pharmacovigilance training online runs as live sessions led by a trainer, so you can ask questions as you go. The content matches the classroom programme in Pune.',
     },
     sections: [
       {
@@ -736,7 +737,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: 'Baner, Pune',
-      lead: 'Pharmacovigilance is taught in a classroom at the HR Remedy India training centre in Baner, Pune. Learners who cannot travel can join the same programme as live online sessions.',
+      lead: 'Pharmacovigilance courses in Pune are taught in a classroom at the HR Remedy India training centre in Baner. Learners who cannot travel can join the same programme as live online sessions.',
     },
     sections: [
       {
@@ -837,7 +838,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: 'Baner, Pune',
-      lead: 'If you want to learn medical coding in Pune, you can attend classroom sessions at the HR Remedy India training centre in Baner, or join the same course as live online sessions.',
+      lead: 'The medical coding course in Pune is taught in classroom sessions at the HR Remedy India training centre in Baner. You can also join the same course as live online sessions.',
     },
     sections: [
       {
@@ -922,7 +923,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: 'Choosing an institute · Pune',
-      lead: 'A medical coding institute should give you a written syllabus, real practice and an honest description of what happens after the course. This page lists what to check and shows what HR Remedy India offers in Baner, Pune.',
+      lead: 'A medical coding institute in Pune should give you a written syllabus, real practice and an honest description of what happens after the course. This page lists what to check and shows what HR Remedy India offers in Baner, Pune.',
     },
     sections: [
       {
@@ -967,4 +968,5 @@ export const KEYWORD_REDIRECTS: { source: string; destination: string; keyword: 
 
 // The HR clusters live in their own file; every consumer (route, sitemap, category links, tests) reads these two lists.
 KEYWORD_PAGES.push(...HR_KEYWORD_PAGES, ...EXACT_KEYWORD_PAGES);
+for (const p of KEYWORD_PAGES) if (DEPTH_SECTIONS[p.path]) p.sections.push(DEPTH_SECTIONS[p.path]);
 KEYWORD_REDIRECTS.push(...HR_KEYWORD_REDIRECTS);

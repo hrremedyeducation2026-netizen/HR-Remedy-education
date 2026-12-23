@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES, EXACT_KEYWORD_PAGES, KEYWORD_PAGES, KEYWORD_REDIRECTS, LANDING_PAGES, MOVED_LANDINGS, PILLAR_PAGES, PILLAR_VARIANT_REDIRECTS, PROGRAMMES } from '@hrri/content';
+import { CATEGORIES, DEPTH_SECTIONS, EXACT_KEYWORD_PAGES, KEYWORD_PAGES, KEYWORD_REDIRECTS, LANDING_PAGES, MOVED_LANDINGS, PILLAR_PAGES, PILLAR_VARIANT_REDIRECTS, PROGRAMMES } from '@hrri/content';
 
 /**
  * The 77 keywords of the HR (40) and clinical research (37) sheets. Each owns one page whose slug, H1 and SEO title are
@@ -112,6 +112,17 @@ describe('keyword landing pages', () => {
     expect(sources.size).toBe(redirects.length);
     for (const url of Object.values(TARGETS)) expect(sources.has(url), url).toBe(false);
     for (const r of redirects) expect(owners.has(r.destination), r.source).toBe(true);
+  });
+
+  it('opens every keyword page with the exact keyword and gives it a full page of copy', () => {
+    for (const [kw, url] of Object.entries(TARGETS)) {
+      const p = LANDING_PAGES.find((x) => x.path === url);
+      if (!p) continue; // the area hub is a category page
+      expect(p.hero.lead.toLowerCase(), url).toContain(kw);
+      const copy = [p.hero.lead, ...p.sections.flatMap((s) => [s.heading, ...s.body, ...(s.bullets ?? [])]), ...p.faqs.flatMap((f) => [f.q, f.a])].join(' ');
+      expect(copy.split(/\s+/).length, url).toBeGreaterThanOrEqual(280);
+    }
+    for (const path of Object.keys(DEPTH_SECTIONS)) expect(Object.values(TARGETS)).toContain(path);
   });
 
   it('does not reuse body copy between the exact-keyword pages', () => {

@@ -116,7 +116,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: 'Classroom HR courses · Baner, Pune',
-      lead: 'If you want to learn HR in a Pune classroom, every HR programme here runs from the training centre in Baner, with weekday batches for freshers and weekend batches for working professionals. This page covers where the classes are held, which courses you can take and how a classroom batch works.',
+      lead: 'HR courses in Pune are taught face to face here: every HR programme runs from the training centre in Baner, with weekday batches for freshers and weekend batches for working professionals. This page covers where the classes are held, which courses you can take and how a classroom batch works.',
     },
     sections: [
       {
@@ -181,7 +181,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: 'Choosing where to learn HR · Baner, Pune',
-      lead: 'Most HR institutes in Pune teach the same topics, so the difference lies in how they teach and what support you get afterwards. This page gives you a checklist for comparing HR training institutes, and the facts about this institute so you can apply the checklist to it.',
+      lead: 'Almost every HR training institute in Pune teaches the same topics, so the difference lies in how they teach and what support you get afterwards. This page gives you a checklist for comparing HR training institutes, and the facts about this institute so you can apply the checklist to it.',
     },
     sections: [
       {
@@ -247,7 +247,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: 'Live online · Anywhere in India',
-      lead: 'Online HR classes here are live sessions with a trainer, not a library of pre-recorded videos. You join from home, work on the same assignments as the Pune classroom and get recordings and doubt-resolution sessions to catch up.',
+      lead: 'HR training online classes here are live sessions with a trainer, not a library of pre-recorded videos. You join from home, work on the same assignments as the Pune classroom and get recordings and doubt-resolution sessions to catch up.',
     },
     sections: [
       {
@@ -301,7 +301,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: 'Specialist HR certifications · Classroom or online',
-      lead: 'An HR certification course teaches one HR specialism in depth and ends with a certificate you can show an employer. This page compares the six master certifications, explains what the certificate is and is not, and helps you choose by the role you want.',
+      lead: 'HR certification courses each teach one HR specialism in depth and end with a certificate you can show an employer. This page compares the six master certifications, explains what the certificate is and is not, and helps you choose by the role you want.',
     },
     sections: [
       {
@@ -512,7 +512,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: 'Live online · Certificate on completion',
-      lead: 'If you want an HR analytics certification without travelling to a classroom, the Master Certification in HR Analytics runs as live online classes. You build the same Excel dashboards and Power BI reports as the Pune batch and receive the same completion certificate.',
+      lead: 'If you want an HR analytics certification course online, without travelling to a classroom, the Master Certification in HR Analytics runs as live online classes. You build the same Excel dashboards and Power BI reports as the Pune batch and receive the same completion certificate.',
     },
     sections: [
       {
@@ -561,7 +561,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: 'HR records and compliance · Pune and live online',
-      lead: 'An HR audit checks whether an organisation’s HR policies, records and compliance work as intended, and finds gaps before they become disputes or penalties. This course, the Master Certification in HR Audit, teaches you to plan an audit, review records and write a report with prioritised findings.',
+      lead: 'An HR audit checks whether an organisation’s HR policies, records and compliance work as intended, and finds gaps before they become disputes or penalties. This HR audit course, the Master Certification in HR Audit, teaches you to plan an audit, review records and write a report with prioritised findings.',
     },
     sections: [
       {
@@ -619,7 +619,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: 'Classroom HR audit training · Baner, Pune',
-      lead: 'The HR audit course runs as classroom training in Baner for learners who prefer to work through audit files in the room with a trainer. You review sample employee records and statutory registers, log findings and write a full HR audit report.',
+      lead: 'The HR audit course in Pune runs as classroom training in Baner for learners who prefer to work through audit files in the room with a trainer. You review sample employee records and statutory registers, log findings and write a full HR audit report.',
     },
     sections: [
       {

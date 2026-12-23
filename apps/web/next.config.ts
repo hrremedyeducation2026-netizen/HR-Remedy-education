@@ -106,7 +106,7 @@ const config: NextConfig = {
       { source: '/practical-training/category/human-resources', destination: '/training/hr', permanent: true },
       { source: '/practical-training/category/pharmaceutical-training', destination: '/training/pharmaceutical', permanent: true },
       { source: '/practical-training/category/:cat', destination: '/training/:cat', permanent: true },
-      { source: '/batches', destination: '/upcoming-batches', permanent: true },
+      { source: '/batches', destination: '/counselling', permanent: true },
       { source: '/enquiry', destination: '/contact', permanent: true },
       { source: '/find-your-career-path', destination: '/free-student-tools/career-path-finder', permanent: true },
       { source: '/career-explorer', destination: '/free-student-tools/career-path-finder', permanent: true },
@@ -157,7 +157,9 @@ const config: NextConfig = {
       { source: '/hr-audit-training', destination: '/training/hr-audit-training', permanent: true },
       { source: '/certified-hr-auditor-course', destination: '/training/certified-hr-auditor-course', permanent: true },
     ];
-    return [...legacy, ...(await loadRedirects())];
+    // A CMS redirect may not repeat a rule above, nor take a visitor away from a page a rule above points to.
+    const taken = new Set(legacy.flatMap((r) => [r.source, r.destination]));
+    return [...legacy, ...(await loadRedirects()).filter((r) => !taken.has(r.source))];
   },
   async headers() {
     const h: { source: string; headers: { key: string; value: string }[]; has?: { type: 'cookie'; key: string }[] }[] = [{ source: '/:path*', headers: securityHeaders }];

@@ -3,6 +3,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { getLandingPage } from '@hrri/content';
 import { dbMessage, staffFor, type Staff } from '@/lib/admin/auth';
 import { isStaffRole, type StaffRole } from '@/lib/admin/permissions';
 import { ALLOWED_MIME, EXT, FOLDERS, inspectUpload, isFolder, MAX_BYTES, safeFileStem } from '@/lib/media/inspect';
@@ -89,6 +90,7 @@ export async function saveRedirectAction(fd: FormData) {
   const destination = str(fd, 'destination', 500);
   const code = Number(fd.get('code'));
   if (![301, 302, 307, 308].includes(code)) go('/admin/seo', { error: 'Choose a redirect type.' });
+  if (getLandingPage(source)?.status === 'published') go('/admin/seo', { error: 'That address is a live page of its own, so it cannot be redirected.' });
   const { error } = await staff.db.from('redirects').insert({ source_path: source, destination, status_code: code, reason: str(fd, 'reason', 200) || null, created_by: staff.id });
   if (error) go('/admin/seo', { error: dbMessage(error, 'The redirect could not be saved.') });
   revalidateTag('cms', { expire: 0 });

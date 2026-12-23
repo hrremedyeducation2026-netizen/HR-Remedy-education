@@ -111,6 +111,18 @@ export const LANDING_PAGES: LandingPage[] = [
           'The Pune programme explains how each of these roles fits into the life of a clinical trial, so you can choose a direction before you specialise.',
         ],
       },
+      {
+        heading: 'Matching your degree to a role',
+        body: [
+          'A pharmacy degree fits naturally with drug safety and regulatory work, because you already know how medicines are named, dosed and classified. Nursing and clinical backgrounds help in trial coordination, where you deal with participants and hospital staff.',
+          'Life-science and biotechnology graduates often move towards data management, coding or medical writing. None of these is a rule. Use the theory phase to try each area, note which exercises you finish without being pushed, and use that when you choose where to apply in Pune.',
+        ],
+      },
+      {
+        heading: 'What to bring to your first visit',
+        body: ['A short visit to the Baner centre is more useful if you come prepared.'],
+        bullets: ['Your degree or latest mark sheets, so that eligibility can be checked', 'Two or three job adverts that interest you', 'The days and hours you could attend', 'Questions about the practical phase, the fee and the certificate'],
+      },
       { heading: 'Classroom and practical phase', body: [VENUE, 'The official programme describes a theory phase followed by a practical phase. The training desk confirms in writing where and how the practical phase runs for your batch.'] },
     ],
     faqs: [

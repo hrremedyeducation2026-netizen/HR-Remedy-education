@@ -5,8 +5,10 @@ import {
   getArticle,
   getLandingPage,
   HOME_FAQS,
+  KEYWORD_PAGES,
   LANDING_PAGES,
   MOVED_LANDINGS,
+  PILLAR_PAGES,
   ORGANIZATIONS,
   PROGRAMMES,
   STUDENT_TOOLS,
@@ -113,46 +115,17 @@ const OLD_SEO: Record<string, string> = {
   'Medical Coding Course in Pune – Practical Training': 'Medical Coding Training',
   'Regulatory Affairs Course – Pharma Regulatory Training': 'Regulatory Affairs Training',
   'Medical Writing Course – Clinical & Scientific Writing': 'Medical Writing Training',
-  // Keyword landing pages: the title is the keyword.
-  'PG Diploma in Clinical Research: Syllabus & Eligibility': 'PG Diploma in Clinical Research',
-  'Diploma in Clinical Research: PG Diploma vs Short Courses': 'Diploma in Clinical Research',
-  'Clinical Research Courses: Compare All 7 Programmes': 'Clinical Research Courses',
-  'Clinical Research Course in Pune: Classroom & Online': 'Clinical Research Course in Pune',
-  'Clinical Research Institute in Pune: What to Check': 'Clinical Research Institute',
-  'Best Clinical Research Institute in India: How to Judge': 'Best Clinical Research Institute in India',
-  'Clinical Research Certification: What You Receive': 'Clinical Research Certification',
-  'Clinical Data Management Course: Modules & Eligibility': 'Clinical Data Management Course',
-  'Clinical Data Management: What It Is and How It Works': 'Clinical Data Management',
-  'Clinical Data Management Courses: Ways to Learn CDM': 'Clinical Data Management Courses',
-  'Pharmacovigilance Courses: Drug Safety Training': 'Pharmacovigilance Courses',
-  'Pharmacovigilance Certificate Course: What You Get': 'Pharmacovigilance Certificate Course',
-  'Pharmacovigilance Course with Placement Assistance': 'Pharmacovigilance Course with Placement',
-  'Pharmacovigilance Training Online: Live Sessions': 'Pharmacovigilance Training Online',
-  'Pharmacovigilance Courses in Pune: Baner Classroom': 'Pharmacovigilance Courses in Pune',
-  'Medical Coding Course: MedDRA, WHODD & Practice': 'Medical Coding Course',
-  'Medical Coding Course in Pune: Classes in Baner': 'Medical Coding Course in Pune',
-  'Medical Coding Classes Online: Live Trainer Sessions': 'Medical Coding Classes Online',
-  'Medical Coding Institute in Pune: What to Look For': 'Medical Coding Institute in Pune',
-  'HR Courses: Foundation, Diploma & Specialist Options': 'HR Courses',
-  'HR Courses in Pune: Classroom Batches in Baner': 'HR Courses in Pune',
-  'HR Training Institute in Pune: How to Choose One': 'HR Training Institute in Pune',
-  'HR Training Online Classes: Live Sessions & Practice': 'HR Training Online Classes',
-  'HR Certification Courses: Master Certifications Compared': 'HR Certification Courses',
-  'PG Diploma in HR: Modules, Eligibility & Duration': 'PG Diploma in HR',
-  'HR Analytics Course: HR Metrics, Excel & Power BI': 'HR Analytics Course',
-  'HR Analytics Certification Course Online: Live Classes': 'HR Analytics Certification Course Online',
-  'HR Audit Course: Audit Steps, Tools & Reports': 'HR Audit Course',
-  'HR Audit Course in Pune: Classroom Training in Baner': 'HR Audit Course in Pune',
-  'HR Practical Training in Pune & Online': 'HR Practical Training',
-  'Clinical Research Course & Practical Training': 'Clinical Research Course',
 };
 const exactText = (v: string) => OLD_SEO[v?.replace(/\s*\|\s*HR Remedy(?: India)?\s*$/i, '')] ?? v;
+/** The clinical research area page owns the keyword "clinical research programmes": its title and H1 are fixed too. */
+const lockHub = (c: TrainingCategory): TrainingCategory => (c.slug === 'clinical-research' ? { ...c, seo: { ...c.seo, title: HUB_KEYWORD, h1: HUB_KEYWORD } } : c);
+const HUB_KEYWORD = 'Clinical Research Programmes';
 const exactSeo = <T extends { seo: { title: string; h1: string } }>(x: T): T => (x.seo ? { ...x, seo: { ...x.seo, title: exactText(x.seo.title), h1: exactText(x.seo.h1) } } : x);
 
 export async function getCatalogue(): Promise<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }> {
   if (await fromCms()) {
     const c = await cmsOrThrow(cmsCatalogue());
-    return { categories: c.categories.map(exactSeo), programmes: withThumbnails(c.programmes).map(exactSeo) };
+    return { categories: c.categories.map(exactSeo).map(lockHub), programmes: withThumbnails(c.programmes).map(exactSeo) };
   }
   const r = await api<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }>('/catalogue', ['catalogue']);
   if (r?.categories?.length) return r;
@@ -212,9 +185,25 @@ export async function getUpcomingBatches(): Promise<BatchView[]> {
 }
 
 const movedTo = (path: string) => MOVED_LANDINGS.find((m) => m.source === path)?.destination;
-/** CMS landing pages. Rows of pages that moved stay in the database but are no longer addresses; links to them follow the move. */
-const cmsLandings = async () =>
-  (await cmsOrThrow(cmsLandingPages())).filter((p) => !movedTo(p.path)).map((p) => ({ ...exactSeo(p), related: p.related?.map((r) => movedTo(r) ?? r) }));
+const KEYWORD_LANDINGS = new Map([...PILLAR_PAGES, ...KEYWORD_PAGES].map((p) => [p.path, p]));
+/** The keyword rows were imported into the CMS up to this day and not edited since; a later date is a staff edit. */
+const KEYWORD_IMPORT_DAY = '2026-12-22';
+
+/**
+ * CMS landing pages. Rows of pages that moved stay in the database but are no longer addresses; links to them follow the move.
+ * Keyword pages: the SEO title and the H1 are the exact keyword and always come from the repository, whatever the CMS holds.
+ * The rest of the page is the repository copy until staff publish an edit (or preview a draft); then the CMS copy is shown.
+ */
+const cmsLandings = async () => {
+  const [rows, preview] = await Promise.all([cmsOrThrow(cmsLandingPages()), isDraftPreview()]);
+  return rows
+    .filter((p) => !movedTo(p.path))
+    .map((p) => {
+      const repo = KEYWORD_LANDINGS.get(p.path);
+      if (repo && !preview && p.updatedAt <= KEYWORD_IMPORT_DAY) return repo;
+      return { ...p, ...(repo ? { seo: { ...p.seo, title: repo.seo.title, h1: repo.seo.h1 } } : {}), related: p.related?.map((r) => movedTo(r) ?? r) };
+    });
+};
 
 export async function getLanding(path: string): Promise<LandingPage | null> {
   if (await fromCms()) return (await cmsLandings()).find((p) => p.path === path) ?? null;

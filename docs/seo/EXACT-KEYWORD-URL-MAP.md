@@ -7,6 +7,11 @@ Date: 23 December 2026. Rule set by the owner: one keyword = one page. The slug,
 - `clinical research programmes` is the area hub. Its address is the parent of every clinical research course page, so it was not renamed.
 - To add a keyword: add one entry to `packages/content/src/landing-keywords-exact.ts` and one line to `tests/unit/keyword-pages.test.ts`.
 
+- Source list: `HR-Keywords-40-URLs.xlsx` (40) and `CR-Keywords-37-URLs.xlsx` (37). All 77 phrases are used as written. One spelling note: "managment" in the first source list was corrected to "management", as the owner's brief of 22 December 2026 asked.
+- The SEO title and the H1 of these pages always come from the repository. A CMS edit can change the rest of the page, not these two.
+- Pages that were short have one extra section each in `packages/content/src/landing-keywords-depth.ts`.
+- Every old address redirects in one step to the page of the same keyword (`apps/web/next.config.ts`, checked by `tests/unit/redirects.test.ts`).
+
 | No. | Keyword | Existing URL (before) | Required URL (now) | H1 and SEO title | Action |
 |---|---|---|---|---|---|
 | 1 | post graduate diploma in clinical research | `/post-graduate-diploma-in-clinical-research (redirect to /pg-diploma-in-clinical-research)` | `/training/post-graduate-diploma-in-clinical-research` | Post Graduate Diploma in Clinical Research | New page; old short URL redirects to it |
