@@ -54,7 +54,7 @@ test('contact details change on every page, in links and in structured data', as
   await open('shared-contact', 'contact');
   await inspector().getByLabel('Phone number').fill('+91 90000 11111');
   await publish();
-  for (const p of ['/', '/contact', '/training/hr/generalist', '/training/hr/pune']) await visitor(p, 'tel:+919000011111', '9921004643');
+  for (const p of ['/', '/contact', '/training/hr/generalist', '/training/hr-training-in-pune']) await visitor(p, 'tel:+919000011111', '9921004643');
   await visitor('/contact', '"telephone":"+919000011111"');
 });
 

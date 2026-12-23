@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { LandingPage } from '@hrri/shared';
 import { BRAND } from '@hrri/shared';
-import { CATEGORIES, PILLAR_PAGES, getLandingPage } from '@hrri/content';
+import { CATEGORIES, PILLAR_PAGES, getLandingPage, punePath } from '@hrri/content';
 import { EnquiryForm } from '../forms/EnquiryForm';
 import { ProgrammeCard } from '../programme/ProgrammeCard';
 import { Breadcrumbs } from '../seo/Breadcrumbs';
@@ -102,7 +102,7 @@ export async function LandingView({ page, programmes, crumbs }: { page: LandingP
               </Link>
             </li>
             <li>
-              <Link className="text-brand-700 underline" href={`/training/${page.categorySlug}/pune`}>
+              <Link className="text-brand-700 underline" href={punePath(page.categorySlug)}>
                 {CATEGORIES.find((c) => c.slug === page.categorySlug)?.shortName ?? ''} training in Pune (Baner classroom)
               </Link>
             </li>

@@ -11,7 +11,7 @@ const VENUE = 'Classroom batches run from the HR Remedy India training centre in
  */
 export const LANDING_PAGES: LandingPage[] = [
   {
-    path: '/training/hr/pune',
+    path: '/training/hr-training-in-pune',
     type: 'location',
     intent: 'local',
     location: 'pune',
@@ -19,9 +19,9 @@ export const LANDING_PAGES: LandingPage[] = [
     programmeSlugs: ['generalist', 'payroll', 'analytics', 'pg-diploma-hrm', 'hr-business-partner'],
     status: 'published',
     seo: {
-      title: 'HR Training in Pune – Practical HR Classes in Baner',
+      title: 'HR Training in Pune',
       description: 'Practical HR training in Pune since 2007: HR generalist, payroll, HR analytics and HRBP classes in Baner, with weekday and weekend batches. Talk to a counsellor.',
-      h1: 'HR training in Pune',
+      h1: 'HR Training in Pune',
       primaryKeyword: 'hr training in pune',
       secondaryKeywords: ['practical hr training in pune', 'hr certification in pune'],
     },
@@ -88,7 +88,7 @@ export const LANDING_PAGES: LandingPage[] = [
     updatedAt: UPDATED,
   },
   {
-    path: '/training/clinical-research/pune',
+    path: '/training/clinical-research-training-in-pune',
     type: 'location',
     intent: 'local',
     location: 'pune',
@@ -96,9 +96,9 @@ export const LANDING_PAGES: LandingPage[] = [
     programmeSlugs: ['pg-diploma-clinical-research', 'pharmacovigilance', 'clinical-data-management', 'medical-coding'],
     status: 'published',
     seo: {
-      title: 'Clinical Research Training in Pune – Baner Classroom',
+      title: 'Clinical Research Training in Pune',
       description: 'Clinical research training in Pune: trials, CDM, pharmacovigilance and medical coding in a Baner classroom, with a practical phase. For pharmacy and life-science graduates.',
-      h1: 'Clinical research training in Pune',
+      h1: 'Clinical Research Training in Pune',
       primaryKeyword: 'clinical research training in pune',
       secondaryKeywords: ['clinical research training in baner', 'clinical research practical training in pune'],
     },

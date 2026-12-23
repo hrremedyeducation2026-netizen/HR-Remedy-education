@@ -6,6 +6,7 @@ import {
   getLandingPage,
   HOME_FAQS,
   LANDING_PAGES,
+  MOVED_LANDINGS,
   ORGANIZATIONS,
   PROGRAMMES,
   STUDENT_TOOLS,
@@ -84,10 +85,74 @@ const THUMBNAILS = new Map(PROGRAMMES.filter((p) => p.thumbnail).map((p) => [`${
 const withThumbnails = <T extends { categorySlug: string; slug: string; thumbnail?: { src: string; alt: string } | null }>(ps: T[]): T[] =>
   ps.map((p) => (p.thumbnail === null ? { ...p, thumbnail: undefined } : p.thumbnail || !THUMBNAILS.has(`${p.categorySlug}/${p.slug}`) ? p : { ...p, thumbnail: THUMBNAILS.get(`${p.categorySlug}/${p.slug}`) }));
 
+/**
+ * SEO titles and H1s the CMS still stores from before the exact-keyword rule (2026-12-23), and what replaces them.
+ * Only these exact old values are replaced: any other title saved in the admin is shown as it is.
+ * shortcut: a code-side correction, remove once the CMS rows themselves have been updated.
+ */
+const OLD_SEO: Record<string, string> = {
+  'HR Practical Training & Certification': 'Practical HR Training',
+  'Practical HR training in Pune and online': 'Practical HR Training',
+  'Clinical Research Training & Certification': 'Clinical Research Programmes',
+  'Practical clinical research training': 'Clinical Research Programmes',
+  'HR Generalist Training in Pune – Practical & Online': 'HR Generalist Practical Training',
+  'PG Diploma in Human Resource Management | Practical HR': 'PG Diploma in Human Resource Management Syllabus',
+  'HR Analytics Training & Certification in Pune | Power BI': 'Master Certification in HR Analytics',
+  'HR Audit Training & Certification': 'Master Certification in HR Audit',
+  'Payroll Training in Pune – Advanced Payroll Certification': 'Master Certification in Advanced Payroll Management',
+  'Compensation and Benefits Certification | Total Rewards': 'Master Certification in Compensation and Benefits',
+  'Performance Management System (PMS) Certification': 'Master Certification in Performance Management System',
+  'HR Business Partner (HRBP) Certification in Pune': 'Master HR Business Partner Certification',
+  'Digital HR Training – HRMS and HR Technology Skills': 'Digital HR Training',
+  'AI in HR Training & Certification': 'AI in HR Certification',
+  'Global Payroll Certification – International Payroll': 'Global Payroll Certification Syllabus',
+  'PG Diploma in Clinical Research in Pune | Practical': 'PG Diploma in Clinical Research Syllabus',
+  'Clinical Trials Course – Clinical Research Coordinator': 'Clinical Trials Training',
+  'Clinical Data Management Course in Pune | CDM Training': 'Clinical Data Management Training',
+  'Pharmacovigilance Course in Pune | Drug Safety Training': 'Pharmacovigilance Training',
+  'Medical Coding Course in Pune – Practical Training': 'Medical Coding Training',
+  'Regulatory Affairs Course – Pharma Regulatory Training': 'Regulatory Affairs Training',
+  'Medical Writing Course – Clinical & Scientific Writing': 'Medical Writing Training',
+  // Keyword landing pages: the title is the keyword.
+  'PG Diploma in Clinical Research: Syllabus & Eligibility': 'PG Diploma in Clinical Research',
+  'Diploma in Clinical Research: PG Diploma vs Short Courses': 'Diploma in Clinical Research',
+  'Clinical Research Courses: Compare All 7 Programmes': 'Clinical Research Courses',
+  'Clinical Research Course in Pune: Classroom & Online': 'Clinical Research Course in Pune',
+  'Clinical Research Institute in Pune: What to Check': 'Clinical Research Institute',
+  'Best Clinical Research Institute in India: How to Judge': 'Best Clinical Research Institute in India',
+  'Clinical Research Certification: What You Receive': 'Clinical Research Certification',
+  'Clinical Data Management Course: Modules & Eligibility': 'Clinical Data Management Course',
+  'Clinical Data Management: What It Is and How It Works': 'Clinical Data Management',
+  'Clinical Data Management Courses: Ways to Learn CDM': 'Clinical Data Management Courses',
+  'Pharmacovigilance Courses: Drug Safety Training': 'Pharmacovigilance Courses',
+  'Pharmacovigilance Certificate Course: What You Get': 'Pharmacovigilance Certificate Course',
+  'Pharmacovigilance Course with Placement Assistance': 'Pharmacovigilance Course with Placement',
+  'Pharmacovigilance Training Online: Live Sessions': 'Pharmacovigilance Training Online',
+  'Pharmacovigilance Courses in Pune: Baner Classroom': 'Pharmacovigilance Courses in Pune',
+  'Medical Coding Course: MedDRA, WHODD & Practice': 'Medical Coding Course',
+  'Medical Coding Course in Pune: Classes in Baner': 'Medical Coding Course in Pune',
+  'Medical Coding Classes Online: Live Trainer Sessions': 'Medical Coding Classes Online',
+  'Medical Coding Institute in Pune: What to Look For': 'Medical Coding Institute in Pune',
+  'HR Courses: Foundation, Diploma & Specialist Options': 'HR Courses',
+  'HR Courses in Pune: Classroom Batches in Baner': 'HR Courses in Pune',
+  'HR Training Institute in Pune: How to Choose One': 'HR Training Institute in Pune',
+  'HR Training Online Classes: Live Sessions & Practice': 'HR Training Online Classes',
+  'HR Certification Courses: Master Certifications Compared': 'HR Certification Courses',
+  'PG Diploma in HR: Modules, Eligibility & Duration': 'PG Diploma in HR',
+  'HR Analytics Course: HR Metrics, Excel & Power BI': 'HR Analytics Course',
+  'HR Analytics Certification Course Online: Live Classes': 'HR Analytics Certification Course Online',
+  'HR Audit Course: Audit Steps, Tools & Reports': 'HR Audit Course',
+  'HR Audit Course in Pune: Classroom Training in Baner': 'HR Audit Course in Pune',
+  'HR Practical Training in Pune & Online': 'HR Practical Training',
+  'Clinical Research Course & Practical Training': 'Clinical Research Course',
+};
+const exactText = (v: string) => OLD_SEO[v?.replace(/\s*\|\s*HR Remedy(?: India)?\s*$/i, '')] ?? v;
+const exactSeo = <T extends { seo: { title: string; h1: string } }>(x: T): T => (x.seo ? { ...x, seo: { ...x.seo, title: exactText(x.seo.title), h1: exactText(x.seo.h1) } } : x);
+
 export async function getCatalogue(): Promise<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }> {
   if (await fromCms()) {
     const c = await cmsOrThrow(cmsCatalogue());
-    return { ...c, programmes: withThumbnails(c.programmes) };
+    return { categories: c.categories.map(exactSeo), programmes: withThumbnails(c.programmes).map(exactSeo) };
   }
   const r = await api<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }>('/catalogue', ['catalogue']);
   if (r?.categories?.length) return r;
@@ -146,8 +211,13 @@ export async function getUpcomingBatches(): Promise<BatchView[]> {
   return getBatches();
 }
 
+const movedTo = (path: string) => MOVED_LANDINGS.find((m) => m.source === path)?.destination;
+/** CMS landing pages. Rows of pages that moved stay in the database but are no longer addresses; links to them follow the move. */
+const cmsLandings = async () =>
+  (await cmsOrThrow(cmsLandingPages())).filter((p) => !movedTo(p.path)).map((p) => ({ ...exactSeo(p), related: p.related?.map((r) => movedTo(r) ?? r) }));
+
 export async function getLanding(path: string): Promise<LandingPage | null> {
-  if (await fromCms()) return (await cmsOrThrow(cmsLandingPages())).find((p) => p.path === path) ?? null;
+  if (await fromCms()) return (await cmsLandings()).find((p) => p.path === path) ?? null;
   const r = await api<{ page: LandingPage }>(`/seo-page?path=${encodeURIComponent(path)}`, ['seo-pages']);
   if (r) return r.page;
   if (r === null) return null;
@@ -156,7 +226,7 @@ export async function getLanding(path: string): Promise<LandingPage | null> {
 }
 
 export async function getLandingPages(): Promise<LandingPage[]> {
-  if (await fromCms()) return cmsOrThrow(cmsLandingPages());
+  if (await fromCms()) return cmsLandings();
   return published(LANDING_PAGES);
 }
 

@@ -34,10 +34,10 @@ export const CATEGORIES: TrainingCategory[] = [
     order: 1,
     officialUrl: `${OFFICIAL}hr-training-courses-in-pune/`,
     seo: {
-      title: 'HR Courses & Certifications in Pune',
+      title: 'Practical HR Training',
       description:
         'Practical HR training since 2007: HR generalist, payroll, HR analytics, HR audit and HRBP certification. Classroom in Pune or live online. Talk to a counsellor.',
-      h1: 'HR courses and certifications',
+      h1: 'Practical HR Training',
       // "hr courses" and "hr certification courses" now have their own keyword pages; the live CMS copy already uses this primary.
       primaryKeyword: 'practical hr training',
       secondaryKeywords: ['online hr training in india', 'hr courses with placement assistance'],
@@ -106,10 +106,10 @@ export const CATEGORIES: TrainingCategory[] = [
     order: 3,
     officialUrl: `${OFFICIAL}post-graduate-diploma-in-clinical-research/`,
     seo: {
-      title: 'Clinical Research Programmes & Specialisations',
+      title: 'Clinical Research Programmes',
       description:
         'Practical clinical research training: clinical trials, CDM, pharmacovigilance, medical coding, regulatory affairs and medical writing. Pune classroom or online.',
-      h1: 'Clinical research programmes and specialisations',
+      h1: 'Clinical Research Programmes',
       primaryKeyword: 'clinical research programmes',
       secondaryKeywords: ['clinical research specialisations', 'pharmacovigilance and medical coding courses'],
     },

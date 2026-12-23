@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { CATEGORIES, KEYWORD_PAGES, PILLAR_PAGES } from '@hrri/content';
+import { CATEGORIES, KEYWORD_PAGES, LANDING_PAGES, PILLAR_PAGES, punePath } from '@hrri/content';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
 import { Accordion, Crumbs, Photo } from '@/components/proto/ui';
@@ -13,6 +13,7 @@ import { buildMetadata, itemListJsonLd } from '@/lib/seo';
 import { photo } from '@/lib/site';
 import { fillDeep, getSharedCopy } from '@/lib/cms/visual/server';
 import { redirectOrNotFound } from '@/lib/cms/redirects';
+import { PillarPage, pillarMetadata } from '@/lib/pillar-route';
 
 export const revalidate = 300;
 
@@ -33,12 +34,17 @@ const CAT_ACCENT: Partial<Record<string, PaperVariant>> = {
 };
 export const dynamicParams = true;
 
+/** Exact-keyword landing pages share this segment with the training areas: /training/<keyword>. */
+const keywordPage = (slug: string) => LANDING_PAGES.find((p) => p.status === 'published' && p.path === `/training/${slug}`);
+
 export function generateStaticParams() {
-  return CATEGORIES.filter((c) => c.status === 'published').map((c) => ({ category: c.slug }));
+  const keywords = LANDING_PAGES.filter((p) => p.status === 'published' && /^\/training\/[^/]+$/.test(p.path)).map((p) => ({ category: p.path.slice('/training/'.length) }));
+  return [...CATEGORIES.filter((c) => c.status === 'published').map((c) => ({ category: c.slug })), ...keywords];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
+  if (keywordPage(category)) return pillarMetadata(`/training/${category}`);
   const data = await getCategoryPage(category);
   if (!data) return {};
   const c = data.category;
@@ -47,6 +53,8 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
+  const kw = keywordPage(category);
+  if (kw) return <PillarPage path={kw.path} name={kw.seo.h1} parents={[{ name: 'Practical training', path: '/training' }]} />;
   const [data, catalogue, labels] = await Promise.all([getCategoryPage(category), getCatalogue(), getSharedCopy('shared-training')]);
   if (!data) return redirectOrNotFound(`/training/${category}`);
   const { category: c, programmes } = data;
@@ -121,7 +129,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           <div className="section-head">
             <h2 id="p-h">{t.programmesHeading}</h2>
             <p>
-              {t.programmesText} <Link href={`${path}/pune`}>{t.puneLink}</Link>.
+              {t.programmesText} <Link href={punePath(c.slug)}>{t.puneLink}</Link>.
             </p>
           </div>
           <div className="grid g3">

@@ -1,12 +1,13 @@
 import type { LandingPage } from '@hrri/shared';
+import { EXACT_KEYWORD_PAGES } from './landing-keywords-exact';
 import { HR_KEYWORD_PAGES, HR_KEYWORD_REDIRECTS } from './landing-keywords-hr';
 
 const UPDATED = '2026-12-21';
 
 /**
  * Keyword landing pages for the clinical research, clinical data management, pharmacovigilance and medical
- * coding clusters (25 target keywords, see docs/seo/KEYWORD-MAP.md). One URL per distinct search intent: pure
- * singular/plural or synonym pairs are 301 redirects to the stronger page (KEYWORD_REDIRECTS), never thin copies.
+ * coding clusters (25 target keywords, see docs/seo/KEYWORD-MAP.md). One keyword = one page:
+ * keywords added later live in landing-keywords-exact.ts. The SEO title and the H1 are the exact keyword.
  * Facts come only from the published programme records: no fees, no placement percentages, no job guarantees.
  * Brand rule: slugs, titles and descriptions carry no company name; the H1 is the keyword.
  */
@@ -30,7 +31,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['pg-diploma-clinical-research'],
     seo: {
-      title: 'PG Diploma in Clinical Research: Syllabus & Eligibility',
+      title: 'PG Diploma in Clinical Research',
       description: 'PG diploma in clinical research: seven modules from trials to medical coding, about 2 months of theory plus a practical phase. Pune or live online.',
       h1: 'PG Diploma in Clinical Research',
       primaryKeyword: 'pg diploma in clinical research',
@@ -45,7 +46,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
         heading: 'About the PG diploma in clinical research',
         body: [
           'Clinical research is the work of testing medicines and medical products on people in a safe, ethical and well-documented way. A post graduate diploma covers the whole picture, so you can choose a role afterwards instead of committing to one function on day one.',
-          'The programme is taught by HR Remedy India, a Pune training organisation founded in 2007. "PG diploma in clinical research" and "post graduate diploma in clinical research" are two spellings of the same programme, so both searches lead to this page.',
+          'The programme is taught by HR Remedy India, a Pune training organisation founded in 2007. "PG diploma in clinical research" and "post graduate diploma in clinical research" are two spellings of the same programme.',
         ],
       },
       {
@@ -87,7 +88,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     ],
     faqs: [
       { q: 'What is a PG diploma in clinical research?', a: 'It is a structured post graduate programme covering the main areas of clinical research: trials, data management, pharmacovigilance, regulatory affairs, medical writing and medical coding.' },
-      { q: 'Is "PG diploma in clinical research" the same as "post graduate diploma in clinical research"?', a: 'Yes. They are two ways of writing the same programme, and this page covers both.' },
+      { q: 'Is "PG diploma in clinical research" the same as "post graduate diploma in clinical research"?', a: 'Yes. They are two ways of writing the same programme.' },
       { q: 'How long is the PG diploma in clinical research?', a: 'It is published as about 2 months of theory followed by about 4 months of practical training. The training desk confirms the exact schedule for your batch.' },
       { q: 'Who can join the PG diploma in clinical research?', a: 'Usually life-science, pharmacy, nursing, medical and allied-health graduates. A counsellor confirms eligibility for your degree.' },
       { q: 'Can I study the PG diploma online?', a: 'Theory can be attended as live online sessions. The practical phase format is confirmed for each batch.' },
@@ -101,7 +102,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'informational',
     programmeSlugs: ['pg-diploma-clinical-research', 'clinical-trials', 'clinical-data-management', 'pharmacovigilance'],
     seo: {
-      title: 'Diploma in Clinical Research: PG Diploma vs Short Courses',
+      title: 'Diploma in Clinical Research',
       description: 'Diploma in clinical research explained: how the PG diploma differs from shorter single-area courses, who can join and how to choose between them.',
       h1: 'Diploma in Clinical Research',
       primaryKeyword: 'diploma in clinical research',
@@ -153,7 +154,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: CR_SLUGS,
     seo: {
-      title: 'Clinical Research Courses: Compare All 7 Programmes',
+      title: 'Clinical Research Courses',
       description: 'Compare the clinical research courses on offer: PG diploma, clinical trials, data management, pharmacovigilance, regulatory affairs, writing and coding.',
       h1: 'Clinical Research Courses',
       primaryKeyword: 'clinical research courses',
@@ -209,7 +210,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     location: 'pune',
     programmeSlugs: CR_SLUGS,
     seo: {
-      title: 'Clinical Research Course in Pune: Classroom & Online',
+      title: 'Clinical Research Course in Pune',
       description: 'Clinical research course in Pune: classroom batches in Baner or live online. PG diploma, trials, data management, pharmacovigilance and coding.',
       h1: 'Clinical Research Course in Pune',
       primaryKeyword: 'clinical research course in pune',
@@ -245,7 +246,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
       { q: 'Where is the clinical research course held in Pune?', a: 'Classroom batches run at the HR Remedy India training centre in Baner, Pune.' },
       { q: 'Are there weekend batches?', a: 'Batch timings change by programme and season, so the counsellor confirms what is open when you enquire.' },
       { q: 'Can I attend from outside Pune?', a: 'Yes. The same programmes run as live online sessions.' },
-      { q: 'Are "clinical research courses in Pune" and "clinical research course in Pune" different?', a: 'No. They describe the same offer, so this one page covers both.' },
+      { q: 'Are "clinical research courses in Pune" and "clinical research course in Pune" different?', a: 'No. They describe the same local training.' },
     ],
     related: ['/clinical-research-course', '/clinical-research-institute', '/pg-diploma-in-clinical-research', '/pharmacovigilance-courses-in-pune', '/medical-coding-course-in-pune'],
   }),
@@ -256,7 +257,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: CR_SLUGS,
     seo: {
-      title: 'Clinical Research Institute in Pune: What to Check',
+      title: 'Clinical Research Institute',
       description: 'How to choose a clinical research institute: the questions to ask, what to compare and what to expect from practical training in Pune or live online.',
       h1: 'Clinical Research Institute',
       primaryKeyword: 'clinical research institute',
@@ -311,7 +312,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['pg-diploma-clinical-research', 'clinical-trials', 'clinical-data-management', 'pharmacovigilance'],
     seo: {
-      title: 'Best Clinical Research Institute in India: How to Judge',
+      title: 'Best Clinical Research Institute in India',
       description: 'No ranking can name the best clinical research institute in India for everyone. Use this checklist to judge fit, then compare practical programmes.',
       h1: 'Best Clinical Research Institute in India',
       primaryKeyword: 'best clinical research institute in india',
@@ -365,7 +366,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['pg-diploma-clinical-research', 'clinical-trials', 'clinical-data-management', 'pharmacovigilance'],
     seo: {
-      title: 'Clinical Research Certification: What You Receive',
+      title: 'Clinical Research Certification',
       description: 'Clinical research certification explained: what the programme completion certificate is, what it is not, and how to pick a certificate programme.',
       h1: 'Clinical Research Certification',
       primaryKeyword: 'clinical research certification',
@@ -410,7 +411,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['clinical-data-management', 'pg-diploma-clinical-research'],
     seo: {
-      title: 'Clinical Data Management Course: Modules & Eligibility',
+      title: 'Clinical Data Management Course',
       description: 'Clinical data management course covering CRF design, validation checks, data queries and database lock. Classroom in Pune or live online.',
       h1: 'Clinical Data Management Course',
       primaryKeyword: 'clinical data management course',
@@ -458,7 +459,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'informational',
     programmeSlugs: ['clinical-data-management'],
     seo: {
-      title: 'Clinical Data Management: What It Is and How It Works',
+      title: 'Clinical Data Management',
       description: 'Clinical data management explained: the CDM lifecycle, case report forms, validation checks, queries and database lock, and how to start a career in it.',
       h1: 'Clinical Data Management',
       primaryKeyword: 'clinical data management',
@@ -512,7 +513,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['clinical-data-management', 'pg-diploma-clinical-research', 'pharmacovigilance'],
     seo: {
-      title: 'Clinical Data Management Courses: Ways to Learn CDM',
+      title: 'Clinical Data Management Courses',
       description: 'Ways to learn clinical data management: a standalone CDM programme or the PG diploma in clinical research. Compare both and see which suits you.',
       h1: 'Clinical Data Management Courses',
       primaryKeyword: 'clinical data management courses',
@@ -542,7 +543,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     ],
     faqs: [
       { q: 'Which clinical data management course should I choose?', a: 'The focused CDM programme if you want a data role; the PG diploma if you want to explore all clinical research areas first.' },
-      { q: 'Are "courses in clinical data management" and "clinical data management courses" different?', a: 'No. They are the same search, so this page covers both.' },
+      { q: 'Are "courses in clinical data management" and "clinical data management courses" different?', a: 'No. They describe the same subject.' },
       { q: 'Do the courses include practical work?', a: 'Yes. You practise on sample eCRFs and validation checks.' },
     ],
     related: ['/clinical-data-management-course', '/clinical-data-management', '/pg-diploma-in-clinical-research'],
@@ -555,7 +556,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['pharmacovigilance', 'pg-diploma-clinical-research', 'medical-coding'],
     seo: {
-      title: 'Pharmacovigilance Courses: Drug Safety Training',
+      title: 'Pharmacovigilance Courses',
       description: 'Pharmacovigilance courses in drug safety: adverse event reporting, case processing, narratives and signals. Classroom in Pune or live online.',
       h1: 'Pharmacovigilance Courses',
       primaryKeyword: 'pharmacovigilance courses',
@@ -599,7 +600,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['pharmacovigilance'],
     seo: {
-      title: 'Pharmacovigilance Certificate Course: What You Get',
+      title: 'Pharmacovigilance Certificate Course',
       description: 'Pharmacovigilance certificate course: modules, who can join and the programme completion certificate you receive. Classroom in Pune or live online.',
       h1: 'Pharmacovigilance Certificate Course',
       primaryKeyword: 'pharmacovigilance certificate course',
@@ -641,7 +642,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['pharmacovigilance'],
     seo: {
-      title: 'Pharmacovigilance Course with Placement Assistance',
+      title: 'Pharmacovigilance Course with Placement',
       description: 'Pharmacovigilance course with placement assistance: CV preparation, interview practice and job-portal guidance. What is offered and what is not promised.',
       h1: 'Pharmacovigilance Course with Placement',
       primaryKeyword: 'pharmacovigilance course with placement',
@@ -684,7 +685,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['pharmacovigilance'],
     seo: {
-      title: 'Pharmacovigilance Training Online: Live Sessions',
+      title: 'Pharmacovigilance Training Online',
       description: 'Pharmacovigilance training online as live sessions with a trainer: adverse event reporting, case processing and narratives. Join from anywhere in India.',
       h1: 'Pharmacovigilance Training Online',
       primaryKeyword: 'pharmacovigilance training online',
@@ -727,7 +728,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     location: 'pune',
     programmeSlugs: ['pharmacovigilance', 'pg-diploma-clinical-research'],
     seo: {
-      title: 'Pharmacovigilance Courses in Pune: Baner Classroom',
+      title: 'Pharmacovigilance Courses in Pune',
       description: 'Pharmacovigilance courses in Pune: classroom batches in Baner with a trainer, or live online. Adverse event reporting, case processing and narratives.',
       h1: 'Pharmacovigilance Courses in Pune',
       primaryKeyword: 'pharmacovigilance courses in pune',
@@ -770,7 +771,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['medical-coding', 'pg-diploma-clinical-research'],
     seo: {
-      title: 'Medical Coding Course: MedDRA, WHODD & Practice',
+      title: 'Medical Coding Course',
       description: 'Medical coding course covering anatomy, terminology, MedDRA and WHODD with mock tests. Classroom in Pune or live online.',
       h1: 'Medical Coding Course',
       primaryKeyword: 'medical coding course',
@@ -815,7 +816,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     faqs: [
       { q: 'What is medical coding?', a: 'Converting diagnoses, procedures, drugs and events into standard codes used for records, research and safety reporting.' },
       { q: 'What do I learn in this course?', a: 'Anatomy and terminology, MedDRA and its hierarchy, WHODD and practice through case studies and mock tests.' },
-      { q: 'Are "medical coding classes" and "medical coding course" different?', a: 'No. This page covers both searches.' },
+      { q: 'Are "medical coding classes" and "medical coding course" different?', a: 'No. Both lead to the same medical coding programme.' },
       { q: 'Is there an online version?', a: 'Yes. Theory runs as live online sessions.' },
     ],
     related: ['/medical-coding-course-in-pune', '/medical-coding-classes-online', '/medical-coding-institute-in-pune', '/pharmacovigilance-courses'],
@@ -828,7 +829,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     location: 'pune',
     programmeSlugs: ['medical-coding'],
     seo: {
-      title: 'Medical Coding Course in Pune: Classes in Baner',
+      title: 'Medical Coding Course in Pune',
       description: 'Medical coding course in Pune: MedDRA and WHODD with mock tests, taught in the Baner classroom or live online. Batches confirmed by a counsellor.',
       h1: 'Medical Coding Course in Pune',
       primaryKeyword: 'medical coding course in pune',
@@ -870,7 +871,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['medical-coding'],
     seo: {
-      title: 'Medical Coding Classes Online: Live Trainer Sessions',
+      title: 'Medical Coding Classes Online',
       description: 'Medical coding classes online in live sessions: MedDRA, WHODD, anatomy and terminology with mock tests. Join from anywhere in India.',
       h1: 'Medical Coding Classes Online',
       primaryKeyword: 'medical coding classes online',
@@ -913,7 +914,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     location: 'pune',
     programmeSlugs: ['medical-coding'],
     seo: {
-      title: 'Medical Coding Institute in Pune: What to Look For',
+      title: 'Medical Coding Institute in Pune',
       description: 'How to choose a medical coding institute in Pune: syllabus, practice, trainers and certificate, and what a Baner classroom course covers.',
       h1: 'Medical Coding Institute in Pune',
       primaryKeyword: 'medical coding institute in pune',
@@ -951,16 +952,19 @@ export const KEYWORD_PAGES: LandingPage[] = [
   }),
 ];
 
-/** Synonym and singular/plural variants that 301 to one stronger page, with the reason (see docs/seo/KEYWORD-MAP.md). */
-export const KEYWORD_REDIRECTS: { source: string; destination: string; keyword: string; reason: string }[] = [
-  { source: '/post-graduate-diploma-in-clinical-research', destination: '/pg-diploma-in-clinical-research', keyword: 'post graduate diploma in clinical research', reason: 'Same programme and intent as "pg diploma in clinical research"' },
-  { source: '/clinical-research-courses-pune', destination: '/clinical-research-course-in-pune', keyword: 'clinical research courses pune', reason: 'Same local intent as "clinical research course in pune"' },
-  { source: '/courses-in-clinical-data-management', destination: '/clinical-data-management-courses', keyword: 'courses in clinical data management', reason: 'Word-order variant of "clinical data management courses"' },
-  { source: '/medical-coding-classes-in-pune', destination: '/medical-coding-course-in-pune', keyword: 'medical coding classes in pune', reason: 'Same local intent as "medical coding course in pune"' },
-  { source: '/medical-coding-classes', destination: '/medical-coding-course', keyword: 'medical coding classes', reason: 'Same intent as "medical coding course"' },
-  { source: '/clinical-research-practical-training', destination: '/clinical-research-course', keyword: '(previous pillar URL)', reason: 'The clinical research pillar now lives at the keyword URL' },
+/** Former short addresses: each supplied keyword now has its own page at /training/<keyword>, and the old root address 301s to it. */
+export const KEYWORD_REDIRECTS: { source: string; destination: string; keyword: string }[] = [
+  { source: '/post-graduate-diploma-in-clinical-research', destination: '/training/post-graduate-diploma-in-clinical-research', keyword: 'post graduate diploma in clinical research' },
+  { source: '/clinical-research-courses-pune', destination: '/training/clinical-research-courses-pune', keyword: 'clinical research courses pune' },
+  { source: '/courses-in-clinical-data-management', destination: '/training/courses-in-clinical-data-management', keyword: 'courses in clinical data management' },
+  { source: '/medical-coding-classes-in-pune', destination: '/training/medical-coding-classes-in-pune', keyword: 'medical coding classes in pune' },
+  { source: '/medical-coding-classes', destination: '/training/medical-coding-classes', keyword: 'medical coding classes' },
+  { source: '/clinical-research-practical-training', destination: '/training/clinical-research-practical-training', keyword: 'clinical research practical training' },
+  { source: '/clinical-research-training', destination: '/training/clinical-research-training', keyword: 'clinical research training' },
+  { source: '/practical-clinical-research-training', destination: '/training/practical-clinical-research-training', keyword: 'practical clinical research training' },
+  { source: '/hr-training', destination: '/training/hr-training', keyword: 'hr training' },
 ];
 
 // The HR clusters live in their own file; every consumer (route, sitemap, category links, tests) reads these two lists.
-KEYWORD_PAGES.push(...HR_KEYWORD_PAGES);
+KEYWORD_PAGES.push(...HR_KEYWORD_PAGES, ...EXACT_KEYWORD_PAGES);
 KEYWORD_REDIRECTS.push(...HR_KEYWORD_REDIRECTS);

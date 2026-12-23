@@ -4,8 +4,8 @@ const UPDATED = '2026-12-22';
 
 /**
  * Keyword landing pages for the HR clusters (33 target keywords: general HR courses, PG diploma in HR, HR analytics
- * and HR audit; see docs/seo/HR-KEYWORD-MASTER-MAP.md). One URL per distinct search intent: synonym, plural and
- * word-order variants are 301 redirects to the page that owns the intent (HR_KEYWORD_REDIRECTS), never thin copies.
+ * and HR audit; see docs/seo/HR-KEYWORD-MASTER-MAP.md). One keyword = one page: the other
+ * HR keywords live in landing-keywords-exact.ts. The SEO title and the H1 are the exact keyword.
  * Facts come only from the published programme records and the contact settings: no fees, no durations that are
  * not published, no placement numbers, no accreditation. Brand rule: slugs, titles, descriptions and H1s carry no
  * company name; the H1 is the keyword.
@@ -35,7 +35,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['generalist', 'pg-diploma-hrm', 'payroll', 'analytics', 'audit', 'hr-business-partner', 'advanced-hr-practices'],
     seo: {
-      title: 'HR Courses: Foundation, Diploma & Specialist Options',
+      title: 'HR Courses',
       description: 'HR courses from foundation to specialist level: HR generalist, PG diploma, payroll, HR analytics, HR audit and HRBP. Compare them and choose the right one.',
       h1: 'HR Courses',
       primaryKeyword: 'hr courses',
@@ -78,7 +78,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       {
         heading: 'HR courses and HR classes: is there a difference?',
         body: [
-          'People search for "HR courses", "HR classes", "human resource courses" and "human resource classes" when they mean the same thing: a structured programme that teaches HR work. On this site they all lead to this page, and each programme page shows its own modules, mode and certificate.',
+          'People search for "HR courses", "HR classes", "human resource courses" and "human resource classes" when they mean the same thing: a structured programme that teaches HR work. Each programme page shows its own modules, mode and certificate.',
         ],
       },
       {
@@ -108,7 +108,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     location: 'pune',
     programmeSlugs: ['generalist', 'pg-diploma-hrm', 'payroll', 'analytics', 'audit', 'hr-business-partner'],
     seo: {
-      title: 'HR Courses in Pune: Classroom Batches in Baner',
+      title: 'HR Courses in Pune',
       description: 'HR courses in Pune at a Baner classroom: HR generalist, PG diploma in HRM, payroll, HR analytics and HR audit, with weekday and weekend batches.',
       h1: 'HR Courses in Pune',
       primaryKeyword: 'hr courses in pune',
@@ -163,7 +163,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       { q: 'Which HR course should I take in Pune as a fresher?', a: 'HR Generalist Practical Training. It covers the everyday work of an HR executive and is the usual first course.' },
       { q: 'Can I start in the classroom and continue online?', a: 'Ask a counsellor. Where the same programme runs in both modes, the training desk advises whether switching is possible for your batch.' },
     ],
-    related: ['/training/hr/pune', '/hr-training-institute-in-pune', '/hr-courses', '/hr-audit-course-in-pune', '/pg-diploma-in-hr'],
+    related: ['/training/hr-training-in-pune', '/hr-training-institute-in-pune', '/hr-courses', '/hr-audit-course-in-pune', '/pg-diploma-in-hr'],
   }),
 
   page({
@@ -173,7 +173,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     location: 'pune',
     programmeSlugs: ['generalist', 'pg-diploma-hrm', 'analytics', 'hr-business-partner'],
     seo: {
-      title: 'HR Training Institute in Pune: How to Choose One',
+      title: 'HR Training Institute in Pune',
       description: 'Choosing an HR training institute in Pune: what to check before you enrol, the questions to ask, and what this Baner institute offers since 2007.',
       h1: 'HR Training Institute in Pune',
       primaryKeyword: 'hr training institute in pune',
@@ -229,7 +229,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       { q: 'Since when has the institute been training HR learners?', a: 'HR Remedy India was founded in Pune in 2007.' },
       { q: 'Does the institute guarantee a job?', a: 'No. It gives placement assistance: CV preparation, interview practice and job-portal guidance.' },
     ],
-    related: ['/hr-courses-in-pune', '/training/hr/pune', '/hr-practical-training', '/hr-certification-courses'],
+    related: ['/hr-courses-in-pune', '/training/hr-training-in-pune', '/hr-practical-training', '/hr-certification-courses'],
   }),
 
   page({
@@ -239,7 +239,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     location: null,
     programmeSlugs: ['generalist', 'pg-diploma-hrm', 'analytics', 'payroll', 'ai-in-hr'],
     seo: {
-      title: 'HR Training Online Classes: Live Sessions & Practice',
+      title: 'HR Training Online Classes',
       description: 'HR training online classes as live sessions with recorded support: payroll in Excel, job-portal sourcing and HR analytics practice from anywhere in India.',
       h1: 'HR Training Online Classes',
       primaryKeyword: 'hr training online classes',
@@ -293,7 +293,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['analytics', 'audit', 'payroll', 'compensation-benefits', 'performance-management', 'hr-business-partner', 'advanced-hr-practices'],
     seo: {
-      title: 'HR Certification Courses: Master Certifications Compared',
+      title: 'HR Certification Courses',
       description: 'HR certification courses in payroll, HR analytics, HR audit, compensation, performance management and HRBP. What each covers and what the certificate means.',
       h1: 'HR Certification Courses',
       primaryKeyword: 'hr certification courses',
@@ -361,7 +361,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['pg-diploma-hrm'],
     seo: {
-      title: 'PG Diploma in HR: Modules, Eligibility & Duration',
+      title: 'PG Diploma in HR',
       description: 'PG diploma in HR with ten modules, from HR basics and payroll to analytics, audit and HRBP, published as nine months. Classroom in Pune or live online.',
       h1: 'PG Diploma in HR',
       primaryKeyword: 'pg diploma in hr',
@@ -375,7 +375,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       {
         heading: 'One programme, several names',
         body: [
-          '"PG diploma in HR", "post graduate diploma in HR", "PG diploma in HRM" and "post graduate diploma in human resource management" all describe the same kind of programme. Here it is the PG Diploma in Human Resource Management, and all those searches lead to this page.',
+          '"PG diploma in HR", "post graduate diploma in HR", "PG diploma in HRM" and "post graduate diploma in human resource management" all describe the same kind of programme. Here it is the PG Diploma in Human Resource Management.',
         ],
       },
       {
@@ -423,7 +423,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     ],
     faqs: [
       { q: 'How long is the PG diploma in HR?', a: 'It is published as nine months. The training desk confirms the schedule for your batch.' },
-      { q: 'Is a PG diploma in HRM the same as a PG diploma in HR?', a: 'Yes. They are two names for the same kind of programme, and this page covers both.' },
+      { q: 'Is a PG diploma in HRM the same as a PG diploma in HR?', a: 'Yes. They are two names for the same kind of programme.' },
       { q: 'Who can join the PG diploma in HR?', a: 'Graduates and postgraduates, with or without an MBA, and professionals moving into HR. A counsellor confirms eligibility.' },
       { q: 'Is the PG diploma accredited or a university degree?', a: 'No. You receive a programme completion certificate from HR Remedy India after the training and assessments.' },
       { q: 'Can I study the PG diploma in HR online?', a: 'Yes, as live online sessions with recorded session support, or in the classroom in Baner, Pune.' },
@@ -438,7 +438,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['analytics', 'advanced-hr-practices'],
     seo: {
-      title: 'HR Analytics Course: HR Metrics, Excel & Power BI',
+      title: 'HR Analytics Course',
       description: 'HR analytics course in ten modules: HR metrics, people analytics, Excel analysis and dashboards, then Power BI reports. Classroom in Pune or live online.',
       h1: 'HR Analytics Course',
       primaryKeyword: 'hr analytics course',
@@ -491,7 +491,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     faqs: [
       { q: 'What tools does the HR analytics course use?', a: 'Microsoft Excel, Power BI and HR dashboard templates.' },
       { q: 'Do I need Power BI experience before joining?', a: 'No. Connecting, visualising and publishing HR data in Power BI are taught in the course.' },
-      { q: 'Is the human resource analytics course the same as this HR analytics course?', a: 'Yes. Both names describe the same subject, and this page covers both.' },
+      { q: 'Is the human resource analytics course the same as this HR analytics course?', a: 'Yes. Both names describe the same subject.' },
       { q: 'How long is the HR analytics course?', a: 'The duration is not published yet. A counsellor confirms it with the batch dates.' },
     ],
     related: ['/hr-analytics-certification-course-online', '/hr-certification-courses', '/pg-diploma-in-hr', '/hr-courses'],
@@ -504,7 +504,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     location: null,
     programmeSlugs: ['analytics'],
     seo: {
-      title: 'HR Analytics Certification Course Online: Live Classes',
+      title: 'HR Analytics Certification Course Online',
       description: 'HR analytics certification course online as live classes: Excel analysis, HR dashboards and Power BI reports, with recordings and a completion certificate.',
       h1: 'HR Analytics Certification Course Online',
       primaryKeyword: 'hr analytics certification course online',
@@ -553,7 +553,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['audit', 'advanced-hr-practices'],
     seo: {
-      title: 'HR Audit Course: Audit Steps, Tools & Reports',
+      title: 'HR Audit Course',
       description: 'HR audit course in six modules: audit steps, types of HR audit, checklists and sampling, and writing the HR audit report. Classroom in Pune or online.',
       h1: 'HR Audit Course',
       primaryKeyword: 'hr audit course',
@@ -597,7 +597,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     ],
     faqs: [
       { q: 'What does an HR audit course cover?', a: 'Audit steps, types of HR audit, methodologies and tools, HR audit skills and writing the HR management audit report.' },
-      { q: 'Is HR audit training the same as this HR audit course?', a: 'Yes. Both describe the same programme, and this page covers both.' },
+      { q: 'Is HR audit training the same as this HR audit course?', a: 'Yes. Both describe the same programme.' },
       { q: 'Does the course make me a certified HR auditor?', a: 'It gives a programme completion certificate from HR Remedy India. It is not an external auditor licence or a professional body’s credential.' },
       { q: 'Do I need HR experience?', a: 'It helps, because the course reviews HR records and compliance. A counsellor confirms eligibility.' },
     ],
@@ -611,7 +611,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     location: 'pune',
     programmeSlugs: ['audit'],
     seo: {
-      title: 'HR Audit Course in Pune: Classroom Training in Baner',
+      title: 'HR Audit Course in Pune',
       description: 'HR audit course in Pune at a Baner classroom: audit sample employee files and statutory registers and write an HR audit report, with a trainer reviewing it.',
       h1: 'HR Audit Course in Pune',
       primaryKeyword: 'hr audit course in pune',
@@ -652,32 +652,32 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       { q: 'Can I take the HR audit course online instead?', a: 'Yes. It also runs as live online sessions with recorded session support.' },
       { q: 'What do I produce in the course?', a: 'An audit of sample employee files and statutory registers, a findings log with risk ratings and a complete HR audit report.' },
     ],
-    related: ['/hr-audit-course', '/hr-courses-in-pune', '/hr-training-institute-in-pune', '/training/hr/pune'],
+    related: ['/hr-audit-course', '/hr-courses-in-pune', '/hr-training-institute-in-pune', '/training/hr-training-in-pune'],
   }),
 ];
 
 /** Synonym, plural, word-order and local variants of the HR keywords, each a 301 to the page that owns the intent. */
-export const HR_KEYWORD_REDIRECTS: { source: string; destination: string; keyword: string; reason: string }[] = [
-  { source: '/hr-training-courses', destination: '/hr-practical-training', keyword: 'hr training courses', reason: 'Same intent as "hr training", which the HR pillar owns' },
-  { source: '/hr-training-in-pune', destination: '/training/hr/pune', keyword: 'hr training in pune', reason: 'The existing Pune HR page already targets this keyword' },
-  { source: '/hr-courses-pune', destination: '/hr-courses-in-pune', keyword: 'hr courses pune', reason: 'Same local intent as "hr courses in pune"' },
-  { source: '/hr-course-in-pune', destination: '/hr-courses-in-pune', keyword: 'hr course in pune', reason: 'Singular of "hr courses in pune"' },
-  { source: '/hr-classes-in-pune', destination: '/hr-courses-in-pune', keyword: 'hr classes in pune', reason: 'Same local intent as "hr courses in pune"' },
-  { source: '/hr-training-courses-in-pune', destination: '/hr-courses-in-pune', keyword: 'hr training courses in pune', reason: 'Same local intent as "hr courses in pune"' },
-  { source: '/human-resource-management-courses-in-pune', destination: '/hr-courses-in-pune', keyword: 'human resource management courses in pune', reason: 'Long form of "hr courses in pune"' },
-  { source: '/human-resource-courses', destination: '/hr-courses', keyword: 'human resource courses', reason: 'Long form of "hr courses"' },
-  { source: '/hr-classes', destination: '/hr-courses', keyword: 'hr classes', reason: 'Same intent as "hr courses"' },
-  { source: '/human-resource-classes', destination: '/hr-courses', keyword: 'human resource classes', reason: 'Same intent as "hr courses"' },
-  { source: '/hr-certification', destination: '/hr-certification-courses', keyword: 'hr certification', reason: 'The page owns certification intent and explains what the certificate is' },
-  { source: '/hr-certification-classes', destination: '/hr-certification-courses', keyword: 'hr certification classes', reason: 'Same intent as "hr certification courses"' },
-  { source: '/human-resource-certification', destination: '/hr-certification-courses', keyword: 'human resource certification', reason: 'Long form of "hr certification"' },
-  { source: '/post-graduate-diploma-in-hr', destination: '/pg-diploma-in-hr', keyword: 'post graduate diploma in hr', reason: 'Same programme and intent as "pg diploma in hr"' },
-  { source: '/pg-diploma-in-human-resource', destination: '/pg-diploma-in-hr', keyword: 'pg diploma in human resource', reason: 'Same programme and intent as "pg diploma in hr"' },
-  { source: '/pg-diploma-in-hrm', destination: '/pg-diploma-in-hr', keyword: 'pg diploma in hrm', reason: 'Same programme and intent as "pg diploma in hr"' },
-  { source: '/pg-diploma-in-human-resource-management', destination: '/pg-diploma-in-hr', keyword: 'pg diploma in human resource management', reason: 'Same programme and intent as "pg diploma in hr"' },
-  { source: '/post-graduate-diploma-in-human-resource-management', destination: '/pg-diploma-in-hr', keyword: 'post graduate diploma in human resource management', reason: 'Same programme and intent as "pg diploma in hr" (source list spelled "managment")' },
-  { source: '/human-resource-analytics-course', destination: '/hr-analytics-course', keyword: 'human resource analytics course', reason: 'Long form of "hr analytics course"' },
-  { source: '/hr-analytics-certification', destination: '/hr-analytics-certification-course-online', keyword: 'hr analytics certification', reason: 'Certification intent; the online page explains the certificate' },
-  { source: '/hr-audit-training', destination: '/hr-audit-course', keyword: 'hr audit training', reason: 'Same intent as "hr audit course"' },
-  { source: '/certified-hr-auditor-course', destination: '/hr-audit-course', keyword: 'certified hr auditor course', reason: 'No external auditor credential is offered; the course page explains the certificate honestly' },
+export const HR_KEYWORD_REDIRECTS: { source: string; destination: string; keyword: string }[] = [
+  { source: '/hr-training-courses', destination: '/training/hr-training-courses', keyword: 'hr training courses' },
+  { source: '/hr-training-in-pune', destination: '/training/hr-training-in-pune', keyword: 'hr training in pune' },
+  { source: '/hr-courses-pune', destination: '/training/hr-courses-pune', keyword: 'hr courses pune' },
+  { source: '/hr-course-in-pune', destination: '/training/hr-course-in-pune', keyword: 'hr course in pune' },
+  { source: '/hr-classes-in-pune', destination: '/training/hr-classes-in-pune', keyword: 'hr classes in pune' },
+  { source: '/hr-training-courses-in-pune', destination: '/training/hr-training-courses-in-pune', keyword: 'hr training courses in pune' },
+  { source: '/human-resource-management-courses-in-pune', destination: '/training/human-resource-management-courses-in-pune', keyword: 'human resource management courses in pune' },
+  { source: '/human-resource-courses', destination: '/training/human-resource-courses', keyword: 'human resource courses' },
+  { source: '/hr-classes', destination: '/training/hr-classes', keyword: 'hr classes' },
+  { source: '/human-resource-classes', destination: '/training/human-resource-classes', keyword: 'human resource classes' },
+  { source: '/hr-certification', destination: '/training/hr-certification', keyword: 'hr certification' },
+  { source: '/hr-certification-classes', destination: '/training/hr-certification-classes', keyword: 'hr certification classes' },
+  { source: '/human-resource-certification', destination: '/training/human-resource-certification', keyword: 'human resource certification' },
+  { source: '/post-graduate-diploma-in-hr', destination: '/training/post-graduate-diploma-in-hr', keyword: 'post graduate diploma in hr' },
+  { source: '/pg-diploma-in-human-resource', destination: '/training/pg-diploma-in-human-resource', keyword: 'pg diploma in human resource' },
+  { source: '/pg-diploma-in-hrm', destination: '/training/pg-diploma-in-hrm', keyword: 'pg diploma in hrm' },
+  { source: '/pg-diploma-in-human-resource-management', destination: '/training/pg-diploma-in-human-resource-management', keyword: 'pg diploma in human resource management' },
+  { source: '/post-graduate-diploma-in-human-resource-management', destination: '/training/post-graduate-diploma-in-human-resource-management', keyword: 'post graduate diploma in human resource management' },
+  { source: '/human-resource-analytics-course', destination: '/training/human-resource-analytics-course', keyword: 'human resource analytics course' },
+  { source: '/hr-analytics-certification', destination: '/training/hr-analytics-certification', keyword: 'hr analytics certification' },
+  { source: '/hr-audit-training', destination: '/training/hr-audit-training', keyword: 'hr audit training' },
+  { source: '/certified-hr-auditor-course', destination: '/training/certified-hr-auditor-course', keyword: 'certified hr auditor course' },
 ];

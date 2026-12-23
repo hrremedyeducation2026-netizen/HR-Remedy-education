@@ -3,6 +3,7 @@ export * from './programmes';
 export * from './landing';
 export { PILLAR_PAGES, PILLAR_VARIANT_REDIRECTS } from './landing-pillars';
 export { KEYWORD_PAGES, KEYWORD_REDIRECTS } from './landing-keywords';
+export { EXACT_KEYWORD_PAGES, MOVED_LANDINGS, keywordPath, punePath } from './landing-keywords-exact';
 export * from './articles';
 export * from './site';
 export * from './policies';
