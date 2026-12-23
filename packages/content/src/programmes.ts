@@ -3,6 +3,7 @@ import { CATEGORIES } from './categories';
 import proposed from '../data/proposed-programmes.json' with { type: 'json' };
 import thumbs from '../data/course-thumbnails.json' with { type: 'json' };
 import { applyBrochure, BROCHURE_OVERLAYS } from './brochures';
+import { exactSeo, publicPath } from './paths';
 
 const OFFICIAL = 'https://www.hrremedyindia.com/';
 const VERIFIED_ON = '2026-12-14';
@@ -14,7 +15,6 @@ interface Def {
   title: string;
   short: string;
   kw: string;
-  seoTitle: string;
   desc: string;
   summary: string;
   intro: string[];
@@ -90,7 +90,6 @@ const DEFS: Def[] = [
     short: 'HR Generalist',
     kw: 'hr generalist practical training',
     secondary: ['hr generalist course', 'hr generalist certification', 'hr practical training for freshers', 'hr generalist syllabus'],
-    seoTitle: 'HR Generalist Practical Training',
     desc: 'HR Generalist Practical Training: recruitment, core HR, payroll, PF, ESIC and labour law on real formats. 100+ hours, classroom in Pune or live online.',
     summary: 'Learn the day-to-day work of an HR generalist by doing it: hiring, core HR administration, payroll, statutory compliance and labour law, practised on real formats.',
     intro: [
@@ -128,7 +127,6 @@ const DEFS: Def[] = [
     short: 'PG Diploma in HRM',
     kw: 'pgdhrm syllabus',
     secondary: ['pg diploma in hr in pune', 'hr diploma after graduation', 'pgdhrm'],
-    seoTitle: 'PG Diploma in Human Resource Management Syllabus',
     desc: 'A practical PG Diploma in Human Resource Management covering ten HR modules from recruitment and payroll to HR analytics, HR audit and HRBP. Pune or online.',
     summary: 'A longer, structured HR programme that moves from HR basics through recruitment, payroll and compliance to compensation, analytics, audit and business partnering.',
     intro: [
@@ -171,7 +169,6 @@ const DEFS: Def[] = [
     short: 'HR Analytics',
     kw: 'master certification in hr analytics',
     secondary: ['hr analytics course', 'people analytics certification', 'hr analytics course online', 'hr analytics with power bi'],
-    seoTitle: 'Master Certification in HR Analytics',
     desc: 'Master Certification in HR Analytics: HR metrics, the analytics value pyramid, Excel dashboards and Power BI for HR data. Classroom in Pune or online.',
     summary: 'Use HR data to answer real questions about hiring, attrition and performance, and present the answer in Excel and Power BI dashboards.',
     intro: [
@@ -213,7 +210,6 @@ const DEFS: Def[] = [
     short: 'HR Audit',
     kw: 'hr audit certification',
     secondary: ['hr audit course', 'hr audit certification', 'hr audit training in pune'],
-    seoTitle: 'Master Certification in HR Audit',
     desc: 'Master Certification in HR Audit: steps, types and methodologies of HR management audits, audit skills and writing the audit report. Pune or online.',
     summary: 'Learn how HR processes, records and compliance are reviewed, and how to present findings in a clear HR audit report.',
     intro: [
@@ -247,7 +243,6 @@ const DEFS: Def[] = [
     short: 'Advanced Payroll',
     kw: 'master certification in advanced payroll management',
     secondary: ['payroll course', 'advanced payroll course', 'payroll certification', 'hr payroll training'],
-    seoTitle: 'Master Certification in Advanced Payroll Management',
     desc: 'Advanced payroll training: salary structures, PF, ESIC, PT and TDS, monthly payroll runs and full-and-final settlements on Excel. Pune classroom or online.',
     summary: 'Practise salary structuring, statutory deductions and monthly payroll processing on Excel-based assignments, up to full-and-final settlement.',
     intro: [
@@ -279,7 +274,6 @@ const DEFS: Def[] = [
     short: 'Compensation & Benefits',
     kw: 'master certification in compensation and benefits',
     secondary: ['compensation and benefits certification', 'total rewards training', 'c&b training in pune'],
-    seoTitle: 'Master Certification in Compensation and Benefits',
     desc: 'Master Certification in Compensation and Benefits: total rewards, pay structures, benefits, work-life effectiveness and recognition. Pune or online.',
     summary: 'Understand how pay, benefits, work-life programmes and recognition fit together into a total rewards approach that attracts and keeps people.',
     intro: [
@@ -312,7 +306,6 @@ const DEFS: Def[] = [
     short: 'Performance Management (PMS)',
     kw: 'master certification in performance management system',
     secondary: ['pms course', 'performance management certification', 'kra kpi training'],
-    seoTitle: 'Master Certification in Performance Management System',
     desc: 'Master Certification in Performance Management System: PMS fundamentals, role scorecards, competencies, development plans and reward. Pune or online.',
     summary: 'Learn how goals, scorecards, reviews and development plans are set up and run, and how performance links to reward and recognition.',
     intro: [
@@ -345,7 +338,6 @@ const DEFS: Def[] = [
     short: 'HR Business Partner',
     kw: 'master hr business partner certification',
     secondary: ['hrbp course in pune', 'hrbp certification', 'strategic hr training'],
-    seoTitle: 'Master HR Business Partner Certification',
     desc: 'Master HR Business Partner Certification: the HRBP role, strategic HR metrics, employee experience, business acumen, budgets and consulting skills.',
     summary: 'Learn how HR works alongside business leaders: reading business numbers, using HR data and consulting on people decisions.',
     intro: [
@@ -380,7 +372,6 @@ const DEFS: Def[] = [
     short: 'Executive Master in HR Practices',
     kw: 'executive master certification in advanced hr practices',
     secondary: ['executive hr certification', 'advanced hr practices course', 'master certification in hr'],
-    seoTitle: 'Executive Master Certification in Advanced HR Practices',
     desc: 'An 8–10 month executive master programme combining the five HR master certifications: HR analytics, HR audit, PMS, HRBP and compensation and benefits.',
     summary: 'A longer, combined programme that brings together the five HR master certifications for learners who want breadth and depth.',
     intro: [
@@ -414,7 +405,6 @@ const DEFS: Def[] = [
     short: 'Digital HR',
     kw: 'digital hr training',
     secondary: ['hrms training', 'hr software training', 'online hr certification'],
-    seoTitle: 'Digital HR Practical Training',
     desc: 'Digital HR training: how HR teams use HRMS, applicant tracking, digital onboarding and employee self-service tools. Classroom in Pune or online.',
     summary: 'Learn how HR teams use software and online tools for hiring, employee records, onboarding and self-service.',
     intro: [
@@ -442,7 +432,6 @@ const DEFS: Def[] = [
     short: 'AI in HR',
     kw: 'ai in hr training',
     secondary: ['ai in hr course', 'ai for hr professionals', 'chatgpt for hr'],
-    seoTitle: 'AI in HR Certification',
     desc: 'AI in HR certification: where AI tools help with job descriptions, screening and HR reporting, how to prompt well and how to use employee data responsibly.',
     summary: 'See where AI tools can help with HR work such as writing job descriptions, screening and reporting, and where human judgement is still needed.',
     intro: [
@@ -470,7 +459,6 @@ const DEFS: Def[] = [
     short: 'Global Payroll',
     kw: 'international payroll course',
     secondary: ['international payroll course', 'global payroll training'],
-    seoTitle: 'Global Payroll Certification Syllabus',
     desc: 'Global payroll certification: how multi-country payroll works, working with in-country partners and the checks before a global payroll run.',
     summary: 'Learn how payroll works when a company pays employees in more than one country, and how to coordinate in-country partners.',
     intro: [
@@ -498,7 +486,6 @@ const DEFS: Def[] = [
     short: 'Digital Marketing with AI',
     kw: 'digital marketing course with ai',
     secondary: ['ai in digital marketing course', 'digital marketing course in pune with placement', 'ai digital marketing training'],
-    seoTitle: 'Digital Marketing Course with AI in Pune | Practical',
     desc: 'Digital marketing with AI: SEO, social media, Google Ads, email, analytics and AI tools such as ChatGPT. Live projects; classroom in Pune or online.',
     summary: 'Broad digital marketing training covering SEO, social media, ads, email and analytics, with AI tools used for research, content and optimisation.',
     intro: [
@@ -534,7 +521,6 @@ const DEFS: Def[] = [
     short: 'SEO',
     kw: 'seo course in pune',
     secondary: ['seo training in pune', 'advanced seo course', 'seo training institute in pune', 'seo certification'],
-    seoTitle: 'SEO Course in Pune – Practical & Advanced SEO Training',
     desc: 'Practical SEO training in Pune and online: keyword research, on-page and technical SEO, content, link building and reporting. Includes the advanced SEO track.',
     summary: 'Learn how websites earn visibility in search results, from keyword research and on-page work to technical fixes, links and reporting. Includes the advanced SEO track.',
     intro: [
@@ -566,7 +552,6 @@ const DEFS: Def[] = [
     short: 'Social Media Marketing',
     kw: 'social media marketing course in pune',
     secondary: ['smm course', 'social media marketing for business', 'social media marketing training'],
-    seoTitle: 'Social Media Marketing Course in Pune | SMM Training',
     desc: 'Social media marketing training: platform strategy, content calendars, community management and reporting, plus the SMM for business track. Pune or online.',
     summary: 'Plan, create and measure social media content for a brand or your own business. Includes the Social Media Marketing for Business track.',
     intro: [
@@ -595,7 +580,6 @@ const DEFS: Def[] = [
     short: 'Google Ads (SEM)',
     kw: 'google ads course in pune',
     secondary: ['sem course', 'search engine marketing training', 'ppc training'],
-    seoTitle: 'Google Ads Course in Pune – Search Engine Marketing',
     desc: 'Google Ads and search engine marketing training: search and display campaigns, keywords, bids, budgets, ad copy and conversion reporting. Pune or online.',
     summary: 'Set up and manage search and display campaigns, and understand exactly what you are paying for.',
     intro: [
@@ -623,7 +607,6 @@ const DEFS: Def[] = [
     short: 'Google Analytics',
     kw: 'google analytics course',
     secondary: ['ga4 training', 'google analytics training in pune', 'web analytics course'],
-    seoTitle: 'Google Analytics (GA4) Course',
     desc: 'Google Analytics training: set up GA4, read traffic and conversion reports, build explorations and turn data into marketing decisions. Pune or online.',
     summary: 'Learn to read website traffic and conversions so you can explain what is working and what to change.',
     intro: [
@@ -651,7 +634,6 @@ const DEFS: Def[] = [
     short: 'Affiliate Marketing',
     kw: 'affiliate marketing course',
     secondary: ['affiliate marketing training', 'affiliate marketing for beginners'],
-    seoTitle: 'Affiliate Marketing Course – Practical Training',
     desc: 'Affiliate marketing training: how affiliate programmes work, choosing products and partners, content that converts, tracking and disclosure rules.',
     summary: 'Understand how affiliate programmes work and how publishers earn from referrals, ethically and transparently.',
     intro: [
@@ -679,7 +661,6 @@ const DEFS: Def[] = [
     short: 'Meta Ads',
     kw: 'meta ads course',
     secondary: ['facebook ads course', 'instagram ads training', 'meta ads training in pune'],
-    seoTitle: 'Advanced Meta Ads Course – Facebook & Instagram Ads',
     desc: 'Advanced Meta Ads training: campaign structure in Ads Manager, audiences, creatives, pixel and conversion tracking, testing and optimisation.',
     summary: 'Run and optimise ad campaigns on Facebook and Instagram, from audiences and creatives to tracking and testing.',
     intro: [
@@ -707,7 +688,6 @@ const DEFS: Def[] = [
     short: 'Performance Marketing',
     kw: 'performance marketing course',
     secondary: ['performance marketing training', 'performance marketing with ai'],
-    seoTitle: 'Performance Marketing Course with AI',
     desc: 'Performance marketing with AI: CPA and ROAS, structured testing of creatives and audiences, budget allocation and AI tools for optimisation.',
     summary: 'Plan paid campaigns around measurable results, and use AI tools to test and improve them.',
     intro: [
@@ -734,9 +714,8 @@ const DEFS: Def[] = [
     cat: 'clinical-research',
     title: 'PG Diploma in Clinical Research',
     short: 'PG Diploma in Clinical Research',
-    kw: 'pg diploma clinical research syllabus',
+    kw: 'pg diploma in clinical research syllabus',
     secondary: ['clinical research course in pune', 'diploma in clinical research', 'clinical research course after b pharm'],
-    seoTitle: 'PG Diploma in Clinical Research Syllabus',
     desc: 'PG Diploma in Clinical Research covering trials, monitoring, CDM, pharmacovigilance, regulatory affairs, medical writing and coding, with a practical phase.',
     summary: 'A structured clinical research programme covering all seven core areas, followed by a practical phase.',
     intro: [
@@ -772,7 +751,6 @@ const DEFS: Def[] = [
     short: 'Clinical Trials',
     kw: 'clinical trials practical training',
     secondary: ['clinical trial management course', 'clinical research coordinator training'],
-    seoTitle: 'Clinical Trials Practical Training',
     desc: 'Clinical trials training: protocols, site set-up, participant visits, monitoring, essential documents and close-out for coordinator and associate roles.',
     summary: 'Follow a clinical trial from planning to close-out and learn the documents and checks each stage needs.',
     intro: [
@@ -800,7 +778,6 @@ const DEFS: Def[] = [
     short: 'Clinical Data Management',
     kw: 'clinical data management practical training',
     secondary: ['cdm course', 'clinical data management training'],
-    seoTitle: 'Clinical Data Management Practical Training',
     desc: 'Clinical data management training: case report forms, data entry and validation, query management, coding review and database lock. Pune or online.',
     summary: 'Learn how trial data is collected, checked and prepared for analysis, from case report forms to database lock.',
     intro: [
@@ -828,7 +805,6 @@ const DEFS: Def[] = [
     short: 'Pharmacovigilance',
     kw: 'pharmacovigilance practical training',
     secondary: ['pharmacovigilance training', 'drug safety course', 'pharmacovigilance course after b pharm'],
-    seoTitle: 'Pharmacovigilance Practical Training',
     desc: 'Pharmacovigilance training: adverse event reporting, case intake and processing, MedDRA coding, narratives, timelines and signal basics. Pune or online.',
     summary: 'Learn how the safety of medicines is monitored and how adverse events are reported, processed and assessed.',
     intro: [
@@ -857,7 +833,6 @@ const DEFS: Def[] = [
     short: 'Medical Coding',
     kw: 'medical coding training',
     secondary: ['medical coding course for freshers'],
-    seoTitle: 'Medical Coding Training',
     desc: 'Medical coding practical training: reading clinical documentation, diagnosis and procedure code sets, coding guidelines and accuracy checks. Pune or online.',
     summary: 'Learn to turn clinical documentation into standard medical codes used for records, research and billing.',
     intro: [
@@ -885,7 +860,6 @@ const DEFS: Def[] = [
     short: 'Regulatory Affairs',
     kw: 'regulatory affairs practical training',
     secondary: ['regulatory affairs training in pune', 'drug regulatory affairs course'],
-    seoTitle: 'Regulatory Affairs Practical Training',
     desc: 'Regulatory affairs training: how medicines are approved, regulatory submissions and dossiers, labelling and lifecycle compliance. Pune or online.',
     summary: 'Understand how medicines are approved and the documents regulators expect at each stage of a product’s life.',
     intro: [
@@ -913,7 +887,6 @@ const DEFS: Def[] = [
     short: 'Medical Writing',
     kw: 'medical writing practical training',
     secondary: ['medical writing training', 'scientific writing course'],
-    seoTitle: 'Medical Writing Practical Training',
     desc: 'Medical writing training: types of clinical and regulatory documents, writing for regulators and clinicians, referencing, review and editing.',
     summary: 'Learn to write clear clinical, regulatory and scientific documents for regulators, doctors and patients.',
     intro: [
@@ -942,7 +915,6 @@ const DEFS: Def[] = [
     short: 'Pharma Sales & Marketing',
     kw: 'pharma sales and marketing course',
     secondary: ['medical representative training', 'pharma marketing course'],
-    seoTitle: 'Pharma Sales and Marketing Course | Medical Rep Training',
     desc: 'Pharma sales and marketing training: the pharma sales cycle, territory planning, doctor and chemist calls, ethical promotion and marketing basics.',
     summary: 'Learn how pharmaceutical products are sold and marketed to doctors, chemists and hospitals, ethically and effectively.',
     intro: [
@@ -971,7 +943,6 @@ const DEFS: Def[] = [
     short: 'Pharma Brand Management',
     kw: 'pharmaceutical brand management course',
     secondary: ['pharma product management course', 'pharma brand manager training'],
-    seoTitle: 'Pharmaceutical Brand Management Course | Product Manager',
     desc: 'Pharmaceutical brand management training: positioning, product launches, brand plans, promotional inputs and tracking brand performance.',
     summary: 'Understand how pharma brands are positioned, launched and managed over their life cycle.',
     intro: [
@@ -999,7 +970,6 @@ const DEFS: Def[] = [
     short: 'QC & QA',
     kw: 'qc qa training for pharma',
     secondary: ['quality assurance course pharma', 'quality control course pharma', 'gmp training'],
-    seoTitle: 'Pharma QC & QA Training – Quality Control & Assurance',
     desc: 'Pharmaceutical QC and QA training: QC testing basics, documentation, GMP, deviations, CAPA and audits for pharmacy and science graduates.',
     summary: 'Learn how pharmaceutical quality is tested, documented and assured under good manufacturing practice.',
     intro: [
@@ -1027,7 +997,6 @@ const DEFS: Def[] = [
     short: 'Production & Manufacturing',
     kw: 'pharmaceutical production training',
     secondary: ['pharma manufacturing course', 'pharma production course'],
-    seoTitle: 'Pharmaceutical Production & Manufacturing Training',
     desc: 'Pharmaceutical production training: manufacturing processes, batch manufacturing records, equipment, cleanrooms, safety and compliance on the floor.',
     summary: 'Understand how medicines are produced on a manufacturing floor and how production stays compliant.',
     intro: [
@@ -1056,7 +1025,6 @@ const DEFS: Def[] = [
     short: 'Python',
     kw: 'python course in pune',
     secondary: ['python training in pune', 'python for data analysis', 'python classes'],
-    seoTitle: 'Python Course in Pune – Python for Data',
     desc: 'Python training from the basics: data types, functions, files and libraries such as Pandas and NumPy for working with data. Classroom in Pune or online.',
     summary: 'Learn Python from the basics and use it to clean, analyse and automate work with data.',
     intro: [
@@ -1084,7 +1052,6 @@ const DEFS: Def[] = [
     short: 'Data Analytics',
     kw: 'data analytics course in pune',
     secondary: ['data analytics training in pune', 'data visualisation course', 'power bi course'],
-    seoTitle: 'Data Analytics Course in Pune – Power BI & Visualisation',
     desc: 'Data analytics and visualisation training: data cleaning, SQL, Excel, Power BI and Tableau dashboards, and presenting findings. Pune or online.',
     summary: 'Clean, analyse and present data so others can understand it at a glance.',
     intro: [
@@ -1114,7 +1081,6 @@ const DEFS: Def[] = [
     short: 'Machine Learning',
     kw: 'machine learning course in pune',
     secondary: ['machine learning training in pune', 'ml course'],
-    seoTitle: 'Machine Learning Course in Pune – Practical ML Training',
     desc: 'Machine learning training: supervised and unsupervised learning, regression, classification, clustering, ensembles and model evaluation with projects.',
     summary: 'Learn how machines learn patterns from data and how to build, evaluate and choose models.',
     intro: [
@@ -1143,7 +1109,6 @@ const DEFS: Def[] = [
     short: 'Artificial Intelligence',
     kw: 'artificial intelligence course in pune',
     secondary: ['ai course in pune', 'ai training'],
-    seoTitle: 'Artificial Intelligence Course in Pune | Practical AI',
     desc: 'Artificial intelligence training: AI fundamentals, machine learning, NLP, conversational AI, reinforcement learning and responsible AI use.',
     summary: 'An overview of artificial intelligence, how it works and where it is used in real work, with its limits.',
     intro: [
@@ -1172,7 +1137,6 @@ const DEFS: Def[] = [
     short: 'Deep Learning',
     kw: 'deep learning course',
     secondary: ['deep learning training in pune', 'neural networks course'],
-    seoTitle: 'Deep Learning Course – Neural Networks',
     desc: 'Deep learning training: neural network basics, image and text models, training and evaluation, with practical projects. Pune or online.',
     summary: 'Learn how neural networks work and where deep learning is used for images, text and recommendations.',
     intro: [
@@ -1201,7 +1165,6 @@ const DEFS: Def[] = [
     short: 'Generative AI',
     kw: 'generative ai course in pune',
     secondary: ['generative ai training', 'prompt engineering course', 'genai course'],
-    seoTitle: 'Generative AI Course in Pune – Prompting & Applications',
     desc: 'Generative AI training: how generative models work, prompting, and applications in finance, marketing, coding and product management.',
     summary: 'Understand how generative AI tools create text and images, and how to use them well at work.',
     intro: [
@@ -1230,7 +1193,6 @@ const DEFS: Def[] = [
     short: 'Business Start-up',
     kw: 'business startup course in pune',
     secondary: ['startup course', 'how to start a business course'],
-    seoTitle: 'Business Start-up Course in Pune | Practical Training',
     desc: 'Business start-up training: idea assessment, business models, company registration types, basic finance, funding and go-to-market planning.',
     summary: 'Turn a business idea into a plan you can act on, from idea assessment to registration and first customers.',
     intro: [
@@ -1259,7 +1221,6 @@ const DEFS: Def[] = [
     short: 'Profitable Small Business',
     kw: 'small business training',
     secondary: ['how to run a profitable business', 'small business management course'],
-    seoTitle: 'How to Run a Profitable Small Business – Training',
     desc: 'Small business training: pricing, costs and margins, cash flow, sales and marketing strategy, and daily operations for owners in Pune and online.',
     summary: 'Learn the basics of pricing, costs, cash flow and steady sales growth for a small business.',
     intro: [
@@ -1287,7 +1248,6 @@ const DEFS: Def[] = [
     short: 'Entrepreneurship Development',
     kw: 'entrepreneurship training program',
     secondary: ['entrepreneurship course in pune', 'edp course'],
-    seoTitle: 'Entrepreneurship Training Programme – 9 Practical Modules',
     desc: 'Entrepreneurship development programme in nine modules (about 130 hours): finance, legal setup, funding, marketing, operations and a business simulation.',
     summary: 'The complete entrepreneurship programme: nine modules from business environment to a team business simulation and business-plan presentation.',
     intro: [
@@ -1323,7 +1283,6 @@ const DEFS: Def[] = [
     short: 'Start Up India Scheme',
     kw: 'startup india scheme course',
     secondary: ['startup india registration guidance', 'startup india benefits'],
-    seoTitle: 'Start Up India Course & Scheme Guidance',
     desc: 'Start Up India course: what the Startup India initiative offers, recognition basics and how to prepare a new business to apply. Pune or online.',
     summary: 'Understand the Startup India initiative and how a new business can prepare to work with it.',
     intro: [
@@ -1349,7 +1308,6 @@ const DEFS: Def[] = [
     short: 'Start Up India Learning Programme',
     kw: 'startup learning program',
     secondary: ['startup training for first time founders'],
-    seoTitle: 'Start Up India Learning Programme for First-time Founders',
     desc: 'A start-up learning programme for first-time founders: early-stage planning, building a small team, finding first customers and next steps.',
     summary: 'A learning programme for first-time founders covering the early stages of a start-up.',
     intro: [
@@ -1416,13 +1374,8 @@ function build(d: Def, i: number): Programme {
     missingInfo: missingInfo(d),
     relatedSlugs: d.related ?? [],
     updatedAt: VERIFIED_ON,
-    seo: {
-      title: d.seoTitle,
-      description: d.desc,
-      h1: d.title,
-      primaryKeyword: d.kw,
-      secondaryKeywords: d.secondary ?? [],
-    },
+    // The exact keyword of each course page is listed in paths.ts.
+    seo: exactSeo(`/training/${d.cat}/${d.slug}`, { title: d.title, description: d.desc, h1: d.title, primaryKeyword: d.kw, secondaryKeywords: d.secondary ?? [] }),
   };
 }
 
@@ -1530,4 +1483,5 @@ export const PROGRAMMES: Programme[] = [
 ].map(withImages);
 export const PUBLISHED_PROGRAMMES = PROGRAMMES.filter((p) => p.status === 'published');
 export const getProgramme = (category: string, slug: string) => PROGRAMMES.find((p) => p.categorySlug === category && p.slug === slug);
-export const programmePath = (p: Pick<Programme, 'categorySlug' | 'slug'>) => `/training/${p.categorySlug}/${p.slug}`;
+/** Public address of a programme page. */
+export const programmePath = (p: Pick<Programme, 'categorySlug' | 'slug'>) => publicPath(`/training/${p.categorySlug}/${p.slug}`);

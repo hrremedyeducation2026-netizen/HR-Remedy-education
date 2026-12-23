@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test';
  * brochure import is published, that copy has no module hours and the `.curric-hours` check fails (not a code fault).
  */
 
-const PAGES = ['/training/hr/generalist', '/training/hr/pg-diploma-hrm', '/training/digital-marketing/digital-marketing-with-ai'];
+const PAGES = ['/hr-generalist-practical-training', '/pgdhrm-syllabus', '/digital-marketing-course-with-ai'];
 
 test.describe('brochure curriculum', () => {
   for (const url of PAGES) {

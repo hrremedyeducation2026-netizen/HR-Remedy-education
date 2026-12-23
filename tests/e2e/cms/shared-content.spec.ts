@@ -54,7 +54,7 @@ test('contact details change on every page, in links and in structured data', as
   await open('shared-contact', 'contact');
   await inspector().getByLabel('Phone number').fill('+91 90000 11111');
   await publish();
-  for (const p of ['/', '/contact', '/training/hr/generalist', '/training/hr-training-in-pune']) await visitor(p, 'tel:+919000011111', '9921004643');
+  for (const p of ['/', '/contact', '/hr-generalist-practical-training', '/hr-training-pune']) await visitor(p, 'tel:+919000011111', '9921004643');
   await visitor('/contact', '"telephone":"+919000011111"');
 });
 
@@ -75,8 +75,8 @@ test('a tool can be added, assigned to a programme and hidden', async () => {
   await expect(inspector().getByText(/No tool has the id/).first()).toBeVisible();
   await area.locator('textarea').first().fill('acme-hr');
   await publish();
-  await visitor('/training/hr/generalist', 'Acme HR Suite');
-  expect(await rendered('/training/hr/payroll')).not.toContain('Acme HR Suite'); // other programmes are unchanged
+  await visitor('/hr-generalist-practical-training', 'Acme HR Suite');
+  expect(await rendered('/master-certification-in-advanced-payroll-management')).not.toContain('Acme HR Suite'); // other programmes are unchanged
 
   await open('shared-technology', 'technology');
   const tool = inspector().locator('details').filter({ has: page.locator('summary', { hasText: 'Acme HR Suite' }) }).last();
@@ -84,7 +84,7 @@ test('a tool can be added, assigned to a programme and hidden', async () => {
   await tool.getByLabel('Show on the website').uncheck();
   await publish();
   await expect(async () => {
-    expect(await rendered('/training/hr/generalist')).not.toContain('Acme HR Suite');
+    expect(await rendered('/hr-generalist-practical-training')).not.toContain('Acme HR Suite');
   }).toPass({ timeout: 20_000 });
 });
 
@@ -105,7 +105,7 @@ test('placement questions, the FAQ page title and a programme description are ed
   await page.getByRole('button', { name: /Search appearance/ }).first().click();
   await inspector().getByLabel('Description').fill('Edited programme description.');
   await publish();
-  await visitor('/training/hr/generalist', 'content="Edited programme description."');
+  await visitor('/hr-generalist-practical-training', 'content="Edited programme description."');
 });
 
 test('a published version can be restored', async () => {
@@ -116,7 +116,7 @@ test('a published version can be restored', async () => {
   page.once('dialog', (d) => d.accept());
   await actions().getByRole('button', { name: 'History' }).click();
   await page.getByRole('button', { name: /^Restore version/ }).last().click();
-  await visitor('/faq', 'Frequently asked questions', 'Second version');
+  await visitor('/faq', 'Frequently Asked Questions', 'Second version');
 });
 
 test('list editing keeps keyboard focus, and an error inside a closed item is opened', async () => {

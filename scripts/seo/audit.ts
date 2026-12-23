@@ -15,7 +15,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isIP } from 'node:net';
-import { ARTICLES, CATEGORIES, LANDING_PAGES, POLICIES, PROGRAMMES, STUDENT_TOOLS } from '@hrri/content';
+import { ARTICLES, CATEGORIES, LANDING_PAGES, POLICIES, PROGRAMMES, STUDENT_TOOLS, programmePath, publicPath } from '@hrri/content';
 import { OTHER_ROUTES, TEMPLATES } from '../../apps/web/src/lib/cms/visual/templates';
 
 const arg = (k: string, d?: string) => {
@@ -342,8 +342,8 @@ async function main() {
         ...TEMPLATES.filter((t) => t.binding === 'layout').map((t) => t.route),
         ...OTHER_ROUTES.filter((r) => r.status === 'utility' && !r.route.includes('[')).map((r) => r.route),
         ...OTHER_ROUTES.filter((r) => r.status === 'legacy' && !r.route.includes('*')).map((r) => r.route),
-        ...CATEGORIES.map((c) => `/training/${c.slug}`),
-        ...PROGRAMMES.map((p) => `/training/${p.categorySlug}/${p.slug}`),
+        ...CATEGORIES.map((c) => publicPath(`/training/${c.slug}`)),
+        ...PROGRAMMES.map(programmePath),
         ...ARTICLES.map((a) => `/blog/${a.slug}`),
         ...LANDING_PAGES.map((l) => (l as { path?: string; slug: string }).path ?? `/practical-training/${l.slug}`),
         ...STUDENT_TOOLS.map((s) => `/free-student-tools/${s.slug}`),

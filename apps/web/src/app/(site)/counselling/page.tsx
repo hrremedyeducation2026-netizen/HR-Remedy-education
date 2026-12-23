@@ -18,7 +18,7 @@ export default async function CounsellingPage({ searchParams }: { searchParams: 
   const L = await getPageCopy('counselling');
   return (
     <>
-      <Crumbs items={[{ label: 'Talk to a counsellor' }]} />
+      <Crumbs items={[{ label: L.copy.hero.title }]} />
       <PageHero
         eyebrow={L.copy.hero.eyebrow}
         title={L.copy.hero.title}

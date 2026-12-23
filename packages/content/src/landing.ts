@@ -11,7 +11,7 @@ const VENUE = 'Classroom batches run from the HR Remedy India training centre in
  */
 export const LANDING_PAGES: LandingPage[] = [
   {
-    path: '/training/hr-training-in-pune',
+    path: '/hr-training-pune',
     type: 'location',
     intent: 'local',
     location: 'pune',
@@ -52,7 +52,7 @@ export const LANDING_PAGES: LandingPage[] = [
     updatedAt: UPDATED,
   },
   {
-    path: '/training/digital-marketing/pune',
+    path: '/digital-marketing-course-pune',
     type: 'location',
     intent: 'local',
     location: 'pune',
@@ -60,9 +60,9 @@ export const LANDING_PAGES: LandingPage[] = [
     programmeSlugs: ['digital-marketing-with-ai', 'seo', 'google-ads', 'meta-ads', 'social-media-marketing'],
     status: 'published',
     seo: {
-      title: 'Digital Marketing Course in Pune – Practical Classes with AI',
+      title: 'Digital Marketing Course in Pune',
       description: 'Digital marketing classes in Pune with AI tools: SEO, Google Ads, Meta Ads, social media and analytics, with live projects. Classroom in Baner or live online.',
-      h1: 'Digital marketing course in Pune',
+      h1: 'Digital Marketing Course in Pune',
       primaryKeyword: 'digital marketing course in pune',
       secondaryKeywords: ['digital marketing training in pune', 'digital marketing classes in pune', 'digital marketing institute in pune'],
     },
@@ -88,7 +88,7 @@ export const LANDING_PAGES: LandingPage[] = [
     updatedAt: UPDATED,
   },
   {
-    path: '/training/clinical-research-training-in-pune',
+    path: '/clinical-research-training-pune',
     type: 'location',
     intent: 'local',
     location: 'pune',
@@ -132,7 +132,7 @@ export const LANDING_PAGES: LandingPage[] = [
     updatedAt: UPDATED,
   },
   {
-    path: '/training/pharmaceutical/pune',
+    path: '/pharma-courses-pune',
     type: 'location',
     intent: 'local',
     location: 'pune',
@@ -140,9 +140,9 @@ export const LANDING_PAGES: LandingPage[] = [
     programmeSlugs: ['sales-marketing', 'brand-management', 'quality-control-assurance', 'production-manufacturing'],
     status: 'published',
     seo: {
-      title: 'Pharma Courses in Pune – Pharmaceutical Practical Training',
+      title: 'Pharma Courses in Pune',
       description: 'Pharma courses in Pune for B.Pharm and science graduates: pharma sales and marketing, brand management, QC and QA, and production. Classroom or online.',
-      h1: 'Pharmaceutical training in Pune',
+      h1: 'Pharma Courses in Pune',
       primaryKeyword: 'pharma courses in pune',
       secondaryKeywords: ['pharmaceutical training in pune', 'pharma training institute in pune'],
     },
@@ -174,7 +174,7 @@ export const LANDING_PAGES: LandingPage[] = [
     updatedAt: UPDATED,
   },
   {
-    path: '/training/data-science/pune',
+    path: '/data-science-course-pune',
     type: 'location',
     intent: 'local',
     location: 'pune',
@@ -182,9 +182,9 @@ export const LANDING_PAGES: LandingPage[] = [
     programmeSlugs: ['data-analytics', 'python', 'machine-learning', 'generative-ai'],
     status: 'published',
     seo: {
-      title: 'Data Science Course in Pune – Python, ML & Generative AI',
+      title: 'Data Science Course in Pune',
       description: 'Data science course in Pune: Python, data analytics, Power BI, machine learning, deep learning and generative AI with projects. Classroom in Baner or online.',
-      h1: 'Data science course in Pune',
+      h1: 'Data Science Course in Pune',
       primaryKeyword: 'data science course in pune',
       secondaryKeywords: ['data science training in pune', 'data science classes in pune', 'data science institute in pune'],
     },
@@ -203,7 +203,7 @@ export const LANDING_PAGES: LandingPage[] = [
     updatedAt: UPDATED,
   },
   {
-    path: '/training/entrepreneurship/pune',
+    path: '/entrepreneurship-course-pune',
     type: 'location',
     intent: 'local',
     location: 'pune',
@@ -211,10 +211,10 @@ export const LANDING_PAGES: LandingPage[] = [
     programmeSlugs: ['entrepreneurship-training', 'business-start-up', 'profitable-small-business'],
     status: 'published',
     seo: {
-      title: 'Entrepreneurship Course in Pune – Practical Start-up Training',
+      title: 'Entrepreneurship Course in Pune',
       description: 'Entrepreneurship training in Pune: business models, finance, legal setup, funding, marketing and a team simulation. Classroom or online.',
-      h1: 'Entrepreneurship and start-up training in Pune',
-      // The programme page /training/entrepreneurship/business-start-up owns "business startup course in pune".
+      h1: 'Entrepreneurship Course in Pune',
+      // The programme page Business Startup Course in Pune owns "business startup course in pune".
       primaryKeyword: 'entrepreneurship course in pune',
       secondaryKeywords: ['entrepreneurship training in pune', 'startup training in pune'],
     },
@@ -251,11 +251,11 @@ export const LANDING_PAGES: LandingPage[] = [
     programmeSlugs: ['generalist', 'analytics', 'digital-marketing-with-ai', 'pg-diploma-clinical-research', 'data-analytics'],
     status: 'published',
     seo: {
-      title: 'Online Practical Training – Live HR, Marketing & Data Classes',
+      title: 'Online Practical Training',
       description: 'Live online practical training: HR, digital marketing, clinical research, data science and more, taught by industry trainers across India.',
-      h1: 'Live online practical training',
-      primaryKeyword: 'online hr training in india',
-      secondaryKeywords: ['online practical training', 'live online hr classes', 'online digital marketing course'],
+      h1: 'Online Practical Training',
+      primaryKeyword: 'online practical training',
+      secondaryKeywords: ['online hr training in india', 'live online hr classes', 'online digital marketing course'],
     },
     hero: { eyebrow: 'Live online · Across India', lead: 'The same practical programmes as the Pune classroom, delivered as live interactive sessions you can join from anywhere in India.' },
     sections: [
@@ -279,16 +279,16 @@ export const LANDING_PAGES: LandingPage[] = [
     updatedAt: UPDATED,
   },
   {
-    path: '/classroom-training',
+    path: '/classroom-training-pune',
     type: 'mode',
     intent: 'local',
     location: 'pune',
     programmeSlugs: ['generalist', 'payroll', 'digital-marketing-with-ai', 'pharmacovigilance', 'entrepreneurship-training'],
     status: 'published',
     seo: {
-      title: 'Classroom Training in Pune – Practical Training Centre, Baner',
+      title: 'Classroom Training in Pune',
       description: 'Classroom practical training at the Baner, Pune centre: HR, digital marketing, clinical research, pharma, data science and entrepreneurship.',
-      h1: 'Classroom training in Pune',
+      h1: 'Classroom Training in Pune',
       primaryKeyword: 'classroom training in pune',
       secondaryKeywords: ['offline hr classes in pune', 'practical training institute in pune'],
     },

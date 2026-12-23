@@ -1,3 +1,4 @@
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { ARTICLES, PROGRAMMES, STUDENT_TOOLS } from '@hrri/content';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
@@ -63,7 +64,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <ul className="mt-4 divide-y divide-line rounded-2xl border border-line bg-white">
             {r.programmes.map((p) => (
               <li key={`${p.categorySlug}/${p.slug}`} className="p-5">
-                <Link href={`/training/${p.categorySlug}/${p.slug}`} className="font-semibold text-brand-700 hover:underline">
+                <Link href={publicPath(`/training/${p.categorySlug}/${p.slug}`)} className="font-semibold text-brand-700 hover:underline">
                   {p.title}
                 </Link>
                 {p.summary && <p className="mt-1 text-sm text-ink-soft">{p.summary}</p>}

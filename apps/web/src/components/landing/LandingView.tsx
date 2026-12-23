@@ -1,3 +1,4 @@
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import type { LandingPage } from '@hrri/shared';
 import { BRAND } from '@hrri/shared';
@@ -17,7 +18,7 @@ import { getContact } from '@/lib/cms/site-content';
 
 /** Template for location and mode landing pages. Each page has its own copy from the CMS (no spun text). */
 export async function LandingView({ page, programmes, crumbs }: { page: LandingPage; programmes: ProgrammeView[]; crumbs: { name: string; path: string }[] }) {
-  const isLocal = page.type === 'location' || page.path === '/classroom-training';
+  const isLocal = page.type === 'location' || page.path === '/classroom-training-pune';
   const contact = await getContact();
   return (
     <>
@@ -28,7 +29,7 @@ export async function LandingView({ page, programmes, crumbs }: { page: LandingP
             '@context': 'https://schema.org',
             '@type': 'ItemList',
             name: page.seo.h1,
-            itemListElement: programmes.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: `${SITE_URL}/training/${p.categorySlug}/${p.slug}` })),
+            itemListElement: programmes.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: `${SITE_URL}${publicPath(`/training/${p.categorySlug}/${p.slug}`)}` })),
           }}
         />
       )}
@@ -97,7 +98,7 @@ export async function LandingView({ page, programmes, crumbs }: { page: LandingP
           <SectionHeading id="explore-title" title="Explore more" />
           <ul className="grid max-w-4xl gap-3 sm:grid-cols-2">
             <li>
-              <Link className="text-brand-700 underline" href={`/training/${page.categorySlug}`}>
+              <Link className="text-brand-700 underline" href={publicPath(`/training/${page.categorySlug}`)}>
                 All {CATEGORIES.find((c) => c.slug === page.categorySlug)?.shortName ?? ''} programmes and certifications
               </Link>
             </li>

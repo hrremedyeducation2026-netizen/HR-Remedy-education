@@ -6,7 +6,7 @@
  * (columns "Training area","Candidate search query","Route from prior project logs (verify)").
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { CATEGORIES, LANDING_PAGES, PROGRAMMES } from '@hrri/content';
+import { CATEGORIES, LANDING_PAGES, PROGRAMMES, publicPath } from '@hrri/content';
 
 const NV = 'Not verified';
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -89,6 +89,6 @@ if (cand && existsSync(cand)) {
   }
 }
 mkdirSync('docs/seo', { recursive: true });
-writeFileSync('docs/seo/HR-Remedy-Keyword-Master.csv', '\ufeff' + [cols.join(','), ...rows.map((r) => cols.map((c) => q(r[c])).join(','))].join('\r\n') + '\r\n');
+writeFileSync('docs/seo/HR-Remedy-Keyword-Master.csv', '\ufeff' + [cols.join(','), ...rows.map((r) => cols.map((c) => q(c === 'Target URL' ? publicPath(r[c]) : r[c])).join(','))].join('\r\n') + '\r\n');
 const count = (f: (r: Row) => boolean) => rows.filter(f).length;
 console.log(JSON.stringify({ rows: rows.length, candidatesMerged: merged, existing: count((r) => r['Existing or Proposed Page'] === 'Existing'), mapped: count((r) => r['Existing or Proposed Page'] === 'Existing (mapped)'), drafts: count((r) => r['Existing or Proposed Page'].startsWith('Proposed')), unmapped: count((r) => r['Existing or Proposed Page'] === 'Not mapped') }));

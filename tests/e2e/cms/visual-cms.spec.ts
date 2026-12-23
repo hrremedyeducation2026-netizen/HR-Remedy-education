@@ -139,7 +139,7 @@ test('owner edits a programme heading, photo and video; publish reaches raw HTML
   await page.goto('/admin/cms?q=payroll');
   await page.getByRole('link', { name: /payroll/i }).first().click();
   await expect(page.getByRole('navigation', { name: 'Page sections' })).toBeVisible();
-  const path = '/training/hr/payroll';
+  const path = '/master-certification-in-advanced-payroll-management';
   const before = await (await request.get(path)).text();
 
   await page.getByRole('button', { name: /^\d+\. Programme heading/ }).click();

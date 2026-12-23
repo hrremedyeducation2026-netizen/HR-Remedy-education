@@ -108,7 +108,7 @@ export default async function AboutPage() {
   return (
     <>
       <JsonLd data={organizationJsonLd(contact)} />
-      <Crumbs items={[{ label: 'About Us' }]} />
+      <Crumbs items={[{ label: c.hero.title }]} />
       {L.visible.map((b) => <Fragment key={b.id}>{b.type ? <CmsBlock block={b} /> : SECTIONS[b.id]?.()}</Fragment>)}
     </>
   );

@@ -1,5 +1,6 @@
 import { SOCIAL_SAME_AS } from '@/lib/social';
 import type { Metadata } from 'next';
+import { publicPath } from '@hrri/content/paths';
 import { BRAND, canonicalUrl, truncate, type Faq } from '@hrri/shared';
 import { INDEXABLE, SITE_URL } from './site';
 
@@ -9,8 +10,6 @@ export interface PageSeo {
   path: string;
   image?: string;
   noindex?: boolean;
-  /** Append the brand to the title. Only for brand/identity pages (contact); keyword pages stay brand-free. */
-  brand?: boolean;
   type?: 'website' | 'article';
   publishedTime?: string;
   modifiedTime?: string;
@@ -20,14 +19,14 @@ const BRAND_SUFFIX = /\s*[|–-]\s*HR Remedy(?: India)?(?: Education)?\s*$/i;
 
 /** One place that builds titles, descriptions, canonicals, robots and social tags. */
 export function buildMetadata(p: PageSeo): Metadata {
-  const cleanTitle = p.title.replace(BRAND_SUFFIX, '');
-  const ogTitle = p.brand ? `${cleanTitle} | ${BRAND.siteName}` : cleanTitle;
-  const url = canonicalUrl(SITE_URL, p.path);
+  // The homepage is the one page that people look for by company name.
+  const title = p.path === '/' ? p.title : p.title.replace(BRAND_SUFFIX, '');
+  const url = canonicalUrl(SITE_URL, publicPath(p.path));
   const image = p.image ?? '/media/photos/classroom-batch-1200.webp';
   const index = INDEXABLE && !p.noindex;
   return {
     // Page titles are keyword-led and complete: no site-wide brand suffix. A trailing brand in a CMS or code title is dropped.
-    title: { absolute: ogTitle },
+    title: { absolute: title },
     description: truncate(p.description, 165),
     alternates: { canonical: url },
     robots: index ? { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } : { index: false, follow: !p.noindex },
@@ -35,17 +34,17 @@ export function buildMetadata(p: PageSeo): Metadata {
       type: p.type ?? 'website',
       url,
       siteName: BRAND.siteName,
-      title: ogTitle,
+      title,
       description: truncate(p.description, 200),
       locale: 'en_IN',
-      images: [{ url: image, width: 1200, height: 900, alt: ogTitle }],
+      images: [{ url: image, width: 1200, height: 900, alt: title }],
       ...(p.publishedTime ? { publishedTime: p.publishedTime, modifiedTime: p.modifiedTime } : {}),
     },
-    twitter: { card: 'summary_large_image', title: ogTitle, description: truncate(p.description, 200), images: [image] },
+    twitter: { card: 'summary_large_image', title, description: truncate(p.description, 200), images: [image] },
   };
 }
 
-const abs = (path: string) => (path.startsWith('http') ? path : `${SITE_URL}${path}`);
+const abs = (path: string) => (path.startsWith('http') ? path : `${SITE_URL}${publicPath(path)}`);
 
 export const orgId = `${SITE_URL}/#organization`;
 
@@ -96,7 +95,7 @@ export function localBusinessJsonLd(contact?: ContactSeo) {
     '@id': `${SITE_URL}/#pune-centre`,
     name: `${BRAND.siteName} — Pune`,
     parentOrganization: { '@id': orgId },
-    url: `${SITE_URL}/classroom-training`,
+    url: abs('/classroom-training'),
     telephone: contact?.phoneE164 ?? BRAND.phoneE164,
     email: contact?.email ?? BRAND.email,
     address: postal(contact),

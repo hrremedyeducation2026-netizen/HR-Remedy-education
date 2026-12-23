@@ -16,7 +16,7 @@ export default async function IndustryExpertTrainersPage({ searchParams }: { sea
   const L = await getPageCopy('experts');
   return (
     <>
-      <Crumbs items={[{ label: 'About Us', to: '/about' }, { label: 'Our Industry Expert Trainers' }]} />
+      <Crumbs items={[{ label: 'About Us', to: '/about' }, { label: L.copy.hero.title }]} />
       <PageHero
         eyebrow={L.copy.hero.eyebrow}
         title={L.copy.hero.title}

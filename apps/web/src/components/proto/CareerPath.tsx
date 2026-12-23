@@ -1,5 +1,6 @@
 'use client';
 
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Bookmark, Columns3, Download, MessageCircle, RotateCcw, SkipForward } from 'lucide-react';
@@ -294,7 +295,7 @@ function CareerResult({
               return (
                 <li key={a.id} style={{ ['--fam' as string]: x.cat.color }}>
                   <span className="fam-dot" />
-                  <Link href={x.p ? `/training/${x.p.categorySlug}/${x.p.slug}` : categoryHref(x.cat.id)}>{x.cat.name}</Link>
+                  <Link href={x.p ? publicPath(`/training/${x.p.categorySlug}/${x.p.slug}`) : categoryHref(x.cat.id)}>{x.cat.name}</Link>
                   <span className="small muted">{a.why[0] ? `Because ${a.why[0]}.` : ''}</span>
                 </li>
               );
@@ -303,7 +304,7 @@ function CareerResult({
         </>
       )}
       <div className="row cp-actions">
-        <Link className="btn" href={b.p ? `/training/${b.p.categorySlug}/${b.p.slug}` : categoryHref(b.cat.id)}>
+        <Link className="btn" href={b.p ? publicPath(`/training/${b.p.categorySlug}/${b.p.slug}`) : categoryHref(b.cat.id)}>
           Explore Training
           <ArrowRight size={16} aria-hidden />
         </Link>

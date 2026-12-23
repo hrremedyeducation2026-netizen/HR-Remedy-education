@@ -13,7 +13,7 @@ export default async function LeadershipPage() {
   const j = L.copy.timeline;
   return (
     <>
-      <Crumbs items={[{ label: 'About us', to: '/about' }, { label: 'Leadership & history' }]} />
+      <Crumbs items={[{ label: 'About us', to: '/about' }, { label: L.copy.hero.title }]} />
       <PageHero
         eyebrow={L.copy.hero.eyebrow}
         title={L.copy.hero.title}

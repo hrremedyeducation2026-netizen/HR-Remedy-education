@@ -1,3 +1,4 @@
+import { publicPath } from '@hrri/content/paths';
 import { draftMode } from 'next/headers';
 import { NextResponse, type NextRequest } from 'next/server';
 import { getStaff } from '@/lib/admin/auth';
@@ -36,12 +37,12 @@ export async function GET(request: NextRequest) {
   if (!e) return new NextResponse('Not found', { status: 404 });
   const d = ((e as any).content_drafts?.data ?? (e as any).content_drafts?.[0]?.data ?? {}) as Record<string, string>;
   let path: string | null = null;
-  if (e.kind === 'page' || e.kind === 'landing_page') path = d.path;
-  else if (e.kind === 'category') path = `/training/${d.slug}`;
+  if (e.kind === 'page' || e.kind === 'landing_page') path = d.path ? publicPath(d.path) : null;
+  else if (e.kind === 'category') path = publicPath(`/training/${d.slug}`);
   else if (e.kind === 'article') path = `/blog/${d.slug}`;
   else if (e.kind === 'programme' && e.parent_id) {
     const { data: p } = await staff.db.from('content_drafts').select('data').eq('entry_id', e.parent_id).maybeSingle();
-    path = `/training/${(p?.data as any)?.slug}/${d.slug}`;
+    path = publicPath(`/training/${(p?.data as any)?.slug}/${d.slug}`);
   }
   if (!path || !/^\/[a-z0-9/-]*$/.test(path)) return new NextResponse('This item has no public page to preview.', { status: 404 });
   dm.enable();

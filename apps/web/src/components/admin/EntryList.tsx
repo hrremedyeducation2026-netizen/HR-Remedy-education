@@ -1,3 +1,4 @@
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { moveAction } from '@/lib/admin/actions/content';
 import { can } from '@/lib/admin/permissions';
@@ -150,7 +151,7 @@ export async function EntryList({ staff, kind, params, basePath, parentFilter }:
                 <Link href={`/admin/entries/${r.id}`} className="font-semibold text-brand-900 underline-offset-2 hover:underline">
                   {title}
                 </Link>
-                <span className="block text-xs text-ink-muted">{r.path ?? r.slug}</span>
+                <span className="block text-xs text-ink-muted">{r.path ? publicPath(r.path) : r.slug}</span>
               </Td>
               {parentFilter ? <Td>{parents.get(r.parent_id) ?? '—'}</Td> : null}
               <Td>

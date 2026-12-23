@@ -163,11 +163,11 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       { q: 'Which HR course should I take in Pune as a fresher?', a: 'HR Generalist Practical Training. It covers the everyday work of an HR executive and is the usual first course.' },
       { q: 'Can I start in the classroom and continue online?', a: 'Ask a counsellor. Where the same programme runs in both modes, the training desk advises whether switching is possible for your batch.' },
     ],
-    related: ['/training/hr-training-in-pune', '/hr-training-institute-in-pune', '/hr-courses', '/hr-audit-course-in-pune', '/pg-diploma-in-hr'],
+    related: ['/hr-training-pune', '/hr-training-institute-pune', '/hr-courses', '/hr-audit-course-pune', '/pg-diploma-in-hr'],
   }),
 
   page({
-    path: '/hr-training-institute-in-pune',
+    path: '/hr-training-institute-pune',
     type: 'location',
     intent: 'local',
     location: 'pune',
@@ -229,7 +229,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       { q: 'Since when has the institute been training HR learners?', a: 'HR Remedy India was founded in Pune in 2007.' },
       { q: 'Does the institute guarantee a job?', a: 'No. It gives placement assistance: CV preparation, interview practice and job-portal guidance.' },
     ],
-    related: ['/hr-courses-in-pune', '/training/hr-training-in-pune', '/hr-practical-training', '/hr-certification-courses'],
+    related: ['/hr-courses-in-pune', '/hr-training-pune', '/hr-practical-training', '/hr-certification-courses'],
   }),
 
   page({
@@ -601,11 +601,11 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       { q: 'Does the course make me a certified HR auditor?', a: 'It gives a programme completion certificate from HR Remedy India. It is not an external auditor licence or a professional body’s credential.' },
       { q: 'Do I need HR experience?', a: 'It helps, because the course reviews HR records and compliance. A counsellor confirms eligibility.' },
     ],
-    related: ['/hr-audit-course-in-pune', '/hr-certification-courses', '/pg-diploma-in-hr', '/hr-courses'],
+    related: ['/hr-audit-course-pune', '/hr-certification-courses', '/pg-diploma-in-hr', '/hr-courses'],
   }),
 
   page({
-    path: '/hr-audit-course-in-pune',
+    path: '/hr-audit-course-pune',
     type: 'location',
     intent: 'local',
     location: 'pune',
@@ -652,32 +652,6 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       { q: 'Can I take the HR audit course online instead?', a: 'Yes. It also runs as live online sessions with recorded session support.' },
       { q: 'What do I produce in the course?', a: 'An audit of sample employee files and statutory registers, a findings log with risk ratings and a complete HR audit report.' },
     ],
-    related: ['/hr-audit-course', '/hr-courses-in-pune', '/hr-training-institute-in-pune', '/training/hr-training-in-pune'],
+    related: ['/hr-audit-course', '/hr-courses-in-pune', '/hr-training-institute-pune', '/hr-training-pune'],
   }),
-];
-
-/** Synonym, plural, word-order and local variants of the HR keywords, each a 301 to the page that owns the intent. */
-export const HR_KEYWORD_REDIRECTS: { source: string; destination: string; keyword: string }[] = [
-  { source: '/hr-training-courses', destination: '/training/hr-training-courses', keyword: 'hr training courses' },
-  { source: '/hr-training-in-pune', destination: '/training/hr-training-in-pune', keyword: 'hr training in pune' },
-  { source: '/hr-courses-pune', destination: '/training/hr-courses-pune', keyword: 'hr courses pune' },
-  { source: '/hr-course-in-pune', destination: '/training/hr-course-in-pune', keyword: 'hr course in pune' },
-  { source: '/hr-classes-in-pune', destination: '/training/hr-classes-in-pune', keyword: 'hr classes in pune' },
-  { source: '/hr-training-courses-in-pune', destination: '/training/hr-training-courses-in-pune', keyword: 'hr training courses in pune' },
-  { source: '/human-resource-management-courses-in-pune', destination: '/training/human-resource-management-courses-in-pune', keyword: 'human resource management courses in pune' },
-  { source: '/human-resource-courses', destination: '/training/human-resource-courses', keyword: 'human resource courses' },
-  { source: '/hr-classes', destination: '/training/hr-classes', keyword: 'hr classes' },
-  { source: '/human-resource-classes', destination: '/training/human-resource-classes', keyword: 'human resource classes' },
-  { source: '/hr-certification', destination: '/training/hr-certification', keyword: 'hr certification' },
-  { source: '/hr-certification-classes', destination: '/training/hr-certification-classes', keyword: 'hr certification classes' },
-  { source: '/human-resource-certification', destination: '/training/human-resource-certification', keyword: 'human resource certification' },
-  { source: '/post-graduate-diploma-in-hr', destination: '/training/post-graduate-diploma-in-hr', keyword: 'post graduate diploma in hr' },
-  { source: '/pg-diploma-in-human-resource', destination: '/training/pg-diploma-in-human-resource', keyword: 'pg diploma in human resource' },
-  { source: '/pg-diploma-in-hrm', destination: '/training/pg-diploma-in-hrm', keyword: 'pg diploma in hrm' },
-  { source: '/pg-diploma-in-human-resource-management', destination: '/training/pg-diploma-in-human-resource-management', keyword: 'pg diploma in human resource management' },
-  { source: '/post-graduate-diploma-in-human-resource-management', destination: '/training/post-graduate-diploma-in-human-resource-management', keyword: 'post graduate diploma in human resource management' },
-  { source: '/human-resource-analytics-course', destination: '/training/human-resource-analytics-course', keyword: 'human resource analytics course' },
-  { source: '/hr-analytics-certification', destination: '/training/hr-analytics-certification', keyword: 'hr analytics certification' },
-  { source: '/hr-audit-training', destination: '/training/hr-audit-training', keyword: 'hr audit training' },
-  { source: '/certified-hr-auditor-course', destination: '/training/certified-hr-auditor-course', keyword: 'certified hr auditor course' },
 ];

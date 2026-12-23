@@ -8,7 +8,7 @@ import { requirePermission, userId } from '../../middleware/auth';
 
 export const seoAdminRouter = Router();
 /** Code-defined routes that exist outside the database. */
-const STATIC_ROUTES = new Set(['/', '/training', '/blog', '/contact', '/counselling', '/upcoming-batches', '/free-student-tools', '/online-training', '/classroom-training']);
+const STATIC_ROUTES = new Set(['/', '/training', '/blog', '/contact', '/counselling', '/upcoming-batches', '/free-student-tools', '/online-training', '/classroom-training-pune']);
 const read = requirePermission('keywords:read', 'seoPages:read', 'reports:read');
 const write = requirePermission('keywords:write');
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024, files: 1 } });

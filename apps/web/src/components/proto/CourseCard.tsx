@@ -1,5 +1,6 @@
 'use client';
 
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowRight, Bookmark, BookmarkCheck, Clock, Columns3, MonitorPlay } from 'lucide-react';
@@ -84,7 +85,7 @@ export function CourseCard({
           {categoryName ?? cat.name}
         </span>
         <H>
-          <Link href={`/training/${p.categorySlug}/${p.slug}`}>{p.title}</Link>
+          <Link href={publicPath(`/training/${p.categorySlug}/${p.slug}`)}>{p.title}</Link>
         </H>
         <p className="cc-sum">{p.summary}</p>
         <div className="cc-meta">

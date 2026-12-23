@@ -1,3 +1,4 @@
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ARTICLES, BLOG_CATEGORIES, PROGRAMMES } from '@hrri/content';
@@ -31,6 +32,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const [a, catalogue] = await Promise.all([getArticleBySlug(slug), getCatalogue()]);
   if (!a) return redirectOrNotFound(`/blog/${slug}`);
   const path = `/blog/${a.slug}`;
+  const heading = a.seo?.h1 || a.title;
   const related = a.relatedProgrammes.map((key) => PROGRAMMES.find((p) => `${p.categorySlug}/${p.slug}` === key && p.status === 'published')).filter(Boolean);
   const words = a.body.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]).join(' ').split(/\s+/).length;
   const minutes = a.readingMinutes ?? Math.max(2, Math.round(words / 220));
@@ -38,13 +40,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <JsonLd data={articleJsonLd({ title: a.title, excerpt: a.excerpt, path, publishedAt: a.publishedAt, updatedAt: a.updatedAt, author: a.author })} />
+      <JsonLd data={articleJsonLd({ title: heading, excerpt: a.excerpt, path, publishedAt: a.publishedAt, updatedAt: a.updatedAt, author: a.author })} />
       <article>
         <header className="border-b border-line bg-tint">
           <div className="container-page max-w-4xl py-12">
-            <Breadcrumbs items={[{ name: 'Blog', path: '/blog' }, { name: a.title, path }]} />
+            <Breadcrumbs items={[{ name: 'Blog', path: '/blog' }, { name: heading, path }]} />
             <p className="eyebrow mt-6">{catName}</p>
-            <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">{a.title}</h1>
+            <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">{heading}</h1>
             <p className="mt-4 text-lg text-ink-soft">{a.excerpt}</p>
             <p className="mt-5 text-sm text-ink-muted">
               By {a.author} · <time dateTime={a.publishedAt}>{fmt.format(new Date(a.publishedAt))}</time>
@@ -107,7 +109,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 <ul className="mt-3 space-y-2">
                   {related.map((p) => (
                     <li key={p!.code}>
-                      <Link href={`/training/${p!.categorySlug}/${p!.slug}`} className="inline-flex items-start gap-1.5 font-medium text-brand-700 hover:underline">
+                      <Link href={publicPath(`/training/${p!.categorySlug}/${p!.slug}`)} className="inline-flex items-start gap-1.5 font-medium text-brand-700 hover:underline">
                         <IconArrowRight size={16} className="mt-1 shrink-0" /> {p!.title}
                       </Link>
                     </li>

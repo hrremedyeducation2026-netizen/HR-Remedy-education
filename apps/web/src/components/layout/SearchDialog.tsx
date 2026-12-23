@@ -1,5 +1,6 @@
 'use client';
 
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -134,7 +135,7 @@ export function SearchDialog({ open, onClose, searchIndex }: { open: boolean; on
             <ul>
               {results.programmes.map((p) => (
                 <li key={`${p.categorySlug}/${p.slug}`}>
-                  <Link href={`/training/${p.categorySlug}/${p.slug}`} onClick={onClose} className="block rounded-lg px-3 py-2.5 hover:bg-tint focus:bg-tint">
+                  <Link href={publicPath(`/training/${p.categorySlug}/${p.slug}`)} onClick={onClose} className="block rounded-lg px-3 py-2.5 hover:bg-tint focus:bg-tint">
                     <span className="font-medium text-ink">{p.title}</span>
                     {p.summary && <span className="mt-0.5 line-clamp-1 block text-sm text-ink-muted">{p.summary}</span>}
                   </Link>

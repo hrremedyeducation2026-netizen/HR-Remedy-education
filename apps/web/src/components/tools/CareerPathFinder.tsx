@@ -1,5 +1,6 @@
 'use client';
 
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { CAREER_QUESTIONS, FAMILY_LABELS, scoreCareerPath } from '@hrri/content';
@@ -35,7 +36,7 @@ export function CareerPathFinder() {
                 <div className="h-2 rounded-full bg-brand-700" style={{ width: `${r.percent}%` }} />
               </div>
               {r.reasons.length > 0 && <p className="mt-3 text-sm text-ink-soft">Because: {r.reasons.slice(0, 3).join('; ')}</p>}
-              <Link href={`/training/${r.family}`} className="mt-3 inline-block text-sm font-semibold text-brand-700 underline">
+              <Link href={publicPath(`/training/${r.family}`)} className="mt-3 inline-block text-sm font-semibold text-brand-700 underline">
                 Explore {FAMILY_LABELS[r.family]} training
               </Link>
             </li>

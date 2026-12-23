@@ -1,3 +1,4 @@
+import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { ChevronDown, ChevronRight, ExternalLink, Search } from 'lucide-react';
@@ -173,7 +174,7 @@ export default async function CmsPage({ searchParams }: { searchParams: Promise<
             <Link href={editHref(`e:${r.id}`)} className="min-w-0 flex-1 underline-offset-2 hover:underline">
               {docTitle('programme', draftOf(r)?.data)}
             </Link>
-            <span className="font-mono text-xs text-ink-muted">{r.path ?? `/training/${cat.slug}/${r.slug}`}</span>
+            <span className="font-mono text-xs text-ink-muted">{r.path ? publicPath(r.path) : publicPath(`/training/${cat.slug}/${r.slug}`)}</span>
             <StateBadge row={r} />
           </li>
         ))}
@@ -201,7 +202,7 @@ export default async function CmsPage({ searchParams }: { searchParams: Promise<
             <Link href={kind === 'article' ? editHref(`e:${r.id}`) : `/admin/entries/${r.id}`} className="min-w-0 flex-1 underline-offset-2 hover:underline">
               {isContentKind(r.kind) ? docTitle(r.kind, draftOf(r)?.data) : r.slug}
             </Link>
-            <span className="font-mono text-xs text-ink-muted">{r.path ?? '—'}</span>
+            <span className="font-mono text-xs text-ink-muted">{r.path ? publicPath(r.path) : '—'}</span>
             <StateBadge row={r} />
           </li>
         ))}
@@ -269,7 +270,7 @@ export default async function CmsPage({ searchParams }: { searchParams: Promise<
             return (
               <tr key={r.id}>
                 <Td className="font-semibold">{isContentKind(r.kind) ? docTitle(r.kind, d?.data) : r.slug}</Td>
-                <Td className="font-mono text-xs">{r.path ?? '—'}</Td>
+                <Td className="font-mono text-xs">{r.path ? publicPath(r.path) : '—'}</Td>
                 <Td>{r.kind.replace('_', ' ')}</Td>
                 <Td>
                   <StateBadge row={r} />
@@ -417,7 +418,7 @@ export default async function CmsPage({ searchParams }: { searchParams: Promise<
                               <Link className="underline" href={editHref(`e:${c.id}`)}>
                                 Category page
                               </Link>
-                              <span className="font-mono text-xs text-ink-muted">/training/{c.slug}</span>
+                              <span className="font-mono text-xs text-ink-muted">{publicPath(`/training/${c.slug}`)}</span>
                               <StateBadge row={c} />
                             </li>
                             {programmes(c)}

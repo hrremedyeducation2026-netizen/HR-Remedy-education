@@ -1,12 +1,13 @@
 import type { LandingPage } from '@hrri/shared';
+import { keywordPath } from './paths';
 import { PROGRAMMES } from './programmes';
 
 const UPDATED = '2026-12-23';
 
 /**
  * One keyword = one page (owner's requirement, 2026-12-23). Every keyword in the HR and clinical research keyword
- * sheets that had no page of its own gets one at /training/<keyword>. The H1 and the SEO title are the keyword and
- * nothing else; the slug is derived from it. Each page answers its phrase from its own angle: do not copy a body
+ * sheets that had no page of its own gets one, at the address paths.ts derives from the keyword. The H1 and the SEO title are the keyword and
+ * nothing else. Each page answers its phrase from its own angle: do not copy a body
  * between pages. Facts come only from the published programme records: no fees, no placement numbers, no accreditation.
  */
 
@@ -21,7 +22,6 @@ const PHASE = 'The clinical research diploma is published as about 2 months of t
 
 const modules = (slug: string) => PROGRAMMES.find((p) => p.slug === slug)!.modules.map((m) => m.title);
 const s = (heading: string, body: string | string[], bullets?: string[]) => ({ heading, body: [body].flat(), ...(bullets ? { bullets } : {}) });
-export const keywordPath = (keyword: string) => `/training/${keyword.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
 interface Draft {
   description: string;
@@ -71,7 +71,7 @@ const HR_PAGES: LandingPage[] = [
       ['Do I need HR experience first?', 'No. HR Generalist training starts from the basics and suits freshers as well as people changing career.'],
       ['How long does it take?', 'HR Generalist training is published as 100+ hours of learning and the PG Diploma in Human Resource Management as 9 months.'],
     ],
-    related: ['/training/hr-training-courses', '/training/hr-training-in-pune', '/hr-training-online-classes', '/hr-practical-training', '/hr-courses'],
+    related: ['/hr-training-courses', '/hr-training-pune', '/hr-training-online-classes', '/hr-practical-training', '/hr-courses'],
   }),
   hr('HR Training Courses', {
     description: 'HR training courses matched to your career stage: a first course for freshers, a diploma for graduates and master certifications for working HR staff.',
@@ -90,7 +90,7 @@ const HR_PAGES: LandingPage[] = [
       ['Can I take a specialist course without the generalist course?', 'Yes, if you already handle HR work. A counsellor checks that the level is right for you.'],
       ['Can I study while working?', 'Weekend batches for working professionals are listed, and live online sessions are available. A counsellor confirms what is open now.'],
     ],
-    related: ['/training/hr-training', '/training/hr-training-courses-in-pune', '/hr-courses', '/hr-certification-courses', '/training/pg-diploma-in-human-resource-management'],
+    related: ['/hr-training', '/hr-training-courses-pune', '/hr-courses', '/hr-certification-courses', '/pg-diploma-in-human-resource-management'],
   }),
   hr('HR Classes', {
     description: 'HR classes explained: how a session runs, what you practise between sessions, classroom or live online attendance and what to bring to your first class.',
@@ -109,7 +109,7 @@ const HR_PAGES: LandingPage[] = [
       ['Are there weekend HR classes?', 'Weekend batches for working professionals are listed. A counsellor confirms which are open.'],
       ['Can I join HR classes from outside Pune?', 'Yes, through the live online sessions.'],
     ],
-    related: ['/training/hr-classes-in-pune', '/hr-training-online-classes', '/training/human-resource-classes', '/training/hr-certification-classes', '/hr-courses'],
+    related: ['/hr-classes-pune', '/hr-training-online-classes', '/human-resource-classes', '/hr-certification-classes', '/hr-courses'],
   }),
   hr('Human Resource Courses', {
     description: 'Human resource courses mapped to the functions of an HR department, from talent acquisition and payroll to rewards, performance, audit and analytics.',
@@ -128,7 +128,7 @@ const HR_PAGES: LandingPage[] = [
       ['Which human resource course leads to a payroll job?', 'Advanced Payroll Management. It covers salary structures, statutory deductions, monthly processing and settlements.'],
       ['Can I combine courses?', 'Yes. Many learners begin with generalist training and add one specialist certification later.'],
     ],
-    related: ['/training/human-resource-classes', '/training/human-resource-certification', '/training/human-resource-management-courses-in-pune', '/hr-courses', '/training/human-resource-analytics-course'],
+    related: ['/human-resource-classes', '/human-resource-certification', '/human-resource-management-courses-pune', '/hr-courses', '/human-resource-analytics-course'],
   }),
   hr('Human Resource Classes', {
     description: 'Human resource classes topic by topic: what is taught on hiring, onboarding, payroll, labour law, workplace safety policy and employee exits.',
@@ -148,7 +148,7 @@ const HR_PAGES: LandingPage[] = [
       ['Will I use HR software?', 'The generalist programme lists tools such as Keka, Darwinbox and job portals, along with payroll work in Excel.'],
       ['Who teaches the classes?', 'Working practitioners. The industry expert trainers page introduces them.'],
     ],
-    related: ['/training/hr-classes', '/training/human-resource-courses', '/training/hr-classes-in-pune', '/training/payroll-training-in-pune', '/training/hr-generalist-training-in-pune'],
+    related: ['/hr-classes', '/human-resource-courses', '/hr-classes-pune', '/payroll-training-pune', '/hr-generalist-training-pune'],
   }),
   // ───────────────────────── Pune ─────────────────────────
   hr('HR Classes in Pune', {
@@ -167,7 +167,7 @@ const HR_PAGES: LandingPage[] = [
       ['Can I visit before joining?', 'Yes. Contact the training desk to arrange a time.'],
       ['Can I move from classroom to online classes?', 'Ask the training desk. It depends on the programme and the batches running at the time.'],
     ],
-    related: ['/training/hr-classes', '/training/hr-course-in-pune', '/hr-courses-in-pune', '/hr-training-institute-in-pune', '/training/hr-training-in-pune'],
+    related: ['/hr-classes', '/hr-course-pune', '/hr-courses-in-pune', '/hr-training-institute-pune', '/hr-training-pune'],
   }),
   hr('HR Course in Pune', {
     description: 'Looking for one HR course in Pune to begin with? See what the HR generalist route covers, how it is taught in Baner and when another course fits better.',
@@ -185,7 +185,7 @@ const HR_PAGES: LandingPage[] = [
       ['Do I need a commerce background?', 'No. Graduates from any stream can ask about joining. Payroll is taught from the basics.'],
       ['Is the course available on weekends?', 'Weekend batches are listed for working professionals. A counsellor confirms the next one.'],
     ],
-    related: ['/training/hr-generalist-training-in-pune', '/hr-courses-in-pune', '/training/hr-courses-pune', '/training/hr-classes-in-pune', '/training/payroll-training-in-pune'],
+    related: ['/hr-generalist-training-pune', '/hr-courses-in-pune', '/hr-courses-pune', '/hr-classes-pune', '/payroll-training-pune'],
   }),
   hr('HR Courses Pune', {
     description: 'HR courses Pune: a side-by-side list of twelve HR programmes with level, main skill and published duration, taught in Baner and live online.',
@@ -203,7 +203,7 @@ const HR_PAGES: LandingPage[] = [
       ['Why do some courses show no duration?', 'Only durations that are officially published are listed. The training desk confirms the rest.'],
       ['Can I attend these courses online?', 'Yes. The HR programmes are offered in the Pune classroom and as live online sessions.'],
     ],
-    related: ['/hr-courses-in-pune', '/training/hr-course-in-pune', '/training/hr-training-courses-in-pune', '/hr-courses', '/hr-certification-courses'],
+    related: ['/hr-courses-in-pune', '/hr-course-pune', '/hr-training-courses-pune', '/hr-courses', '/hr-certification-courses'],
   }),
   hr('HR Training Courses in Pune', {
     description: 'HR training courses in Pune built around practice: the assignments you complete in payroll, hiring, analytics and audit, and the tools you work with.',
@@ -222,7 +222,7 @@ const HR_PAGES: LandingPage[] = [
       ['Do I need to know Excel already?', 'Basic familiarity helps. The formulas needed for payroll and reports are taught as part of the work.'],
       ['Which course has the most payroll practice?', 'Advanced Payroll Management. The generalist course also has a 24-hour payroll and compliance module.'],
     ],
-    related: ['/training/hr-training-in-pune', '/training/hr-courses-pune', '/training/hr-training-courses', '/hr-audit-course-in-pune', '/training/payroll-training-in-pune'],
+    related: ['/hr-training-pune', '/hr-courses-pune', '/hr-training-courses', '/hr-audit-course-pune', '/payroll-training-pune'],
   }),
   hr('Human Resource Management Courses in Pune', {
     description: 'Human resource management courses in Pune for people who want to manage, not only administer: strategy, workforce planning, rewards and performance.',
@@ -240,7 +240,7 @@ const HR_PAGES: LandingPage[] = [
       ['Can a fresher join a human resource management course?', 'Yes. The PG diploma starts with the operational basics before the management modules.'],
       ['Which course suits an HR manager?', 'Advanced HR Practices or HR Business Partner, depending on whether you want breadth or an advisory role.'],
     ],
-    related: ['/training/pg-diploma-in-human-resource-management', '/training/human-resource-courses', '/training/hr-business-partner-certification', '/hr-courses-in-pune', '/training/advanced-hr-certification'],
+    related: ['/pg-diploma-in-human-resource-management', '/human-resource-courses', '/hr-business-partner-certification', '/hr-courses-in-pune', '/advanced-hr-certification'],
   }),
   hr('HR Generalist Training in Pune', {
     description: 'HR generalist training in Pune: recruitment, core HR, payroll, compliance and labour law in 100+ hours of learning, with a mock payroll and project work.',
@@ -261,7 +261,7 @@ const HR_PAGES: LandingPage[] = [
       ['Which jobs does it prepare me for?', 'Roles such as HR executive, HR generalist, recruiter and payroll executive. Placement assistance is given, but a job is not promised.'],
       ['What can I study afterwards?', 'Payroll, HR analytics or the PG diploma are the usual next steps.'],
     ],
-    related: ['/training/hr-training-in-pune', '/training/hr-course-in-pune', '/training/payroll-training-in-pune', '/training/hr-training', '/hr-practical-training'],
+    related: ['/hr-training-pune', '/hr-course-pune', '/payroll-training-pune', '/hr-training', '/hr-practical-training'],
   }),
   hr('Payroll Training in Pune', {
     description: 'Payroll training in Pune covering salary structures, PF, ESIC, professional tax, TDS, monthly processing and final settlements, practised in Excel.',
@@ -280,7 +280,7 @@ const HR_PAGES: LandingPage[] = [
       ['Is payroll software included?', 'Payroll software is shown as a demonstration. The practice itself is in Excel, so that you understand each calculation.'],
       ['Does it cover payroll for other countries?', 'No. This is Indian payroll. Global Payroll Certification covers multi-country payroll.'],
     ],
-    related: ['/training/global-payroll-certification', '/training/hr-generalist-training-in-pune', '/training/compensation-and-benefits-course', '/training/hr-training-courses-in-pune', '/hr-courses-in-pune'],
+    related: ['/global-payroll-certification', '/hr-generalist-training-pune', '/compensation-and-benefits-course', '/hr-training-courses-pune', '/hr-courses-in-pune'],
   }),
   // ───────────────────────── Certification ─────────────────────────
   hr('HR Certification', {
@@ -299,7 +299,7 @@ const HR_PAGES: LandingPage[] = [
       ['Is this certificate from a professional HR body?', 'No. It is a programme completion certificate from HR Remedy India.'],
       ['Which HR certification helps experienced staff?', 'One that adds a skill your current role lacks, such as analytics, audit or business partnering.'],
     ],
-    related: ['/hr-certification-courses', '/training/hr-certification-classes', '/training/human-resource-certification', '/training/advanced-hr-certification', '/training/hr-analytics-certification'],
+    related: ['/hr-certification-courses', '/hr-certification-classes', '/human-resource-certification', '/advanced-hr-certification', '/hr-analytics-certification'],
   }),
   hr('HR Certification Classes', {
     description: 'HR certification classes from first session to certificate: attendance, assignments, assessments and the support available when you fall behind.',
@@ -318,7 +318,7 @@ const HR_PAGES: LandingPage[] = [
       ['Can I take two certifications together?', 'It is possible, but one at a time usually leaves more room for practice if you are working.'],
       ['Are the certification classes online?', 'They are offered as live online sessions and in the Pune classroom.'],
     ],
-    related: ['/hr-certification-courses', '/training/hr-certification', '/training/hr-classes', '/hr-training-online-classes', '/training/performance-management-system-training'],
+    related: ['/hr-certification-courses', '/hr-certification', '/hr-classes', '/hr-training-online-classes', '/performance-management-system-training'],
   }),
   hr('Human Resource Certification', {
     description: 'Choose a human resource certification by the role you want next: payroll specialist, HR analyst, auditor, rewards specialist or HR business partner.',
@@ -336,7 +336,7 @@ const HR_PAGES: LandingPage[] = [
       ['Which certification is the most advanced?', 'The Executive Master Certification in Advanced HR Practices, which combines several specialisms.'],
       ['Does certification guarantee a promotion?', 'No. It adds skills and evidence of practice. Employers make their own decisions.'],
     ],
-    related: ['/training/hr-certification', '/hr-certification-courses', '/training/hr-business-partner-certification', '/training/human-resource-courses', '/training/certified-hr-auditor-course'],
+    related: ['/hr-certification', '/hr-certification-courses', '/hr-business-partner-certification', '/human-resource-courses', '/certified-hr-auditor-course'],
   }),
   // ───────────────────────── PG diploma ─────────────────────────
   hr('Post Graduate Diploma in HR', {
@@ -355,7 +355,7 @@ const HR_PAGES: LandingPage[] = [
       ['Is the post graduate diploma awarded by a university?', 'No. It is a professional training programme with a completion certificate from HR Remedy India.'],
       ['Can I attend it live online?', 'Yes, as well as in the Baner classroom.'],
     ],
-    related: ['/pg-diploma-in-hr', '/training/post-graduate-diploma-in-human-resource-management', '/training/pg-diploma-in-human-resource', '/training/hr-training-courses', '/training/hr-generalist-training-in-pune'],
+    related: ['/pg-diploma-in-hr', '/post-graduate-diploma-in-human-resource-management', '/pg-diploma-in-human-resource', '/hr-training-courses', '/hr-generalist-training-pune'],
   }),
   hr('PG Diploma in Human Resource', {
     description: 'PG diploma in human resource: a closer look at the operational modules, from recruitment and core HR to payroll, labour law and POSH, with published hours.',
@@ -375,7 +375,7 @@ const HR_PAGES: LandingPage[] = [
       ['Do I need Excel?', 'Yes, for payroll and later for analytics. It is practised during the modules.'],
       ['How long is the whole diploma?', 'It is published as 9 months.'],
     ],
-    related: ['/pg-diploma-in-hr', '/training/pg-diploma-in-hrm', '/training/pg-diploma-in-human-resource-management', '/training/payroll-training-in-pune', '/training/human-resource-courses'],
+    related: ['/pg-diploma-in-hr', '/pg-diploma-in-hrm', '/pg-diploma-in-human-resource-management', '/payroll-training-pune', '/human-resource-courses'],
   }),
   hr('PG Diploma in HRM', {
     description: 'PG diploma in HRM: what the five advanced modules teach, from strategic HRM and HRBP to HR analytics, performance management and AI in HR.',
@@ -395,7 +395,7 @@ const HR_PAGES: LandingPage[] = [
       ['Is Power BI taught in depth?', 'The diploma gives an introduction. The HR Analytics certification goes further.'],
       ['Is PG diploma in HRM the same as an MBA in HR?', 'No. It is a shorter professional programme that concentrates on HR tasks.'],
     ],
-    related: ['/pg-diploma-in-hr', '/training/pg-diploma-in-human-resource', '/hr-analytics-course', '/training/hr-business-partner-certification', '/training/performance-management-system-training'],
+    related: ['/pg-diploma-in-hr', '/pg-diploma-in-human-resource', '/hr-analytics-course', '/hr-business-partner-certification', '/performance-management-system-training'],
   }),
   hr('PG Diploma in Human Resource Management', {
     description: 'PG diploma in human resource management: all ten modules, the nine-month published duration, practical work, tools, eligibility and certificate.',
@@ -416,7 +416,7 @@ const HR_PAGES: LandingPage[] = [
       ['Can working professionals join?', 'Yes. Ask about weekend and live online batches.'],
       ['What does it cost?', 'Fees are not published online. A counsellor shares the current fee.'],
     ],
-    related: ['/pg-diploma-in-hr', '/training/pg-diploma-in-hrm', '/training/post-graduate-diploma-in-human-resource-management', '/training/human-resource-management-courses-in-pune', '/training/advanced-hr-certification'],
+    related: ['/pg-diploma-in-hr', '/pg-diploma-in-hrm', '/post-graduate-diploma-in-human-resource-management', '/human-resource-management-courses-pune', '/advanced-hr-certification'],
   }),
   hr('Post Graduate Diploma in Human Resource Management', {
     description: 'Post graduate diploma in human resource management compared with an MBA in HR, HR generalist training and the executive master certification.',
@@ -435,7 +435,7 @@ const HR_PAGES: LandingPage[] = [
       ['Can MBA students take the diploma?', 'Yes. Some use it to add practical HR work to their degree.'],
       ['Can I go from generalist training to the diploma?', 'Yes. Tell the counsellor what you have completed so that they can advise you on the overlap.'],
     ],
-    related: ['/training/pg-diploma-in-human-resource-management', '/training/post-graduate-diploma-in-hr', '/pg-diploma-in-hr', '/training/hr-generalist-training-in-pune', '/training/advanced-hr-certification'],
+    related: ['/pg-diploma-in-human-resource-management', '/post-graduate-diploma-in-hr', '/pg-diploma-in-hr', '/hr-generalist-training-pune', '/advanced-hr-certification'],
   }),
   // ───────────────────────── Analytics and audit ─────────────────────────
   hr('Human Resource Analytics Course', {
@@ -455,7 +455,7 @@ const HR_PAGES: LandingPage[] = [
       ['Do I need coding?', 'No. The listed tools are Excel, Power BI and dashboard templates.'],
       ['Is this different from the HR analytics course page?', 'It is the same programme. This page looks at the questions it helps you answer, while the other lists the course details.'],
     ],
-    related: ['/hr-analytics-course', '/training/hr-analytics-certification', '/hr-analytics-certification-course-online', '/training/human-resource-courses', '/training/hr-business-partner-certification'],
+    related: ['/hr-analytics-course', '/hr-analytics-certification', '/hr-analytics-certification-course-online', '/human-resource-courses', '/hr-business-partner-certification'],
   }),
   hr('HR Analytics Certification', {
     description: 'HR analytics certification: the work behind the certificate, how to turn it into a small portfolio and how to talk about it with an employer.',
@@ -473,7 +473,7 @@ const HR_PAGES: LandingPage[] = [
       ['Is it useful for a fresher?', 'It can support an application for an HR analyst or HR operations role, especially with a portfolio. It does not promise a job.'],
       ['Can I get certified online?', 'Yes. The programme is available as live online sessions.'],
     ],
-    related: ['/hr-analytics-certification-course-online', '/hr-analytics-course', '/training/human-resource-analytics-course', '/training/hr-certification', '/hr-certification-courses'],
+    related: ['/hr-analytics-certification-course-online', '/hr-analytics-course', '/human-resource-analytics-course', '/hr-certification', '/hr-certification-courses'],
   }),
   hr('HR Audit Training', {
     description: 'HR audit training in practice: how to plan an audit, sample employee files, interview staff, rate findings and write a report managers will act on.',
@@ -493,7 +493,7 @@ const HR_PAGES: LandingPage[] = [
       ['Does it cover statutory registers?', 'Yes. The practice audit uses sample employee files and statutory registers.'],
       ['Is HR audit the same as a financial audit?', 'No. An HR audit reviews people policies, records and compliance, not company accounts.'],
     ],
-    related: ['/hr-audit-course', '/training/certified-hr-auditor-course', '/hr-audit-course-in-pune', '/training/hr-training-courses', '/training/advanced-hr-certification'],
+    related: ['/hr-audit-course', '/certified-hr-auditor-course', '/hr-audit-course-pune', '/hr-training-courses', '/advanced-hr-certification'],
   }),
   hr('Certified HR Auditor Course', {
     description: 'Certified HR auditor course: what the certificate is and is not, the skills an HR auditor needs and how the HR audit programme helps you build them.',
@@ -512,7 +512,7 @@ const HR_PAGES: LandingPage[] = [
       ['What practical work is included?', 'An audit of sample employee files and statutory registers, and a findings log with risk ratings.'],
       ['Can I take the course online?', 'Yes. It is offered live online and in the Pune classroom.'],
     ],
-    related: ['/hr-audit-course', '/training/hr-audit-training', '/hr-audit-course-in-pune', '/training/hr-certification', '/training/human-resource-certification'],
+    related: ['/hr-audit-course', '/hr-audit-training', '/hr-audit-course-pune', '/hr-certification', '/human-resource-certification'],
   }),
   // ───────────────────────── Specialist HR ─────────────────────────
   hr('Global Payroll Certification', {
@@ -532,7 +532,7 @@ const HR_PAGES: LandingPage[] = [
       ['Do I need Indian payroll experience?', 'It is recommended, because the checks make more sense once you have run a payroll.'],
       ['Which tool is used?', 'Microsoft Excel, mainly for reconciliation and control sheets.'],
     ],
-    related: ['/training/payroll-training-in-pune', '/training/compensation-and-benefits-course', '/hr-certification-courses', '/training/hr-certification', '/hr-courses'],
+    related: ['/payroll-training-pune', '/compensation-and-benefits-course', '/hr-certification-courses', '/hr-certification', '/hr-courses'],
   }),
   hr('Compensation and Benefits Course', {
     description: 'Compensation and benefits course: the total rewards model, salary bands, benefits cost comparison, recognition and work-life plans, practised in Excel.',
@@ -551,7 +551,7 @@ const HR_PAGES: LandingPage[] = [
       ['Do I need advanced Excel?', 'Basic formulas are enough to begin. Excel and salary band templates are used for practice.'],
       ['Is salary benchmarking covered?', 'A dedicated salary benchmarking module is part of the Advanced HR Practices programme.'],
     ],
-    related: ['/training/payroll-training-in-pune', '/training/performance-management-system-training', '/training/advanced-hr-certification', '/hr-certification-courses', '/training/human-resource-courses'],
+    related: ['/payroll-training-pune', '/performance-management-system-training', '/advanced-hr-certification', '/hr-certification-courses', '/human-resource-courses'],
   }),
   hr('Performance Management System Training', {
     description: 'Performance management system training: setting KRAs and KPIs, role scorecards, competencies, review cycles, calibration and development plans.',
@@ -570,7 +570,7 @@ const HR_PAGES: LandingPage[] = [
       ['Can team leaders without an HR role join?', 'Yes. It is listed for team leaders who review performance.'],
       ['Does it cover KRAs and KPIs?', 'Yes. Setting goals, KRAs and KPIs is the starting point.'],
     ],
-    related: ['/training/hr-business-partner-certification', '/training/compensation-and-benefits-course', '/hr-certification-courses', '/training/human-resource-management-courses-in-pune', '/training/pg-diploma-in-hrm'],
+    related: ['/hr-business-partner-certification', '/compensation-and-benefits-course', '/hr-certification-courses', '/human-resource-management-courses-pune', '/pg-diploma-in-hrm'],
   }),
   hr('HR Business Partner Certification', {
     description: 'HR business partner certification: the HRBP role, strategic HR metrics, budgets, basic finance and consulting skills for experienced HR professionals.',
@@ -589,7 +589,7 @@ const HR_PAGES: LandingPage[] = [
       ['Do I need a finance background?', 'No. Reading budgets and basic financial statements is taught in the programme.'],
       ['Can a fresher take this certification?', 'It is designed for people with HR experience, so generalist training is the better start.'],
     ],
-    related: ['/training/advanced-hr-certification', '/training/performance-management-system-training', '/hr-analytics-course', '/hr-certification-courses', '/training/human-resource-management-courses-in-pune'],
+    related: ['/advanced-hr-certification', '/performance-management-system-training', '/hr-analytics-course', '/hr-certification-courses', '/human-resource-management-courses-pune'],
   }),
   hr('Advanced HR Certification', {
     description: 'Advanced HR certification for experienced professionals: analytics and AI, HRBP, total rewards, HR audit, digital PMS and salary benchmarking.',
@@ -608,7 +608,7 @@ const HR_PAGES: LandingPage[] = [
       ['How much experience do I need?', 'It is aimed at HR professionals with about 3 to 8 years of experience. A counsellor confirms the fit.'],
       ['Is it the same as the PG diploma?', 'No. The diploma starts from the basics. This programme assumes you already do HR work.'],
     ],
-    related: ['/training/hr-business-partner-certification', '/hr-certification-courses', '/training/hr-audit-training', '/training/compensation-and-benefits-course', '/training/hr-analytics-certification'],
+    related: ['/hr-business-partner-certification', '/hr-certification-courses', '/hr-audit-training', '/compensation-and-benefits-course', '/hr-analytics-certification'],
   }),
 ];
 
@@ -632,7 +632,7 @@ const CR_PAGES: LandingPage[] = [
       ['Which graduates can join?', 'Usually life-science, pharmacy, nursing, medical and allied-health graduates. A counsellor confirms eligibility.'],
       ['Is there practical training?', 'Yes. The diploma has a theory phase followed by a practical phase. The arrangement is confirmed for each batch.'],
     ],
-    related: ['/training/clinical-research-training-in-pune', '/clinical-research-course', '/training/clinical-research-practical-training', '/clinical-research-courses', '/clinical-research-certification'],
+    related: ['/clinical-research-training-pune', '/clinical-research-course', '/clinical-research-practical-training', '/clinical-research-courses', '/clinical-research-certification'],
   }),
   cr('Clinical Research Practical Training', {
     description: 'Clinical research practical training: the documents and tasks you practise, from consent forms and data queries to safety case narratives.',
@@ -651,7 +651,7 @@ const CR_PAGES: LandingPage[] = [
       ['Is the practical training an internship?', 'Do not assume so. Any internship or partner certificate is confirmed in writing before you enrol.'],
       ['What materials are used?', 'Sample study protocols, case report form templates and safety case forms.'],
     ],
-    related: ['/training/practical-clinical-research-training', '/training/clinical-research-training', '/training/clinical-trials-course', '/pg-diploma-in-clinical-research', '/training/medical-coding-practical-training'],
+    related: ['/practical-clinical-research-training', '/clinical-research-training', '/clinical-trials-course', '/pg-diploma-in-clinical-research', '/medical-coding-practical-training'],
   }),
   cr('Practical Clinical Research Training', {
     description: 'Practical clinical research training linked to entry roles: what coordinators, data associates, safety associates and coders do, and how you prepare.',
@@ -670,7 +670,7 @@ const CR_PAGES: LandingPage[] = [
       ['Do I have to choose a role before I start?', 'No. The PG diploma covers all the areas, so you can decide later.'],
       ['Can the theory be attended online?', 'Yes, as live online sessions.'],
     ],
-    related: ['/training/clinical-research-practical-training', '/training/clinical-research-training', '/pharmacovigilance-courses', '/clinical-data-management-course', '/medical-coding-course'],
+    related: ['/clinical-research-practical-training', '/clinical-research-training', '/pharmacovigilance-courses', '/clinical-data-management-course', '/medical-coding-course'],
   }),
   cr('Clinical Research Courses Pune', {
     description: 'Clinical research courses Pune: the seven programmes compared by daily work, useful background and main practice task, with classes held in Baner.',
@@ -688,7 +688,7 @@ const CR_PAGES: LandingPage[] = [
       ['Are all of them taught in Pune?', 'They are offered in the Baner classroom, with live online theory sessions as an alternative.'],
       ['Which is the longest?', 'The PG diploma, published as about 2 months of theory and about 4 months of practical training.'],
     ],
-    related: ['/clinical-research-course-in-pune', '/clinical-research-courses', '/training/clinical-research-training-in-pune', '/training/pg-diploma-in-clinical-research-in-pune', '/clinical-research-institute'],
+    related: ['/clinical-research-course-pune', '/clinical-research-courses', '/clinical-research-training-pune', '/pg-diploma-in-clinical-research-pune', '/clinical-research-institute'],
   }),
   cr('Post Graduate Diploma in Clinical Research', {
     description: 'Post graduate diploma in clinical research: how the theory months build module by module, what to prepare beforehand and how the practical phase follows.',
@@ -708,7 +708,7 @@ const CR_PAGES: LandingPage[] = [
       ['Is it a university diploma?', 'No. HR Remedy India runs it as professional training and issues the completion certificate itself.'],
       ['Can I specialise afterwards?', 'Yes. Because the diploma covers seven areas, many learners use it to decide which one to pursue.'],
     ],
-    related: ['/pg-diploma-in-clinical-research', '/training/pg-diploma-in-clinical-research-in-pune', '/diploma-in-clinical-research', '/training/clinical-research-training', '/clinical-research-certification'],
+    related: ['/pg-diploma-in-clinical-research', '/pg-diploma-in-clinical-research-pune', '/diploma-in-clinical-research', '/clinical-research-training', '/clinical-research-certification'],
   }),
   cr('PG Diploma in Clinical Research in Pune', {
     description: 'PG diploma in clinical research in Pune: Baner classroom theory, how the practical phase is confirmed, and what to ask before you enrol locally.',
@@ -727,7 +727,7 @@ const CR_PAGES: LandingPage[] = [
       ['Can a B.Pharm graduate join in Pune?', 'Yes. Pharmacy graduates are one of the main groups who join.'],
       ['Can I visit the Baner centre first?', 'Yes. Contact the training desk to arrange a visit.'],
     ],
-    related: ['/pg-diploma-in-clinical-research', '/training/post-graduate-diploma-in-clinical-research', '/clinical-research-course-in-pune', '/training/clinical-research-training-in-pune', '/clinical-research-institute'],
+    related: ['/pg-diploma-in-clinical-research', '/post-graduate-diploma-in-clinical-research', '/clinical-research-course-pune', '/clinical-research-training-pune', '/clinical-research-institute'],
   }),
   cr('Clinical Trials Course', {
     description: 'Clinical trials course: reading a protocol, setting up a site, managing participant visits, keeping essential documents and supporting close-out.',
@@ -746,7 +746,7 @@ const CR_PAGES: LandingPage[] = [
       ['Is monitoring covered?', 'Yes. Monitoring and close-out is one of the four modules.'],
       ['What documents will I use?', 'Sample protocols and trial master file checklists.'],
     ],
-    related: ['/clinical-research-course', '/training/practical-clinical-research-training', '/pg-diploma-in-clinical-research', '/clinical-data-management-course', '/training/regulatory-affairs-course'],
+    related: ['/clinical-research-course', '/practical-clinical-research-training', '/pg-diploma-in-clinical-research', '/clinical-data-management-course', '/regulatory-affairs-course'],
   }),
   cr('Courses in Clinical Data Management', {
     description: 'Courses in clinical data management: decide between the focused CDM programme and the wider diploma by comparing depth, breadth and target roles.',
@@ -764,7 +764,7 @@ const CR_PAGES: LandingPage[] = [
       ['Do I need programming?', 'Programming is not listed. The practice uses sample electronic case report forms and Excel.'],
       ['Can I take the diploma first and specialise later?', 'Yes, that is a sensible route if you are undecided.'],
     ],
-    related: ['/clinical-data-management-courses', '/clinical-data-management-course', '/clinical-data-management', '/training/clinical-data-management-course-in-pune', '/clinical-research-courses'],
+    related: ['/clinical-data-management-courses', '/clinical-data-management-course', '/clinical-data-management', '/clinical-data-management-course-pune', '/clinical-research-courses'],
   }),
   cr('Clinical Data Management Course in Pune', {
     description: 'Clinical data management course in Pune: CRF design, validation checks, data queries and database lock, taught in Baner for science graduates.',
@@ -783,7 +783,7 @@ const CR_PAGES: LandingPage[] = [
       ['What software is used?', 'Practice uses sample electronic case report forms and Microsoft Excel.'],
       ['How long is the course?', 'A duration is not published for this programme. The training desk confirms it with the batch dates.'],
     ],
-    related: ['/clinical-data-management-course', '/training/courses-in-clinical-data-management', '/clinical-data-management', '/clinical-research-course-in-pune', '/training/clinical-research-courses-pune'],
+    related: ['/clinical-data-management-course', '/courses-in-clinical-data-management', '/clinical-data-management', '/clinical-research-course-pune', '/clinical-research-courses-pune'],
   }),
   cr('Pharmacovigilance Course in Pune', {
     description: 'Pharmacovigilance course in Pune: adverse event reporting, case processing, narratives and reporting timelines, taught in Baner for science graduates.',
@@ -802,7 +802,7 @@ const CR_PAGES: LandingPage[] = [
       ['Does the course include narrative writing?', 'Yes. Coding and narratives is one of the four modules.'],
       ['What should I compare between courses in Pune?', 'Compare the case practice, the trainer’s background, the certificate and what is confirmed in writing.'],
     ],
-    related: ['/pharmacovigilance-courses-in-pune', '/pharmacovigilance-courses', '/pharmacovigilance-certificate-course', '/pharmacovigilance-course-with-placement', '/training/clinical-research-training-in-pune'],
+    related: ['/pharmacovigilance-courses-pune', '/pharmacovigilance-courses', '/pharmacovigilance-certificate-course', '/pharmacovigilance-course-with-placement', '/clinical-research-training-pune'],
   }),
   cr('Medical Coding Classes', {
     description: 'Medical coding classes: how MedDRA and WHODD are taught session by session, the medical terms you need first and how mock tests check your accuracy.',
@@ -821,7 +821,7 @@ const CR_PAGES: LandingPage[] = [
       ['Do I need to know anatomy first?', 'A science background helps. Anatomy and terminology are covered in the early classes.'],
       ['Are there tests?', 'Yes. Mock tests are part of the syllabus.'],
     ],
-    related: ['/medical-coding-course', '/medical-coding-classes-online', '/training/medical-coding-classes-in-pune', '/training/medical-coding-practical-training', '/medical-coding-institute-in-pune'],
+    related: ['/medical-coding-course', '/medical-coding-classes-online', '/medical-coding-classes-pune', '/medical-coding-practical-training', '/medical-coding-institute-pune'],
   }),
   cr('Medical Coding Classes in Pune', {
     description: 'Medical coding classes in Pune: the Baner classroom, what each session involves, how to prepare and when live online classes are the better choice.',
@@ -840,7 +840,7 @@ const CR_PAGES: LandingPage[] = [
       ['Should I bring a laptop?', 'It is useful for dictionary practice. Ask the training desk what is provided.'],
       ['Can freshers join?', 'Yes. Life-science, pharmacy, nursing and allied-health graduates can ask about joining without coding experience.'],
     ],
-    related: ['/medical-coding-course-in-pune', '/medical-coding-institute-in-pune', '/training/medical-coding-classes', '/medical-coding-classes-online', '/training/clinical-research-training-in-pune'],
+    related: ['/medical-coding-course-pune', '/medical-coding-institute-pune', '/medical-coding-classes', '/medical-coding-classes-online', '/clinical-research-training-pune'],
   }),
   cr('Medical Coding Practical Training', {
     description: 'Medical coding practical training: worked examples with MedDRA and WHODD, how to handle unclear terms and how to check your own coding accuracy.',
@@ -859,7 +859,7 @@ const CR_PAGES: LandingPage[] = [
       ['Is coding useful for drug safety work?', 'Yes. Safety cases use coded terms, so the two skills support each other.'],
       ['Is a dictionary licence included?', 'Ask the training desk what access is provided during the programme.'],
     ],
-    related: ['/training/medical-coding-classes', '/medical-coding-course', '/training/clinical-research-practical-training', '/training/pharmacovigilance-course-in-pune', '/medical-coding-classes-online'],
+    related: ['/medical-coding-classes', '/medical-coding-course', '/clinical-research-practical-training', '/pharmacovigilance-course-pune', '/medical-coding-classes-online'],
   }),
   cr('Regulatory Affairs Course', {
     description: 'Regulatory affairs course: approval pathways, dossier structure, labelling and lifecycle changes for pharmacy and life-science graduates.',
@@ -878,7 +878,7 @@ const CR_PAGES: LandingPage[] = [
       ['What is a dossier?', 'It is the organised set of documents submitted to an authority to support approval of a product.'],
       ['Is this course available online?', 'Theory can be attended as live online sessions as well as in the Pune classroom.'],
     ],
-    related: ['/training/medical-writing-course', '/training/clinical-trials-course', '/clinical-research-courses', '/pharmacovigilance-courses', '/pg-diploma-in-clinical-research'],
+    related: ['/medical-writing-course', '/clinical-trials-course', '/clinical-research-courses', '/pharmacovigilance-courses', '/pg-diploma-in-clinical-research'],
   }),
   cr('Medical Writing Course', {
     description: 'Medical writing course: the main document types, writing for regulators and clinicians, referencing, review and editing for clear scientific English.',
@@ -897,15 +897,8 @@ const CR_PAGES: LandingPage[] = [
       ['Is medical writing the same as medical transcription?', 'No. Transcription converts speech into text. Medical writing plans and produces original documents from data and sources.'],
       ['What tools are used?', 'Sample documents and reference managers.'],
     ],
-    related: ['/training/regulatory-affairs-course', '/clinical-research-courses', '/training/clinical-research-training', '/pg-diploma-in-clinical-research', '/training/pharmacovigilance-course-in-pune'],
+    related: ['/regulatory-affairs-course', '/clinical-research-courses', '/clinical-research-training', '/pg-diploma-in-clinical-research', '/pharmacovigilance-course-pune'],
   }),
 ];
 
 export const EXACT_KEYWORD_PAGES: LandingPage[] = [...HR_PAGES, ...CR_PAGES];
-
-/** The two Pune area pages moved from /training/<area>/pune to their exact-keyword address; the old address redirects. */
-export const MOVED_LANDINGS = [
-  { source: '/training/hr/pune', destination: '/training/hr-training-in-pune' },
-  { source: '/training/clinical-research/pune', destination: '/training/clinical-research-training-in-pune' },
-];
-export const punePath = (category: string) => MOVED_LANDINGS.find((m) => m.source === `/training/${category}/pune`)?.destination ?? `/training/${category}/pune`;

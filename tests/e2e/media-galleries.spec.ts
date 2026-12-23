@@ -32,7 +32,7 @@ test.describe('success videos', () => {
 
 test.describe('course photo gallery', () => {
   test('opens in a dialog, steps, closes with Escape and returns focus', async ({ page }) => {
-    await page.goto('/training/clinical-research/pharmacovigilance');
+    await page.goto('/pharmacovigilance-practical-training');
     await page.waitForLoadState('networkidle');
     const open = page.getByRole('button', { name: /^Open photo 1 of/ });
     await open.scrollIntoViewIfNeeded();

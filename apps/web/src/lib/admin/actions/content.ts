@@ -1,5 +1,6 @@
 'use server';
 
+import { publicPath } from '@hrri/content/paths';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { STATIC_ROUTES } from '@/lib/cms/visual/editor-data';
@@ -29,7 +30,7 @@ function parsePayload(fd: FormData): unknown {
 /** Publishing changes public pages, navigation, listings and the sitemap: expire every CMS read. */
 function invalidatePublic(paths: (string | null | undefined)[]) {
   revalidateTag('cms', { expire: 0 });
-  for (const p of paths) if (p) revalidatePath(p);
+  for (const p of paths) if (p) revalidatePath(publicPath(p));
   revalidatePath('/sitemap.xml');
 }
 

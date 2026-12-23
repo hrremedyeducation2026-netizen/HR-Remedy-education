@@ -1,3 +1,4 @@
+import { publicPath } from '@hrri/content/paths';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { timingSafeEqual } from 'node:crypto';
 
@@ -10,7 +11,7 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as { paths?: string[]; tags?: string[] };
   const paths = (body.paths ?? []).filter((p) => typeof p === 'string' && p.startsWith('/')).slice(0, 100);
   const tags = (body.tags ?? []).filter((t) => typeof t === 'string').slice(0, 20);
-  for (const p of paths) revalidatePath(p);
+  for (const p of paths) revalidatePath(publicPath(p));
   for (const t of tags) revalidateTag(t, 'max');
   return Response.json({ ok: true, paths: paths.length, tags: tags.length });
 }
