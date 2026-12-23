@@ -5,7 +5,10 @@ import {
   getArticle,
   getLandingPage,
   HOME_FAQS,
+  KEYWORD_PAGES,
   LANDING_PAGES,
+  MOVED_LANDINGS,
+  PILLAR_PAGES,
   ORGANIZATIONS,
   PROGRAMMES,
   STUDENT_TOOLS,
@@ -84,10 +87,45 @@ const THUMBNAILS = new Map(PROGRAMMES.filter((p) => p.thumbnail).map((p) => [`${
 const withThumbnails = <T extends { categorySlug: string; slug: string; thumbnail?: { src: string; alt: string } | null }>(ps: T[]): T[] =>
   ps.map((p) => (p.thumbnail === null ? { ...p, thumbnail: undefined } : p.thumbnail || !THUMBNAILS.has(`${p.categorySlug}/${p.slug}`) ? p : { ...p, thumbnail: THUMBNAILS.get(`${p.categorySlug}/${p.slug}`) }));
 
+/**
+ * SEO titles and H1s the CMS still stores from before the exact-keyword rule (2026-12-23), and what replaces them.
+ * Only these exact old values are replaced: any other title saved in the admin is shown as it is.
+ * shortcut: a code-side correction, remove once the CMS rows themselves have been updated.
+ */
+const OLD_SEO: Record<string, string> = {
+  'HR Practical Training & Certification': 'Practical HR Training',
+  'Practical HR training in Pune and online': 'Practical HR Training',
+  'Clinical Research Training & Certification': 'Clinical Research Programmes',
+  'Practical clinical research training': 'Clinical Research Programmes',
+  'HR Generalist Training in Pune – Practical & Online': 'HR Generalist Practical Training',
+  'PG Diploma in Human Resource Management | Practical HR': 'PG Diploma in Human Resource Management Syllabus',
+  'HR Analytics Training & Certification in Pune | Power BI': 'Master Certification in HR Analytics',
+  'HR Audit Training & Certification': 'Master Certification in HR Audit',
+  'Payroll Training in Pune – Advanced Payroll Certification': 'Master Certification in Advanced Payroll Management',
+  'Compensation and Benefits Certification | Total Rewards': 'Master Certification in Compensation and Benefits',
+  'Performance Management System (PMS) Certification': 'Master Certification in Performance Management System',
+  'HR Business Partner (HRBP) Certification in Pune': 'Master HR Business Partner Certification',
+  'Digital HR Training – HRMS and HR Technology Skills': 'Digital HR Training',
+  'AI in HR Training & Certification': 'AI in HR Certification',
+  'Global Payroll Certification – International Payroll': 'Global Payroll Certification Syllabus',
+  'PG Diploma in Clinical Research in Pune | Practical': 'PG Diploma in Clinical Research Syllabus',
+  'Clinical Trials Course – Clinical Research Coordinator': 'Clinical Trials Training',
+  'Clinical Data Management Course in Pune | CDM Training': 'Clinical Data Management Training',
+  'Pharmacovigilance Course in Pune | Drug Safety Training': 'Pharmacovigilance Training',
+  'Medical Coding Course in Pune – Practical Training': 'Medical Coding Training',
+  'Regulatory Affairs Course – Pharma Regulatory Training': 'Regulatory Affairs Training',
+  'Medical Writing Course – Clinical & Scientific Writing': 'Medical Writing Training',
+};
+const exactText = (v: string) => OLD_SEO[v?.replace(/\s*\|\s*HR Remedy(?: India)?\s*$/i, '')] ?? v;
+/** The clinical research area page owns the keyword "clinical research programmes": its title and H1 are fixed too. */
+const lockHub = (c: TrainingCategory): TrainingCategory => (c.slug === 'clinical-research' ? { ...c, seo: { ...c.seo, title: HUB_KEYWORD, h1: HUB_KEYWORD } } : c);
+const HUB_KEYWORD = 'Clinical Research Programmes';
+const exactSeo = <T extends { seo: { title: string; h1: string } }>(x: T): T => (x.seo ? { ...x, seo: { ...x.seo, title: exactText(x.seo.title), h1: exactText(x.seo.h1) } } : x);
+
 export async function getCatalogue(): Promise<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }> {
   if (await fromCms()) {
     const c = await cmsOrThrow(cmsCatalogue());
-    return { ...c, programmes: withThumbnails(c.programmes) };
+    return { categories: c.categories.map(exactSeo).map(lockHub), programmes: withThumbnails(c.programmes).map(exactSeo) };
   }
   const r = await api<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }>('/catalogue', ['catalogue']);
   if (r?.categories?.length) return r;
@@ -146,8 +184,29 @@ export async function getUpcomingBatches(): Promise<BatchView[]> {
   return getBatches();
 }
 
+const movedTo = (path: string) => MOVED_LANDINGS.find((m) => m.source === path)?.destination;
+const KEYWORD_LANDINGS = new Map([...PILLAR_PAGES, ...KEYWORD_PAGES].map((p) => [p.path, p]));
+/** The keyword rows were imported into the CMS up to this day and not edited since; a later date is a staff edit. */
+const KEYWORD_IMPORT_DAY = '2026-12-22';
+
+/**
+ * CMS landing pages. Rows of pages that moved stay in the database but are no longer addresses; links to them follow the move.
+ * Keyword pages: the SEO title and the H1 are the exact keyword and always come from the repository, whatever the CMS holds.
+ * The rest of the page is the repository copy until staff publish an edit (or preview a draft); then the CMS copy is shown.
+ */
+const cmsLandings = async () => {
+  const [rows, preview] = await Promise.all([cmsOrThrow(cmsLandingPages()), isDraftPreview()]);
+  return rows
+    .filter((p) => !movedTo(p.path))
+    .map((p) => {
+      const repo = KEYWORD_LANDINGS.get(p.path);
+      if (repo && !preview && p.updatedAt <= KEYWORD_IMPORT_DAY) return repo;
+      return { ...p, ...(repo ? { seo: { ...p.seo, title: repo.seo.title, h1: repo.seo.h1 } } : {}), related: p.related?.map((r) => movedTo(r) ?? r) };
+    });
+};
+
 export async function getLanding(path: string): Promise<LandingPage | null> {
-  if (await fromCms()) return (await cmsOrThrow(cmsLandingPages())).find((p) => p.path === path) ?? null;
+  if (await fromCms()) return (await cmsLandings()).find((p) => p.path === path) ?? null;
   const r = await api<{ page: LandingPage }>(`/seo-page?path=${encodeURIComponent(path)}`, ['seo-pages']);
   if (r) return r.page;
   if (r === null) return null;
@@ -156,7 +215,7 @@ export async function getLanding(path: string): Promise<LandingPage | null> {
 }
 
 export async function getLandingPages(): Promise<LandingPage[]> {
-  if (await fromCms()) return cmsOrThrow(cmsLandingPages());
+  if (await fromCms()) return cmsLandings();
   return published(LANDING_PAGES);
 }
 

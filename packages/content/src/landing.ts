@@ -11,7 +11,7 @@ const VENUE = 'Classroom batches run from the HR Remedy India training centre in
  */
 export const LANDING_PAGES: LandingPage[] = [
   {
-    path: '/training/hr/pune',
+    path: '/training/hr-training-in-pune',
     type: 'location',
     intent: 'local',
     location: 'pune',
@@ -19,9 +19,9 @@ export const LANDING_PAGES: LandingPage[] = [
     programmeSlugs: ['generalist', 'payroll', 'analytics', 'pg-diploma-hrm', 'hr-business-partner'],
     status: 'published',
     seo: {
-      title: 'HR Training in Pune – Practical HR Classes in Baner',
+      title: 'HR Training in Pune',
       description: 'Practical HR training in Pune since 2007: HR generalist, payroll, HR analytics and HRBP classes in Baner, with weekday and weekend batches. Talk to a counsellor.',
-      h1: 'HR training in Pune',
+      h1: 'HR Training in Pune',
       primaryKeyword: 'hr training in pune',
       secondaryKeywords: ['practical hr training in pune', 'hr certification in pune'],
     },
@@ -88,7 +88,7 @@ export const LANDING_PAGES: LandingPage[] = [
     updatedAt: UPDATED,
   },
   {
-    path: '/training/clinical-research/pune',
+    path: '/training/clinical-research-training-in-pune',
     type: 'location',
     intent: 'local',
     location: 'pune',
@@ -96,9 +96,9 @@ export const LANDING_PAGES: LandingPage[] = [
     programmeSlugs: ['pg-diploma-clinical-research', 'pharmacovigilance', 'clinical-data-management', 'medical-coding'],
     status: 'published',
     seo: {
-      title: 'Clinical Research Training in Pune – Baner Classroom',
+      title: 'Clinical Research Training in Pune',
       description: 'Clinical research training in Pune: trials, CDM, pharmacovigilance and medical coding in a Baner classroom, with a practical phase. For pharmacy and life-science graduates.',
-      h1: 'Clinical research training in Pune',
+      h1: 'Clinical Research Training in Pune',
       primaryKeyword: 'clinical research training in pune',
       secondaryKeywords: ['clinical research training in baner', 'clinical research practical training in pune'],
     },
@@ -110,6 +110,18 @@ export const LANDING_PAGES: LandingPage[] = [
           'Pune and the wider Maharashtra region host contract research organisations, hospitals running trials, pharmacovigilance teams and data management centres. Entry roles include clinical research coordinator, drug safety associate, clinical data associate and medical coder.',
           'The Pune programme explains how each of these roles fits into the life of a clinical trial, so you can choose a direction before you specialise.',
         ],
+      },
+      {
+        heading: 'Matching your degree to a role',
+        body: [
+          'A pharmacy degree fits naturally with drug safety and regulatory work, because you already know how medicines are named, dosed and classified. Nursing and clinical backgrounds help in trial coordination, where you deal with participants and hospital staff.',
+          'Life-science and biotechnology graduates often move towards data management, coding or medical writing. None of these is a rule. Use the theory phase to try each area, note which exercises you finish without being pushed, and use that when you choose where to apply in Pune.',
+        ],
+      },
+      {
+        heading: 'What to bring to your first visit',
+        body: ['A short visit to the Baner centre is more useful if you come prepared.'],
+        bullets: ['Your degree or latest mark sheets, so that eligibility can be checked', 'Two or three job adverts that interest you', 'The days and hours you could attend', 'Questions about the practical phase, the fee and the certificate'],
       },
       { heading: 'Classroom and practical phase', body: [VENUE, 'The official programme describes a theory phase followed by a practical phase. The training desk confirms in writing where and how the practical phase runs for your batch.'] },
     ],

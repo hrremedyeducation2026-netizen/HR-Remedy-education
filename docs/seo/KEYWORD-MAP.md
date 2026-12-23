@@ -1,5 +1,7 @@
 # Keyword map: the 25 supplied target keywords (2026-12-21)
 
+> Superseded on 23 December 2026 by `EXACT-KEYWORD-URL-MAP.md` (one keyword = one page).
+
 One URL per distinct search intent. A keyword whose intent is identical to another (singular/plural, word order, "classes" vs "course") is a **301 redirect** to the page that owns it, not a thin copy. Slugs, titles, descriptions and H1s carry no company name. Source: `packages/content/src/landing-keywords.ts` (pages and `KEYWORD_REDIRECTS`), `apps/web/next.config.ts` (redirects), `tests/unit/keyword-pages.test.ts` (guards all of it).
 
 | # | Supplied keyword | URL | Result | Why |

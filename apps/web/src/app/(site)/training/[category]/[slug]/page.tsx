@@ -2,7 +2,7 @@ import { CmsVideo } from '@/components/cms/CmsVideo';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Award, Clock, GraduationCap, Info, MonitorPlay } from 'lucide-react';
-import { CATEGORIES, PROGRAMMES } from '@hrri/content';
+import { CATEGORIES, MOVED_LANDINGS, PROGRAMMES, punePath } from '@hrri/content';
 import { ContactPhone } from '@/components/cms/SiteContent';
 import { LandingView } from '@/components/landing/LandingView';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
@@ -34,7 +34,7 @@ export const dynamicParams = true;
 
 export function generateStaticParams() {
   const progs = PROGRAMMES.filter((p) => p.status === 'published').map((p) => ({ category: p.categorySlug, slug: p.slug }));
-  const pune = CATEGORIES.filter((c) => c.status === 'published').map((c) => ({ category: c.slug, slug: 'pune' }));
+  const pune = CATEGORIES.filter((c) => c.status === 'published' && !MOVED_LANDINGS.some((m) => m.source === `/training/${c.slug}/pune`)).map((c) => ({ category: c.slug, slug: 'pune' }));
   return [...progs, ...pune];
 }
 
@@ -440,7 +440,7 @@ export default async function ProgrammeOrLocationPage({ params }: { params: Prom
               ))}
             </div>
             <p className="small" style={{ marginTop: 20 }}>
-              <Link href={`/training/${p.categorySlug}/pune`}>{t.puneLink} →</Link>
+              <Link href={punePath(p.categorySlug)}>{t.puneLink} →</Link>
             </p>
           </div>
         </section>

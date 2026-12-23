@@ -10,7 +10,7 @@ export const revalidate = 300;
 export const dynamicParams = true;
 const isSlug = (s: string) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s);
 
-export const generateStaticParams = () => KEYWORD_PAGES.map((p) => ({ keyword: p.path.slice(1) }));
+export const generateStaticParams = () => KEYWORD_PAGES.filter((p) => isSlug(p.path.slice(1))).map((p) => ({ keyword: p.path.slice(1) }));
 
 export async function generateMetadata({ params }: { params: Promise<{ keyword: string }> }) {
   const { keyword } = await params;

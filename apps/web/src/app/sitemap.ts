@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { KEYWORD_PAGES, STUDENT_TOOLS } from '@hrri/content';
+import { KEYWORD_PAGES, MOVED_LANDINGS, STUDENT_TOOLS, punePath } from '@hrri/content';
 import { getSitemapData } from '@/lib/data';
 import { SITE_URL } from '@/lib/site';
 
@@ -9,7 +9,7 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const d = await getSitemapData();
   const u = (path: string, lastModified?: string, priority = 0.6): MetadataRoute.Sitemap[number] => ({ url: `${SITE_URL}${path}`, lastModified: lastModified ? new Date(lastModified) : undefined, priority });
-  const statics = ['/', '/hr-practical-training', '/clinical-research-course', ...KEYWORD_PAGES.map((k) => k.path), '/training', '/online-training', '/classroom-training', '/blog', '/free-student-tools', '/about', '/contact', '/counselling', '/faq', '/industry-connections', '/student-success-stories', '/placements', '/training-methodology', '/industry-expert-trainers', '/certifications-and-awards', '/leadership'];
+  const statics = ['/', '/hr-practical-training', '/clinical-research-course', ...KEYWORD_PAGES.map((k) => k.path), ...MOVED_LANDINGS.map((m) => m.destination), '/training', '/online-training', '/classroom-training', '/blog', '/free-student-tools', '/about', '/contact', '/counselling', '/faq', '/industry-connections', '/student-success-stories', '/placements', '/training-methodology', '/industry-expert-trainers', '/certifications-and-awards', '/leadership'];
   const tools = STUDENT_TOOLS.filter((t) => !['compare', 'saved'].includes(t.slug)).map((t) => `/free-student-tools/${t.slug}`);
   const pagePaths = new Set(d.pages.map((p) => p.path));
   const seen = new Set<string>();
@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...d.categories.map((c) => u(`/training/${c.slug}`, c.updatedAt, 0.9)),
     ...d.programmes.map((p) => u(`/training/${p.categorySlug}/${p.slug}`, p.updatedAt, 0.8)),
     ...d.pages.map((p) => u(p.path, p.updatedAt, 0.7)),
-    ...(d.pages.length ? [] : d.categories.map((c) => u(`/training/${c.slug}/pune`, c.updatedAt, 0.7))),
+    ...(d.pages.length ? [] : d.categories.map((c) => u(punePath(c.slug), c.updatedAt, 0.7))),
     ...d.articles.map((a) => u(`/blog/${a.slug}`, a.updatedAt, 0.6)),
   ].filter((e) => !seen.has(e.url) && Boolean(seen.add(e.url)));
 }

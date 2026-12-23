@@ -20,7 +20,7 @@ export const PILLAR_PAGES: LandingPage[] = [
     programmeSlugs: ['generalist', 'pg-diploma-hrm', 'payroll', 'analytics', 'hr-business-partner', 'advanced-hr-practices'],
     status: 'published',
     seo: {
-      title: 'HR Practical Training in Pune & Online',
+      title: 'HR Practical Training',
       description: 'HR practical training in recruitment, payroll, compliance and analytics with real assignments. Classroom in Pune or live online.',
       h1: 'HR Practical Training',
       primaryKeyword: 'hr practical training',
@@ -125,7 +125,7 @@ export const PILLAR_PAGES: LandingPage[] = [
     programmeSlugs: ['pg-diploma-clinical-research', 'clinical-trials', 'clinical-data-management', 'pharmacovigilance', 'regulatory-affairs', 'medical-writing', 'medical-coding'],
     status: 'published',
     seo: {
-      title: 'Clinical Research Course & Practical Training',
+      title: 'Clinical Research Course',
       description: 'Clinical research course with practical training in trials, data management, pharmacovigilance and medical coding. Pune classroom or online.',
       h1: 'Clinical Research Course',
       primaryKeyword: 'clinical research course',
@@ -232,10 +232,6 @@ export const PILLAR_PAGES: LandingPage[] = [
 /** Close keyword variants that 301 to the pillar so one URL carries the ranking signals for each intent. */
 export const PILLAR_VARIANT_REDIRECTS: { source: string; destination: string }[] = [
   { source: '/practical-hr-training', destination: '/hr-practical-training' },
-  { source: '/hr-training', destination: '/hr-practical-training' },
   { source: '/hr-training-course', destination: '/hr-practical-training' },
   { source: '/hr-course', destination: '/hr-practical-training' },
-  { source: '/clinical-research-training', destination: '/clinical-research-course' },
-  { source: '/clinical-research-practical-training', destination: '/clinical-research-course' },
-  { source: '/practical-clinical-research-training', destination: '/clinical-research-course' },
 ];

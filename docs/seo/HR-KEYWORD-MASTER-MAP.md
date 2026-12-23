@@ -1,5 +1,7 @@
 # HR Remedy India: keyword master map (58 phrases)
 
+> Superseded on 23 December 2026 by `EXACT-KEYWORD-URL-MAP.md` (one keyword = one page).
+
 Date: 22 December 2026. Source list: 70 entries, 58 distinct phrases after removing case-insensitive repeats. The misspelling "managment" in the source list is corrected to "management" in the URL and the mapping.
 
 Every phrase is either the H1 of its own page, or a permanent redirect (Next.js answers 308, which Google treats like a 301) from its proposed URL to the page that owns the same search intent. No phrase is omitted. The H1 of every page is the keyword alone, with no company name.
