@@ -5,7 +5,6 @@ import { BRAND } from '@hrri/shared';
 import { CATEGORIES, PILLAR_PAGES, getLandingPage, punePath } from '@hrri/content';
 import { EnquiryForm } from '../forms/EnquiryForm';
 import { ProgrammeCard } from '../programme/ProgrammeCard';
-import { Breadcrumbs } from '../seo/Breadcrumbs';
 import { JsonLd } from '../seo/JsonLd';
 import { ButtonLink } from '../ui/Button';
 import { FaqList } from '../ui/FaqList';
@@ -17,7 +16,7 @@ import { SITE_URL } from '@/lib/site';
 import { getContact } from '@/lib/cms/site-content';
 
 /** Template for location and mode landing pages. Each page has its own copy from the CMS (no spun text). */
-export async function LandingView({ page, programmes, crumbs }: { page: LandingPage; programmes: ProgrammeView[]; crumbs: { name: string; path: string }[] }) {
+export async function LandingView({ page, programmes }: { page: LandingPage; programmes: ProgrammeView[] }) {
   const isLocal = page.type === 'location' || page.path === '/classroom-training-pune';
   const contact = await getContact();
   return (
@@ -33,10 +32,9 @@ export async function LandingView({ page, programmes, crumbs }: { page: LandingP
           }}
         />
       )}
-      <section aria-labelledby="landing-title" className="bg-brand-900 text-white">
+      <section aria-labelledby="landing-title" className="on-dark bg-brand-900 text-white">
         <div className="container-page py-12 lg:py-16">
-          <Breadcrumbs dark items={crumbs} />
-          <p className="eyebrow mt-6 text-gold-300">{page.hero.eyebrow}</p>
+          <p className="eyebrow text-gold-300">{page.hero.eyebrow}</p>
           <h1 id="landing-title" className="mt-3 max-w-4xl text-4xl text-white sm:text-5xl">
             {page.seo.h1}
           </h1>
@@ -51,7 +49,13 @@ export async function LandingView({ page, programmes, crumbs }: { page: LandingP
           </div>
           {isLocal && (
             <p className="mt-6 flex items-start gap-2 text-sm text-white/80">
-              <IconMapPin size={18} className="mt-0.5 shrink-0" /> {contact.address}
+              <IconMapPin size={18} className="mt-0.5 shrink-0" />
+              <span>
+                {contact.address}{' '}
+                <a href={contact.mapHref} target="_blank" rel="noopener noreferrer" className="inline-block py-1 font-semibold text-white underline">
+                  Get directions<span className="sr-only"> in Google Maps (opens in a new tab)</span>
+                </a>
+              </span>
             </p>
           )}
         </div>
@@ -120,7 +124,7 @@ export async function LandingView({ page, programmes, crumbs }: { page: LandingP
             {PILLAR_PAGES.filter((o) => o.path !== page.path).map((o) => (
               <li key={o.path}>
                 <Link className="text-brand-700 underline" href={o.path}>
-                  {o.seo.h1.split(':')[0].replace(/ at HR Remedy India$/, '')}
+                  {o.seo.h1}
                 </Link>
               </li>
             ))}

@@ -15,5 +15,5 @@ export default async function Page() {
   const [page, { programmes }] = await Promise.all([getLanding(PATH), getCatalogue()]);
   if (!page) notFound();
   const list = page.programmeSlugs.length ? programmes.filter((p) => page.programmeSlugs.includes(p.slug)) : programmes.filter((p) => p.modes.includes('online')).slice(0, 9);
-  return <LandingView page={page} programmes={list} crumbs={[{ name: page.seo.h1, path: PATH }]} />;
+  return <LandingView page={page} programmes={list} />;
 }

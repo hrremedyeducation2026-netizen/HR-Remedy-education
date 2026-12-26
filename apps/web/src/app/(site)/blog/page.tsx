@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { BLOG_CATEGORIES } from '@hrri/content';
-import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { IconArrowRight } from '@/components/ui/icons';
 import { Section } from '@/components/ui/Section';
@@ -24,9 +23,8 @@ export default async function Blog() {
       <JsonLd data={itemListJsonLd(articles.map((a) => ({ name: a.title, path: `/blog/${a.slug}` })))} />
       <div className="border-b border-line bg-tint">
         <div className="container-page py-12">
-          <Breadcrumbs items={[{ name: 'Blog', path: '/blog' }]} />
-          {hero.eyebrow ? <p className="eyebrow mt-5">{hero.eyebrow}</p> : null}
-          <h1 className="mt-5 text-4xl sm:text-5xl">{hero.title}</h1>
+          {hero.eyebrow ? <p className="eyebrow">{hero.eyebrow}</p> : null}
+          <h1 className="mt-5 first:mt-0 text-4xl sm:text-5xl">{hero.title}</h1>
           {hero.lede ? <p className="mt-4 max-w-2xl text-lg text-ink-soft">{hero.lede}</p> : null}
         </div>
       </div>

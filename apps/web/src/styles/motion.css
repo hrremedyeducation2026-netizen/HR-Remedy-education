@@ -17,7 +17,7 @@
 #main > section, #main > div > section, #main > div:not(.bg3d) { position: relative; }
 .bg3d canvas { animation: mo-fade 1.6s ease both; }
 .bg3d-static { position: absolute; inset: 0; width: 100%; height: 100%; }
-#main .wrap, #main .container-page, #main .crumbs { position: relative; z-index: 2; }
+#main .wrap, #main .container-page { position: relative; z-index: 2; }
 .ftr { position: relative; z-index: 2; }
 @media print { .bg3d { display: none !important; } #main [style*='opacity'] { opacity: 1 !important; transform: none !important; } }
 

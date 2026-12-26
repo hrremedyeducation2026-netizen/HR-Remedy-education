@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { ARTICLES, CATEGORIES, COURSE_KEYWORDS, DEPTH_SECTIONS, EXACT_KEYWORD_PAGES, KEYWORD_PAGES, LANDING_PAGES, MOVED_PAGES, PILLAR_PAGES, PILLAR_VARIANT_REDIRECTS, PROGRAMMES, cataloguePath, keywordPath, programmePath, publicPath } from '@hrri/content';
 
 /**
- * The 77 keywords of the HR (40) and clinical research (37) sheets. Each owns one page whose slug, H1 and SEO title are
+ * The keywords of the HR and clinical research sheets, less the "best institute in India" claim, plus the Baner classroom page. Each owns one page whose slug, H1 and SEO title are
  * the keyword itself (the slug drops "in" before the place name; paths.ts holds the rule).
  */
 const TARGETS: Record<string, string> = {
@@ -16,7 +16,6 @@ const TARGETS: Record<string, string> = {
   'clinical research course in pune': '/clinical-research-course-pune',
   'clinical research institute': '/clinical-research-institute',
   'clinical research courses pune': '/clinical-research-courses-pune',
-  'best clinical research institute in india': '/best-clinical-research-institute-india',
   'clinical research certification': '/clinical-research-certification',
   'clinical data management course': '/clinical-data-management-course',
   'courses in clinical data management': '/courses-in-clinical-data-management',
@@ -24,7 +23,7 @@ const TARGETS: Record<string, string> = {
   'clinical data management courses': '/clinical-data-management-courses',
   'pharmacovigilance courses': '/pharmacovigilance-courses',
   'pharmacovigilance certificate course': '/pharmacovigilance-certificate-course',
-  'pharmacovigilance course with placement': '/pharmacovigilance-course-with-placement',
+  'pharmacovigilance course with placement assistance': '/pharmacovigilance-course-with-placement',
   'pharmacovigilance training online': '/pharmacovigilance-training-online',
   'pharmacovigilance courses in pune': '/pharmacovigilance-courses-pune',
   'medical coding classes in pune': '/medical-coding-classes-pune',
@@ -36,6 +35,7 @@ const TARGETS: Record<string, string> = {
   'hr training': '/hr-training',
   'hr courses in pune': '/hr-courses-in-pune',
   'hr classes in pune': '/hr-classes-pune',
+  'practical hr classes in baner': '/practical-hr-classes-in-baner',
   'hr training courses in pune': '/hr-training-courses-pune',
   'hr training institute in pune': '/hr-training-institute-pune',
   'hr courses pune': '/hr-courses-pune',
@@ -87,6 +87,9 @@ const TARGETS: Record<string, string> = {
   'clinical research programmes': '/clinical-research-programmes',
 };
 
+/** Reworded on 2026-12-26 (the page offers assistance, not placement); the ranking address stays. */
+const KEPT_ADDRESS = '/pharmacovigilance-course-with-placement';
+
 const all = [...PILLAR_PAGES, ...KEYWORD_PAGES];
 const live = new Set(all.map((p) => p.path));
 const owners = new Set([...live, ...LANDING_PAGES.map((p) => p.path), ...Object.values(COURSE_KEYWORDS).map(keywordPath)]);
@@ -101,8 +104,20 @@ describe('keyword landing pages', () => {
       expect(seo, kw).toBeDefined();
       expect(seo!.h1.toLowerCase(), kw).toBe(kw);
       expect(seo!.title, kw).toBe(seo!.h1);
-      expect(keywordPath(kw), kw).toBe(url);
+      expect(keywordPath(kw), kw).toBe(url === KEPT_ADDRESS ? `${url}-assistance` : url);
     }
+  });
+
+  it('keeps the address of the India institute page but not its "best" claim', () => {
+    const p = LANDING_PAGES.find((x) => x.path === '/best-clinical-research-institute-india')!;
+    expect([p.seo.title, p.seo.h1]).toEqual(['Clinical Research Institute in India', 'Clinical Research Institute in India']);
+  });
+
+  it('links the Pune overview and the Baner classroom page to each other', () => {
+    const page = (path: string) => LANDING_PAGES.find((x) => x.path === path)!;
+    expect(page('/hr-training-pune').related).toContain('/practical-hr-classes-in-baner');
+    expect(page('/practical-hr-classes-in-baner').related).toContain('/hr-training-pune');
+    expect(page('/practical-hr-classes-in-baner')).toMatchObject({ type: 'location', location: 'pune' });
   });
 
   it('never redirects a keyword page away, and sends every old address straight to a live page', () => {

@@ -201,7 +201,7 @@ function SearchOverlay({ open, onClose, searchDocs }: { open: boolean; onClose: 
           if (body.includes(term)) score += 4;
         }
         if (t.includes(raw)) score += 20;
-        return { d, score: score + (d.type === 'course' ? 4 : 0) };
+        return { d, score: score && score + (d.type === 'course' ? 4 : 0) };
       })
       .filter((x) => x.score > 0)
       .sort((a, b) => b.score - a.score)
@@ -212,6 +212,11 @@ function SearchOverlay({ open, onClose, searchDocs }: { open: boolean; onClose: 
   const go = (to: string) => {
     onClose();
     router.push(to);
+  };
+  /** Arrow keys: focus stays in the search box, so the chosen suggestion has to be scrolled into view here. */
+  const move = (n: number) => {
+    setAct(n);
+    document.getElementById(n < 0 ? 'so-q' : `so-${n}`)?.scrollIntoView({ block: 'nearest' });
   };
 
   return (
@@ -249,11 +254,11 @@ function SearchOverlay({ open, onClose, searchDocs }: { open: boolean; onClose: 
             onKeyDown={(e) => {
               if (e.key === 'ArrowDown') {
                 e.preventDefault();
-                setAct(Math.min(hits.length - 1, act + 1));
+                move(Math.min(hits.length - 1, act + 1));
               }
               if (e.key === 'ArrowUp') {
                 e.preventDefault();
-                setAct(Math.max(-1, act - 1));
+                move(Math.max(-1, act - 1));
               }
             }}
           />
@@ -282,26 +287,25 @@ function SearchOverlay({ open, onClose, searchDocs }: { open: boolean; onClose: 
         </div>
       )}
       <p className="sr-only" role="status">
-        {q ? `${hits.length} suggestions` : ''}
+        {q.trim() ? (hits.length ? `${hits.length} suggestion${hits.length === 1 ? '' : 's'}` : 'No matches') : ''}
       </p>
-      <ul id="so-list" role="listbox" aria-label="Suggestions" style={{ listStyle: 'none', padding: 0, margin: '16px 0 0' }}>
+      <ul id="so-list" role="listbox" aria-label="Suggestions" hidden={hits.length === 0} style={{ listStyle: 'none', padding: 0, margin: '16px 0 0' }}>
         {hits.map((h, i) => (
-          <li key={h.to} id={`so-${i}`} role="option" aria-selected={i === act}>
-            <Link href={h.to} onClick={onClose} className="so-hit" style={{ background: i === act ? 'var(--paper-200)' : undefined }}>
-              <span className="badge">
-                {h.type === 'course' ? 'Programme' : h.type === 'category' ? 'Category' : h.type === 'article' ? 'Article' : 'Page'}
-              </span>
-              <span>
-                <b>{h.title}</b>
-                <br />
-                <span className="xs muted">{h.sub}</span>
-              </span>
-            </Link>
+          // No link inside: an option may not hold another control. Enter and a click both open the page.
+          <li key={h.to} id={`so-${i}`} role="option" aria-selected={i === act} className="so-hit" onMouseDown={(e) => e.preventDefault()} onClick={() => go(h.to)}>
+            <span className="badge">
+              {h.type === 'course' ? 'Programme' : h.type === 'category' ? 'Category' : h.type === 'article' ? 'Article' : 'Page'}
+            </span>
+            <span>
+              <b>{h.title}</b>
+              <br />
+              <span className="xs muted">{h.sub}</span>
+            </span>
           </li>
         ))}
       </ul>
-      {q.length > 1 && hits.length === 0 && (
-        <p className="muted" role="status">
+      {q.trim() && hits.length === 0 && (
+        <p className="muted">
           No matches for “{q}”. Try a broader word, or{' '}
           <Link href="/counselling" onClick={onClose}>
             ask a counsellor

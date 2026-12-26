@@ -15,7 +15,7 @@ vi.mock('@/lib/cms/read', () => ({
   isDraftPreview: async () => cms.preview,
 }));
 
-import { getCategoryPage, getLanding, getProgrammePage } from '../../apps/web/src/lib/data';
+import { getCatalogue, getCategoryPage, getLanding, getProgrammePage } from '../../apps/web/src/lib/data';
 
 const repo = getLandingPage('/hr-courses')!;
 const row = (updatedAt: string) => ({ ...repo, updatedAt, hero: { ...repo.hero, lead: 'Staff copy' }, seo: { ...repo.seo, title: 'HR Courses: Best Online', h1: 'Best HR Courses', description: 'Staff description' } });
@@ -53,15 +53,22 @@ describe('CMS content on exact-keyword pages', () => {
     expect(await getLanding('/training/data-science/pune')).toBeNull();
   });
 
-  it('leaves the title and H1 of a page created in the CMS alone', async () => {
-    cms.rows = [{ ...repo, path: '/staff-page', seo: { ...repo.seo, title: 'Staff title', h1: 'Staff heading' } }];
-    expect((await getLanding('/staff-page'))!.seo).toMatchObject({ title: 'Staff title', h1: 'Staff heading' });
+  it('uses the heading of a page created in the CMS as its title too, without the company name', async () => {
+    cms.rows = [{ ...repo, path: '/staff-page', seo: { ...repo.seo, title: 'Staff title', h1: 'Staff heading | HR Remedy India' } }];
+    expect((await getLanding('/staff-page'))!.seo).toMatchObject({ title: 'Staff heading', h1: 'Staff heading' });
   });
 
   it('fixes the title and H1 of area and course pages', async () => {
     cms.categories = CATEGORIES.map((c) => ({ ...c, seo: { ...c.seo, title: 'Staff title', h1: 'Staff heading' } }));
-    expect((await getCategoryPage('clinical-research'))!.category.seo).toMatchObject({ title: 'Clinical Research Programmes', h1: 'Clinical Research Programmes' });
     cms.programmes = PROGRAMMES.map((p) => ({ ...p, seo: { ...p.seo, title: 'Staff title', h1: 'Staff heading' } }));
+    expect((await getCategoryPage('clinical-research'))!.category.seo).toMatchObject({ title: 'Clinical Research Programmes', h1: 'Clinical Research Programmes' });
     expect((await getProgrammePage('data-science', 'python'))!.programme.seo).toMatchObject({ title: 'Python Course in Pune', h1: 'Python Course in Pune' });
+  });
+
+  it('lists no training area without a programme', async () => {
+    cms.categories = [CATEGORIES.find((c) => c.slug === 'hr')!, { ...CATEGORIES[0], slug: 'hr-copy' }];
+    cms.programmes = PROGRAMMES.filter((p) => p.categorySlug === 'hr');
+    expect((await getCatalogue()).categories.map((c) => c.slug)).toEqual(['hr']);
+    expect(await getCategoryPage('hr-copy')).toBeNull();
   });
 });

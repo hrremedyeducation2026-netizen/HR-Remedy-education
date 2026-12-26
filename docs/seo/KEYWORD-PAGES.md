@@ -11,7 +11,7 @@ Two priority keyword clusters have one dedicated, indexable URL each.
 "HR practical training", "practical HR training" and "HR training" are the same search intent. Separate near-identical pages would compete with each other and can be treated as duplicates. One strong page carries all the signals; the variants are permanent redirects, and the phrases appear in the title, H1, description, headings, FAQ and body of the page.
 
 ## What is on each page
-Keyword in URL, title (under 65 characters), meta description (120 to 160), the single H1 (names HR Remedy India), the opening paragraph and the H2s. Breadcrumb, FAQ and ItemList structured data, canonical, programme cards, a related-links block, and links from the matching category page (`/training/hr`, `/training/clinical-research`). The sitemap lists both.
+Keyword in URL, title (under 65 characters), meta description (120 to 160), the single H1 (names HR Remedy India), the opening paragraph and the H2s. FAQ and ItemList structured data (no breadcrumb, removed on 2026-12-24), canonical, programme cards, a related-links block, and links from the matching category page (`/training/hr`, `/training/clinical-research`). The sitemap lists both.
 
 The category pages no longer target the same keyword: `/training/hr` now targets "hr courses" and `/training/clinical-research` targets "clinical research certification" (code defaults; see the owner step below).
 

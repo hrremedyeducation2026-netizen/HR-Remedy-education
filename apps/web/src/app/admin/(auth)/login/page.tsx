@@ -4,7 +4,7 @@ import { Notice } from '@/components/admin/ui';
 import { getStaff } from '@/lib/admin/auth';
 import { adminStatus, configHint } from '@/lib/server/config';
 
-export const metadata = { title: 'Sign in' };
+export const metadata = { title: 'Staff sign in' };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const status = adminStatus();

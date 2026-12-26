@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { ForgotPasswordForm } from '@/components/portal/AuthForms';
 import { buildMetadata } from '@/lib/seo';
 
-export const metadata = buildMetadata({ title: 'Forgot password', description: 'Enter your email and we will send you a reset link.', path: '/forgot-password', noindex: true });
+export const metadata = buildMetadata({ title: 'Reset your password', description: 'Enter your email and we will send you a reset link.', path: '/forgot-password', noindex: true });
 
 export default function Page() {
   return (

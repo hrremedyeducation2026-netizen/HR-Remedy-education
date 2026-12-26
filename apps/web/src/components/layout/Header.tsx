@@ -1,13 +1,13 @@
 import { publicPath } from '@hrri/content/paths';
 import { getSharedCopy } from '@/lib/cms/visual/server';
 import { STUDENT_TOOLS } from '@hrri/content';
-import { getArticles, getCatalogue } from '@/lib/data';
+import { getArticles, getCatalogue, getLandingPages } from '@/lib/data';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { catById } from '@/lib/proto/site';
 import { SiteHeaderClient, type ChromeCategory, type SearchEntry } from './SiteChrome';
 
 export async function Header() {
-  const [{ categories, programmes }, articles] = await Promise.all([getCatalogue(), getArticles()]);
+  const [{ categories, programmes }, articles, landings] = await Promise.all([getCatalogue(), getArticles(), getLandingPages()]);
 
   const menu: ChromeCategory[] = categories.map((c) => {
     const fam = CAT_SLUG_TO_FAMILY[c.slug] ?? 'hr';
@@ -56,8 +56,7 @@ export async function Header() {
       keywords: t.blurb,
     })),
     { type: 'page', title: 'Placement Assistance', to: '/placements', sub: 'Page' },
-    { type: 'page', title: 'Classroom Training in Pune', to: '/classroom-training-pune', sub: 'Page' },
-    { type: 'page', title: 'Live Online Training', to: '/online-training', sub: 'Page' },
+    ...landings.map((p) => ({ type: 'page' as const, title: p.seo.h1, to: p.path, sub: 'Page' })),
     { type: 'page', title: 'Industry Connections', to: '/industry-connections', sub: 'Page' },
     { type: 'page', title: 'Leadership & Our Story', to: '/leadership', sub: 'Page' },
     { type: 'page', title: 'Certifications & Awards', to: '/certifications-and-awards', sub: 'Page' },

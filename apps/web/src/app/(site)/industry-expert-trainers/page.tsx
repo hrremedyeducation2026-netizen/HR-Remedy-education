@@ -1,5 +1,5 @@
 import { ExpertModel } from '@/components/proto/People';
-import { Crumbs, PageHero } from '@/components/proto/ui';
+import { PageHero } from '@/components/proto/ui';
 import type { FamilyId } from '@/lib/proto/types';
 import { CATEGORIES } from '@/lib/proto/site';
 import { getPageCopy } from '@/lib/cms/visual/server';
@@ -16,7 +16,6 @@ export default async function IndustryExpertTrainersPage({ searchParams }: { sea
   const L = await getPageCopy('experts');
   return (
     <>
-      <Crumbs items={[{ label: 'About Us', to: '/about' }, { label: L.copy.hero.title }]} />
       <PageHero
         eyebrow={L.copy.hero.eyebrow}
         title={L.copy.hero.title}

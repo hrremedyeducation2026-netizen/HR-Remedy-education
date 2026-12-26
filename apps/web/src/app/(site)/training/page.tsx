@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { BRAND } from '@hrri/shared';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
-import { Crumbs, PageHero } from '@/components/proto/ui';
+import { PageHero } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getCatalogue } from '@/lib/data';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
@@ -22,7 +22,6 @@ export default async function TrainingHub() {
   return (
     <>
       <JsonLd data={itemListJsonLd(categories.map((c) => ({ name: c.name, path: publicPath(`/training/${c.slug}`) })))} />
-      <Crumbs items={[{ label: L.copy.hero.title }]} />
       <PageHero
         eyebrow={L.copy.hero.eyebrow}
         title={L.copy.hero.title}

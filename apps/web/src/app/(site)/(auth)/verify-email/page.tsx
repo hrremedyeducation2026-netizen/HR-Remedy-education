@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { VerifyEmail } from '@/components/portal/AuthForms';
 import { buildMetadata } from '@/lib/seo';
 
-export const metadata = buildMetadata({ title: 'Verify email', description: 'Confirming your email address.', path: '/verify-email', noindex: true });
+export const metadata = buildMetadata({ title: 'Verify your email', description: 'Confirming your email address.', path: '/verify-email', noindex: true });
 
 export default function Page() {
   return (

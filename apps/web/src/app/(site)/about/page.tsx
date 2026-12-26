@@ -4,7 +4,7 @@ import { Building2, Users } from 'lucide-react';
 import { LegacyStatistics } from '@/components/proto/Legacy';
 import { getClaims } from '@/lib/claims';
 import { Leadership, TrainingDirector } from '@/components/proto/People';
-import { Crumbs, Photo } from '@/components/proto/ui';
+import { Photo } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getContact } from '@/lib/cms/site-content';
 import { getCatalogue } from '@/lib/data';
@@ -108,7 +108,6 @@ export default async function AboutPage() {
   return (
     <>
       <JsonLd data={organizationJsonLd(contact)} />
-      <Crumbs items={[{ label: c.hero.title }]} />
       {L.visible.map((b) => <Fragment key={b.id}>{b.type ? <CmsBlock block={b} /> : SECTIONS[b.id]?.()}</Fragment>)}
     </>
   );

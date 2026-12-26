@@ -51,6 +51,26 @@ export function wordCount(text: string): number {
   return (text.match(/[\p{L}\p{N}]+/gu) ?? []).length;
 }
 
+const BRAND_WORD = /\bHR\s*Remedy\b/i;
+/** A spaced dash or colon, or a pipe or bullet anywhere. "End-to-End", "C++", "AI / ML" and "(HRBP)" do not match. */
+const HEADING_DIVIDER = /\s[-:\u2010-\u2015]\s|\s?[|\u2022\u00b7]\s?/;
+const HEADING_EDGE = /^[-\u2010-\u2015|:/\u2022\u00b7,]|[-\u2010-\u2015|:/\u2022\u00b7,]$/;
+const GENERIC_HEADING = /^(home|page|untitled|index|undefined|null|new page)$/i;
+
+/** What stops a text from being a page heading (SEO title = H1). An empty list means it is clean. */
+export function headingProblems(heading: string): string[] {
+  const t = heading.replace(/[\s\u00a0\u200b]+/g, ' ').trim();
+  if (!t) return ['empty'];
+  const out: string[] = [];
+  if (GENERIC_HEADING.test(t)) out.push('generic fallback');
+  if (BRAND_WORD.test(t)) out.push('company name');
+  if (HEADING_EDGE.test(t)) out.push('leftover divider');
+  else if (HEADING_DIVIDER.test(t)) out.push('second phrase after a divider');
+  if (/&(?:[a-z]+|#x?[0-9a-f]+);/i.test(t)) out.push('HTML entity');
+  if (/[{}]/.test(t)) out.push('unfilled placeholder');
+  return out;
+}
+
 /** Word shingles for near-duplicate detection (Jaccard). */
 export function shingles(text: string, size = 4): Set<string> {
   const words = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];

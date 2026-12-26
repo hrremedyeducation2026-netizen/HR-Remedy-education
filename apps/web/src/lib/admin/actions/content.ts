@@ -1,5 +1,6 @@
 'use server';
 
+import { hasApprovedHeading } from '@hrri/content';
 import { publicPath } from '@hrri/content/paths';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
@@ -82,7 +83,7 @@ async function publishEntry(db: StaffDb, id: string, version: number, note?: str
   const d = (Array.isArray(draft) ? draft[0] : draft) as { data: Record<string, unknown>; version: number } | undefined;
   if (!row || !d) return { message: 'This item no longer exists.' };
   if (d.version !== version) return { message: 'This item changed after you opened it. Reload before publishing.', version };
-  const blockers = publishBlockers(row.kind as ContentKind, d.data);
+  const blockers = publishBlockers(row.kind as ContentKind, d.data, hasApprovedHeading(row.path));
   const thumb = (d.data.thumbnail as { src?: string } | null | undefined)?.src;
   if (row.kind === 'programme' && thumb) {
     const other = await thumbnailClash(db, id, thumb);

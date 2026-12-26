@@ -9,7 +9,7 @@ import { CompareButton, SaveButton } from '@/components/proto/CourseCard';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
 import { Curriculum } from '@/components/proto/Curriculum';
 import { CourseGallery } from '@/components/proto/CourseGallery';
-import { Accordion, Crumbs, Photo } from '@/components/proto/ui';
+import { Accordion, Photo } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ToolLogos } from '@/components/proto/ToolLogos';
 import { PROGRAMME_TOOLS } from '@/lib/proto/software';
@@ -21,7 +21,7 @@ import { familyDefaults } from '@/lib/proto/family-copy';
 import { STAGE_EXAMPLES } from '@/lib/proto/methodology';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { catById } from '@/lib/proto/site';
-import { buildMetadata, courseJsonLd } from '@/lib/seo';
+import { buildMetadata, courseJsonLd, NOT_FOUND_METADATA } from '@/lib/seo';
 import { photo as photoName } from '@/lib/site';
 
 // Programme photos are a built-in photo name or, once replaced in the CMS, a media-library URL.
@@ -39,7 +39,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ category: string; slug: string }> }) {
   const { category, slug } = await params;
   const data = await getProgrammePage(category, slug);
-  if (!data || data.redirect) return {};
+  if (!data || data.redirect) return NOT_FOUND_METADATA;
   const p = data.programme;
   return buildMetadata({
     title: p.seo.title,
@@ -66,7 +66,8 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
   const { programme: p, related, batches } = data;
   const cat = catalogue.categories.find((c) => c.slug === p.categorySlug);
   const catName = cat?.name ?? p.categorySlug;
-  const localPage = landings.find((l) => l.type === 'location' && l.categorySlug === p.categorySlug && l.programmeSlugs.includes(p.slug));
+  const local = landings.filter((l) => l.type === 'location' && l.categorySlug === p.categorySlug && l.programmeSlugs.includes(p.slug));
+  const localPage = local.find((l) => l.seo.h1.includes('Baner')) ?? local[0];
   const path = `/training/${p.categorySlug}/${p.slug}`;
   const openBatches = batches.filter((b) => b.enrolmentOpen && b.seatsTaken < b.capacity);
   const feePaise = p.feePaise ?? null;
@@ -97,8 +98,6 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
           keywords: p.keywords,
         })}
       />
-
-      <Crumbs items={[{ label: 'Practical Training', to: '/training' }, { label: cat?.seo.h1 || catName, to: publicPath(`/training/${p.categorySlug}`) }, { label: heading }]} />
 
       <header className="course-hero" style={{ background: protoCat.tint }}>
         <div className="wrap course-hero-grid">

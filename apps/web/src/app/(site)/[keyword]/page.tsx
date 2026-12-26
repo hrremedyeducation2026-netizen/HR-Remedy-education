@@ -1,8 +1,9 @@
-import { COURSE_KEYWORDS, LANDING_PAGES, cataloguePath, isTrainingPath, keywordPath } from '@hrri/content';
+import { COURSE_KEYWORDS, LANDING_PAGES, cataloguePath, keywordPath } from '@hrri/content';
 import { notFound } from 'next/navigation';
 import { getLanding } from '@/lib/data';
 import { redirectOrNotFound } from '@/lib/cms/redirects';
 import { PillarPage, pillarMetadata } from '@/lib/pillar-route';
+import { NOT_FOUND_METADATA } from '@/lib/seo';
 import AreaPage, { generateMetadata as areaMetadata } from '../training/[category]/page';
 import CoursePage, { generateMetadata as courseMetadata } from '../training/[category]/[slug]/page';
 
@@ -28,7 +29,7 @@ export const generateStaticParams = () =>
 
 export async function generateMetadata({ params }: { params: Promise<{ keyword: string }> }) {
   const { keyword } = await params;
-  if (!isSlug(keyword)) return {};
+  if (!isSlug(keyword)) return NOT_FOUND_METADATA;
   const c = catalogue(`/${keyword}`);
   if (c?.slug) return courseMetadata({ params: Promise.resolve(c) });
   if (c) return areaMetadata({ params: Promise.resolve(c) });
@@ -42,9 +43,8 @@ export default async function Page({ params }: { params: Promise<{ keyword: stri
   const c = catalogue(path);
   if (c?.slug) return <CoursePage params={Promise.resolve(c)} />;
   if (c) return <AreaPage params={Promise.resolve(c)} />;
-  const page = landing(path);
-  if (page) return <PillarPage path={path} name={page.seo.h1} area={cataloguePath(path)?.endsWith('/pune') ? page.categorySlug : undefined} inTraining={isTrainingPath(path)} />;
+  if (landing(path)) return <PillarPage path={path} />;
   const cms = await getLanding(path);
   if (!cms) return redirectOrNotFound(path);
-  return <PillarPage path={cms.path} name={cms.seo?.h1 || cms.hero?.eyebrow || keyword.replace(/-/g, ' ')} />;
+  return <PillarPage path={cms.path} />;
 }

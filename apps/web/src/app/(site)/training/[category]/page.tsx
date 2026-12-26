@@ -3,13 +3,13 @@ import { notFound } from 'next/navigation';
 import { CATEGORIES, KEYWORD_PAGES, PILLAR_PAGES, publicPath, punePath } from '@hrri/content';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
-import { Accordion, Crumbs, Photo } from '@/components/proto/ui';
+import { Accordion, Photo } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { PaperAccent, type PaperVariant } from '@/components/paper/PaperAccent';
 import { getCatalogue, getCategoryPage } from '@/lib/data';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { catById } from '@/lib/proto/site';
-import { buildMetadata, itemListJsonLd } from '@/lib/seo';
+import { buildMetadata, itemListJsonLd, NOT_FOUND_METADATA } from '@/lib/seo';
 import { photo } from '@/lib/site';
 import { fillDeep, getSharedCopy } from '@/lib/cms/visual/server';
 import { redirectOrNotFound } from '@/lib/cms/redirects';
@@ -41,7 +41,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
   const data = await getCategoryPage(category);
-  if (!data) return {};
+  if (!data) return NOT_FOUND_METADATA;
   const c = data.category;
   return buildMetadata({ title: c.seo.title, description: c.seo.description, path: `/training/${c.slug}`, image: photo(c.image), noindex: c.seo.noindex });
 }
@@ -63,7 +63,6 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   return (
     <div style={{ ['--fam' as string]: protoCat.color }} className={`cat cat-${famId}`}>
       <JsonLd data={itemListJsonLd(programmes.map((p) => ({ name: p.title, path: `/training/${p.categorySlug}/${p.slug}` })))} />
-      <Crumbs items={[{ label: 'Practical Training', to: '/training' }, { label: c.seo.h1 || c.name }]} />
       <header className="cat-hero" style={{ background: protoCat.tint }}>
         <div className="wrap cat-hero-grid">
           <div>
@@ -75,7 +74,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             <p className="lede">{c.intro}</p>
             {PILLAR_PAGES.filter((x) => x.categorySlug === c.slug).map((x) => (
               <p key={x.path}>
-                <Link href={x.path}>{x.seo.h1.split(':')[0]}: what it is, what you learn and who can join</Link>
+                <Link href={x.path}>{x.seo.h1}: what it is, what you learn and who can join</Link>
               </p>
             ))}
             <div className="row" style={{ marginTop: 20 }}>

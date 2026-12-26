@@ -38,7 +38,7 @@ export const revalidate = 300;
 export async function generateMetadata() {
   const home = await getHomePage();
   const { seo } = (await getPageCopy('home', {}, home === HOME_PAGE_DEFAULT ? null : (home as Record<string, unknown>))).copy;
-  return buildMetadata({ title: HOME_PAGE_DEFAULT.seo.title, description: seo.description, path: '/', noindex: home.seo?.noindex });
+  return buildMetadata({ title: seo.title, description: seo.description, path: '/', noindex: home.seo?.noindex });
 }
 
 const PATH_ICONS: Record<string, LucideIcon> = { start: Compass, change: Repeat, upskill: TrendingUp, find: Search, interview: MessagesSquare, talk: Headphones };
@@ -48,8 +48,8 @@ export default async function HomePage() {
   // Before the CMS cutover getHomePage() is the repository default, so the copy below is the current approved copy.
   const L = await getPageCopy('home', {}, home === HOME_PAGE_DEFAULT ? null : (home as Record<string, unknown>));
   const c = L.copy;
-  // Heading lines keep the {heritage} token so it renders in the approved gold style.
-  const headingLines = (L.blocks.find((b) => b.id === 'hero')!.fields.headingLines as string[]).map((x) => x.replace('{foundingYear}', String(BRAND.foundingYear)).replace('{siteName}', BRAND.siteName));
+  // The promise line keeps the {heritage} token so it renders in the approved bronze: every second part is the label.
+  const promise = (L.blocks.find((b) => b.id === 'hero')!.fields.headingLines as string[]).join(' ').replaceAll('{foundingYear}', String(BRAND.foundingYear)).replaceAll('{siteName}', BRAND.siteName).split(/(\{heritage\})/);
   const hero = c.hero;
   const facts = hero.facts as { value: string; label: string }[];
   // CMS-managed illustration; an empty or library-slug value falls back to the approved file.
@@ -78,30 +78,15 @@ export default async function HomePage() {
                 </span>
               </p>
               <h1 id="hero-h" className="rh-title" style={{ ['--d' as string]: 1 }}>
-                {headingLines.map((line, i) => {
-                  const [before, after] = line.includes('{heritage}') ? line.split('{heritage}') : [line, null];
-                  return (
-                    <Fragment key={i}>
-                      {i > 0 ? ' ' : null}
-                      <span className="rh-line">
-                        {after === null ? (
-                          before
-                        ) : (
-                          <>
-                            {before}
-                            <span className="rh-gold">{heritageLabel()}</span>
-                            {after}
-                          </>
-                        )}
-                      </span>
-                    </Fragment>
-                  );
-                })}
+                {hero.title}
               </h1>
-              <p className="rh-lede" style={{ ['--d' as string]: 2 }}>
+              <p className="rh-promise" style={{ ['--d' as string]: 2 }}>
+                {promise.map((part, i) => (i % 2 ? <strong key={i}>{heritageLabel()}</strong> : part))}
+              </p>
+              <p className="rh-lede" style={{ ['--d' as string]: 3 }}>
                 {hero.lede}
               </p>
-              <div className="rh-ctas" style={{ ['--d' as string]: 3 }}>
+              <div className="rh-ctas" style={{ ['--d' as string]: 4 }}>
                 <Link className="rh-btn rh-btn--primary" href={hero.primaryCta.href}>
                   {hero.primaryCta.label}
                   <ArrowRight size={18} className="arr" aria-hidden />

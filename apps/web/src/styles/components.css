@@ -125,11 +125,6 @@
 @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } }
 @media (max-width: 760px) { .has-actionbar .toasts { bottom: 92px; } }
 
-/* breadcrumbs */
-.crumbs { font-size: .86rem; color: var(--ink-500); padding-block: 18px 0; }
-.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
-.crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--line-strong); }
-.crumbs a { color: var(--ink-700); }
 
 /* ───────── Cards ───────── */
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); }

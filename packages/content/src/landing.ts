@@ -1,6 +1,7 @@
 import type { LandingPage } from '@hrri/shared';
 import { PILLAR_PAGES } from './landing-pillars';
 import { KEYWORD_PAGES } from './landing-keywords';
+import { approvedHeading, publicPath } from './paths';
 
 const UPDATED = '2026-12-14';
 const VENUE = 'Classroom batches run from the HR Remedy India training centre in Baner, Pune. Learners who cannot travel can join the same programmes as live online sessions.';
@@ -20,36 +21,67 @@ export const LANDING_PAGES: LandingPage[] = [
     status: 'published',
     seo: {
       title: 'HR Training in Pune',
-      description: 'Practical HR training in Pune since 2007: HR generalist, payroll, HR analytics and HRBP classes in Baner, with weekday and weekend batches. Talk to a counsellor.',
+      description: 'HR training in Pune compared: short practical courses, PG diploma and specialist certifications, classroom or live online, and how to choose between them.',
       h1: 'HR Training in Pune',
       primaryKeyword: 'hr training in pune',
       secondaryKeywords: ['practical hr training in pune', 'hr certification in pune'],
     },
-    hero: { eyebrow: 'Practical HR training · Baner, Pune', lead: 'Classroom HR training in Pune from a team that has worked in recruitment, payroll and HR services in the city since 2007.' },
+    hero: { eyebrow: 'Compare your options · Pune', lead: 'HR training in Pune comes in several forms, from a short practical course to a nine-month diploma. This page compares the options, shows which path fits which starting point and gives you the questions to settle before you pick one.' },
     sections: [
+      {
+        heading: 'HR training options in Pune compared',
+        body: ['The options differ in length, depth and what you can show an employer at the end.'],
+        bullets: [
+          'General practical course: HR Generalist Practical Training covers recruitment, core HR, payroll, compliance and labour laws in 100+ hours of learning',
+          'Diploma: the PG Diploma in Human Resource Management is published as nine months and adds analytics, audit and business partnering',
+          'Specialist certification: payroll, HR analytics, HR audit, compensation and benefits, or performance management, for one skill in depth',
+          'University degree: an MBA in HR is an academic route. Practical training does not replace it, but it can follow one',
+        ],
+      },
+      {
+        heading: 'Course paths by starting point',
+        body: ['Start from where you are now, not from the course name.'],
+        bullets: [
+          'Fresher from any stream: HR generalist training first, then a specialism once you know which work you like',
+          'Graduate who wants one complete qualification: the PG diploma',
+          'Commerce or accounts background: payroll, because it sits between HR and finance',
+          'Already working in HR: a single certification such as HR analytics, HR audit or HR business partner',
+        ],
+      },
+      {
+        heading: 'Classroom or live online',
+        body: [
+          'Every HR programme runs in the Pune classroom and as live online sessions. Classroom batches suit people who learn faster with a trainer beside them. Online sessions suit people who live far from the centre or work shifts.',
+          'Weekday batches suit freshers and students; weekend batches are offered for working professionals. If you want to attend in person, the page on practical HR classes in Baner covers the venue, the class format and how to visit.',
+        ],
+      },
+      {
+        heading: 'How to choose',
+        body: ['Settle these points before you compare anything else.'],
+        bullets: [
+          'Goal: the job title you want next, and the tasks that job involves',
+          'Time: hours you can give each week, and whether you need weekends',
+          'Proof: the work you will be able to show, such as a payroll sheet or an HR dashboard',
+          'Certificate: who issues it, and whether it is a training certificate or a degree',
+          'Cost: the fee, the batch date and the refund terms, confirmed in writing',
+        ],
+      },
       {
         heading: 'Why learn HR in Pune',
         body: [
           'Pune has a large base of IT and IT-enabled services companies, automotive and engineering manufacturers, and a growing number of start-ups and shared-service centres. Each of them needs recruiters, HR generalists and payroll executives, and many hire freshers who can show practical skills.',
-          'HR Remedy India has worked with employers in Pune since 2007 on recruitment, payroll and HR services. That work feeds the classroom: trainers use the formats and portals they use with clients, and placement assistance draws on the same network.',
+          'HR Remedy India has worked with employers in Pune since 2007 on recruitment, payroll and HR services. Trainers use the formats and portals they use with clients, and placement assistance draws on the same network.',
         ],
-      },
-      {
-        heading: 'What a Pune classroom batch looks like',
-        body: [VENUE, 'Weekday batches suit freshers and students; weekend batches are listed on the official site for working professionals. A counsellor confirms the current timetable.'],
-        bullets: ['Small batches with hands-on practice', 'Mock payroll and statutory working in Excel', 'Job portal sourcing practice', 'CV preparation and interview practice'],
-      },
-      {
-        heading: 'Which HR programme to choose',
-        body: ['Freshers usually begin with HR Generalist Practical Training. Graduates who want a complete qualification choose the PG Diploma in HRM. Working HR professionals add a master certification such as HR analytics, payroll or HR business partner.'],
       },
     ],
     faqs: [
-      { q: 'Where are HR classes held in Pune?', a: 'Classroom batches run from the HR Remedy India training centre in Baner, Pune. Contact the training desk for directions before your first visit.' },
-      { q: 'Is there a weekend HR batch in Pune?', a: 'Weekend batches for working professionals are listed on the official site. A counsellor confirms which batches are open now.' },
+      { q: 'Which HR training in Pune is best for a fresher?', a: 'HR generalist training is the usual first step, because entry-level HR roles mix hiring, records, payroll and compliance. A counsellor can check whether it fits your background.' },
+      { q: 'Is a diploma better than a short HR course?', a: 'It depends on your time and goal. A diploma is broader and takes longer. A short course gets you to practical work sooner, and you can add a certification later.' },
       { q: 'Can I switch between classroom and online?', a: 'Ask a counsellor. Where the same programme runs in both modes, the training desk can advise whether switching is possible for your batch.' },
+      { q: 'What does HR training in Pune cost?', a: 'The fee depends on the programme, batch and mode. It is not published here; a counsellor confirms it when you enquire.' },
     ],
-    updatedAt: UPDATED,
+    related: ['/practical-hr-classes-in-baner', '/hr-courses-in-pune', '/hr-training-institute-pune', '/hr-generalist-training-pune', '/pg-diploma-in-hr', '/hr-certification-courses'],
+    updatedAt: '2026-12-26',
   },
   {
     path: '/digital-marketing-course-pune',
@@ -394,3 +426,5 @@ LANDING_PAGES.push(...PILLAR_PAGES, ...KEYWORD_PAGES);
 
 export const PUBLISHED_LANDING_PAGES = LANDING_PAGES.filter((p) => p.status === 'published');
 export const getLandingPage = (path: string) => LANDING_PAGES.find((p) => p.path === path);
+/** True when the title and H1 of a page come from this repository (paths.ts or a keyword page), whatever the CMS holds. */
+export const hasApprovedHeading = (path: string | null) => !!path && (!!approvedHeading(path) || [...PILLAR_PAGES, ...KEYWORD_PAGES].some((p) => p.path === publicPath(path)));

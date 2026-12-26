@@ -1,6 +1,6 @@
 import { HeritageTimeline } from '@/components/proto/Legacy';
 import { Leadership, TrainingDirector } from '@/components/proto/People';
-import { Crumbs, PageHero } from '@/components/proto/ui';
+import { PageHero } from '@/components/proto/ui';
 import { photo } from '@/lib/site';
 import { getPageCopy } from '@/lib/cms/visual/server';
 import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
@@ -13,13 +13,13 @@ export default async function LeadershipPage() {
   const j = L.copy.timeline;
   return (
     <>
-      <Crumbs items={[{ label: 'About us', to: '/about' }, { label: L.copy.hero.title }]} />
       <PageHero
         eyebrow={L.copy.hero.eyebrow}
         title={L.copy.hero.title}
         lede={L.copy.hero.lede}
       />
-      <section className="section-tight anchor-target" id="our-journey" aria-label="Our journey">
+      <section className="section-tight anchor-target" id="our-journey" aria-labelledby="journey-h">
+        <h2 id="journey-h" className="sr-only">Our journey</h2>
         <div className="wrap history-grid">
           <div>
             <HeritageTimeline variant="full" />

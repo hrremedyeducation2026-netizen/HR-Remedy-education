@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
-import { Crumbs, PageHero } from '@/components/proto/ui';
+import { PageHero } from '@/components/proto/ui';
 import { getCatalogue } from '@/lib/data';
 import { getPageCopy } from '@/lib/cms/visual/server';
 import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
@@ -18,7 +18,6 @@ export default async function CounsellingPage({ searchParams }: { searchParams: 
   const L = await getPageCopy('counselling');
   return (
     <>
-      <Crumbs items={[{ label: L.copy.hero.title }]} />
       <PageHero
         eyebrow={L.copy.hero.eyebrow}
         title={L.copy.hero.title}

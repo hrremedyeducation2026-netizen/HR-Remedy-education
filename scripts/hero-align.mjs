@@ -24,7 +24,7 @@ for (const size of sizes) {
       art: [Math.round(art.left), Math.round(art.top), Math.round(art.width), Math.round(art.height)], brandTop: Math.round(eyebrow.top), hdrBottom: Math.round(hdr.bottom),
       sectionBottom: Math.round(section.bottom), artBottomInSection: Math.round(section.bottom - art.bottom),
       gap: { lede: Math.round(art.left - rightOf('.rh-lede')), ctas: Math.round(art.left - rightOf('.rh-ctas a')), facts: Math.round(art.left - rightOf('.rh-facts li')) },
-      titleLines: document.querySelectorAll('.rh-line').length, titleHeight: Math.round(document.querySelector('.rh-title').getBoundingClientRect().height),
+      titleHeight: Math.round(document.querySelector('.rh-title').getBoundingClientRect().height),
       overflowX: document.documentElement.scrollWidth > innerWidth,
     };
   });

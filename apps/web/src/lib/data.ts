@@ -7,6 +7,7 @@ import {
   HOME_FAQS,
   KEYWORD_PAGES,
   LANDING_PAGES,
+  cataloguePath,
   exactSeo,
   publicPath,
   PILLAR_PAGES,
@@ -89,14 +90,25 @@ const withThumbnails = <T extends { categorySlug: string; slug: string; thumbnai
   ps.map((p) => (p.thumbnail === null ? { ...p, thumbnail: undefined } : p.thumbnail || !THUMBNAILS.has(`${p.categorySlug}/${p.slug}`) ? p : { ...p, thumbnail: THUMBNAILS.get(`${p.categorySlug}/${p.slug}`) }));
 
 /** Course and area pages: the SEO title and the H1 are the exact keyword (paths.ts), whatever the CMS row holds. */
-const exactCategory = (c: TrainingCategory): TrainingCategory => ({ ...c, seo: exactSeo(`/training/${c.slug}`, c.seo) });
-const exactProgramme = <T extends ProgrammeView>(p: T): T => ({ ...p, seo: exactSeo(`/training/${p.categorySlug}/${p.slug}`, p.seo) });
+const exactCategory = (c: TrainingCategory): TrainingCategory => ({ ...c, seo: exactSeo(`/training/${c.slug}`, { ...c.seo, h1: c.seo.h1 || c.name }) });
+const exactProgramme = <T extends ProgrammeView>(p: T): T => ({ ...p, seo: exactSeo(`/training/${p.categorySlug}/${p.slug}`, { ...p.seo, h1: p.seo.h1 || p.title }) });
 
-export async function getCatalogue(): Promise<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }> {
-  if (await fromCms()) {
-    const c = await cmsOrThrow(cmsCatalogue());
-    return { categories: c.categories.map(exactCategory), programmes: withThumbnails(c.programmes).map(exactProgramme) };
-  }
+/** Articles: the heading is also the title in lists, cards and search. */
+const exactArticle = (a: Article): Article => {
+  const seo = exactSeo(`/blog/${a.slug}`, { ...a.seo, title: a.seo?.title || a.title, description: a.seo?.description || a.excerpt, h1: a.seo?.h1 || a.title });
+  return { ...a, title: seo.h1, seo };
+};
+
+type Catalogue = { categories: TrainingCategory[]; programmes: ProgrammeView[] };
+async function cmsFullCatalogue(): Promise<Catalogue> {
+  const c = await cmsOrThrow(cmsCatalogue());
+  return { categories: c.categories.map(exactCategory), programmes: withThumbnails(c.programmes).map(exactProgramme) };
+}
+/** An area with no programmes is not listed anywhere: menus would show an empty, often duplicate, entry. */
+const withProgrammes = (c: Catalogue): Catalogue => ({ ...c, categories: c.categories.filter((x) => c.programmes.some((p) => p.categorySlug === x.slug)) });
+
+export async function getCatalogue(): Promise<Catalogue> {
+  if (await fromCms()) return withProgrammes(await cmsFullCatalogue());
   const r = await api<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }>('/catalogue', ['catalogue']);
   if (r?.categories?.length) return r;
   return { categories: published(CATEGORIES).sort((a, b) => a.order - b.order), programmes: published(PROGRAMMES) };
@@ -118,9 +130,11 @@ export async function getTrainingProgrammeBySlug(category: string, slug: string)
 
 export async function getCategoryPage(slug: string): Promise<{ category: TrainingCategory; programmes: ProgrammeView[] } | null> {
   if (await fromCms()) {
-    const c = await getCatalogue();
+    const c = await cmsFullCatalogue();
     const category = c.categories.find((x) => x.slug === slug);
-    return category ? { category, programmes: c.programmes.filter((p) => p.categorySlug === slug) } : null;
+    const programmes = c.programmes.filter((p) => p.categorySlug === slug);
+    // Staff can still preview an area before its first programme is published.
+    return category && (programmes.length || (await isDraftPreview())) ? { category, programmes } : null;
   }
   const r = await api<{ category: TrainingCategory; programmes: ProgrammeView[] }>(`/categories/${encodeURIComponent(slug)}`, ['catalogue']);
   if (r) return r;
@@ -166,9 +180,9 @@ const RETIRED_ROWS = new Set(['/training/hr/pune', '/training/clinical-research/
  * The SEO title and the H1 are the exact keyword and always come from the repository, whatever the CMS holds.
  * The rest of a keyword page is the repository copy until staff publish an edit (or preview a draft); then the CMS copy is shown.
  */
-const cmsLandings = async () => {
+const cmsLandings = async (): Promise<LandingPage[]> => {
   const [rows, preview] = await Promise.all([cmsOrThrow(cmsLandingPages()), isDraftPreview()]);
-  return rows
+  const pages = rows
     .filter((p) => !RETIRED_ROWS.has(p.path))
     .map((p) => {
       const path = publicPath(p.path);
@@ -176,6 +190,11 @@ const cmsLandings = async () => {
       if (repo && !preview && p.updatedAt <= KEYWORD_IMPORT_DAY) return repo;
       return { ...p, path, seo: repo ? { ...p.seo, title: repo.seo.title, h1: repo.seo.h1 } : exactSeo(path, p.seo), related: p.related?.map(publicPath) };
     });
+  // A keyword page that is not in the CMS yet is served from the repository, so a deploy never 404s.
+  // The other Pune and classroom pages were always CMS pages: one that staff unpublished stays unpublished.
+  const have = new Set(pages.map((p) => p.path));
+  const own = new Set([...KEYWORD_LANDINGS.keys(), ...[...RETIRED_ROWS].map(publicPath)]);
+  return [...pages, ...published(LANDING_PAGES).filter((p) => own.has(p.path) && !have.has(p.path) && !cataloguePath(p.path))];
 };
 
 export async function getLanding(path: string): Promise<LandingPage | null> {
@@ -193,10 +212,10 @@ export async function getLandingPages(): Promise<LandingPage[]> {
 }
 
 export async function getArticles(): Promise<Article[]> {
-  if (await fromCms()) return (await cmsOrThrow(cmsArticles())).map((a) => (a.seo ? { ...a, seo: exactSeo(`/blog/${a.slug}`, a.seo) } : a)).sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
+  if (await fromCms()) return (await cmsOrThrow(cmsArticles())).map((a) => exactArticle(a)).sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
   const r = await api<{ items: Article[] }>('/articles?limit=100', ['articles']);
   if (r?.items?.length) return r.items;
-  return published(ARTICLES).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  return published(ARTICLES).map(exactArticle).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
 export async function getBlogArticles(): Promise<Article[]> {
@@ -209,7 +228,7 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
   if (r) return r.article;
   if (r === null) return null;
   const a = getArticle(slug);
-  return a && a.status === 'published' ? a : null;
+  return a && a.status === 'published' ? exactArticle(a) : null;
 }
 
 export interface OrgView {
