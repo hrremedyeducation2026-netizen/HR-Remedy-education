@@ -47,3 +47,6 @@ docs/seo-audit/data/
 
 # Raw source brochures and private extraction: never commit or deploy
 courses data/
+
+# Heading audit reports (this repository is public). Regenerate: npm run seo:headings, then scripts/seo/heading-report.ts
+docs/seo/heading-audit/
