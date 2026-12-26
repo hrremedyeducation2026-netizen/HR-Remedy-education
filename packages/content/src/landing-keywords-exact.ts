@@ -33,7 +33,7 @@ interface Draft {
   related: string[];
 }
 const make = (categorySlug: string) => (keyword: string, d: Draft): LandingPage => {
-  const local = /\bpune\b/i.test(keyword);
+  const local = /\b(pune|baner)\b/i.test(keyword);
   return {
     path: keywordPath(keyword),
     type: local ? 'location' : 'guide',
@@ -167,7 +167,28 @@ const HR_PAGES: LandingPage[] = [
       ['Can I visit before joining?', 'Yes. Contact the training desk to arrange a time.'],
       ['Can I move from classroom to online classes?', 'Ask the training desk. It depends on the programme and the batches running at the time.'],
     ],
-    related: ['/hr-classes', '/hr-course-pune', '/hr-courses-in-pune', '/hr-training-institute-pune', '/hr-training-pune'],
+    related: ['/practical-hr-classes-in-baner', '/hr-classes', '/hr-course-pune', '/hr-courses-in-pune', '/hr-training-institute-pune', '/hr-training-pune'],
+  }),
+  hr('Practical HR Classes in Baner', {
+    description: 'Practical HR classes in Baner, Pune: the address, how to arrange a visit, what you do in each class, weekday and weekend batches, and how to enrol.',
+    eyebrow: 'Unity Commercial, Main Road, Baner',
+    lead: 'Practical HR classes in Baner are for people who want to learn HR face to face and work on real formats in the room. This page is for classroom visitors: where to come, what a class looks like, when batches run and how to join one.',
+    programmes: ['generalist', 'payroll', 'pg-diploma-hrm', 'analytics'],
+    sections: [
+      s('Address and directions', ['The classroom is on the 3rd Floor of Unity Commercial, Main Road, Baner, Pune 411045. Use the directions link at the top of this page to open the address in Google Maps.', 'Baner is in west Pune, close to the Hinjewadi and Balewadi business areas. Phone the training desk before you set out, so that somebody is free to meet you.']),
+      s('What you can do on a visit', 'A visit is a chance to check the training for yourself before you decide.', ['See the classroom', 'Go through the module list of the course you have in mind', 'Ask which batch is open and on which days it runs', 'Ask for the fee, the certificate wording and the refund terms in writing']),
+      s('How a practical class runs', 'The trainer explains one HR task, then you do that task on sample data and have it checked. The batches are small, so questions are answered while you work.'),
+      s('Exercises you do in class', 'The exercises follow an employee from hiring to exit.', ['Hiring: turn a job description into a search on a job portal, and shortlist candidates', 'Joining: prepare HR letters and a set of joining documents', 'Salary: run a mock payroll in Excel, from attendance to payslip', 'Statutory work: calculate EPF and ESIC on sample data', 'Exit: work out a full and final settlement', 'Your own job search: a CV review and a practice interview']),
+      s('Batch days and timings', 'Weekday batches suit students and freshers, and weekend batches are listed for working professionals. Dates and timings change with each batch, so they are not printed here. Send an enquiry and a counsellor gives you the open ones.'),
+      s('How to enrol', 'Joining a Baner batch takes a few short steps.', ['Send the enquiry form below, or call the training desk', 'Talk to a counsellor about your background, your goal and the course that fits', 'Visit the centre if you want to see it first', 'Get the batch, the fee and the terms confirmed', 'Complete the enrolment with the training desk']),
+    ],
+    faqs: [
+      ['Which building are the Baner classes in?', 'Unity Commercial on Main Road, Baner. The classroom is on the 3rd floor.'],
+      ['Do I need an appointment to visit?', 'Please call first. The training desk then keeps a counsellor free for you.'],
+      ['Can I join if I live outside Baner?', 'Yes. Anyone who can reach the centre can join a classroom batch. If the journey is too long, the HR programmes also run as live online sessions.'],
+      ['Do I need HR experience for the classes?', 'No. HR generalist training starts from the basics. A counsellor confirms eligibility for the diploma and the certifications.'],
+    ],
+    related: ['/hr-training-pune', '/hr-classes-pune', '/hr-generalist-training-pune', '/payroll-training-pune', '/classroom-training-pune'],
   }),
   hr('HR Course in Pune', {
     description: 'Looking for one HR course in Pune to begin with? See what the HR generalist route covers, how it is taught in Baner and when another course fits better.',

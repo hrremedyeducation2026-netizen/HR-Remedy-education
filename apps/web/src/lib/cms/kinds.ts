@@ -1,4 +1,5 @@
-import { publicPath } from '@hrri/content/paths';
+import { approvedHeading, publicPath } from '@hrri/content/paths';
+import { headingProblems } from '@hrri/shared';
 import { z } from 'zod';
 import { area as areaSpec, image as imageSpec, items as itemsSpec, lines as linesSpec, num as numSpec, text as textSpec } from './visual/builders';
 import type { FieldSpec } from './visual/spec';
@@ -258,12 +259,21 @@ export function validateDocument(kind: ContentKind, data: unknown): { ok: true; 
   return { ok: false, errors };
 }
 
-/** Pre-publish checks beyond shape: things that must be true before a page goes live. */
-export function publishBlockers(kind: ContentKind, d: Record<string, any>): string[] {
+/**
+ * Pre-publish checks beyond shape: things that must be true before a page goes live.
+ * `headingSetInCode`: the page has an approved heading in the repository, so its stored title and H1 are not shown.
+ */
+export function publishBlockers(kind: ContentKind, d: Record<string, any>, headingSetInCode = false): string[] {
   const out: string[] = [];
   if (['category', 'programme', 'landing_page', 'article', 'page'].includes(kind)) {
     if (!d.seo?.title) out.push('Add an SEO title.');
     if (!d.seo?.description) out.push('Add a meta description.');
+  }
+  if (['category', 'programme', 'landing_page', 'article'].includes(kind) && !headingSetInCode && d.seo?.title) {
+    const h1 = d.seo.h1 || d.title || d.name || d.seo.title;
+    const problems = headingProblems(h1);
+    if (problems.length) out.push(`Use one clean phrase as the page heading (H1), without the company name or a second phrase. “${h1}”: ${problems.join(', ')}.`);
+    else if (h1.trim() !== d.seo.title.trim()) out.push(`Make the SEO title and the page heading (H1) the same. The heading is “${h1}”.`);
   }
   if (kind === 'programme') {
     const text = JSON.stringify(d).toLowerCase();
@@ -293,9 +303,9 @@ export interface FieldDef {
 }
 
 const SEO_FIELDS: FieldDef[] = [
-  { name: 'seo.title', label: 'SEO title', type: 'text', hint: '50–60 characters. Required to publish.' },
+  { name: 'seo.title', label: 'SEO title', type: 'text', hint: 'The same words as the page heading (H1): one topic, no company name. Required to publish.' },
   { name: 'seo.description', label: 'Meta description', type: 'textarea', hint: '140–160 characters. Required to publish.' },
-  { name: 'seo.h1', label: 'Page heading (H1)', type: 'text' },
+  { name: 'seo.h1', label: 'Page heading (H1)', type: 'text', hint: 'The website uses this heading as the title too. Pages with an approved keyword keep that wording, whatever is entered here.' },
   { name: 'seo.primaryKeyword', label: 'Primary keyword', type: 'text', hint: 'One page owns each primary keyword. Conflicts show on the SEO screen.' },
   { name: 'seo.secondaryKeywords', label: 'Related terms', type: 'lines', hint: 'One per line.' },
   { name: 'seo.canonical', label: 'Canonical override', type: 'href', hint: 'Leave empty to use this page’s own URL.' },
@@ -469,7 +479,7 @@ export const HOME_PAGE_DEFAULT = {
   ],
   // {siteName}, {heritage} and {foundingYear} are filled in when the page renders, so the copy never goes stale.
   seo: {
-    title: 'Practical Training Institute in Pune – HR Remedy India',
+    title: approvedHeading('/')!,
     description: 'Practical training in HR, digital marketing, clinical research, pharmaceuticals, data science and entrepreneurship. HR Remedy India, active since {foundingYear}.',
     h1: '',
     primaryKeyword: 'practical training',

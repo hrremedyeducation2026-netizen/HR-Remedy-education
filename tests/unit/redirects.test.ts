@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { CATEGORIES, LANDING_PAGES, PROGRAMMES, programmePath, publicPath } from '@hrri/content';
+import { CATEGORIES, COURSE_KEYWORDS, keywordPath, LANDING_PAGES, PROGRAMMES, programmePath, publicPath } from '@hrri/content';
 
 type Rule = { source: string; destination: string; permanent: boolean };
 const cmsRows = [
@@ -36,6 +36,15 @@ describe('redirect rules in next.config.ts', () => {
     const published = <T extends { status: string }>(xs: T[]) => xs.filter((x) => x.status === 'published');
     const live = new Set([...published(LANDING_PAGES).map((p) => p.path), ...published(CATEGORIES).map((c) => publicPath(`/training/${c.slug}`)), ...published(PROGRAMMES).map(programmePath)]);
     for (const r of rules) expect(live.has(r.source), r.source).toBe(false);
+  });
+
+  it('sends a course address without its area to the course, and never shadows a training area', () => {
+    expect(rules.find((r) => r.source === '/training/ai-in-hr')?.destination).toBe('/ai-in-hr-training');
+    for (const c of CATEGORIES) {
+      const path = `/training/${c.slug}`;
+      const keyword = COURSE_KEYWORDS[path];
+      expect(rules.find((r) => r.source === path)?.destination, path).toBe(keyword && keywordPath(keyword));
+    }
   });
 
   it('keeps ordinary CMS redirects but drops ones that conflict with the fixed rules', () => {

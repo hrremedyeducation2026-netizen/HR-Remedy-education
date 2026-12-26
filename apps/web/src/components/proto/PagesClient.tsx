@@ -43,7 +43,7 @@ import type { SocialAccount } from '@/lib/social';
 import { SocialLinks } from '@/components/layout/SocialLinks';
 import { SuccessStoriesCta } from '@/components/home/SuccessStoriesCta';
 import type { ClaimOverride } from '@/lib/proto/stats';
-import { Accordion, Crumbs, DemoNote, Empty, Modal, PageHero, Photo, Tabs, Verify } from './ui';
+import { Accordion, DemoNote, Empty, Modal, PageHero, Photo, Tabs, Verify } from './ui';
 import { VideoCard } from './VideoCard';
 import { VideoRows } from './VideoRows';
 
@@ -232,7 +232,6 @@ export function PlacementsClient({
 
   return (
     <>
-      <Crumbs items={[{ label: hero.title }]} />
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}
@@ -541,7 +540,6 @@ export function StoriesClient({ copy: c }: { copy: PageFields }) {
   const featured = videos[0];
   return (
     <>
-      <Crumbs items={[{ label: 'Student Success Stories' }]} />
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}
@@ -637,7 +635,6 @@ export function MethodologyClient({ copy: c }: { copy: PageFields }) {
   const cat = catById(fam);
   return (
     <>
-      <Crumbs items={[{ label: 'About Us', to: '/about' }, { label: hero.title }]} />
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}
@@ -802,7 +799,6 @@ export function CertsClient({ copy: c }: { copy: PageFields }) {
   }, [type, documents, certs]);
   return (
     <>
-      <Crumbs items={[{ label: 'About Us', to: '/about' }, { label: hero.title }]} />
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}
@@ -919,13 +915,6 @@ function CompanyDetailPanel({ c, note, onClose }: { c: Company | null; note: str
             </ul>
           )}
           {note && <p className="xs muted">{note}</p>}
-          {c.originalUrl && (
-            <a className="small" href={c.originalUrl} target="_blank" rel="noopener noreferrer">
-              Original logo file
-              <ExternalLink size={12} aria-hidden />
-              <span className="sr-only"> (opens in new tab)</span>
-            </a>
-          )}
         </div>
       )}
     </Modal>
@@ -986,7 +975,6 @@ export function IndustryClient({ initialQ = '', initialRel = 'all', copy }: { in
 
   return (
     <>
-      <Crumbs items={[{ label: 'About us', to: '/about' }, { label: hero.title }]} />
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}
@@ -1188,7 +1176,6 @@ export function ContactClient({
   };
   return (
     <>
-      <Crumbs items={[{ label: hero.title }]} />
       <PageHero eyebrow={hero.eyebrow} title={hero.title} lede={hero.lede} />
       <section className="section-tight">
         <div className="wrap contact-grid">

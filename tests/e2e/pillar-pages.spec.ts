@@ -17,7 +17,8 @@ for (const p of PILLARS) {
       expect(await page.locator('link[rel=canonical]').getAttribute('href')).toMatch(new RegExp(`${p.path}$`));
       expect(await page.locator('meta[name=robots]').getAttribute('content')).toContain('index');
       const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');
-      for (const t of ['FAQPage', 'BreadcrumbList', 'ItemList']) expect(ld).toContain(t);
+      for (const t of ['FAQPage', 'ItemList']) expect(ld).toContain(t);
+      await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toHaveCount(0);
       for (const w of [320, 1366]) {
         await page.setViewportSize({ width: w, height: 900 });
         expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);

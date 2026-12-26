@@ -1,6 +1,6 @@
 import { SOCIAL_SAME_AS } from '@/lib/social';
 import type { Metadata } from 'next';
-import { publicPath } from '@hrri/content/paths';
+import { publicPath, withoutBrand } from '@hrri/content/paths';
 import { BRAND, canonicalUrl, truncate, type Faq } from '@hrri/shared';
 import { INDEXABLE, SITE_URL } from './site';
 
@@ -15,17 +15,17 @@ export interface PageSeo {
   modifiedTime?: string;
 }
 
-const BRAND_SUFFIX = /\s*[|–-]\s*HR Remedy(?: India)?(?: Education)?\s*$/i;
+/** For generateMetadata of an address without a page: the title of not-found.tsx, also after the browser has taken over. */
+export const NOT_FOUND_METADATA: Metadata = { title: 'Page not found', robots: { index: false } };
 
 /** One place that builds titles, descriptions, canonicals, robots and social tags. */
 export function buildMetadata(p: PageSeo): Metadata {
-  // The homepage is the one page that people look for by company name.
-  const title = p.path === '/' ? p.title : p.title.replace(BRAND_SUFFIX, '');
+  // The company name stays in og:site_name and the structured data, never in a page title.
+  const title = withoutBrand(p.title);
   const url = canonicalUrl(SITE_URL, publicPath(p.path));
   const image = p.image ?? '/media/photos/classroom-batch-1200.webp';
   const index = INDEXABLE && !p.noindex;
   return {
-    // Page titles are keyword-led and complete: no site-wide brand suffix. A trailing brand in a CMS or code title is dropped.
     title: { absolute: title },
     description: truncate(p.description, 165),
     alternates: { canonical: url },
@@ -99,14 +99,6 @@ export function localBusinessJsonLd(contact?: ContactSeo) {
     telephone: contact?.phoneE164 ?? BRAND.phoneE164,
     email: contact?.email ?? BRAND.email,
     address: postal(contact),
-  };
-}
-
-export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: abs(it.path) })),
   };
 }
 

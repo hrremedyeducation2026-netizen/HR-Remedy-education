@@ -1,0 +1,49 @@
+name: Headings
+
+# One page, one heading: every public page must send the approved title and H1 (docs/seo/approved-headings.csv).
+# The site is built from the repository copy, so no secret is needed and no live system is called.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  headings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CMS_READ_SOURCE: static
+      ALLOW_INDEXING: 'true'
+      SITE_URL: https://www.hrremedy-india.com
+      NEXT_PUBLIC_SITE_URL: https://www.hrremedy-india.com
+      BASE_URL: http://localhost:3200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck:web
+      - run: npm run lint:web
+      - run: npx vitest run tests/unit
+      - run: npm run build:web
+      - run: npx playwright install --with-deps chromium
+      - name: Start the production build
+        working-directory: apps/web
+        run: |
+          node ../../node_modules/next/dist/bin/next start -p 3200 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3200/robots.txt && exit 0; sleep 1; done
+          exit 1
+      - name: Check the title and H1 of every page
+        run: npm run seo:headings -- --env ci --base "$BASE_URL"
+      - name: Check in-site moves, search, statistics, Pune and Baner, long headings
+        run: npx playwright test headings search-overlay media-galleries public pillar-pages contact-strip curriculum.spec tools --project=desktop
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: heading-audit
+          path: docs/seo-audit/data/

@@ -5,11 +5,14 @@ import { SITE_URL } from '@/lib/site';
 
 export const revalidate = 3600;
 
+/** Day of the last change to every page (headings, titles and addresses in code). A CMS row only knows its own last edit, which can be older. */
+const SITE_CHANGED = '2026-12-26';
+
 /** Only published, indexable, canonical URLs. Utility pages (search, compare, saved, dashboards) are excluded. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const d = await getSitemapData();
-  const u = (path: string, lastModified?: string, priority = 0.6): MetadataRoute.Sitemap[number] => ({ url: `${SITE_URL}${publicPath(path)}`, lastModified: lastModified ? new Date(lastModified) : undefined, priority });
-  const statics = ['/', ...[...PILLAR_PAGES, ...KEYWORD_PAGES].map((k) => k.path), punePath('hr'), punePath('clinical-research'), '/training', '/online-training', '/blog', '/free-student-tools', '/about', '/contact', '/counselling', '/faq', '/industry-connections', '/student-success-stories', '/placements', '/training-methodology', '/industry-expert-trainers', '/certifications-and-awards', '/leadership'];
+  const u = (path: string, lastModified?: string, priority = 0.6): MetadataRoute.Sitemap[number] => ({ url: `${SITE_URL}${publicPath(path)}`, lastModified: new Date(lastModified && lastModified > SITE_CHANGED ? lastModified : SITE_CHANGED), priority });
+  const statics = ['/', ...[...PILLAR_PAGES, ...KEYWORD_PAGES].map((k) => k.path), punePath('hr'), punePath('clinical-research'), '/training', '/online-training', '/blog', '/free-student-tools', '/about', '/contact', '/counselling', '/faq', '/gallery', '/industry-connections', '/student-success-stories', '/placements', '/training-methodology', '/industry-expert-trainers', '/certifications-and-awards', '/leadership'];
   const tools = STUDENT_TOOLS.filter((t) => !['compare', 'saved'].includes(t.slug)).map((t) => `/free-student-tools/${t.slug}`);
   const pagePaths = new Set(d.pages.map((p) => p.path));
   const seen = new Set<string>();

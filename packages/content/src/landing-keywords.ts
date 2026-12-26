@@ -313,11 +313,11 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['pg-diploma-clinical-research', 'clinical-trials', 'clinical-data-management', 'pharmacovigilance'],
     seo: {
-      title: 'Best Clinical Research Institute in India',
+      title: 'Clinical Research Institute in India',
       description: 'No ranking can name the best clinical research institute in India for everyone. Use this checklist to judge fit, then compare practical programmes.',
-      h1: 'Best Clinical Research Institute in India',
-      primaryKeyword: 'best clinical research institute in india',
-      secondaryKeywords: ['top clinical research institute in india', 'best clinical research training institute', 'clinical research institute in india'],
+      h1: 'Clinical Research Institute in India',
+      primaryKeyword: 'clinical research institute in india',
+      secondaryKeywords: ['top clinical research institute in india', 'best clinical research institute in india'],
     },
     hero: {
       eyebrow: 'Nationwide search · Classroom and live online',
@@ -643,15 +643,15 @@ export const KEYWORD_PAGES: LandingPage[] = [
     intent: 'commercial',
     programmeSlugs: ['pharmacovigilance'],
     seo: {
-      title: 'Pharmacovigilance Course with Placement',
-      description: 'Pharmacovigilance course with placement assistance: CV preparation, interview practice and job-portal guidance. What is offered and what is not promised.',
-      h1: 'Pharmacovigilance Course with Placement',
-      primaryKeyword: 'pharmacovigilance course with placement',
-      secondaryKeywords: ['pharmacovigilance course with placement assistance', 'pharmacovigilance jobs after course', 'drug safety associate career'],
+      title: 'Pharmacovigilance Course with Placement Assistance',
+      description: 'What placement assistance covers on our pharmacovigilance course: CV preparation, interview practice and job-portal guidance, and what is not promised.',
+      h1: 'Pharmacovigilance Course with Placement Assistance',
+      primaryKeyword: 'pharmacovigilance course with placement assistance',
+      secondaryKeywords: ['pharmacovigilance course with placement', 'pharmacovigilance jobs after course', 'drug safety associate career'],
     },
     hero: {
       eyebrow: 'Placement assistance · Drug safety',
-      lead: 'Many people searching for a pharmacovigilance course with placement want to know what help they will really get. This page is plain about it: placement assistance, yes; a promise of a job, no.',
+      lead: 'Before you join a pharmacovigilance course with placement assistance, you should know what help you will really get. This page is plain about it: help with your CV, interviews and job search, yes; a promise of a job, no.',
     },
     sections: [
       {

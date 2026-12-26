@@ -85,23 +85,6 @@ export function Verify({ children = 'To be verified' }: { children?: ReactNode }
   );
 }
 
-export function Crumbs({ items }: { items: { label: string; to?: string }[] }) {
-  return (
-    <nav className="crumbs wrap" aria-label="Breadcrumb">
-      <ol>
-        <li>
-          <Link href="/">Home</Link>
-        </li>
-        {items.map((c, i) => (
-          <li key={i}>
-            {c.to && i < items.length - 1 ? <Link href={c.to}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
-
 export function Accordion({
   items,
   numbered,

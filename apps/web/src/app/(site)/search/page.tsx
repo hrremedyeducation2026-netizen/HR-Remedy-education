@@ -1,10 +1,10 @@
 import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
-import { ARTICLES, PROGRAMMES, STUDENT_TOOLS } from '@hrri/content';
-import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
+import { PROGRAMMES, STUDENT_TOOLS } from '@hrri/content';
 import { ButtonLink } from '@/components/ui/Button';
 import { Section } from '@/components/ui/Section';
 import { IS_DEMO_MODE } from '@/config/app';
+import { getArticles, getLandingPages } from '@/lib/data';
 import { API_URL } from '@/lib/site';
 import { buildMetadata } from '@/lib/seo';
 
@@ -28,20 +28,22 @@ async function search(q: string): Promise<Results> {
   const ql = q.toLowerCase();
   return {
     programmes: PROGRAMMES.filter((p) => p.status === 'published' && [p.title, p.summary, ...p.keywords].join(' ').toLowerCase().includes(ql)).slice(0, 20),
-    articles: ARTICLES.filter((a) => a.status === 'published' && [a.title, a.excerpt].join(' ').toLowerCase().includes(ql)).slice(0, 10),
+    articles: (await getArticles()).filter((a) => [a.title, a.excerpt].join(' ').toLowerCase().includes(ql)).slice(0, 10),
     tools: STUDENT_TOOLS.filter((t) => [t.title, t.blurb].join(' ').toLowerCase().includes(ql)),
   };
 }
 
+/** Keyword and location pages, found by their heading. */
+const findPages = async (q: string) => (await getLandingPages()).filter((p) => q.toLowerCase().split(/\s+/).every((w) => p.seo.h1.toLowerCase().includes(w))).slice(0, 12);
+
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = '' } = await searchParams;
   const query = q.trim().slice(0, 80);
-  const r = query.length >= 2 ? await search(query) : null;
-  const total = r ? r.programmes.length + r.articles.length + (r.tools?.length ?? 0) : 0;
+  const [r, pages] = query.length >= 2 ? await Promise.all([search(query), findPages(query)]) : [null, []];
+  const total = r ? r.programmes.length + pages.length + r.articles.length + (r.tools?.length ?? 0) : 0;
   return (
     <Section>
-      <Breadcrumbs items={[{ name: 'Search', path: '/search' }]} />
-      <h1 className="mt-5 text-4xl">{query ? <>Results for “{query}”</> : 'Search'}</h1>
+      <h1 className="text-4xl">Search</h1>
       <form role="search" action="/search" className="mt-6 flex max-w-xl gap-2">
         <label htmlFor="q" className="sr-only">
           Search programmes and guides
@@ -53,7 +55,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       </form>
       {r && (
         <p role="status" className="mt-4 text-ink-muted">
-          {total} result{total === 1 ? '' : 's'}
+          {total} result{total === 1 ? '' : 's'} for “{query}”
         </p>
       )}
       {r && r.programmes.length > 0 && (
@@ -68,6 +70,39 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                   {p.title}
                 </Link>
                 {p.summary && <p className="mt-1 text-sm text-ink-soft">{p.summary}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {pages.length > 0 && (
+        <section aria-labelledby="res-page" className="mt-8">
+          <h2 id="res-page" className="text-2xl">
+            Pages
+          </h2>
+          <ul className="mt-4 divide-y divide-line rounded-2xl border border-line bg-white">
+            {pages.map((p) => (
+              <li key={p.path} className="p-5">
+                <Link href={p.path} className="font-semibold text-brand-700 hover:underline">
+                  {p.seo.h1}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {r?.tools && r.tools.length > 0 && (
+        <section aria-labelledby="res-tool" className="mt-8">
+          <h2 id="res-tool" className="text-2xl">
+            Free student tools
+          </h2>
+          <ul className="mt-4 divide-y divide-line rounded-2xl border border-line bg-white">
+            {r.tools.map((t) => (
+              <li key={t.slug} className="p-5">
+                <Link href={t.slug === 'compare' || t.slug === 'saved' ? `/${t.slug}` : `/free-student-tools/${t.slug}`} className="font-semibold text-brand-700 hover:underline">
+                  {t.title}
+                </Link>
+                <p className="mt-1 text-sm text-ink-soft">{t.blurb}</p>
               </li>
             ))}
           </ul>

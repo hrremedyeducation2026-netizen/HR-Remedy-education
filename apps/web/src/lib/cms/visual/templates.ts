@@ -39,7 +39,8 @@ const reused = (id: string, label: string, kind: string, component: string, sele
 export const SEO_TITLE_MAX = 90;
 export const SEO_DESCRIPTION_MAX = 170;
 /** Title and description shown by search engines. Never rendered on the page itself. */
-const seoSection = (title: string, description: string, titleHint = 'Shown in search results and browser tabs. About 50 to 60 characters show in full.'): SectionSpec => ({
+/** Page titles repeat the page heading (withOneHeading in ./server.ts), so the stored value is only a record. */
+const seoSection = (title: string, description: string, titleHint = 'Follows the page heading: the website uses the page heading as its title, so a change here is not shown.'): SectionSpec => ({
   id: 'seo',
   label: 'Search appearance (SEO)',
   kind: 'SEO',
@@ -82,7 +83,7 @@ const home: TemplateSpec = {
       heading: true,
       codeNote: 'The scroll motion of the illustration and the “Since {foundingYear}” brand line are developer-managed.',
       fields: [
-        lines('headingLines', 'Heading lines', ['{heritage} of', 'practical learning,', 'now in one place.'], 4, { min: 1, required: true, hint: 'Up to four short lines (80 characters each). {heritage} shows the gold “19+ years” label.' }),
+        lines('headingLines', 'Line under the heading', ['{heritage} of', 'practical learning,', 'now in one place.'], 4, { min: 1, required: true, hint: 'Shown as one sentence, up to four parts of 80 characters. {heritage} shows the “19+ years” label. The heading above it is set by the developer.' }),
         area('lede', 'Introduction', 'Practical training taught by industry experts: Human Resources, digital marketing, finance, supply chain, healthcare, data, information technology, AI, cloud and more. Learn the work, then practise it.', 600),
         link('primaryCta', 'Main button', { label: 'Explore Practical Training', href: '/training' }, { required: true }),
         link('secondaryCta', 'Second button', { label: 'Talk to a Counsellor', href: '/counselling' }),
@@ -224,7 +225,7 @@ const home: TemplateSpec = {
       codeNote: 'Form fields, consent wording, validation and delivery are application-controlled.',
       fields: [text('heading', 'Heading', 'Not sure which training fits?', 160, { required: true }), text('emphasis', 'Emphasised ending', 'Ask a counsellor.', 80), area('lede', 'Text', 'Tell us what you studied and what you want to do next. A counsellor will explain eligibility, the syllabus and the next batch.', 600), text('callLabel', 'Text before the phone number', 'Or call', 40)],
     },
-    seoSection(HOME_PAGE_DEFAULT.seo.title, HOME_PAGE_DEFAULT.seo.description, `Set by the developer. The website always uses “${HOME_PAGE_DEFAULT.seo.title}”; a change here is not shown.`),
+    seoSection(HOME_PAGE_DEFAULT.seo.title, HOME_PAGE_DEFAULT.seo.description, `Set by the developer. The heading and the title are always “${HOME_PAGE_DEFAULT.seo.title}”; a change here is not shown.`),
   ]),
 };
 
@@ -239,7 +240,7 @@ const about: TemplateSpec = {
   reorderable: true,
   addable: ['text', 'callout', 'cta'],
   tokens: ['{foundingYear}'],
-  seo: { title: 'About HR Remedy India', description: 'HR Remedy India Pvt Ltd: HR consulting, recruitment, payroll outsourcing and practical training since {foundingYear}.' },
+  seo: { title: 'About Us', description: 'HR Remedy India Pvt Ltd: HR consulting, recruitment, payroll outsourcing and practical training since {foundingYear}.' },
   sections: withChrome([
     {
       id: 'hero',
@@ -250,7 +251,7 @@ const about: TemplateSpec = {
       control: 'editable',
       heading: true,
       fields: [
-        ...heroFields('An HR company that teaches the work it does.', 'About HR Remedy India', 'Founded in {foundingYear} in Pune, HR Remedy India Pvt Ltd works across HR consulting, payroll outsourcing, talent management, corporate training and professional practical training. Its training arm, HR Remedy India Education, brings that everyday HR practice into the classroom.', 90).map((f) => (f.id === 'lede' ? { ...f, max: 500 } : f)),
+        ...heroFields('An HR company that teaches the work it does.', 'About Us', 'Founded in {foundingYear} in Pune, HR Remedy India Pvt Ltd works across HR consulting, payroll outsourcing, talent management, corporate training and professional practical training. Its training arm, HR Remedy India Education, brings that everyday HR practice into the classroom.', 90).map((f) => (f.id === 'lede' ? { ...f, max: 500 } : f)),
         link('primary', 'Main button', { label: 'Our story', href: '/leadership' }),
         link('secondary', 'Second button', { label: 'Training Methodology', href: '/training-methodology' }),
         image('photo', 'Photo', 'learners-office-group', '', { hint: 'Leave the alternative text empty to use the photo library’s description.' }),
@@ -307,7 +308,7 @@ const about: TemplateSpec = {
     },
     reused('leadership', 'Founder profile', 'People', 'components/proto/People.tsx', 'section.lead1', 't:shared-people', 'Name, role, photo and text.', true),
     reused('director', 'Training director', 'People', 'components/proto/People.tsx', 'section.lead2', 't:shared-people', 'Name, role, photo and focus areas.', true),
-    seoSection('About HR Remedy India', 'HR Remedy India Pvt Ltd: HR consulting, recruitment, payroll outsourcing and practical training since {foundingYear}.'),
+    seoSection('About Us', 'HR Remedy India Pvt Ltd: HR consulting, recruitment, payroll outsourcing and practical training since {foundingYear}.'),
   ]),
 };
 
@@ -418,7 +419,7 @@ const information: TemplateSpec[] = [
     { id: 'faq', label: 'Placement questions', kind: 'FAQ', component: PC, selector: 'section[aria-labelledby="pl-faq"]', control: 'editable', optional: true, fields: [text('heading', 'Heading', 'Placement FAQs', 90, { required: true }), items('items', 'Questions', 'question', [text('q', 'Question', '', 300, { required: true }), area('a', 'Answer', '', 2000, { required: true })], PLACEMENT_FAQ, 20, { min: 1, hint: 'Do not promise jobs, percentages or salaries.' })] },
     { id: 'form', label: 'Placement counselling form', kind: 'Form', component: PC, selector: '#pl-form', control: 'partial', codeNote: 'Form fields, consent wording, validation and delivery are application-controlled.', fields: [text('heading', 'Heading', 'Placement counselling', 90, { required: true }), area('lede', 'Text', 'Tell us your background and the role you want. A counsellor will explain how placement support works for you.', 300)] },
   ], { title: 'Placements & Career Support', description: 'Placement assistance built on {heritage} of recruitment work at {siteName}: CV preparation, mock interviews, and job openings shared with learners.' }, [link('primary', 'Main button', { label: 'Check My Readiness', href: '/free-student-tools/industry-readiness' }), link('secondary', 'Second button', { label: 'Explore Practical Training', href: '/training' }), link('tertiary', 'Third button', { label: 'Talk to a Placement Counsellor', href: '#pl-form' })]),
-  simple('gallery', 'Gallery', '/gallery', 'app/(site)/gallery/page.tsx', ['Gallery', 'Life at HR Remedy India', 'Batches, classrooms, certificates and celebrations. Use arrow keys or swipe in the viewer.'], [{ id: 'photos', label: 'Photos', kind: 'Gallery', component: 'components/proto/Gallery.tsx', selector: 'ul.gallery', control: 'editable', fields: [items('photos', 'Photos', 'photo', [image('image', 'Photo', '')], Object.entries(PHOTOS).map(([src, p]) => ({ image: { src, alt: p.alt, decorative: false, caption: p.caption, focalX: 50, focalY: 50 } })), 60, { min: 1, hint: 'Publish photos of learners only with their permission.' })] }], { title: 'Gallery — Life at HR Remedy India', description: 'Batches, classrooms, certificates and celebrations at HR Remedy India Education.' }),
+  simple('gallery', 'Gallery', '/gallery', 'app/(site)/gallery/page.tsx', ['Life at HR Remedy India', 'Photo Gallery', 'Batches, classrooms, certificates and celebrations. Use arrow keys or swipe in the viewer.'], [{ id: 'photos', label: 'Photos', kind: 'Gallery', component: 'components/proto/Gallery.tsx', selector: 'ul.gallery', control: 'editable', fields: [items('photos', 'Photos', 'photo', [image('image', 'Photo', '')], Object.entries(PHOTOS).map(([src, p]) => ({ image: { src, alt: p.alt, decorative: false, caption: p.caption, focalX: 50, focalY: 50 } })), 60, { min: 1, hint: 'Publish photos of learners only with their permission.' })] }], { title: 'Photo Gallery', description: 'Batches, classrooms, certificates and celebrations at HR Remedy India Education.' }),
   simple('contact', 'Contact and location', '/contact', PC, ['Talk to the training desk', 'Contact Us', 'Call, email, visit our office or send an enquiry.'], [
     { id: 'details', label: 'Contact cards and enquiry form', kind: 'Form', component: PC, selector: '.contact-grid', control: 'partial', editIn: 't:shared-contact', codeNote: 'The phone, email, address and hours are used on every page. Form fields, consent and delivery are application-controlled.', fields: [
       text('phoneHeading', 'Phone heading', 'Phone', 40, { required: true }),
@@ -477,7 +478,7 @@ const programme: TemplateSpec = {
   addable: [],
   note: 'Each programme is a structured record. Fees, batch logic and the enquiry form stay outside page text.',
   sections: withChrome([
-    { id: 'hero', label: 'Programme heading', kind: 'Hero', component: P, selector: 'header.course-hero', control: 'editable', heading: true, fields: [text('title', 'Programme name', '', 160, { required: true, hint: 'Used in menus, cards and breadcrumbs, and as the page heading unless a separate heading is set.' }), text('seo.h1', 'Page heading (H1)', '', 140, { hint: 'Optional. Leave empty to use the programme name.' }), area('summary', 'Summary', '', 600), { ...image('image', 'Photo', ''), hint: 'Stored as the programme photo. Alternative text comes from the photo library.' }] },
+    { id: 'hero', label: 'Programme heading', kind: 'Hero', component: P, selector: 'header.course-hero', control: 'editable', heading: true, fields: [text('title', 'Programme name', '', 160, { required: true, hint: 'Used in menus and cards, and as the page heading unless a separate heading is set.' }), text('seo.h1', 'Page heading (H1)', '', 140, { hint: 'Optional. Leave empty to use the programme name.' }), area('summary', 'Summary', '', 600), { ...image('image', 'Photo', ''), hint: 'Stored as the programme photo. Alternative text comes from the photo library.' }] },
     { id: 'video', label: 'Programme video', kind: 'Video', component: 'components/cms/CmsVideo.tsx', selector: '#programme-video', control: 'editable', optional: true, fields: [{ id: 'video', label: 'YouTube video', type: 'video', default: { youtubeId: '', title: '', transcriptUrl: '' }, hint: 'Shown under the overview when set. The video loads only when a visitor presses play.' }] },
     { id: 'overview', label: 'Overview', kind: 'Text', component: P, selector: '#overview', control: 'editable', fields: [lines('intro', 'Introduction paragraphs', [], 10), lines('learn', 'You will learn to', [], 40), lines('suits', 'Who should enrol', [], 30), text('duration', 'Training duration', '', 120, { hint: 'Leave empty if not confirmed.' }), area('eligibility', 'Eligibility', '', 1500), area('certificate', 'Certificate', '', 400)] },
     { id: 'curriculum', label: 'Curriculum', kind: 'Modules', component: P, selector: '#curriculum', control: 'editable', fields: [items('modules', 'Modules', 'module', [
@@ -510,7 +511,7 @@ const category: TemplateSpec = {
   reorderable: false,
   addable: [],
   sections: withChrome([
-    { id: 'hero', label: 'Category heading', kind: 'Hero', component: 'app/(site)/training/[category]/page.tsx', selector: '.page-hero, header', control: 'editable', heading: true, fields: [text('name', 'Name', '', 120, { required: true, hint: 'Used in menus and breadcrumbs, and as the page heading unless a separate heading is set.' }), text('seo.h1', 'Page heading (H1)', '', 140, { hint: 'Optional. Leave empty to use the name.' }), area('intro', 'Introduction', '', 1200)] },
+    { id: 'hero', label: 'Category heading', kind: 'Hero', component: 'app/(site)/training/[category]/page.tsx', selector: '.page-hero, header', control: 'editable', heading: true, fields: [text('name', 'Name', '', 120, { required: true, hint: 'Used in menus, and as the page heading unless a separate heading is set.' }), text('seo.h1', 'Page heading (H1)', '', 140, { hint: 'Optional. Leave empty to use the name.' }), area('intro', 'Introduction', '', 1200)] },
     { id: 'about', label: 'About this area', kind: 'Text', component: 'app/(site)/training/[category]/page.tsx', selector: '#eligibility', control: 'editable', fields: [area('description', 'Description', '', 4000), area('eligibility', 'Eligibility', '', 1500)] },
     { ...reused('programmes', 'Programmes in this category', 'Cards', 'app/(site)/training/[category]/page.tsx', '#programmes', 't:shared-training', 'Lists published programmes (Training screen). The headings are shared by all categories.'), control: 'partial' },
     { id: 'careers', label: 'Where this can lead', kind: 'Cards', component: 'app/(site)/training/[category]/page.tsx', selector: '#careers', control: 'editable', fields: [items('careers', 'Roles', 'role', [text('role', 'Role', '', 120, { required: true }), area('work', 'What the work involves', '', 600)], [], 30)] },
@@ -556,7 +557,7 @@ const tools: TemplateSpec[] = STUDENT_TOOLS.filter((t) => IN_APP_TOOLS.has(t.slu
     { id: 'intro', label: 'Tool introduction', kind: 'Hero', component: TOOL_PAGE, selector: 'h1', control: 'editable', heading: true, fields: [text('title', 'Heading (H1)', t.title, 90, { required: true }), area('blurb', 'Introduction', t.blurb, 300)] },
     code('tool', 'Interactive tool', 'Tool', `components/tools/*`, 'h1 ~ div', 'Questions, scoring and results are application logic.'),
     { id: 'notice', label: 'Notice', kind: 'Text', component: TOOL_PAGE, selector: 'p.text-ink-muted', control: 'editable', fields: [area('text', 'Notice', TOOL_DISCLAIMER, 300, { required: true, hint: 'Keep the statement that this is not a scientific assessment and that answers stay in the browser.' })] },
-    seoSection(`${t.title} — Free Student Tool`, t.blurb),
+    seoSection(t.title, t.blurb),
   ]),
 }));
 
@@ -625,7 +626,7 @@ const header: TemplateSpec = {
       control: 'editable',
       fields: [
         linkItems('links', 'Links', [
-          ['About HR Remedy India', '/about'],
+          ['About Us', '/about'],
           ['Leadership', '/leadership'],
           ['Our Journey', '/leadership#our-journey'],
           ['Training Methodology', '/training-methodology'],
@@ -633,7 +634,7 @@ const header: TemplateSpec = {
           ['Certifications and Awards', '/certifications-and-awards'],
           ['Why HR Remedy India', '/about#why-hr-remedy-india'],
           ['Industry Connections', '/industry-connections'],
-          ['Gallery', '/gallery'],
+          ['Photo Gallery', '/gallery'],
         ], 12),
       ],
     },
@@ -694,7 +695,8 @@ const footer: TemplateSpec = {
           ['Student Success Stories', '/student-success-stories'],
           ['Compare Practical Training', '/compare'],
           ['Online training', '/online-training'],
-          ['Classroom training', '/classroom-training-pune'],
+          ['Classroom Training in Pune', '/classroom-training-pune'],
+          ['Practical HR Classes in Baner', '/practical-hr-classes-in-baner'],
           ['Blog', '/blog'],
           ['FAQs', '/faq'],
         ]),
@@ -710,13 +712,14 @@ const footer: TemplateSpec = {
       fields: [
         text('heading', 'Heading', 'Company', 40, { required: true }),
         linkItems('links', 'Links', [
-          ['About HR Remedy India', '/about'],
+          ['About Us', '/about'],
           ['Leadership & our story', '/leadership'],
           ['Training Methodology', '/training-methodology'],
           ['Our Industry Expert Trainers', '/industry-expert-trainers'],
           ['Industry connections', '/industry-connections'],
           ['Certifications & awards', '/certifications-and-awards'],
-          ['Verify a certificate', '/verify-certificate'],
+          ['Photo Gallery', '/gallery'],
+          ['Verify a Certificate', '/verify-certificate'],
         ]),
       ],
     },
@@ -741,9 +744,9 @@ export const OTHER_ROUTES: { route: string; label: string; status: 'utility' | '
   { route: '/online-training', label: 'Online training', status: 'utility', reason: 'Edited as an SEO landing page (SEO landing pages in this list), in the form editor.' },
   { route: '/practical-training/[slug]', label: 'Practical training landing pages', status: 'utility', reason: 'Old address: redirects to the programme page.' },
   { route: '/search', label: 'Search results', status: 'utility', reason: 'Application page; noindex.' },
-  { route: '/compare', label: 'Compare programmes', status: 'utility', reason: 'Application page using saved selections in the browser.' },
-  { route: '/saved', label: 'Saved programmes', status: 'utility', reason: 'Application page using the browser’s storage.' },
-  { route: '/verify-certificate', label: 'Verify a certificate', status: 'utility', reason: 'Transactional page; messages are application-controlled.' },
+  { route: '/compare', label: 'Compare Practical Training', status: 'utility', reason: 'Application page using saved selections in the browser.' },
+  { route: '/saved', label: 'Saved Practical Training', status: 'utility', reason: 'Application page using the browser’s storage.' },
+  { route: '/verify-certificate', label: 'Verify a Certificate', status: 'utility', reason: 'Transactional page; messages are application-controlled.' },
   { route: '/upcoming-batches', label: 'Upcoming batches', status: 'legacy', reason: 'Batch listings are intentionally not revived; keep out of navigation.' },
   { route: '/checkout', label: 'Checkout', status: 'legacy', reason: 'Mock payment flow; not revived.' },
   { route: '/checkout/success', label: 'Checkout success', status: 'legacy', reason: 'Mock payment flow; not revived.' },

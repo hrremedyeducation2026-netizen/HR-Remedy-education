@@ -1,4 +1,3 @@
-import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ButtonLink } from '@/components/ui/Button';
 import { FaqList } from '@/components/ui/FaqList';
@@ -19,9 +18,8 @@ export default async function FaqPage() {
   return (
     <Section>
       <div className="mx-auto max-w-3xl">
-        <Breadcrumbs items={[{ name: 'FAQ', path: '/faq' }]} />
-        {hero.eyebrow ? <p className="eyebrow mt-5">{hero.eyebrow}</p> : null}
-        <h1 className="mt-5 text-4xl sm:text-5xl">{hero.title}</h1>
+        {hero.eyebrow ? <p className="eyebrow">{hero.eyebrow}</p> : null}
+        <h1 className="mt-5 first:mt-0 text-4xl sm:text-5xl">{hero.title}</h1>
         {hero.lede ? <p className="mt-4 text-lg text-ink-soft">{hero.lede}</p> : null}
         <h2 className="mt-10 mb-4 text-2xl">{list.generalHeading}</h2>
         <FaqList faqs={general} schema={false} />

@@ -1,4 +1,4 @@
-import { publicPath } from '@hrri/content/paths';
+import { approvedHeading, publicPath, withoutBrand } from '@hrri/content/paths';
 import 'server-only';
 import { BRAND, heritageLabel } from '@hrri/shared';
 import { cmsPage, listEntries } from '@/lib/cms/read';
@@ -72,7 +72,17 @@ export async function getPageCopy(templateId: string, vars: Record<string, strin
   const t = TEMPLATE_BY_ID[templateId];
   if (!t) throw new Error(`Unknown template ${templateId}`);
   if (doc === undefined) doc = (await fromCms()) ? await cmsPage(t.route) : null;
-  return toCopy(resolveDoc(t, doc), vars);
+  return withOneHeading(t, toCopy(resolveDoc(t, doc), vars));
+}
+
+/** The page heading (H1) is also the SEO title: the approved wording of paths.ts, or else the heading staff entered. */
+export function withOneHeading(t: TemplateSpec, page: PageCopy): PageCopy {
+  const section = t.sections.find((s) => s.heading);
+  if (t.binding !== 'layout' || !section || !page.copy.seo) return page;
+  const heading = approvedHeading(t.route) ?? withoutBrand(String(page.copy[section.id].title || page.copy.seo.title));
+  page.copy[section.id].title = heading;
+  page.copy.seo.title = heading;
+  return page;
 }
 
 /** Copy of a shared template (a `setting` entry per template). */

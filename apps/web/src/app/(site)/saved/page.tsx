@@ -1,10 +1,10 @@
 import { PROGRAMMES } from '@hrri/content';
 import { CompareView } from '@/components/programme/CompareView';
-import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Section } from '@/components/ui/Section';
 import { buildMetadata } from '@/lib/seo';
 
-export const metadata = buildMetadata({ title: 'Saved Training Programmes', description: 'Practical training programmes you have saved on this device.', path: '/saved', noindex: true });
+const HEADING = 'Saved Practical Training';
+export const metadata = buildMetadata({ title: HEADING, description: 'Practical training programmes you have saved on this device.', path: '/saved', noindex: true });
 
 export default function Page() {
   const all = PROGRAMMES.filter((p) => p.status === 'published').map((p) => ({
@@ -22,8 +22,7 @@ export default function Page() {
   }));
   return (
     <Section>
-      <Breadcrumbs items={[{ name: 'Saved programmes', path: '/saved' }]} />
-      <h1 className="mt-5 mb-8 text-4xl">Saved programmes</h1>
+      <h1 className="mb-8 text-4xl">{HEADING}</h1>
       <p id="list-status" role="status" className="sr-only" />
       <CompareView all={all} mode="saved" />
     </Section>

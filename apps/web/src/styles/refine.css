@@ -7,7 +7,7 @@
    Section backgrounds (opaque) < sculpture canvas (z 1) < all content (z 2).
    The sculpture therefore appears only in margins, gutters and the padding between bands. */
 .bg3d { z-index: 1; }
-#main :is(.wrap, .wrap-narrow, .container-page, .crumbs) { position: relative; z-index: 2; }
+#main :is(.wrap, .wrap-narrow, .container-page) { position: relative; z-index: 2; }
 
 /* ---------- 2. Header, top bar, menus: always opaque ---------- */
 .strip { background: var(--hr-green-900); color: #e3efe8; }

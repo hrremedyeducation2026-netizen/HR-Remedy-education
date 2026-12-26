@@ -1,11 +1,11 @@
-import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { IconCheck, IconInfo } from '@/components/ui/icons';
 import { Section } from '@/components/ui/Section';
 import { IS_DEMO_MODE } from '@/config/app';
 import { API_URL } from '@/lib/site';
 import { buildMetadata } from '@/lib/seo';
 
-export const metadata = buildMetadata({ title: 'Verify a Certificate', description: 'Check that an HR Remedy India Education certificate is genuine using its verification code.', path: '/verify-certificate', noindex: true });
+const HEADING = 'Verify a Certificate';
+export const metadata = buildMetadata({ title: HEADING, description: 'Check that an HR Remedy India Education certificate is genuine using its verification code.', path: '/verify-certificate', noindex: true });
 
 const fmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -43,8 +43,7 @@ export default async function Verify({ searchParams }: { searchParams: Promise<{
   return (
     <Section>
       <div className="mx-auto max-w-xl">
-        <Breadcrumbs items={[{ name: 'Verify a certificate', path: '/verify-certificate' }]} />
-        <h1 className="mt-5 text-4xl">Verify a certificate</h1>
+        <h1 className="text-4xl">{HEADING}</h1>
         <p className="mt-3 text-ink-soft">Enter the verification code printed on the certificate.</p>
         {IS_DEMO_MODE && (
           <p className="mt-2 text-xs text-ink-muted">

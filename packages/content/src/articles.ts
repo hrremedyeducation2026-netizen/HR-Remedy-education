@@ -77,11 +77,11 @@ export const ARTICLES: Article[] = [
       { q: 'Do HR generalists need an MBA?', a: 'Many employers accept graduates with practical HR skills. Some larger organisations prefer an MBA or PG diploma in HR for certain roles.' },
     ],
     seo: {
-      title: 'HR Generalist Roles and Responsibilities',
+      title: 'What Does an HR Generalist Do?',
       description: 'HR generalist responsibilities explained: recruitment support, joining and records, payroll inputs, compliance, employee relations and exits, plus key skills.',
-      h1: 'HR Generalist Roles and Responsibilities',
-      primaryKeyword: 'hr generalist roles and responsibilities',
-      secondaryKeywords: ['hr generalist job description', 'hr generalist skills'],
+      h1: 'What Does an HR Generalist Do?',
+      primaryKeyword: 'what does an hr generalist do',
+      secondaryKeywords: ['hr generalist roles and responsibilities', 'hr generalist job description', 'hr generalist skills'],
     },
   },
   {

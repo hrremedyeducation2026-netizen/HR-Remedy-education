@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
 import { getPolicy } from '@hrri/content';
-import { Breadcrumbs } from '../seo/Breadcrumbs';
 import { Section } from '../ui/Section';
 import { IconInfo } from '../ui/icons';
 import { buildMetadata } from '@/lib/seo';
@@ -21,8 +20,7 @@ export async function PolicyView({ slug }: { slug: string }) {
   return (
     <Section>
       <div className="mx-auto max-w-3xl">
-        <Breadcrumbs items={[{ name: p.title, path: `/${slug}` }]} />
-        <h1 className="mt-5 text-4xl">{copy.heading.title}</h1>
+        <h1 className="text-4xl">{copy.heading.title}</h1>
         {!p.reviewed && (
           <p className="mt-5 flex gap-3 rounded-xl border-2 border-gold-700/40 bg-gold-300/30 p-4 text-sm text-ink">
             <IconInfo className="mt-0.5 shrink-0 text-gold-700" />

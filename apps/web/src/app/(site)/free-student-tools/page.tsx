@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { STUDENT_TOOLS } from '@hrri/content';
 import { ToolGrid } from '@/components/proto/ToolGrid';
-import { Crumbs, PageHero } from '@/components/proto/ui';
+import { PageHero } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getPageCopy } from '@/lib/cms/visual/server';
 import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
@@ -18,7 +18,6 @@ export default async function ToolsPage() {
   return (
     <>
       <JsonLd data={itemListJsonLd(STUDENT_TOOLS.map((t) => ({ name: t.title, path: toolHref(t.slug) })))} />
-      <Crumbs items={[{ label: L.copy.hero.title }]} />
       <PageHero eyebrow={L.copy.hero.eyebrow} title={L.copy.hero.title} lede={L.copy.hero.lede} />
       <section className="section-tight">
         <div className="wrap">

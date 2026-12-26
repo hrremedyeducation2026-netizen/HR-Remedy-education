@@ -3,7 +3,7 @@
  * redirects in next.config.ts all read this file. Keep it free of imports: browser components use it too.
  *
  * Owner's rule (2026-12-23): one page = one primary keyword = one clean heading. The H1 and the SEO title are the
- * keyword and nothing else. The URL is the keyword at the site root, without "in" before the place name.
+ * keyword and nothing else. The URL is the keyword at the site root, without "in" before "Pune" or "India".
  * docs/seo/EXACT-KEYWORD-URL-MAP.md explains the exceptions.
  */
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -85,13 +85,16 @@ export const COURSE_KEYWORDS: Record<string, string> = {
 
 /**
  * Pages that keep their address but get one clean text for the H1 and the SEO title.
- * Left out on purpose: /training/entrepreneurship/start-up-india-learning-programme. The owner has not approved a keyword
- * for it yet (2026-12-23), so it keeps the heading, title and address it already had.
+ * start-up-india-learning-programme keeps its address until the owner approves a keyword URL for it.
  */
 const HEADINGS: Record<string, string> = {
+  '/': 'Professional Training Courses',
+  '/about': 'About Us',
+  '/gallery': 'Photo Gallery',
   '/online-training': 'Online Practical Training',
+  '/training/entrepreneurship/start-up-india-learning-programme': 'Start Up India Learning Programme',
   // Articles.
-  '/blog/what-does-an-hr-generalist-do': 'HR Generalist Roles and Responsibilities',
+  '/blog/what-does-an-hr-generalist-do': 'What Does an HR Generalist Do?',
   '/blog/hr-interview-questions-for-freshers': 'HR Interview Questions for Freshers',
   '/blog/payroll-career-path': 'Payroll Career Path',
   '/blog/pharmacovigilance-career-guide': 'Pharmacovigilance Career',
@@ -120,11 +123,19 @@ export interface MovedPage {
   source: string;
   destination: string;
 }
+/** Course addresses without the training area (/training/ai-in-hr). A slug that a keyword page or a training area uses is left to it. */
+const TAKEN_SLUGS = new Set(['pune', 'artificial-intelligence', ...FROM_TRAINING.map(slugify)]);
+const SHORT_COURSES = Object.entries(COURSE_KEYWORDS).flatMap(([path, keyword]) => {
+  const slug = /^\/training\/[^/]+\/([^/]+)$/.exec(path)?.[1];
+  return slug && !TAKEN_SLUGS.has(slug) ? [{ source: `/training/${slug}`, destination: keywordPath(keyword) }] : [];
+});
+
 /** Every old address of a page that moved, straight to its current address (no chains). */
 export const MOVED_PAGES: MovedPage[] = [
   ...Object.entries(COURSE_KEYWORDS).map(([source, keyword]) => ({ source, destination: keywordPath(keyword) })),
   ...FROM_TRAINING.map((k) => ({ source: `/training/${slugify(k)}`, destination: keywordPath(k) })),
   ...[...FROM_TRAINING, ...FROM_ROOT].map((k) => ({ source: `/${slugify(k)}`, destination: keywordPath(k) })),
+  ...SHORT_COURSES,
   { source: '/training/hr/pune', destination: '/hr-training-pune' },
   { source: '/training/clinical-research/pune', destination: '/clinical-research-training-pune' },
 ].filter((m) => m.source !== m.destination);
@@ -145,10 +156,30 @@ const TRAINING_PATHS = new Set(MOVED_PAGES.filter((m) => m.source.startsWith('/t
 export const isTrainingPath = (path: string) => path === '/training' || path.startsWith('/training/') || TRAINING_PATHS.has(path);
 
 const HEADING = new Map([...Object.entries({ ...COURSE_KEYWORDS, ...HEADINGS }), ...Object.values(COURSE_KEYWORDS).map((k) => [keywordPath(k), k] as const)]);
-/** Sets the exact keyword as SEO title and H1 of a listed page, whatever the repository or the CMS holds. */
+/** The approved heading of a listed page (its catalogue address and its public address both work). */
+export const approvedHeading = (path: string) => HEADING.get(path);
+
+const BRAND_NAME = 'HR\\s+Remedy(?:\\s+India)?(?:\\s+Education)?';
+const DIVIDER = '\\s*[|:\\u2022\\u00b7\\u2010-\\u2015-]\\s*';
+const BRAND_AFTER = new RegExp(`${DIVIDER}${BRAND_NAME}\\s*$`, 'i');
+const BRAND_BEFORE = new RegExp(`^\\s*${BRAND_NAME}${DIVIDER}`, 'i');
+/** Drops the company name at the start or end of a heading, with its divider. Hyphens and other phrases are left alone. */
+export function withoutBrand(heading: string): string {
+  let s = heading.trim();
+  for (let before = ''; s !== before; ) {
+    before = s;
+    s = s.replace(BRAND_AFTER, '').replace(BRAND_BEFORE, '').trim();
+  }
+  return s;
+}
+
+/**
+ * The one heading of a page, used as SEO title and as H1. A listed page has its approved wording, whatever the
+ * repository or the CMS holds. Any other page uses its own H1 (or, without one, its title) for both.
+ */
 export function exactSeo<T extends { title: string; h1: string }>(path: string, seo: T): T {
-  const keyword = HEADING.get(path);
-  return keyword ? { ...seo, title: keyword, h1: keyword } : seo;
+  const heading = HEADING.get(path) ?? withoutBrand(seo.h1 || seo.title);
+  return { ...seo, title: heading, h1: heading };
 }
 
 /** Current address of the Pune page of a training area. */

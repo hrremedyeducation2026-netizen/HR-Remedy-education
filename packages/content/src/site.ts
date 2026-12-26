@@ -75,8 +75,8 @@ export const STUDENT_TOOLS = [
   { slug: 'skill-gap', title: 'Skill Gap Analyser', blurb: 'Compare your current skills with a target role and get a prioritised list.', minutes: 3 },
   { slug: 'career-roadmap', title: 'Career Roadmap Generator', blurb: 'Turn a target role and your starting point into a week-by-week roadmap.', minutes: 3 },
   { slug: 'workplace-challenge', title: 'Workplace Challenge', blurb: 'Solve a realistic task — a payroll error, a campaign brief, an adverse event — and see a model answer.', minutes: 5 },
-  { slug: 'compare', title: 'Training Comparison', blurb: 'Compare up to three programmes side by side: duration, modes, modules and certificate.', minutes: 2 },
-  { slug: 'saved', title: 'Saved Training Programmes', blurb: 'Programmes you save are kept on this device so you can return to them.', minutes: 1 },
+  { slug: 'compare', title: 'Compare Practical Training', blurb: 'Compare up to three programmes side by side: duration, modes, modules and certificate.', minutes: 2 },
+  { slug: 'saved', title: 'Saved Practical Training', blurb: 'Programmes you save are kept on this device so you can return to them.', minutes: 1 },
 ] as const;
 
 export const CAREER_GOALS = [

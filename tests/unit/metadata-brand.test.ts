@@ -17,15 +17,15 @@ describe('brand-free keyword titles', () => {
   it.each(['HR Remedy India Education', 'HR Remedy India', 'HR Remedy'])('drops a trailing "| %s"', (b) => {
     expect(abs(buildMetadata({ ...seo, title: `HR Audit Training | ${b}` }))).toBe('HR Audit Training');
   });
-  it('keeps a brand that is part of the page subject', () => {
-    expect(abs(buildMetadata({ ...seo, title: 'About HR Remedy India' }))).toBe('About HR Remedy India');
-  });
-  it('keeps the brand in the homepage title', () => {
-    expect(abs(buildMetadata({ ...seo, path: '/', title: HOME_PAGE_DEFAULT.seo.title }))).toBe('Practical Training Institute in Pune – HR Remedy India');
+  it('gives the homepage one topic without the company name, and keeps the company as the site name', () => {
+    const m = buildMetadata({ ...seo, path: '/', title: HOME_PAGE_DEFAULT.seo.title });
+    expect(abs(m)).toBe('Professional Training Courses');
+    expect(m.openGraph?.siteName).toBe('HR Remedy India Education');
   });
   it.each([
     ['training', 'Practical Training Programmes'],
-    ['about', 'About HR Remedy India'],
+    ['about', 'About Us'],
+    ['gallery', 'Photo Gallery'],
     ['contact', 'Contact Us'],
     ['faq', 'Frequently Asked Questions'],
     ['blog', 'Career Guides and Practical Advice'],

@@ -1,5 +1,6 @@
 'use server';
 
+import { hasApprovedHeading } from '@hrri/content';
 import { publicPath } from '@hrri/content/paths';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { publishBlockers, validateDocument, type ContentKind } from '@/lib/cms/kinds';
@@ -93,7 +94,7 @@ export async function publishVisual(input: { pageKey: string; version: number; n
   const snap = await loadSnapshot(db, k);
   if (snap.version !== input.version) return { ok: false, message: 'This page changed after you opened it. Reload before publishing.' };
   const kind = (k.t.binding === 'shared' ? 'setting' : k.t.binding === 'layout' ? 'page' : k.t.entityKind) as ContentKind;
-  const blockers = publishBlockers(kind, snap.doc ?? {});
+  const blockers = publishBlockers(kind, snap.doc ?? {}, hasApprovedHeading(snap.path));
   const check = validateLayout(k.t, snap.draft);
   if (!check.ok) blockers.push('Some saved fields are no longer valid. Open the page, fix the highlighted fields and save.');
   if (blockers.length) return { ok: false, message: `Not published yet: ${blockers.join(' ')}` };

@@ -1,14 +1,13 @@
 import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ARTICLES, BLOG_CATEGORIES, PROGRAMMES } from '@hrri/content';
+import { ARTICLES, BLOG_CATEGORIES } from '@hrri/content';
 import { EnquiryForm } from '@/components/forms/EnquiryForm';
-import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { FaqList } from '@/components/ui/FaqList';
 import { IconArrowRight } from '@/components/ui/icons';
 import { getArticleBySlug, getCatalogue } from '@/lib/data';
-import { articleJsonLd, buildMetadata } from '@/lib/seo';
+import { articleJsonLd, buildMetadata, NOT_FOUND_METADATA } from '@/lib/seo';
 import { redirectOrNotFound } from '@/lib/cms/redirects';
 
 export const revalidate = 300;
@@ -20,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const a = await getArticleBySlug(slug);
-  if (!a) return {};
+  if (!a) return NOT_FOUND_METADATA;
   return buildMetadata({ title: a.seo?.title || a.title, description: a.seo?.description || a.excerpt, path: `/blog/${a.slug}`, type: 'article', publishedTime: a.publishedAt, modifiedTime: a.updatedAt, noindex: a.seo?.noindex });
 }
 
@@ -33,7 +32,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   if (!a) return redirectOrNotFound(`/blog/${slug}`);
   const path = `/blog/${a.slug}`;
   const heading = a.seo?.h1 || a.title;
-  const related = a.relatedProgrammes.map((key) => PROGRAMMES.find((p) => `${p.categorySlug}/${p.slug}` === key && p.status === 'published')).filter(Boolean);
+  const related = a.relatedProgrammes.map((key) => catalogue.programmes.find((p) => `${p.categorySlug}/${p.slug}` === key)).filter(Boolean);
   const words = a.body.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]).join(' ').split(/\s+/).length;
   const minutes = a.readingMinutes ?? Math.max(2, Math.round(words / 220));
   const catName = BLOG_CATEGORIES.find((c) => c.slug === a.category)?.name ?? a.category;
@@ -44,8 +43,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <article>
         <header className="border-b border-line bg-tint">
           <div className="container-page max-w-4xl py-12">
-            <Breadcrumbs items={[{ name: 'Blog', path: '/blog' }, { name: heading, path }]} />
-            <p className="eyebrow mt-6">{catName}</p>
+            <p className="eyebrow">{catName}</p>
             <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">{heading}</h1>
             <p className="mt-4 text-lg text-ink-soft">{a.excerpt}</p>
             <p className="mt-5 text-sm text-ink-muted">

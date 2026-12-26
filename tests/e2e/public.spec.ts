@@ -4,7 +4,8 @@ test.describe('public site', () => {
   test('homepage: one H1, brand, primary navigation says Practical Training', async ({ page, isMobile }) => {
     await page.goto('/');
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page).toHaveTitle(/HR Remedy India/);
+    await expect(page).toHaveTitle('Professional Training Courses');
+    await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', /HR Remedy India/);
     // The inline nav collapses into the menu button at 1360px and below (desktop Chrome here is 1280px).
     const burger = page.getByRole('button', { name: /menu/i }).first();
     if (isMobile || (await burger.isVisible())) await burger.click();
@@ -13,12 +14,13 @@ test.describe('public site', () => {
     await expect(nav.getByRole('link', { name: /^courses$/i })).toHaveCount(0);
   });
 
+  // Sample course: one that is published in the repository content and in the CMS.
   test('programme page: course schema, canonical, enrolment CTAs', async ({ page }) => {
-    await page.goto('/hr-generalist-practical-training');
+    await page.goto('/pgdhrm-syllabus');
     await expect(page.locator('h1')).toHaveCount(1);
     const types = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(types.join(' ')).toContain('"Course"');
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/hr-generalist-practical-training$/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/pgdhrm-syllabus$/);
     await expect(page.getByRole('link', { name: /talk to a counsellor/i }).first()).toBeVisible();
   });
 
@@ -35,7 +37,7 @@ test.describe('public site', () => {
     expect(robots.ok()).toBe(true);
     const sitemap = await request.get('/sitemap.xml');
     expect(sitemap.ok()).toBe(true);
-    expect(await sitemap.text()).toContain('/hr-generalist-practical-training');
+    expect(await sitemap.text()).toContain('/pgdhrm-syllabus');
   });
 
   test('skip link moves focus to main content', async ({ page, isMobile }) => {
