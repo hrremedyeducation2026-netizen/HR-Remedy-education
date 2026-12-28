@@ -340,7 +340,7 @@ const information: TemplateSpec[] = [
       editIn: 't:shared-people',
       codeNote: 'The milestones are used on several pages.',
       fields: [
-        image('graphic', 'History graphic', HISTORY.graphic, 'HR Remedy India’s original “Our History” graphic: milestones from 2008 to 2025, matching the timeline on this page.', { default: { src: HISTORY.graphic, alt: 'HR Remedy India’s original “Our History” graphic: milestones from 2008 to 2025, matching the timeline on this page.', decorative: false, caption: 'The original “Our History” graphic from hrremedyindia.com.', focalX: 50, focalY: 50 } }),
+        image('graphic', 'History graphic', HISTORY.graphic, 'HR Remedy India’s original “Our History” graphic: milestones from 2008 to 2025.', { default: { src: HISTORY.graphic, alt: 'HR Remedy India’s original “Our History” graphic: milestones from 2008 to 2025.', decorative: false, caption: 'The original “Our History” graphic from hrremedyindia.com.', focalX: 50, focalY: 50 } }),
       ],
     },
     reused('profiles', 'Founder and training director', 'People', 'components/proto/People.tsx', 'section.lead1', 't:shared-people', 'Names, roles, photos and text.'),

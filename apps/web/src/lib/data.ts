@@ -108,13 +108,16 @@ async function cmsFullCatalogue(): Promise<Catalogue> {
 /** An area with no programmes is not listed anywhere: menus would show an empty, often duplicate, entry. */
 const withProgrammes = (c: Catalogue): Catalogue => ({ ...c, categories: c.categories.filter((x) => c.programmes.some((p) => p.categorySlug === x.slug)) });
 
-/** The legacy API lists programmes in short form; the menus and cards also need fields such as the tools. */
-const complete = (p: ProgrammeView): ProgrammeView => ({ ...PROGRAMMES.find((x) => x.categorySlug === p.categorySlug && x.slug === p.slug), ...p });
+/** The legacy API lists areas and programmes in short form; the pages also need fields such as the FAQs and tools. */
+const complete = (c: Catalogue): Catalogue => ({
+  categories: c.categories.map((x) => ({ ...CATEGORIES.find((r) => r.slug === x.slug), ...x })),
+  programmes: c.programmes.map((x) => ({ ...PROGRAMMES.find((r) => r.categorySlug === x.categorySlug && r.slug === x.slug), ...x })),
+});
 
 export async function getCatalogue(): Promise<Catalogue> {
   if (await fromCms()) return withProgrammes(await cmsFullCatalogue());
   const r = await api<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }>('/catalogue', ['catalogue']);
-  if (r?.categories?.length) return { ...r, programmes: r.programmes.map(complete) };
+  if (r?.categories?.length) return complete(r);
   return { categories: published(CATEGORIES).sort((a, b) => a.order - b.order), programmes: published(PROGRAMMES) };
 }
 
@@ -141,7 +144,7 @@ export async function getCategoryPage(slug: string): Promise<{ category: Trainin
     return category && (programmes.length || (await isDraftPreview())) ? { category, programmes } : null;
   }
   const r = await api<{ category: TrainingCategory; programmes: ProgrammeView[] }>(`/categories/${encodeURIComponent(slug)}`, ['catalogue']);
-  if (r) return { ...r, programmes: r.programmes.map(complete) };
+  if (r) return { category: r.category, programmes: complete({ categories: [], programmes: r.programmes }).programmes };
   if (r === null) return null;
   const category = CATEGORIES.find((c) => c.slug === slug && c.status === 'published');
   if (!category) return null;
