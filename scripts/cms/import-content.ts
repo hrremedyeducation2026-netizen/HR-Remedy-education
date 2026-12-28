@@ -7,6 +7,7 @@
  *   npx tsx scripts/cms/import-content.ts --target remote --apply --confirm-remote=kfruedjtlailujooriyo
  *   add --kind=landing_page to import one content kind only (organisations are then skipped),
  *   and --published-only to leave draft rows out
+ *   and --json <file> to write the published rows for tests/e2e/cms/fake-supabase.mjs (offline)
  *
  * - Source: the repository content currently rendered by the public site (@hrri/content and
  *   apps/web/src/lib/proto). Editorial content only: no credentials, test data or QA files.
@@ -15,7 +16,8 @@
  * - Each batch is imported in one database transaction (public.cms_import_batch).
  * - Uses SUPABASE_SECRET_KEY: this is a trusted operator script, not part of the website.
  */
-import { readFileSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createClient } from '@supabase/supabase-js';
 import { ARTICLES, CATEGORIES, HOME_FAQS, LANDING_PAGES, ORGANIZATIONS, PROGRAMMES, SUCCESS_STORIES, TESTIMONIALS } from '@hrri/content';
@@ -198,6 +200,8 @@ async function main() {
   console.log(`invalid references: ${r.refs.length}`);
   r.refs.slice(0, 20).forEach((x) => console.log(`  ? ${x}`));
   console.log(`routes still rendered from code (not imported): ${r.unmapped.join(', ')}`);
+  const json = opt('json');
+  if (json) writeFileSync(json, JSON.stringify(items.filter((i) => i.status === 'published').map(({ data, ...i }) => ({ id: randomUUID(), ...i, published: data }))));
   if (!target) return;
   if (r.conflicts.length) {
     console.error('\nRefusing to continue: fix conflicts first.');

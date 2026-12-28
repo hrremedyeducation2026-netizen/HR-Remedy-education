@@ -1,0 +1,164 @@
+name: Isolated data tests
+
+# The tests that need a database, run against throwaway ones on the runner: a local Supabase stack and a local MongoDB.
+# No secret is used and no live system is called; everything is gone when the job ends.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+  NEXT_PUBLIC_DEMO_MODE: 'false'
+  ALLOW_INDEXING: 'false'
+  EMAIL_PROVIDER: capture
+  REVALIDATE_SECRET: ci-only-not-a-real-secret
+
+jobs:
+  cms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DATABASE_PROVIDER: supabase
+      CMS_READ_SOURCE: supabase
+      CMS_E2E_READ_SOURCE: supabase
+      ADMIN_PANEL_ENABLED: 'true'
+      SITE_URL: http://localhost:3100
+      NEXT_PUBLIC_SITE_URL: http://localhost:3100
+      BASE_URL: http://localhost:3100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Start a local Supabase stack with every migration
+        run: |
+          npx --yes supabase@3.8.0 start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,mailpit,postgres-meta > /dev/null
+          npx --yes supabase@3.8.0 status -o env 2> /dev/null | sed -nE \
+            -e 's/^API_URL="?([^"]*)"?$/NEXT_PUBLIC_SUPABASE_URL=\1/p' \
+            -e 's/^PUBLISHABLE_KEY="?([^"]*)"?$/NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=\1/p' \
+            -e 's/^SECRET_KEY="?([^"]*)"?$/SUPABASE_SECRET_KEY=\1/p' > .env.localstack
+          test "$(wc -l < .env.localstack)" -eq 3
+          grep -q '^NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:' .env.localstack
+          cat .env.localstack >> "$GITHUB_ENV"
+      - name: Fill it with the repository content
+        run: npx tsx scripts/cms/import-content.ts --target local --apply
+      - name: Access rules, publishing, rollback, enquiries (none may be skipped)
+        run: |
+          npx vitest run tests/integration/supabase-policies.test.ts tests/integration/visual-cms.test.ts 2>&1 | tee integration.log
+          ! grep -qi 'skipped' integration.log
+      - run: npm run build:web
+      - run: npx playwright install --with-deps chromium
+      - name: Start the website on the local stack
+        working-directory: apps/web
+        run: |
+          node ../../node_modules/next/dist/bin/next start -p 3100 > ../../web.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3100/robots.txt && exit 0; sleep 1; done
+          exit 1
+      - name: Visual CMS, brochure import and curriculum in the browser
+        run: npx playwright test cms/visual-cms cms/brochure-flow cms/curriculum-db --project=desktop
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cms-failure
+          path: |
+            web.log
+            tests/reports/playwright-artifacts/
+
+  shared-content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DATABASE_PROVIDER: supabase
+      CMS_READ_SOURCE: supabase
+      ADMIN_PANEL_ENABLED: 'true'
+      FAKE_SUPABASE: 1
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54399
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: stand-in
+      SUPABASE_SECRET_KEY: stand-in
+      SITE_URL: http://localhost:3211
+      NEXT_PUBLIC_SITE_URL: http://localhost:3211
+      BASE_URL: http://localhost:3211
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Start the in-memory stand-in with the repository content
+        run: |
+          npx tsx scripts/cms/import-content.ts --json seed.json
+          node tests/e2e/cms/fake-supabase.mjs seed.json 54399 &
+      - run: npm run build:web
+      - run: npx playwright install --with-deps chromium
+      - name: Start the website on the stand-in
+        working-directory: apps/web
+        run: |
+          node ../../node_modules/next/dist/bin/next start -p 3211 > ../../web.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3211/robots.txt && exit 0; sleep 1; done
+          exit 1
+      - name: Shared contact details, tools and settings in the browser
+        run: npx playwright test cms/shared-content --project=desktop
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: shared-content-failure
+          path: |
+            web.log
+            tests/reports/playwright-artifacts/
+
+  portals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DATABASE_PROVIDER: mongodb
+      CMS_READ_SOURCE: static
+      APP_ENV: local
+      MONGODB_URI: mongodb://127.0.0.1:27017/hrri_education?replicaSet=rs0&directConnection=true
+      API_URL: http://localhost:4000
+      SITE_URL: http://localhost:3200
+      NEXT_PUBLIC_SITE_URL: http://localhost:3200
+      WEB_INTERNAL_URL: http://localhost:3200
+      CORS_ORIGINS: http://localhost:3200
+      BASE_URL: http://localhost:3200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: API tests (MongoDB in memory, mock payments, captured email)
+        run: npx vitest run tests/integration/api.test.ts
+      - name: Start a local MongoDB and API with fictional demo accounts
+        run: |
+          npm run db:start > mongo.log 2>&1 &
+          node scripts/database/wait-for-mongo.mjs
+          npm run db:seed
+          (cd apps/api && npx tsx src/server.ts > ../../api.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:4000/api/public/batches && exit 0; sleep 1; done
+          cat api.log; exit 1
+      - run: npm run build:web
+      - run: npx playwright install --with-deps chromium
+      - name: Start the website on the local API
+        working-directory: apps/web
+        run: |
+          node ../../node_modules/next/dist/bin/next start -p 3200 > ../../web.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3200/robots.txt && exit 0; sleep 1; done
+          exit 1
+      # The fourth test in this file opens /admin/system, a page that was removed with the old admin panel.
+      - name: Student, counsellor and checkout in the browser
+        run: npx playwright test portals --project=desktop -g "student reaches|counsellor sees|checkout states"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: portals-failure
+          path: |
+            web.log
+            tests/reports/playwright-artifacts/
