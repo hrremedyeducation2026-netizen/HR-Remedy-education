@@ -48,20 +48,32 @@ const securityHeaders = [
 // Same rule as src/config/app.ts: opt-in only, never in a Vercel production build.
 const isDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE?.trim().toLowerCase() === 'true' && process.env.VERCEL_ENV !== 'production';
 
+/** Public CMS rows (read-only, publishable key), or null when the CMS is off or cannot be read. */
+async function cmsRows<T>(query: string): Promise<T[] | null> {
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!useSupabase || !SUPABASE_ORIGIN || !key || process.env.CMS_READ_SOURCE !== 'supabase') return null;
+  try {
+    const res = await fetch(`${SUPABASE_ORIGIN}/rest/v1/${query}`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(5000) });
+    return res.ok ? ((await res.json()) as T[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Public addresses of the courses that the CMS does not publish, or none when the CMS cannot answer. */
+async function unpublishedCourses(): Promise<Set<string>> {
+  const rows = await cmsRows<{ path: string }>('content_entries?select=path&kind=eq.programme&status=eq.published&limit=1000');
+  if (!rows?.length) return new Set();
+  const live = new Set(rows.map((r) => publicPath(r.path)));
+  return new Set(Object.keys(COURSE_KEYWORDS).filter((p) => p.split('/').length === 4).map(publicPath).filter((p) => !live.has(p)));
+}
+
 async function loadRedirects() {
   if (useSupabase) {
-    // Active CMS redirects (read-only, publishable key, public rows only). Redirects added after the
-    // build are still honoured at request time by the dynamic routes (lib/cms/redirects.ts).
-    const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-    if (!SUPABASE_ORIGIN || !key || process.env.CMS_READ_SOURCE !== 'supabase') return [];
-    try {
-      const res = await fetch(`${SUPABASE_ORIGIN}/rest/v1/redirects?select=source_path,destination,status_code&active=eq.true&limit=5000`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(5000) });
-      if (!res.ok) return [];
-      const rows = (await res.json()) as { source_path: string; destination: string; status_code: number }[];
-      return rows.map((r) => ({ source: r.source_path, destination: r.destination, permanent: r.status_code === 301 || r.status_code === 308 }));
-    } catch {
-      return [];
-    }
+    // Active CMS redirects. Redirects added after the build are still honoured at request time by the
+    // dynamic routes (lib/cms/redirects.ts).
+    const rows = await cmsRows<{ source_path: string; destination: string; status_code: number }>('redirects?select=source_path,destination,status_code&active=eq.true&limit=5000');
+    return (rows ?? []).map((r) => ({ source: r.source_path, destination: r.destination, permanent: r.status_code === 301 || r.status_code === 308 }));
   }
   if (isDemoMode) return [];
   // CMS-managed redirects (fetched at build/start). The API may be unavailable during a static build.
@@ -129,7 +141,16 @@ const config: NextConfig = {
     ].map((r) => ({ ...r, destination: publicPath(r.destination) }));
     // A CMS redirect may not repeat a rule above, nor take a visitor away from a page a rule above points to.
     const taken = new Set(legacy.flatMap((r) => [r.source, r.destination]));
-    return [...legacy, ...(await loadRedirects()).filter((r) => !taken.has(r.source)).map((r) => ({ ...r, destination: publicPath(r.destination) }))];
+    // A course that is not published is itself redirected by the CMS: send its old addresses straight to that page,
+    // so that no visitor or search engine follows two redirects. When the course is published again, the next
+    // deployment sends them to the course.
+    const [cms, unpublished] = await Promise.all([loadRedirects(), unpublishedCourses()]);
+    const next = new Map(cms.filter((r) => r.permanent).map((r) => [publicPath(r.source), publicPath(r.destination)]));
+    for (const r of legacy) {
+      const to = unpublished.has(r.destination) ? next.get(r.destination) : undefined;
+      if (to && !unpublished.has(to) && to !== r.source) r.destination = to;
+    }
+    return [...legacy, ...cms.filter((r) => !taken.has(r.source)).map((r) => ({ ...r, destination: publicPath(r.destination) }))];
   },
   async headers() {
     const h: { source: string; headers: { key: string; value: string }[]; has?: { type: 'cookie'; key: string }[] }[] = [{ source: '/:path*', headers: securityHeaders }];
