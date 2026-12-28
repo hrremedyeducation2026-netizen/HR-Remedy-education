@@ -30,7 +30,7 @@ describe('technology library', () => {
     const o = techOverride(tools, areas)!;
     expect(o.removed.sort()).toEqual([a, b].sort());
     const hr = toolsFor('hr', undefined, o).named;
-    expect(hr[0]).toMatchObject({ id: 'new-tool', image: { src: logo.src } });
+    expect(hr[0]).toMatchObject({ id: 'new-tool', logo: logo.src });
     expect(hr.map((t) => t.id)).not.toContain(a);
     expect(hr.map((t) => t.id)).not.toContain(b);
     expect(toolsFor('hr', 'some-programme', o).named.map((t) => t.id)).toEqual(['new-tool']);

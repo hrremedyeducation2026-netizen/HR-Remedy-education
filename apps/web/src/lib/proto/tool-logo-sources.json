@@ -1,0 +1,677 @@
+{
+  "excel": {
+    "name": "Microsoft Excel",
+    "file": "microsoft-excel.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Microsoft_Office_Excel_(2025%E2%80%93present).svg",
+    "licence": "Public domain (artwork file)"
+  },
+  "powerbi": {
+    "name": "Microsoft Power BI",
+    "file": "microsoft-power-bi.svg",
+    "source": "https://github.com/microsoft/PowerBI-Icons",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "teams": {
+    "name": "Microsoft Teams",
+    "file": "microsoft-teams.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Microsoft_Office_Teams_(2025%E2%80%93present).svg",
+    "licence": "Public domain (artwork file)"
+  },
+  "dynamics": {
+    "name": "Microsoft Dynamics 365",
+    "file": "microsoft-dynamics-365.svg",
+    "source": "https://github.com/glincker/thesvg/blob/main/public/icons/microsoft-dynamics-365/default.svg",
+    "licence": "MIT collection; Trademark of its owner; shown to identify the product"
+  },
+  "msproject": {
+    "name": "Microsoft Project",
+    "file": "microsoft-project.svg",
+    "source": "https://static2.sharepointonline.com/files/fabric/assets/brand-icons/product/svg/project_48x1.svg",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "azure": {
+    "name": "Microsoft Azure",
+    "file": "microsoft-azure.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"azure\""
+  },
+  "vscode": {
+    "name": "Visual Studio Code",
+    "file": "visual-studio-code.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"visual-studio-code\""
+  },
+  "workday": {
+    "name": "Workday",
+    "file": "workday.svg",
+    "source": "https://github.com/glincker/thesvg/blob/main/public/icons/workday/default.svg",
+    "licence": "MIT collection; Trademark of its owner; shown to identify the product"
+  },
+  "keka": {
+    "name": "Keka",
+    "file": "keka.svg",
+    "source": "https://www.keka.com/",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "greythr": {
+    "name": "greytHR",
+    "file": "greythr.webp",
+    "source": "https://www.greythr.com/icons/icon-512x512.png",
+    "licence": "Trademark of its owner; shown to identify the product",
+    "note": "corners rounded as the app stores show it"
+  },
+  "gworkspace": {
+    "name": "Google Workspace",
+    "file": "google-workspace.svg",
+    "source": "https://workspace.google.com/",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "ahrefs": {
+    "name": "Ahrefs",
+    "file": "ahrefs.svg",
+    "source": "https://github.com/glincker/thesvg/blob/main/public/icons/ahrefs/default.svg",
+    "licence": "MIT collection; Trademark of its owner; shown to identify the product"
+  },
+  "gtrends": {
+    "name": "Google Trends",
+    "file": "google-trends.webp",
+    "source": "https://www.gstatic.com/images/branding/product/2x/trends_96dp.png",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "tally": {
+    "name": "TallyPrime",
+    "file": "tallyprime.svg",
+    "source": "https://tallysolutions.com/",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "sas": {
+    "name": "SAS",
+    "file": "sas.webp",
+    "source": "https://www.sas.com/etc/designs/saswww/apple-touch-icon-152x152.png",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "redcap": {
+    "name": "REDCap",
+    "file": "redcap.svg",
+    "source": "https://projectredcap.org/",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "medidata": {
+    "name": "Medidata Rave",
+    "file": "medidata-rave.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Medidata_Logo_Color_RGB-crop.svg",
+    "licence": "Public domain (artwork file)",
+    "note": "Rave has no logo of its own; Medidata sells it under the Medidata logo"
+  },
+  "sap": {
+    "name": "SAP",
+    "file": "sap.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"sap\""
+  },
+  "successfactors": {
+    "name": "SAP SuccessFactors",
+    "file": "sap-successfactors.webp",
+    "source": "https://apps.apple.com/in/developer/sap-se/id318229133",
+    "licence": "Trademark of its owner; shown to identify the product",
+    "note": "Official app icon published by SAP SE (com.SuccessFactors.SuccessFactors); corners rounded as the app stores show it"
+  },
+  "zoho": {
+    "name": "Zoho People",
+    "file": "zoho-people.svg",
+    "source": "https://www.zohowebstatic.com/sites/zweb/images/productlogos/people.svg",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "zohobooks": {
+    "name": "Zoho Books",
+    "file": "zoho-books.svg",
+    "source": "https://www.zohowebstatic.com/sites/zweb/images/productlogos/books.svg",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "linkedin": {
+    "name": "LinkedIn",
+    "file": "linkedin.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"linkedin-icon\""
+  },
+  "googleads": {
+    "name": "Google Ads",
+    "file": "google-ads.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"google-ads\""
+  },
+  "ga": {
+    "name": "Google Analytics",
+    "file": "google-analytics.svg",
+    "source": "https://www.gstatic.com/analytics-suite/header/suite/v2/ic_analytics.svg",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "gsc": {
+    "name": "Google Search Console",
+    "file": "google-search-console.svg",
+    "source": "https://www.gstatic.com/images/branding/productlogos/search_console/v1/192px.svg",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "gtm": {
+    "name": "Google Tag Manager",
+    "file": "google-tag-manager.svg",
+    "source": "https://www.gstatic.com/analytics-suite/header/suite/v2/ic_tag_manager.svg",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "meta": {
+    "name": "Meta Ads Manager",
+    "file": "meta-ads-manager.webp",
+    "source": "https://apps.apple.com/in/app/meta-ads-manager/id964397083",
+    "licence": "Trademark of its owner; shown to identify the product",
+    "note": "Official app icon published by Meta Platforms, Inc. (com.facebook.MAdMan)"
+  },
+  "canva": {
+    "name": "Canva",
+    "file": "canva.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"canva\""
+  },
+  "wordpress": {
+    "name": "WordPress",
+    "file": "wordpress.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"wordpress-icon\""
+  },
+  "semrush": {
+    "name": "Semrush",
+    "file": "semrush.svg",
+    "source": "https://github.com/glincker/thesvg/blob/main/public/icons/semrush/default.svg",
+    "licence": "MIT collection; Trademark of its owner; shown to identify the product"
+  },
+  "mailchimp": {
+    "name": "Mailchimp",
+    "file": "mailchimp.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"mailchimp-freddie\""
+  },
+  "looker": {
+    "name": "Looker Studio",
+    "file": "looker-studio.svg",
+    "source": "https://www.gstatic.com/analytics-lego/svg/ic_looker_studio.svg",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "chatgpt": {
+    "name": "ChatGPT",
+    "file": "chatgpt.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"openai-icon\""
+  },
+  "openai": {
+    "name": "OpenAI API",
+    "file": "openai.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"openai\""
+  },
+  "gemini": {
+    "name": "Google Gemini",
+    "file": "google-gemini.svg",
+    "source": "https://www.gstatic.com/lamda/images/gemini_sparkle_aurora_33f86dc0c0257da337c63.svg",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "hubspot": {
+    "name": "HubSpot",
+    "file": "hubspot.svg",
+    "source": "https://github.com/glincker/thesvg/blob/main/public/icons/hubspot/default.svg",
+    "licence": "MIT collection; Trademark of its owner; shown to identify the product"
+  },
+  "salesforce": {
+    "name": "Salesforce",
+    "file": "salesforce.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"salesforce\""
+  },
+  "gsheets": {
+    "name": "Google Sheets",
+    "file": "google-sheets.svg",
+    "source": "https://www.gstatic.com/images/branding/productlogos/sheets_2026/v2/web/192px.svg",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "quickbooks": {
+    "name": "QuickBooks",
+    "file": "quickbooks.svg",
+    "source": "https://github.com/glincker/thesvg/blob/main/public/icons/quickbooks/default.svg",
+    "licence": "MIT collection; Trademark of its owner; shown to identify the product"
+  },
+  "oracle": {
+    "name": "Oracle",
+    "file": "oracle.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"oracle\""
+  },
+  "oracleclinical": {
+    "name": "Oracle Clinical",
+    "file": "oracle.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "Oracle Clinical has no logo of its own; Oracle sets the product name beside the Oracle logo"
+  },
+  "argus": {
+    "name": "Oracle Argus Safety",
+    "file": "oracle.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "Oracle Argus Safety has no logo of its own; Oracle sets the product name beside the Oracle logo"
+  },
+  "odoo": {
+    "name": "Odoo",
+    "file": "odoo.svg",
+    "source": "https://github.com/glincker/thesvg/blob/main/public/icons/odoo/default.svg",
+    "licence": "MIT collection; Trademark of its owner; shown to identify the product"
+  },
+  "jira": {
+    "name": "Jira",
+    "file": "jira.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"jira\""
+  },
+  "trello": {
+    "name": "Trello",
+    "file": "trello.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"trello\""
+  },
+  "asana": {
+    "name": "Asana",
+    "file": "asana.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"asana-icon\""
+  },
+  "notion": {
+    "name": "Notion",
+    "file": "notion.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"notion-icon\""
+  },
+  "r": {
+    "name": "R",
+    "file": "r.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"r\""
+  },
+  "tableau": {
+    "name": "Tableau",
+    "file": "tableau.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"tableau-icon\""
+  },
+  "mysql": {
+    "name": "MySQL",
+    "file": "mysql.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"mysql\""
+  },
+  "html5": {
+    "name": "HTML5",
+    "file": "html5.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"html5\""
+  },
+  "css3": {
+    "name": "CSS3",
+    "file": "css3.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"css3\""
+  },
+  "javascript": {
+    "name": "JavaScript",
+    "file": "javascript.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"javascript\""
+  },
+  "typescript": {
+    "name": "TypeScript",
+    "file": "typescript.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"typescript-icon\""
+  },
+  "react": {
+    "name": "React",
+    "file": "react.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"react\""
+  },
+  "node": {
+    "name": "Node.js",
+    "file": "nodejs.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"nodejs\""
+  },
+  "python": {
+    "name": "Python",
+    "file": "python.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"python\""
+  },
+  "java": {
+    "name": "Java (OpenJDK)",
+    "file": "java.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"java\""
+  },
+  "postgresql": {
+    "name": "PostgreSQL",
+    "file": "postgresql.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"postgresql\""
+  },
+  "mongodb": {
+    "name": "MongoDB",
+    "file": "mongodb.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"mongodb\""
+  },
+  "github": {
+    "name": "GitHub",
+    "file": "github.svg",
+    "source": "https://github.com/simple-icons/simple-icons",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"github\"; brand page https://github.com/logos"
+  },
+  "docker": {
+    "name": "Docker",
+    "file": "docker.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"docker-icon\""
+  },
+  "postman": {
+    "name": "Postman",
+    "file": "postman.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"postman-icon\""
+  },
+  "tensorflow": {
+    "name": "TensorFlow",
+    "file": "tensorflow.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"tensorflow\""
+  },
+  "pytorch": {
+    "name": "PyTorch",
+    "file": "pytorch.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"pytorch-icon\""
+  },
+  "jupyter": {
+    "name": "Jupyter",
+    "file": "jupyter.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"jupyter\""
+  },
+  "huggingface": {
+    "name": "Hugging Face",
+    "file": "hugging-face.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"huggingface\""
+  },
+  "langchain": {
+    "name": "LangChain",
+    "file": "langchain.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"langchain-icon\""
+  },
+  "n8n": {
+    "name": "n8n",
+    "file": "n8n.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"n8n\""
+  },
+  "sklearn": {
+    "name": "scikit-learn",
+    "file": "scikit-learn.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"scikitlearn\""
+  },
+  "pandas": {
+    "name": "Pandas",
+    "file": "pandas.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"pandas\""
+  },
+  "numpy": {
+    "name": "NumPy",
+    "file": "numpy.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"numpy\""
+  },
+  "aws": {
+    "name": "Amazon Web Services",
+    "file": "amazon-web-services.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"aws\""
+  },
+  "gcp": {
+    "name": "Google Cloud",
+    "file": "google-cloud.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"google-cloud\""
+  },
+  "kubernetes": {
+    "name": "Kubernetes",
+    "file": "kubernetes.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"kubernetes\""
+  },
+  "terraform": {
+    "name": "Terraform",
+    "file": "terraform.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"terraform-icon\""
+  },
+  "linux": {
+    "name": "Linux",
+    "file": "linux.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"linux-tux\""
+  },
+  "ghactions": {
+    "name": "GitHub Actions",
+    "file": "github-actions.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"githubactions\""
+  },
+  "jenkins": {
+    "name": "Jenkins",
+    "file": "jenkins.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"jenkins\""
+  },
+  "grafana": {
+    "name": "Grafana",
+    "file": "grafana.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"grafana\""
+  },
+  "zohoapp": {
+    "name": "Zoho",
+    "file": "zoho.svg",
+    "source": "https://www.zohowebstatic.com/sites/zweb/images/commonroot/zoho-logo-web.svg",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "buffer": {
+    "name": "Buffer",
+    "file": "buffer.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"buffer\""
+  },
+  "hootsuite": {
+    "name": "Hootsuite",
+    "file": "hootsuite.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "\"hootsuite-icon\""
+  },
+  "yoast": {
+    "name": "Yoast SEO",
+    "file": "yoast-seo.svg",
+    "source": "https://github.com/glincker/thesvg/blob/main/public/icons/yoast/default.svg",
+    "licence": "MIT collection; Trademark of its owner; shown to identify the product"
+  },
+  "woocommerce": {
+    "name": "WooCommerce",
+    "file": "woocommerce.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"woocommerce\""
+  },
+  "youtubestudio": {
+    "name": "YouTube Studio",
+    "file": "youtube-studio.webp",
+    "source": "https://apps.apple.com/in/app/youtube-studio/id888530356",
+    "licence": "Trademark of its owner; shown to identify the product",
+    "note": "Official app icon published by Google LLC (com.google.ios.ytcreator)"
+  },
+  "screamingfrog": {
+    "name": "Screaming Frog",
+    "file": "screaming-frog.webp",
+    "source": "https://www.screamingfrog.co.uk/seo-spider/",
+    "licence": "Trademark of its owner; shown to identify the product",
+    "note": "Icon shipped in the official SEO Spider 22.0 installer"
+  },
+  "woorank": {
+    "name": "WooRank",
+    "file": "woorank.webp",
+    "source": "https://assets.woorank.com/assets/img/logo-big.png",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "ubersuggest": {
+    "name": "Ubersuggest",
+    "file": "ubersuggest.webp",
+    "source": "https://chromewebstore.google.com/detail/nmpgaoofmjlimabncmnmnopjabbflegf",
+    "licence": "Trademark of its owner; shown to identify the product",
+    "note": "Official app icon published by Ubersuggest in the Chrome Web Store"
+  },
+  "spyfu": {
+    "name": "SpyFu",
+    "file": "spyfu.webp",
+    "source": "https://www.spyfu.com/",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "seoquake": {
+    "name": "SEOquake",
+    "file": "seoquake.webp",
+    "source": "https://chromewebstore.google.com/detail/akdgnmcogleenhbclghghlkkdndkjdjc",
+    "licence": "Trademark of its owner; shown to identify the product",
+    "note": "Official app icon published by SEOquake in the Chrome Web Store"
+  },
+  "seoptimer": {
+    "name": "SEOptimer",
+    "file": "seoptimer.webp",
+    "source": "https://chromewebstore.google.com/detail/bkgpmdgdehhncelfaajelmnbmlefmnim",
+    "licence": "Trademark of its owner; shown to identify the product",
+    "note": "Official app icon published by SEOptimer in the Chrome Web Store"
+  },
+  "gtmetrix": {
+    "name": "GTmetrix",
+    "file": "gtmetrix.webp",
+    "source": "https://gtmetrix.com/",
+    "licence": "Trademark of its owner; shown to identify the product"
+  },
+  "matplotlib": {
+    "name": "Matplotlib",
+    "file": "matplotlib.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"matplotlib\""
+  },
+  "seaborn": {
+    "name": "Seaborn",
+    "file": "seaborn.svg",
+    "source": "https://github.com/devicons/devicon",
+    "licence": "MIT (artwork file)",
+    "note": "\"seaborn\""
+  },
+  "naukri": {
+    "name": "Naukri",
+    "file": "naukri.webp",
+    "source": "https://apps.apple.com/in/app/naukri-job-search-app/id482877505",
+    "licence": "Trademark of its owner; shown to identify the product",
+    "note": "Official app icon published by Info Edge (India) Ltd (com.earlysail.naukri); corners rounded as the app stores show it"
+  },
+  "foundit": {
+    "name": "Foundit",
+    "file": "foundit.webp",
+    "source": "https://apps.apple.com/in/app/foundit-monster-job-search/id525775161",
+    "licence": "Trademark of its owner; shown to identify the product",
+    "note": "Official app icon published by Monster.com India Pvt. Ltd. (com.monster.MonsterJobs); corners rounded as the app stores show it"
+  },
+  "darwinbox": {
+    "name": "Darwinbox",
+    "file": "darwinbox.svg",
+    "source": "https://github.com/glincker/thesvg/blob/main/public/icons/darwinbox/default.svg",
+    "licence": "MIT collection; Trademark of its owner; shown to identify the product"
+  },
+  "copilot": {
+    "name": "Microsoft Copilot",
+    "file": "microsoft-copilot.svg",
+    "source": "https://github.com/glincker/thesvg/blob/main/public/icons/microsoft-copilot/default.svg",
+    "licence": "MIT collection; Trademark of its owner; shown to identify the product"
+  },
+  "metabusiness": {
+    "name": "Meta Business Suite",
+    "file": "meta-business-suite.webp",
+    "source": "https://apps.apple.com/in/app/meta-business-suite/id514643583",
+    "licence": "Trademark of its owner; shown to identify the product",
+    "note": "Official app icon published by Meta Platforms, Inc. (com.facebook.PageAdminApp); corners rounded as the app stores show it"
+  },
+  "metapixel": {
+    "name": "Meta Pixel",
+    "file": "meta.svg",
+    "source": "https://github.com/gilbarbara/logos",
+    "licence": "CC0-1.0 (artwork file)",
+    "note": "Meta Pixel has no logo of its own; shown with the Meta logo"
+  }
+}
