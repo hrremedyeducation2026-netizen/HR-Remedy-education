@@ -42,7 +42,7 @@ export default async function TechnologyLibrary() {
           <Notice kind="info">Owners and content managers can change the library.</Notice>
         )}
         <Notice kind="info" title={`${pending} ${pending === 1 ? 'tool shows' : 'tools show'} a name without a logo`}>
-          Logos are trademarks of their owners and identify software only. To replace one, upload the official logo to the media library, with permission to use it, and choose it for the tool. A tool without a logo shows its full name only, never a stand-in icon.
+          Logos are trademarks of their owners and identify software only. To replace one, upload the official logo to the media library, with permission to use it, and choose it for the tool. A tool without a logo shows its full name only, never a stand-in icon. SQL is a language without a logo and has a general database icon.
         </Notice>
       </div>
       <Table
@@ -67,8 +67,8 @@ export default async function TechnologyLibrary() {
               </Td>
               <th scope="row" className="px-3 py-2 text-left align-top font-semibold text-brand-950">{t.name}</th>
               <Td>
-                {!t.visible ? <Badge value="archived" label="hidden" /> : t.logo.src ? <Badge value="published" label="uploaded logo" /> : mark ? <Badge value="published" label="official logo" /> : <Badge value="draft" label="name only" />}
-                {!t.logo.src && source ? <a className="ml-2 text-xs underline" href={source} rel="noreferrer">source<span className="sr-only"> of the {t.name} logo</span></a> : null}
+                {!t.visible ? <Badge value="archived" label="hidden" /> : t.logo.src ? <Badge value="published" label="uploaded logo" /> : mark ? <Badge value="published" label={mark.icon ? 'general icon' : 'official logo'} /> : <Badge value="draft" label="name only" />}
+                {!t.logo.src && source?.startsWith('https:') ? <a className="ml-2 text-xs underline" href={source} rel="noreferrer">source<span className="sr-only"> of the {t.name} logo</span></a> : null}
               </Td>
               <Td className="text-xs">{(usedIn.get(t.id) ?? ['not shown']).join(', ')}</Td>
               <Td className="text-xs text-ink-muted">{t.purpose}</Td>

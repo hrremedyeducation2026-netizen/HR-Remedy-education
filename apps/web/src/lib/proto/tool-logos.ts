@@ -1,6 +1,7 @@
 // The one register of tool logos. Every place that shows a tool looks its logo up here, so a tool has the same logo everywhere.
 // Files are the owners' own artwork in public/images/tools; where each came from is in tool-logo-sources.json.
 // A tool without a logo here shows its name only. Never add a stand-in icon, initials or a redrawn mark.
+// The one approved exception is SQL: a language without a logo, shown with a general database icon (`icon: true`).
 
 export interface ToolLogoEntry {
   id: string;
@@ -11,6 +12,8 @@ export interface ToolLogoEntry {
   alt: string;
   /** Other names people type for the same tool. */
   aliases: string[];
+  /** A general icon drawn for this site, not a brand's logo. */
+  icon?: true;
 }
 const E = (id: string, name: string, file: string, aliases: string[] = []): ToolLogoEntry => ({ id, name, src: `/images/tools/${file}`, alt: `${name} logo`, aliases });
 
@@ -72,7 +75,7 @@ export const TOOL_LOGOS: Record<string, ToolLogoEntry> = Object.fromEntries([
   E('react', 'React', 'react.svg'),
   E('node', 'Node.js', 'nodejs.svg', ['Node']),
   E('python', 'Python', 'python.svg'),
-  E('java', 'Java (OpenJDK)', 'java.svg', ['Java', 'OpenJDK']),
+  E('java', 'Java (OpenJDK)', 'openjdk.svg', ['Java', 'OpenJDK']),
   E('postgresql', 'PostgreSQL', 'postgresql.svg', ['Postgres']),
   E('mongodb', 'MongoDB', 'mongodb.svg'),
   E('github', 'GitHub', 'github.svg'),
@@ -116,6 +119,7 @@ export const TOOL_LOGOS: Record<string, ToolLogoEntry> = Object.fromEntries([
   E('copilot', 'Microsoft Copilot', 'microsoft-copilot.svg', ['Copilot']),
   E('metabusiness', 'Meta Business Suite', 'meta-business-suite.webp'),
   E('metapixel', 'Meta Pixel', 'meta.svg'),
+  { ...E('sql', 'SQL', 'sql.svg'), alt: 'SQL database icon', icon: true as const },
 ].map((t) => [t.id, t]));
 
 const plain = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');

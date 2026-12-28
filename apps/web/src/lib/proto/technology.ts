@@ -58,7 +58,7 @@ export function techOverride(tools: TechToolCopy[], areas: TechAreaCopy[]): Tech
 }
 
 export interface ToolView extends SoftwareTool {
-  /** Address of the logo; empty for a tool without one (SQL), which then shows its name only. */
+  /** Address of the logo; empty for a tool without one, which then shows its name only. */
   logo: string;
 }
 const logoOf = (id: string, name: string) => TOOL_LOGOS[id] ?? logoByName(name);
