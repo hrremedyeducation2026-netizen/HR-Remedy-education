@@ -3,12 +3,14 @@ import { notFound } from 'next/navigation';
 import { CATEGORIES, KEYWORD_PAGES, PILLAR_PAGES, publicPath, punePath } from '@hrri/content';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
+import { ToolLogo } from '@/components/proto/ToolLogo';
 import { Accordion, Photo } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { PaperAccent, type PaperVariant } from '@/components/paper/PaperAccent';
 import { getCatalogue, getCategoryPage } from '@/lib/data';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { catById } from '@/lib/proto/site';
+import { logoByName } from '@/lib/proto/tool-logos';
 import { buildMetadata, itemListJsonLd, NOT_FOUND_METADATA } from '@/lib/seo';
 import { photo } from '@/lib/site';
 import { fillDeep, getSharedCopy } from '@/lib/cms/visual/server';
@@ -175,10 +177,12 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           <div className="wrap">
             <span className="eyebrow">{t.toolsEyebrow}</span>
             <h2 id="t-h">{t.toolsHeading}</h2>
-            <p className="muted">{t.toolsText}</p>
             <ul className="cat-tool-list">
               {tools.map((x) => (
-                <li key={x}>{x}</li>
+                <li key={x}>
+                  <ToolLogo src={logoByName(x)?.src} className="tl-chip" />
+                  {x}
+                </li>
               ))}
             </ul>
           </div>

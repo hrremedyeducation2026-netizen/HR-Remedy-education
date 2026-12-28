@@ -16,7 +16,7 @@ import {
 } from '../../proto/shared-copy';
 import { CONTACT_COPY } from '../../proto/contact';
 import { FAMILY_IDS, familyDefaults } from '../../proto/family-copy';
-import { SEMANTIC_ICON_NAMES, TECH_AREAS, TECH_TOOLS } from '../../proto/technology';
+import { TECH_AREAS, TECH_TOOLS } from '../../proto/technology';
 import { CATEGORIES } from '../../proto/site';
 import { area, image, items, lines, link, text } from './builders';
 import type { FieldSpec, SectionSpec, TemplateSpec } from './spec';
@@ -288,7 +288,7 @@ const expertise = shared('shared-expertise', 'Expert trainers and training areas
   ...FAMILY_IDS.map(familySection),
 ]);
 
-const technology = shared('shared-technology', 'Technology library', 't:experts', 'Software shown under “Tools & Technologies You’ll Explore”. Tools without an uploaded logo use the official open-licence mark when one exists, otherwise a plain icon. The full name is always shown.', [
+const technology = shared('shared-technology', 'Technology library', 't:experts', 'Software shown under “Tools & Technologies You’ll Explore”. Each tool shows its owner’s official logo; a tool without one shows its name only. The full name is always shown.', [
   {
     id: 'tech',
     label: 'Heading and notes',
@@ -299,8 +299,6 @@ const technology = shared('shared-technology', 'Technology library', 't:experts'
     fields: [
       text('title', 'Heading', TECH_COPY.title, 90, { required: true }),
       text('help', 'Help text', TECH_COPY.help, 140),
-      text('namedLabel', 'First group label', TECH_COPY.namedLabel, 90, { required: true }),
-      text('commonLabel', 'Second group label', TECH_COPY.commonLabel, 90, { required: true }),
       area('note', 'Trademark note', TECH_COPY.note, 600, { hint: 'Keep the statement that logos do not imply endorsement or certification.' }),
     ],
   },
@@ -315,8 +313,7 @@ const technology = shared('shared-technology', 'Technology library', 't:experts'
       items('tools', 'Tools', 'tool', [
         text('id', 'Short id', '', 40, { required: true, hint: 'Lower-case letters and numbers, e.g. powerbi. Training areas use this id, so keep it unchanged.' }),
         text('name', 'Name', '', 60, { required: true }),
-        image('logo', 'Logo', '', '', { hint: 'Optional. Upload only artwork you may use. Empty shows the built-in official mark or the icon below.' }),
-        text('icon', 'Icon when there is no logo', 'database', 20, { hint: `One of: ${SEMANTIC_ICON_NAMES.join(', ')}.` }),
+        image('logo', 'Logo', '', '', { hint: 'Optional. Upload only artwork you may use. Empty shows the built-in official logo, or the name only when there is none.' }),
         text('purpose', 'Purpose', '', 160, { required: true }),
         area('application', 'Industry application', '', 400),
         area('activity', 'Example practical activity', '', 400),
@@ -335,7 +332,7 @@ const technology = shared('shared-technology', 'Technology library', 't:experts'
     fields: [
       items('areas', 'Assignments', 'assignment', [
         text('area', 'Training area or programme', '', 80, { required: true, hint: `A training area id (${FAMILY_IDS.map((f) => `${f} = ${famLabel(f)}`).join(', ')}) or the last part of a programme’s address, e.g. payroll-management.` }),
-        lines('named', 'Named on our programme pages', [], 40, { hint: 'One tool id per line, in display order. Only tools named on an HR Remedy India programme page.' }),
+        lines('named', 'Named on our programme pages', [], 40, { hint: 'One tool id per line, in display order. Only tools named on an HR Remedy India programme page. The website shows both lists as one grid.' }),
         lines('common', 'Common industry tools', [], 40, { hint: 'One tool id per line, in display order.' }),
       ], TECH_AREAS, 80, { hint: 'A programme without its own line uses its training area.' }),
     ],
@@ -443,7 +440,6 @@ const training = shared('shared-training', 'Programme and category page wording'
       ['methodsHeading', 'Methods heading', 'Training methods', 90],
       ['toolsEyebrow', 'Tools label', 'Hands-on', 60],
       ['toolsHeading', 'Tools heading', 'Tools you will practise on', 90],
-      ['toolsText', 'Tools text', 'As named on the {categoryShort} programme pages.', 160],
       ['faqHeading', 'Questions heading', '{categoryShort} FAQs', 90],
       ['compareText', 'Text before the compare link', 'Compare programmes side by side on the', 120],
       ['compareLink', 'Compare link', 'Compare Practical Training', 90],

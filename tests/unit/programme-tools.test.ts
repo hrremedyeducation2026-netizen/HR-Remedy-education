@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { PROGRAMME_TOOLS, SEMANTIC_ICON, SOFTWARE } from '../../apps/web/src/lib/proto/software';
+import { PROGRAMME_TOOLS, SOFTWARE } from '../../apps/web/src/lib/proto/software';
 import { toolsFor } from '../../apps/web/src/lib/proto/technology';
+import { TOOL_LOGOS } from '../../apps/web/src/lib/proto/tool-logos';
 import { BROCHURE_OVERLAYS } from '@hrri/content';
 
 describe('programme tool registry', () => {
@@ -19,8 +20,8 @@ describe('programme tool registry', () => {
     const o = { tools: {}, removed: [], areas: [{ area: 'digital-marketing-with-ai', named: ['canva'], common: [] }] };
     expect(toolsFor('dm', 'digital-marketing-with-ai', o).named.map((t) => t.id)).toEqual(['canva']);
   });
-  it('every tool has a full name; tools without an official mark get a semantic icon, never initials', () => {
+  it('every tool has a full name, and every digital marketing tool has its official logo', () => {
     for (const t of Object.values(SOFTWARE)) expect(t.name.trim()).not.toBe('');
-    for (const id of PROGRAMME_TOOLS['digital-marketing-with-ai'].named) if (!SOFTWARE[id].logo) expect(SEMANTIC_ICON[id], id).toBeTruthy();
+    for (const id of PROGRAMME_TOOLS['digital-marketing-with-ai'].named) expect(TOOL_LOGOS[id], id).toBeTruthy();
   });
 });

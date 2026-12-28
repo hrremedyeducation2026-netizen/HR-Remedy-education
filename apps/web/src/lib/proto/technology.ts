@@ -1,6 +1,7 @@
 // The technology library: built-in tools and marks with CMS changes applied.
 import { FAMILY_IDS } from './family-copy';
-import { FAMILY_TOOLS, PROGRAMME_TOOLS, SEMANTIC_ICON, SOFTWARE, type Logo, type SemanticIcon, type SoftwareTool } from './software';
+import { FAMILY_TOOLS, PROGRAMME_TOOLS, SOFTWARE, type SoftwareTool } from './software';
+import { logoByName, TOOL_LOGOS } from './tool-logos';
 import { sameValue as same } from '../same-value';
 import type { FamilyId } from './types';
 
@@ -10,13 +11,10 @@ interface Img {
 }
 
 // ── Technology library ─────────────────────────────────────────────────────
-export const SEMANTIC_ICON_NAMES: SemanticIcon[] = ['sheet', 'chart', 'meeting', 'erp', 'timeline', 'cloud', 'code', 'people', 'payroll', 'search', 'ledger', 'stats', 'form', 'trial', 'database'];
-
 export interface TechToolCopy {
   id: string;
   name: string;
   logo: Img & Record<string, unknown>;
-  icon: string;
   purpose: string;
   application: string;
   activity: string;
@@ -33,7 +31,6 @@ export const TECH_TOOLS: (TechToolCopy & Record<string, unknown>)[] = Object.val
   id: t.id,
   name: t.name,
   logo: noLogo(),
-  icon: SEMANTIC_ICON[t.id] ?? 'database',
   purpose: t.purpose,
   application: t.application,
   activity: t.activity,
@@ -60,12 +57,11 @@ export function techOverride(tools: TechToolCopy[], areas: TechAreaCopy[]): Tech
   return { tools: Object.fromEntries(changed.map((t) => [t.id, t])), removed, ...(areasChanged ? { areas } : {}) };
 }
 
-export interface ToolView extends Omit<SoftwareTool, 'logo'> {
-  mark: Logo | null;
-  image: Img | null;
-  icon: SemanticIcon;
+export interface ToolView extends SoftwareTool {
+  /** Address of the logo; empty for a tool without one (SQL), which then shows its name only. */
+  logo: string;
 }
-const asIcon = (v: string): SemanticIcon => (SEMANTIC_ICON_NAMES.includes(v as SemanticIcon) ? (v as SemanticIcon) : 'database');
+const logoOf = (id: string, name: string) => TOOL_LOGOS[id] ?? logoByName(name);
 /** The tools of one programme (its own assignment first) or training area, ready to render. Unknown ids are skipped. */
 export function toolsFor(fam: FamilyId, slug?: string, o?: TechOverride): { named: ToolView[]; common: ToolView[] } {
   const set = (slug && (o?.areas?.find((a) => a.area === slug) ?? PROGRAMME_TOOLS[slug])) || (o?.areas ? (o.areas.find((a) => a.area === fam) ?? { named: [], common: [] }) : FAMILY_TOOLS[fam]);
@@ -73,10 +69,17 @@ export function toolsFor(fam: FamilyId, slug?: string, o?: TechOverride): { name
     const c = o?.tools[id];
     const base = SOFTWARE[id] as SoftwareTool | undefined;
     if (o?.removed.includes(id) || (!c && !base)) return [];
-    if (!c) return [{ ...base!, mark: base!.logo, image: null, icon: asIcon(SEMANTIC_ICON[id] ?? 'database') }];
-    return [{ id, name: c.name, purpose: c.purpose, application: c.application, activity: c.activity, skills: c.skills, mark: base?.logo ?? null, image: c.logo.src ? { src: c.logo.src, alt: c.logo.alt } : null, icon: asIcon(c.icon) }];
+    const t = c ?? base!;
+    return [{ id, name: t.name, purpose: t.purpose, application: t.application, activity: t.activity, skills: t.skills, logo: c?.logo.src || logoOf(id, t.name)?.src || '' }];
   };
   const seen = new Set<string>();
   const once = (ids: string[]) => ids.map((x) => x.trim()).filter((x) => x && !seen.has(x) && seen.add(x)).flatMap(view);
   return { named: once(set.named), common: once(set.common) };
+}
+
+/** Every tool of a programme or training area in one list, each product once: “MS Excel” added in the CMS is still Microsoft Excel. */
+export function gridTools(fam: FamilyId, slug?: string, o?: TechOverride): ToolView[] {
+  const { named, common } = toolsFor(fam, slug, o);
+  const product = (t: ToolView) => logoOf(t.id, t.name)?.id ?? t.id;
+  return [...named, ...common].filter((t, i, all) => all.findIndex((x) => product(x) === product(t)) === i);
 }

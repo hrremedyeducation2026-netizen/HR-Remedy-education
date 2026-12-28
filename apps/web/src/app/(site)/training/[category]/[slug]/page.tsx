@@ -11,8 +11,10 @@ import { Curriculum } from '@/components/proto/Curriculum';
 import { CourseGallery } from '@/components/proto/CourseGallery';
 import { Accordion, Photo } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { ToolLogo } from '@/components/proto/ToolLogo';
 import { ToolLogos } from '@/components/proto/ToolLogos';
 import { PROGRAMME_TOOLS } from '@/lib/proto/software';
+import { logoByName } from '@/lib/proto/tool-logos';
 import { getSiteContent } from '@/lib/cms/site-content';
 import { fillDeep, getPageCopy, getSharedCopy } from '@/lib/cms/visual/server';
 import { getCatalogue, getLandingPages, getProgrammePage } from '@/lib/data';
@@ -266,6 +268,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
                 <div className="chips-wrap">
                   {p.tools.map((k) => (
                     <span key={k} className="badge badge-tool">
+                      <ToolLogo src={logoByName(k)?.src} className="tl-chip" />
                       {k}
                     </span>
                   ))}

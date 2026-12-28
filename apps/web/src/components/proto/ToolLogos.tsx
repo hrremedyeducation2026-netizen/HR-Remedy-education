@@ -1,36 +1,12 @@
 'use client';
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { BarChart3, Boxes, CalendarRange, ClipboardList, Cloud, Code2, Database, FileSpreadsheet, FlaskConical, IndianRupee, LineChart, Search, Sheet, Users, Video, X, type LucideIcon } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useSharedCopy, useSiteContent } from '@/components/cms/SiteContent';
 import { TECH_COPY } from '@/lib/proto/shared-copy';
-import type { SemanticIcon } from '@/lib/proto/software';
-import { toolsFor, type ToolView } from '@/lib/proto/technology';
+import { gridTools } from '@/lib/proto/technology';
 import type { FamilyId } from '@/lib/proto/types';
-
-const ICONS: Record<SemanticIcon, LucideIcon> = {
-  sheet: Sheet, chart: BarChart3, meeting: Video, erp: Boxes, timeline: CalendarRange, cloud: Cloud, code: Code2, people: Users,
-  payroll: IndianRupee, search: Search, ledger: FileSpreadsheet, stats: LineChart, form: ClipboardList, trial: FlaskConical, database: Database,
-};
-
-/** An uploaded logo, else the official mark when licensed for use; otherwise a semantic icon (never generated initials). The name is always shown beside it. */
-function Mark({ t, big }: { t: ToolView; big?: boolean }) {
-  const s = big ? 48 : 40; // spec: 40–56px desktop; CSS scales tiles down to 32–44px on phones
-  if (t.image) return <img className="tl-img" src={t.image.src} alt="" width={s} height={s} style={{ width: s, height: s, objectFit: 'contain' }} loading="lazy" decoding="async" />;
-  if (!t.mark) {
-    const Icon = ICONS[t.icon];
-    return (
-      <span className="tl-mono" style={{ width: s, height: s }} aria-hidden>
-        <Icon size={Math.round(s * 0.62)} strokeWidth={1.75} />
-      </span>
-    );
-  }
-  return (
-    <svg className="tl-svg" aria-hidden focusable="false" width={s} height={s} viewBox="0 0 24 24" fill={`#${t.mark.hex}`}>
-      <path d={t.mark.path} />
-    </svg>
-  );
-}
+import { ToolLogo } from './ToolLogo';
 
 export function ToolLogos({
   fam,
@@ -57,6 +33,15 @@ export function ToolLogos({
     focusNext.current = null;
   }, [open, all]);
 
+  // Escape hides the tooltip of the tile under the pointer or in focus.
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') for (const el of Object.values(tiles.current)) if (el?.matches(':hover, :focus')) el.classList.add('tip-off');
+    };
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, []);
+
   const toggle = (id: string) => {
     focusNext.current = open === id ? id : 'info';
     setOpen(open === id ? null : id);
@@ -67,18 +52,11 @@ export function ToolLogos({
   };
   const c = useSharedCopy('tech', TECH_COPY);
   const override = useSiteContent()?.tech;
-  const set = useMemo(() => toolsFor(fam, slug, override), [fam, slug, override]);
-  const allIds = [...set.named, ...set.common].map((t) => t.id);
+  const tools = useMemo(() => gridTools(fam, slug, override), [fam, slug, override]);
   const H = `h${headingLevel}` as 'h3' | 'h4';
   const Hs = `h${headingLevel + 1}` as 'h4' | 'h5';
-  const groups = [
-    { key: 'named', label: c.namedLabel, tools: set.named },
-    { key: 'common', label: set.named.length || c.commonLabel !== TECH_COPY.commonLabel ? c.commonLabel : 'Common industry tools for this area', tools: set.common },
-  ].filter((g) => g.tools.length);
-  const total = set.named.length + set.common.length;
-  const tool = open ? [...set.named, ...set.common].find((t) => t.id === open) : null;
-  let shown = 0;
-  if (!total) return null;
+  const tool = open ? tools.find((t) => t.id === open) : null;
+  if (!tools.length) return null;
 
   return (
     <div className="tl" aria-labelledby={`${uid}-h`} role="region">
@@ -86,60 +64,50 @@ export function ToolLogos({
         <H id={`${uid}-h`}>{title ?? c.title}</H>
         <p className="small muted">{c.help}</p>
       </div>
-      {groups.map((g) => (
-        <div key={g.key} className="tl-group">
-          <Hs className="tl-glabel">{g.label}</Hs>
-          <ul className="tl-grid" role="list">
-            {g.tools.map((t) => {
-              const id = t.id;
-              shown += 1;
-              const hide = !all && shown > 12;
-              return (
-                <li key={id} className={hide ? 'tl-more' : undefined}>
-                  <button
-                    type="button"
-                    className="tl-tile"
-                    ref={(el) => {
-                      tiles.current[id] = el;
-                    }}
-                    aria-expanded={open === id}
-                    aria-describedby={`${uid}-tip-${id}`}
-                    onClick={() => toggle(id)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Escape') e.currentTarget.classList.add('tip-off');
-                    }}
-                    onBlur={(e) => e.currentTarget.classList.remove('tip-off')}
-                    onMouseLeave={(e) => e.currentTarget.classList.remove('tip-off')}
-                  >
-                    <Mark t={t} />
-                    <span className="tl-name">{t.name}</span>
-                    <span id={`${uid}-tip-${id}`} className="tl-tip" aria-hidden="true">
-                      {t.purpose}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
-      {total > 12 && !all && (
+      <ul className="tl-grid" role="list">
+        {tools.map((t, i) => {
+          const id = t.id;
+          return (
+            <li key={id} className={!all && i >= 12 ? 'tl-more' : undefined}>
+              <button
+                type="button"
+                className="tl-tile"
+                ref={(el) => {
+                  tiles.current[id] = el;
+                }}
+                aria-expanded={open === id}
+                aria-describedby={`${uid}-tip-${id}`}
+                onClick={() => toggle(id)}
+                onBlur={(e) => e.currentTarget.classList.remove('tip-off')}
+                onMouseLeave={(e) => e.currentTarget.classList.remove('tip-off')}
+              >
+                <ToolLogo src={t.logo} />
+                <span className="tl-name">{t.name}</span>
+                <span id={`${uid}-tip-${id}`} className="tl-tip" aria-hidden="true">
+                  {t.purpose}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {tools.length > 12 && !all && (
         <button
           type="button"
           className="btn btn-soft btn-sm tl-showall"
           onClick={() => {
-            focusNext.current = allIds[12];
+            focusNext.current = tools[12].id;
             setAll(true);
           }}
         >
-          Show all {total} tools
+          Show all {tools.length} tools
         </button>
       )}
       <div id={`${uid}-info`} className="tl-info" hidden={!tool}>
         {tool && (
           <div className="tl-info-in">
             <div className="tl-info-top">
-              <Mark t={tool} big />
+              <ToolLogo src={tool.logo} />
               <div>
                 <Hs className="tl-info-t" ref={infoH} tabIndex={-1}>
                   {tool.name}

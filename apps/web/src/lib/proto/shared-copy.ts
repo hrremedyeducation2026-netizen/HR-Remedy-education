@@ -93,9 +93,7 @@ export const EXPERTS_COPY = {
 export const TECH_COPY = {
   title: 'Tools & Technologies You’ll Explore',
   help: 'Select a tool to see how it is used at work.',
-  namedLabel: 'Named on HR Remedy India programme pages',
-  commonLabel: 'Common industry tools',
-  note: 'Logos are trademarks of their owners, shown only to identify software. They do not imply endorsement, partnership or official certification. Tools listed as common industry tools are examples from the field; a counsellor confirms which tools each programme uses.',
+  note: 'Logos are trademarks of their owners and only identify the software; they do not imply endorsement, partnership or certification. Not every programme covers every tool: a counsellor confirms which tools yours uses.',
 };
 
 const F = HISTORY.founder;

@@ -41,7 +41,7 @@ jobs:
       - name: Check the title and H1 of every page
         run: npm run seo:headings -- --env ci --base "$BASE_URL"
       - name: Check in-site moves, search, statistics, Pune and Baner, long headings
-        run: npx playwright test headings search-overlay media-galleries public pillar-pages contact-strip curriculum.spec tools --project=desktop
+        run: npx playwright test headings search-overlay media-galleries public pillar-pages contact-strip curriculum.spec tools tool-logos --project=desktop
       - uses: actions/upload-artifact@v4
         if: always()
         with:
