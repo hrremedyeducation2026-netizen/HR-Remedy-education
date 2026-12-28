@@ -53,7 +53,8 @@
     "name": "Keka",
     "file": "keka.svg",
     "source": "https://www.keka.com/",
-    "licence": "Trademark of its owner; shown to identify the product"
+    "licence": "Trademark of its owner; shown to identify the product",
+    "note": "Checked on 2026-12-28 against the official listings of the Keka HR app (Apple App Store and Google Play)"
   },
   "greythr": {
     "name": "greytHR",
@@ -375,10 +376,9 @@
   },
   "java": {
     "name": "Java (OpenJDK)",
-    "file": "java.svg",
-    "source": "https://github.com/devicons/devicon",
-    "licence": "MIT (artwork file)",
-    "note": "\"java\""
+    "file": "openjdk.svg",
+    "source": "https://openjdk.org/images/openjdk2.svg",
+    "licence": "Trademark of its owner; shown to identify the product"
   },
   "postgresql": {
     "name": "PostgreSQL",
@@ -673,5 +673,12 @@
     "source": "https://github.com/gilbarbara/logos",
     "licence": "CC0-1.0 (artwork file)",
     "note": "Meta Pixel has no logo of its own; shown with the Meta logo"
+  },
+  "sql": {
+    "name": "SQL",
+    "file": "sql.svg",
+    "source": "Drawn for this website",
+    "licence": "Own work",
+    "note": "General database icon, approved for SQL only. Not an official or brand logo."
   }
 }

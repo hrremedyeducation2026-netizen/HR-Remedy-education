@@ -9,13 +9,16 @@ import { logoByName, TOOL_LOGOS } from '../../apps/web/src/lib/proto/tool-logos'
 
 const PUBLIC = path.resolve(__dirname, '../../apps/web/public');
 const DIR = path.join(PUBLIC, 'images/tools');
-/** SQL is a language, not a product: nobody owns or publishes a logo for it. */
-const WITHOUT_LOGO = ['sql'];
+/** SQL is a language, not a product: nobody publishes a logo for it. It has the only general icon the owner approved. */
+const GENERAL_ICONS = ['sql'];
 
 describe('tool logo register', () => {
-  it('has a logo for every tool in the library except SQL, under the same name', () => {
-    expect(Object.keys(SOFTWARE).filter((id) => !TOOL_LOGOS[id])).toEqual(WITHOUT_LOGO);
-    for (const t of Object.values(SOFTWARE)) if (TOOL_LOGOS[t.id]) expect(TOOL_LOGOS[t.id].name).toBe(t.name);
+  it('has a mark for every tool in the library, under the same name, and a general icon for SQL only', () => {
+    expect(Object.keys(SOFTWARE).filter((id) => !TOOL_LOGOS[id])).toEqual([]);
+    expect(Object.keys(TOOL_LOGOS)).toHaveLength(102);
+    for (const t of Object.values(SOFTWARE)) expect(TOOL_LOGOS[t.id].name).toBe(t.name);
+    expect(Object.values(TOOL_LOGOS).filter((t) => t.icon).map((t) => t.id)).toEqual(GENERAL_ICONS);
+    expect(TOOL_LOGOS.sql.alt).not.toMatch(/logo/i);
   });
 
   it('points at files that exist, has no unused files, and records where each came from', () => {
@@ -25,7 +28,7 @@ describe('tool logo register', () => {
     expect(Object.keys(SOURCES).sort()).toEqual(Object.keys(TOOL_LOGOS).sort());
     for (const [id, s] of Object.entries(SOURCES)) {
       expect(`/images/tools/${s.file}`, id).toBe(TOOL_LOGOS[id].src);
-      expect(s.source, id).toMatch(/^https:\/\//);
+      expect(s.source, id).toMatch(GENERAL_ICONS.includes(id) ? /^Drawn for this website$/ : /^https:\/\//);
       expect(s.licence, id).not.toBe('');
     }
   });
@@ -44,7 +47,7 @@ describe('tool logo register', () => {
     expect(logoByName('Zoho')?.id).toBe('zohoapp');
     expect(logoByName('Java')?.id).toBe('java');
     expect(logoByName('JavaScript')?.id).toBe('javascript');
-    for (const n of ['Design tools', 'Audit checklists', 'SQL', '']) expect(logoByName(n), n).toBeUndefined();
+    for (const n of ['Design tools', 'Audit checklists', 'SQL joins', '']) expect(logoByName(n), n).toBeUndefined();
     const names = Object.values(TOOL_LOGOS).flatMap((t) => [t.name, ...t.aliases]).map((n) => n.toLowerCase().replace(/[^a-z0-9]/g, ''));
     expect(new Set(names).size).toBe(names.length);
   });
