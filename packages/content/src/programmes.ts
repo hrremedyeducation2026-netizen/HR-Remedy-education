@@ -1466,6 +1466,9 @@ function buildFromBrochure(o: (typeof BROCHURE_OVERLAYS)[number], i: number): Pr
   return applyBrochure(base, o);
 }
 
+/** The outlines as they were before the official brochures (test data for the brochure import). */
+export { BASE as PROGRAMMES_BEFORE_BROCHURES };
+
 const NEW_OVERLAYS = BROCHURE_OVERLAYS.filter((o) => o.action === 'new');
 const THUMBS = thumbs as Record<string, { file: string; alt: string; ready: boolean }>;
 /** Thumbnail only when the artwork is delivered and verified (ready); the gallery keeps the original family photos. */

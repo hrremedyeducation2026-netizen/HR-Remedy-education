@@ -52,6 +52,8 @@ jobs:
         run: |
           npx vitest run tests/integration/supabase-policies.test.ts tests/integration/visual-cms.test.ts 2>&1 | tee integration.log
           ! grep -qi 'skipped' integration.log
+      - name: Add the data that the browser tests start from
+        run: npx tsx tests/e2e/cms/local-fixture.ts
       - run: npm run build:web
       - run: npx playwright install --with-deps chromium
       - name: Start the website on the local stack

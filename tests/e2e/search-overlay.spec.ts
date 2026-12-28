@@ -25,7 +25,8 @@ test.describe('search overlay', () => {
       const active = links(page).nth(i);
       await expect(active).toBeFocused();
       await expect(active).toBeInViewport({ ratio: 0.95 });
-      expect(await active.evaluate((el) => getComputedStyle(el).outlineStyle + parseFloat(getComputedStyle(el).outlineWidth))).toBe('solid2');
+      await expect(active).toHaveCSS('outline-style', 'solid');
+      await expect(active).toHaveCSS('outline-width', '2px');
     }
     await page.keyboard.press('ArrowDown');
     await expect(links(page).last()).toBeFocused();

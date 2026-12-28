@@ -108,10 +108,13 @@ async function cmsFullCatalogue(): Promise<Catalogue> {
 /** An area with no programmes is not listed anywhere: menus would show an empty, often duplicate, entry. */
 const withProgrammes = (c: Catalogue): Catalogue => ({ ...c, categories: c.categories.filter((x) => c.programmes.some((p) => p.categorySlug === x.slug)) });
 
+/** The legacy API lists programmes in short form; the menus and cards also need fields such as the tools. */
+const complete = (p: ProgrammeView): ProgrammeView => ({ ...PROGRAMMES.find((x) => x.categorySlug === p.categorySlug && x.slug === p.slug), ...p });
+
 export async function getCatalogue(): Promise<Catalogue> {
   if (await fromCms()) return withProgrammes(await cmsFullCatalogue());
   const r = await api<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }>('/catalogue', ['catalogue']);
-  if (r?.categories?.length) return r;
+  if (r?.categories?.length) return { ...r, programmes: r.programmes.map(complete) };
   return { categories: published(CATEGORIES).sort((a, b) => a.order - b.order), programmes: published(PROGRAMMES) };
 }
 
@@ -138,7 +141,7 @@ export async function getCategoryPage(slug: string): Promise<{ category: Trainin
     return category && (programmes.length || (await isDraftPreview())) ? { category, programmes } : null;
   }
   const r = await api<{ category: TrainingCategory; programmes: ProgrammeView[] }>(`/categories/${encodeURIComponent(slug)}`, ['catalogue']);
-  if (r) return r;
+  if (r) return { ...r, programmes: r.programmes.map(complete) };
   if (r === null) return null;
   const category = CATEGORIES.find((c) => c.slug === slug && c.status === 'published');
   if (!category) return null;

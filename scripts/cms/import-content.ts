@@ -201,7 +201,10 @@ async function main() {
   r.refs.slice(0, 20).forEach((x) => console.log(`  ? ${x}`));
   console.log(`routes still rendered from code (not imported): ${r.unmapped.join(', ')}`);
   const json = opt('json');
-  if (json) writeFileSync(json, JSON.stringify(items.filter((i) => i.status === 'published').map(({ data, ...i }) => ({ id: randomUUID(), ...i, published: data }))));
+  if (json) {
+    const ids = new Map(items.map((i) => [i.source_key, randomUUID() as string]));
+    writeFileSync(json, JSON.stringify(items.filter((i) => i.status === 'published').map(({ data, parent_source_key, ...i }) => ({ ...i, id: ids.get(i.source_key), parent_id: parent_source_key ? ids.get(parent_source_key) : null, published: data }))));
+  }
   if (!target) return;
   if (r.conflicts.length) {
     console.error('\nRefusing to continue: fix conflicts first.');
