@@ -6,8 +6,8 @@
   "originalUrl": "https://www.hrremedyindia.com/wp-content/uploads/2025/01/iso.png",
   "shownOn": "Header strip of the original Home page",
   "status": "mark-only",
-  "publicLabel": "Shown on the current website · certificate pending verification",
-  "missing": "Certification body, certificate number, scope and validity not shown on the original site."
+  "publicLabel": "Certificate details pending",
+  "missing": "Certification body, certificate number, scope and validity to be added."
  },
  {
   "id": "msme",
@@ -16,8 +16,8 @@
   "originalUrl": "https://www.hrremedyindia.com/wp-content/uploads/2025/01/msme.png",
   "shownOn": "Header strip of the original Home page",
   "status": "mark-only",
-  "publicLabel": "Shown on the current website · certificate pending verification",
-  "missing": "Udyam registration number and category not shown on the original site."
+  "publicLabel": "Certificate details pending",
+  "missing": "Udyam registration number and category to be added."
  },
  {
   "id": "skill-india",
@@ -26,7 +26,7 @@
   "originalUrl": "https://www.hrremedyindia.com/wp-content/uploads/2025/01/skill.png",
   "shownOn": "Header strip of the original Home page",
   "status": "mark-only",
-  "publicLabel": "Shown on the current website · certificate pending verification",
-  "missing": "Nature of the association (partner, affiliate or scheme) not stated on the original site."
+  "publicLabel": "Certificate details pending",
+  "missing": "Nature of the association (partner, affiliate or scheme) to be added."
  }
 ]

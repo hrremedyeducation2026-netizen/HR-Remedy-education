@@ -109,7 +109,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
       {
         heading: 'How the Pune batches work',
-        body: [VENUE, 'Business owners in Pune can work on their own brand during the programme, which the official programme page lists as an option.'],
+        body: [VENUE, 'Business owners in Pune can work on their own brand during the programme.'],
         bullets: ['Live projects and case studies', 'Google Ads and Meta Ads practice', 'AI tools for research and content', 'Portfolio of campaign work'],
       },
     ],
@@ -155,7 +155,7 @@ export const LANDING_PAGES: LandingPage[] = [
         body: ['A short visit to the Baner centre is more useful if you come prepared.'],
         bullets: ['Your degree or latest mark sheets, so that eligibility can be checked', 'Two or three job adverts that interest you', 'The days and hours you could attend', 'Questions about the practical phase, the fee and the certificate'],
       },
-      { heading: 'Classroom and practical phase', body: [VENUE, 'The official programme describes a theory phase followed by a practical phase. The training desk confirms in writing where and how the practical phase runs for your batch.'] },
+      { heading: 'Classroom and practical phase', body: [VENUE, 'The programme has a theory phase followed by a practical phase. The training desk confirms in writing where and how the practical phase runs for your batch.'] },
     ],
     faqs: [
       { q: 'Can a B.Pharm graduate join clinical research training in Pune?', a: 'Yes. Pharmacy graduates are one of the main groups who join. Life-science, nursing and allied-health graduates also join.' },
@@ -229,7 +229,7 @@ export const LANDING_PAGES: LandingPage[] = [
           'The Pune programme builds a project portfolio — predictive models, sentiment analysis, dashboards — that you can show in interviews.',
         ],
       },
-      { heading: 'Training format', body: [VENUE, 'The official data science pages describe a duration of 3 to 6 months depending on the programme.'] },
+      { heading: 'Training format', body: [VENUE, 'Our data science programmes have a duration of 3 to 6 months depending on the programme.'] },
     ],
     faqs: [{ q: 'Is data science training in Pune suitable for non-engineers?', a: 'Yes, if you are comfortable with numbers. Commerce, science and statistics graduates often start with data analytics and Python.' }],
     updatedAt: UPDATED,
@@ -256,7 +256,7 @@ export const LANDING_PAGES: LandingPage[] = [
         heading: 'Starting up in Pune',
         body: [
           'Pune has an active start-up and small-business community across technology, manufacturing, food, education and services. Founders here need the same fundamentals anywhere: a viable model, clean finances, the right legal entity and a route to customers.',
-          'The programme follows the official nine-module entrepreneurship syllabus and ends with a team business simulation and business-plan presentation.',
+          'The programme follows the nine-module entrepreneurship syllabus and ends with a team business simulation and business-plan presentation.',
         ],
       },
       {
@@ -295,7 +295,7 @@ export const LANDING_PAGES: LandingPage[] = [
         heading: 'How online practical training works',
         body: [
           'Online batches are live and interactive, not pre-recorded courses. Trainers demonstrate tasks on screen, learners practise on the same sample data and formats, and doubts are resolved in session.',
-          'Recorded session support is provided for revision, as listed on the official programme pages. Assignments and projects are submitted and reviewed through the student portal.',
+          'Recorded session support is provided for revision. Assignments and projects are submitted and reviewed through the student portal.',
         ],
         bullets: ['Live interactive sessions', 'Practice on real formats and tools', 'Recorded sessions for revision', 'Assignments reviewed by trainers', 'CV and interview preparation'],
       },

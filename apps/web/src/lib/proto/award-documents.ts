@@ -4,14 +4,14 @@ const img = (src: string, alt = '') => ({ src, alt, decorative: !alt, caption: '
 export const AWARD_DOCUMENTS = [
   {
     title: 'Awards & recognition panel (part 1)',
-    image: img('/assets/legacy/awards/award-doc-1.webp', 'Awards and recognitions panel from HR Remedy India’s website, part 1, listing awards with their logos and years.'),
+    image: img('/assets/legacy/awards/award-doc-1.webp', 'HR Remedy India awards and recognitions panel, part 1, listing awards with their logos and years.'),
     preview: img('/assets/legacy/awards/award-doc-1-thumb.webp'),
-    status: 'Historical awards, 2010–2024, as published on hrremedyindia.com',
+    status: 'Historical awards, 2010–2024',
   },
   {
     title: 'Awards & recognition panel (part 2)',
-    image: img('/assets/legacy/awards/award-doc-2.webp', 'Awards and recognitions panel from HR Remedy India’s website, part 2.'),
+    image: img('/assets/legacy/awards/award-doc-2.webp', 'HR Remedy India awards and recognitions panel, part 2.'),
     preview: img('/assets/legacy/awards/award-doc-2-thumb.webp'),
-    status: 'Historical awards, as published on hrremedyindia.com',
+    status: 'Historical awards',
   },
 ];

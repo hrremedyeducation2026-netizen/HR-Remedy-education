@@ -793,7 +793,7 @@ export function CertsClient({ copy: c }: { copy: PageFields }) {
   const list = useMemo(() => {
     const docs: Doc[] = [
       ...documents.filter((d) => d.image.src).map((d, i): Doc => ({ id: `aw${i + 1}`, type: 'award', title: d.title, thumb: d.preview.src || d.image.src, full: d.image.src, w: 1400, h: 1981, status: d.status, alt: d.image.alt || d.title })),
-      ...certs.filter((x) => x.mark).map((x): Doc => ({ id: x.id, type: 'registration', title: x.title, thumb: x.mark, full: x.mark, w: 400, h: 200, status: [x.publicLabel, x.missing].filter(Boolean).join('. '), alt: `${x.title} mark as shown on HR Remedy India’s website` })),
+      ...certs.filter((x) => x.mark).map((x): Doc => ({ id: x.id, type: 'registration', title: x.title, thumb: x.mark, full: x.mark, w: 400, h: 200, status: [x.publicLabel, x.missing].filter(Boolean).join('. '), alt: `${x.title} mark` })),
     ];
     return docs.filter((d) => type === 'all' || d.type === type);
   }, [type, documents, certs]);
@@ -866,7 +866,7 @@ export function CertsClient({ copy: c }: { copy: PageFields }) {
           <h3>Learner name</h3>
           <h4>Practical training programme</h4>
         </div>
-        <DemoNote>Illustrative only. The real certificate design was not published online and will be supplied by HR Remedy India.</DemoNote>
+        <DemoNote>Illustrative only. The layout of your certificate may be different.</DemoNote>
       </Modal>
     </>
   );
@@ -886,7 +886,7 @@ function CompanyDetailPanel({ c, note, onClose }: { c: Company | null; note: str
             <CompanyLogo c={c} scale={1.3} />
           </div>
           <h3 className="small" style={{ fontFamily: 'var(--font-body)', fontWeight: 600 }}>
-            Relationship shown on HR Remedy India’s website
+            Relationship with HR Remedy India
           </h3>
           <ul className="badges">
             {c.relationships.map((r) => (
@@ -895,25 +895,6 @@ function CompanyDetailPanel({ c, note, onClose }: { c: Company | null; note: str
               </li>
             ))}
           </ul>
-          {c.evidence.length > 0 && (
-            <>
-              <h3 className="small" style={{ fontFamily: 'var(--font-body)', fontWeight: 600 }}>
-                Evidence
-              </h3>
-              <ul className="small">
-                {c.evidence.map((e) => (
-                  <li key={e}>{e}</li>
-                ))}
-              </ul>
-            </>
-          )}
-          {c.notes.length > 0 && (
-            <ul className="xs muted">
-              {c.notes.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-          )}
           {note && <p className="xs muted">{note}</p>}
         </div>
       )}
@@ -1223,7 +1204,7 @@ export function ContactClient({
                 <div>
                   <h2>{d.hoursHeading}</h2>
                   <p style={{ margin: 0 }}>
-                    {contact.hours} {!contact.hoursConfirmed && <Verify>Confirm hours</Verify>}
+                    {contact.hours} {!contact.hoursConfirmed && <Verify>Call to confirm hours</Verify>}
                   </p>
                 </div>
               </div>

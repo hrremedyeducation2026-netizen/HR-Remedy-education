@@ -25,7 +25,7 @@ export async function PolicyView({ slug }: { slug: string }) {
           <p className="mt-5 flex gap-3 rounded-xl border-2 border-gold-700/40 bg-gold-300/30 p-4 text-sm text-ink">
             <IconInfo className="mt-0.5 shrink-0 text-gold-700" />
             <span>
-              <strong>Draft for review.</strong> This policy is being reviewed by HR Remedy India management. For questions, contact the training desk.
+              <strong>This policy is being updated.</strong> For the current terms, contact the training desk.
             </span>
           </p>
         )}

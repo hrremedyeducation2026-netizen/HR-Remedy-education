@@ -77,7 +77,7 @@ const FAMILY_DEFAULTS: Record<string, { delivery: string; certificate: string; m
 
 const FEE_FAQ: Faq = {
   q: 'What is the fee?',
-  a: 'The fee depends on the batch and training mode. Use “Request fee details” and the training desk will share the current fee, EMI options and what is included. Fees are not published until management approves them for the website.',
+  a: 'The fee depends on the batch and training mode. Use “Request fee details” and the training desk will share the current fee, EMI options and what is included.',
 };
 
 const DEFS: Def[] = [
@@ -94,7 +94,7 @@ const DEFS: Def[] = [
     summary: 'Learn the day-to-day work of an HR generalist by doing it: hiring, core HR administration, payroll, statutory compliance and labour law, practised on real formats.',
     intro: [
       'An HR generalist is the person managers and employees go to for almost everything: a new hire, a salary question, a PF transfer, a warning letter or an exit. This programme teaches that breadth through practice. You source candidates on job portals with Boolean search, prepare joining documentation, build salary structures and run a mock payroll in Excel from attendance to payslip.',
-      'The official syllabus is organised into five modules — recruitment, HR administration (core HR), payroll management, statutory compliances and labour laws — and is published as 100+ hours of learning. It suits freshers starting in HR, MBA HR students who want practical exposure, and professionals moving into HR from other roles.',
+      'The syllabus is organised into five modules — recruitment, HR administration (core HR), payroll management, statutory compliances and labour laws — and is published as 100+ hours of learning. It suits freshers starting in HR, MBA HR students who want practical exposure, and professionals moving into HR from other roles.',
     ],
     learn: ['Plan manpower needs and source candidates on job portals', 'Prepare pre-joining and joining documentation', 'Turn attendance and leave into payable days and a mock payroll', 'Prepare EPF and ESIC working and understand registration steps', 'Recognise the labour laws that shape daily HR work'],
     modules: [
@@ -109,8 +109,8 @@ const DEFS: Def[] = [
     projects: ['Close a hiring requirement from job description to offer', 'Run one month of payroll for a sample company'],
     suits: ['Fresh graduates who want to start in HR, with or without an MBA', 'MBA HR students who want hands-on practice', 'Working professionals moving into HR'],
     faqs: [
-      { q: 'How long is HR Generalist Practical Training?', a: 'The official programme page describes it as 100+ hours of learning. The schedule depends on whether you join a weekday or weekend batch.' },
-      { q: 'Do I need an MBA to join?', a: 'No. The official page says graduates with or without an MBA can join, as can working professionals.' },
+      { q: 'How long is HR Generalist Practical Training?', a: 'It is 100+ hours of learning. The schedule depends on whether you join a weekday or weekend batch.' },
+      { q: 'Do I need an MBA to join?', a: 'No. Graduates with or without an MBA can join, as can working professionals.' },
     ],
     duration: '100+ hours of learning',
     verification: 'source_checked',
@@ -131,7 +131,7 @@ const DEFS: Def[] = [
     summary: 'A longer, structured HR programme that moves from HR basics through recruitment, payroll and compliance to compensation, analytics, audit and business partnering.',
     intro: [
       'The PG Diploma in Human Resource Management is for graduates who want a complete, practical grounding in HR rather than a single skill. It starts with the basics of human resource management and works through the operational core — recruitment, HR administration, payroll and statutory compliance — before moving to the specialist areas that lead to senior roles.',
-      'The official syllabus lists ten modules and the programme is described as a nine-month HR diploma after graduation that includes practical learning. Because it combines the generalist foundation with several specialisations, it suits learners who want depth and a broader portfolio of HR work.',
+      'The syllabus lists ten modules and the programme is described as a nine-month HR diploma after graduation that includes practical learning. Because it combines the generalist foundation with several specialisations, it suits learners who want depth and a broader portfolio of HR work.',
     ],
     learn: ['Understand how an HR function is organised', 'Handle recruitment, core HR and payroll end to end', 'Work through PF, ESIC and the main labour laws', 'Read HR data and contribute to HR audits', 'Understand the HR business partner role'],
     modules: [
@@ -151,7 +151,7 @@ const DEFS: Def[] = [
     projects: ['An HR policy and audit review for a sample organisation'],
     suits: ['Graduates who want a complete HR qualification', 'MBA students adding practical HR depth', 'Professionals switching to HR'],
     faqs: [
-      { q: 'How long is the PG Diploma in HRM?', a: 'The official page describes it as a nine-month HR diploma after graduation, including a practical-learning component. A counsellor confirms the schedule for the current batch.' },
+      { q: 'How long is the PG Diploma in HRM?', a: 'It is a nine-month HR diploma after graduation, including a practical-learning component. A counsellor confirms the schedule for the current batch.' },
       { q: 'How is it different from HR Generalist training?', a: 'HR Generalist training focuses on the five operational modules. The PG Diploma adds compensation and benefits, HR analytics, HR audit and HR business partnering, so it takes longer.' },
     ],
     duration: '9 months (as published on the official page)',
@@ -173,7 +173,7 @@ const DEFS: Def[] = [
     summary: 'Use HR data to answer real questions about hiring, attrition and performance, and present the answer in Excel and Power BI dashboards.',
     intro: [
       'HR teams are increasingly asked to back decisions with data: why attrition rose, which sources bring the best hires, where overtime is building up. This master certification teaches the metrics and the tools to answer those questions, from defining HR metrics to publishing a dashboard managers can use.',
-      'The official syllabus has ten modules that move from an introduction to people analytics and the HR analytics value pyramid to hands-on work in Excel and Power BI. It suits HR professionals, analysts, talent managers and MBA HR graduates.',
+      'The syllabus has ten modules that move from an introduction to people analytics and the HR analytics value pyramid to hands-on work in Excel and Power BI. It suits HR professionals, analysts, talent managers and MBA HR graduates.',
     ],
     learn: ['Choose HR metrics that answer business questions', 'Clean and analyse HR data in Excel', 'Build HR dashboards in Excel', 'Connect, visualise and publish HR data in Power BI'],
     modules: [
@@ -194,7 +194,7 @@ const DEFS: Def[] = [
     suits: ['HR executives who want to move into analytics', 'MBA HR students', 'HR managers who present to leadership'],
     faqs: [
       { q: 'Do I need to know Power BI before joining?', a: 'No. Power BI is taught in the last two modules after Excel analysis and dashboards. Basic Excel familiarity helps.' },
-      { q: 'Is HR analytics training available online?', a: 'Yes. The official page lists both classroom training in Pune and online HR analytics training.' },
+      { q: 'Is HR analytics training available online?', a: 'Yes. We offer both classroom training in Pune and online HR analytics training.' },
     ],
     verification: 'source_checked',
     syllabusFromOfficial: true,
@@ -214,7 +214,7 @@ const DEFS: Def[] = [
     summary: 'Learn how HR processes, records and compliance are reviewed, and how to present findings in a clear HR audit report.',
     intro: [
       'An HR audit checks whether an organisation’s HR policies, records and compliance actually work as intended. Done well, it finds gaps in documentation, statutory compliance and process before they become disputes or penalties.',
-      'The official syllabus covers six modules: an introduction to audit, steps in conducting an HR management audit, types of HR audit, audit methodologies and tools, HR audit skills and the HR management audit report.',
+      'The syllabus covers six modules: an introduction to audit, steps in conducting an HR management audit, types of HR audit, audit methodologies and tools, HR audit skills and the HR management audit report.',
     ],
     learn: ['Plan an HR management audit step by step', 'Choose the right type of audit for the question', 'Use audit checklists, sampling and interviews', 'Write an audit report with prioritised findings'],
     modules: [
@@ -278,7 +278,7 @@ const DEFS: Def[] = [
     summary: 'Understand how pay, benefits, work-life programmes and recognition fit together into a total rewards approach that attracts and keeps people.',
     intro: [
       'Compensation and benefits specialists design what an organisation offers its people: salary bands, incentives, benefits and recognition. Their decisions affect hiring, retention and cost, so they rely on market data and clear communication.',
-      'The official syllabus follows the total rewards model across five modules: an introduction to total rewards, compensation, benefits, work-life effectiveness and recognition, and finally putting total rewards together.',
+      'The syllabus follows the total rewards model across five modules: an introduction to total rewards, compensation, benefits, work-life effectiveness and recognition, and finally putting total rewards together.',
     ],
     learn: ['Explain the total rewards model', 'Design pay structures and salary bands', 'Compare benefits and their cost', 'Build a recognition and work-life plan'],
     modules: [
@@ -310,7 +310,7 @@ const DEFS: Def[] = [
     summary: 'Learn how goals, scorecards, reviews and development plans are set up and run, and how performance links to reward and recognition.',
     intro: [
       'A performance management system turns business goals into individual expectations and gives managers a fair way to review and develop people. Weak systems create rating disputes; good ones make expectations clear.',
-      'The official syllabus covers the fundamentals of PMS, role scorecards and competencies, performance development plans, and reward and recognition.',
+      'The syllabus covers the fundamentals of PMS, role scorecards and competencies, performance development plans, and reward and recognition.',
     ],
     learn: ['Set goals, KRAs and KPIs', 'Design role scorecards and competency frameworks', 'Run review cycles and calibration', 'Link performance to development and reward'],
     modules: [
@@ -342,7 +342,7 @@ const DEFS: Def[] = [
     summary: 'Learn how HR works alongside business leaders: reading business numbers, using HR data and consulting on people decisions.',
     intro: [
       'An HR business partner sits with a business unit and helps its leaders make people decisions: where to hire, how to reduce attrition, how to organise a team. The role needs HR knowledge plus business acumen and consulting skills.',
-      'The official syllabus covers the role of the HR business partner, strategic HR metrics and analytics, employee experience, business acumen and strategy, project budgets and basic finance, consulting skills and the new normal of employee expectations.',
+      'The syllabus covers the role of the HR business partner, strategic HR metrics and analytics, employee experience, business acumen and strategy, project budgets and basic finance, consulting skills and the new normal of employee expectations.',
     ],
     learn: ['Understand the HRBP role and operating model', 'Use strategic HR metrics in business conversations', 'Read budgets and basic financial statements', 'Apply consulting skills to people problems'],
     modules: [
@@ -390,7 +390,7 @@ const DEFS: Def[] = [
     practise: ['Live cases across each specialisation'],
     projects: ['A portfolio covering analytics, audit, PMS, HRBP and rewards'],
     suits: ['HR professionals preparing for manager roles', 'Experienced HR executives who want a broad upgrade'],
-    faqs: [{ q: 'How long is the executive master programme?', a: 'The official page describes 8–10 months of practical learning.' }],
+    faqs: [{ q: 'How long is the executive master programme?', a: 'The programme has 8–10 months of practical learning.' }],
     duration: '8–10 months of practical learning',
     verification: 'source_checked',
     syllabusFromOfficial: true,
@@ -490,7 +490,7 @@ const DEFS: Def[] = [
     summary: 'Broad digital marketing training covering SEO, social media, ads, email and analytics, with AI tools used for research, content and optimisation.',
     intro: [
       'Digital marketing with AI is the flagship digital programme. It covers the full set of channels a marketing executive is expected to handle — search, social, paid ads, email, content and analytics — and shows where AI tools speed up research, copywriting and reporting.',
-      'The official programme lists live projects, live case studies, campaign simulations, prompt engineering and the right use of ChatGPT. Business owners can work on their own brand’s marketing during the training.',
+      'The programme lists live projects, live case studies, campaign simulations, prompt engineering and the right use of ChatGPT. Business owners can work on their own brand’s marketing during the training.',
     ],
     learn: ['Plan SEO, social and ad campaigns', 'Use AI tools for research and content', 'Write prompts for marketing tasks', 'Read campaign results in analytics'],
     modules: [
@@ -506,7 +506,7 @@ const DEFS: Def[] = [
     practise: ['Live projects and assignments', 'Live case studies', 'Campaign simulations', 'Business owners can run their own live marketing'],
     projects: ['A 30-day multichannel campaign plan for a local business'],
     suits: ['Students and job seekers', 'Business owners and entrepreneurs', 'Working professionals', 'People returning after a career break'],
-    faqs: [{ q: 'Is there an internship?', a: 'The official page mentions an internship opportunity. The training desk confirms in writing what is offered for your batch before you enrol.' }],
+    faqs: [{ q: 'Is there an internship?', a: 'There is an internship opportunity. The training desk confirms in writing what is offered for your batch before you enrol.' }],
     verification: 'source_checked',
     syllabusFromOfficial: true,
     official: 'ai-in-digital-marketing-courses/',
@@ -525,7 +525,7 @@ const DEFS: Def[] = [
     summary: 'Learn how websites earn visibility in search results, from keyword research and on-page work to technical fixes, links and reporting. Includes the advanced SEO track.',
     intro: [
       'Search engine optimisation is the work of making useful pages easy for search engines to find, understand and rank. SEO executives research what people search for, improve pages, fix technical issues and report on results.',
-      'The official menu lists both an SEO programme and an Advanced SEO course; this page covers both tracks. The detailed advanced outline is confirmed by the training desk.',
+      'We run both an SEO programme and an Advanced SEO course; this page covers both tracks. The detailed advanced outline is confirmed by the training desk.',
     ],
     learn: ['Research keywords and search intent', 'Optimise pages on-page and technically', 'Plan content and earn links ethically', 'Report rankings and traffic'],
     modules: [
@@ -555,7 +555,7 @@ const DEFS: Def[] = [
     desc: 'Social media marketing training: platform strategy, content calendars, community management and reporting, plus the SMM for business track. Pune or online.',
     summary: 'Plan, create and measure social media content for a brand or your own business. Includes the Social Media Marketing for Business track.',
     intro: [
-      'Social media marketers decide which platforms a brand should use, plan what to post, publish and engage, and report what worked. The official menu lists a Social Media Marketing programme and a Social Media Marketing for Business programme; this page covers both.',
+      'Social media marketers decide which platforms a brand should use, plan what to post, publish and engage, and report what worked. We run a Social Media Marketing programme and a Social Media Marketing for Business programme; this page covers both.',
       'The business track is aimed at owners who want to run their own brand’s social presence. The detailed outline is confirmed by the training desk.',
     ],
     learn: ['Choose the right platforms', 'Plan a content calendar', 'Grow and manage a community', 'Measure reach and engagement'],
@@ -720,7 +720,7 @@ const DEFS: Def[] = [
     summary: 'A structured clinical research programme covering all seven core areas, followed by a practical phase.',
     intro: [
       'The PG Diploma in Clinical Research is the broadest clinical research programme. It explains how new medicines move through clinical trials and introduces each specialist function that supports them, so learners can choose a direction with confidence.',
-      'The official syllabus lists seven modules, and the official page describes about two months of theory followed by around four months of practical training. Practical-phase arrangements are confirmed by the training desk for each batch.',
+      'The syllabus lists seven modules, and the programme has about two months of theory followed by around four months of practical training. Practical-phase arrangements are confirmed by the training desk for each batch.',
     ],
     learn: ['Explain trial phases, roles and ethics', 'Understand site monitoring and trial documents', 'Follow clinical data management and drug safety processes', 'Know how regulatory, writing and coding roles fit together'],
     modules: [
@@ -1055,7 +1055,7 @@ const DEFS: Def[] = [
     desc: 'Data analytics and visualisation training: data cleaning, SQL, Excel, Power BI and Tableau dashboards, and presenting findings. Pune or online.',
     summary: 'Clean, analyse and present data so others can understand it at a glance.',
     intro: [
-      'Data analysts answer business questions with data and present the answer clearly. The official data science pages list Python, SQL, Tableau and Power BI among the tools taught.',
+      'Data analysts answer business questions with data and present the answer clearly. Our data science programmes include Python, SQL, Tableau and Power BI among the tools taught.',
       'This programme focuses on analysis and visualisation. The detailed outline is confirmed by the training desk.',
     ],
     learn: ['Clean and prepare data', 'Query data with SQL', 'Build dashboards in Power BI and Tableau', 'Present findings clearly'],
@@ -1084,7 +1084,7 @@ const DEFS: Def[] = [
     desc: 'Machine learning training: supervised and unsupervised learning, regression, classification, clustering, ensembles and model evaluation with projects.',
     summary: 'Learn how machines learn patterns from data and how to build, evaluate and choose models.',
     intro: [
-      'Machine learning builds models that predict or group from data. The official data science curriculum covers classifiers, clustering, regression, ensemble methods and unsupervised learning.',
+      'Machine learning builds models that predict or group from data. The data science curriculum covers classifiers, clustering, regression, ensemble methods and unsupervised learning.',
       'This programme turns those topics into hands-on projects. The detailed outline is confirmed by the training desk.',
     ],
     learn: ['Apply supervised and unsupervised learning', 'Build regression and classification models', 'Evaluate and compare models', 'Avoid overfitting'],
@@ -1112,7 +1112,7 @@ const DEFS: Def[] = [
     desc: 'Artificial intelligence training: AI fundamentals, machine learning, NLP, conversational AI, reinforcement learning and responsible AI use.',
     summary: 'An overview of artificial intelligence, how it works and where it is used in real work, with its limits.',
     intro: [
-      'Artificial intelligence covers systems that learn, reason and generate. The official curriculum includes fundamentals of AI, natural language processing, text analytics and conversational AI, and reinforcement learning.',
+      'Artificial intelligence covers systems that learn, reason and generate. The curriculum includes fundamentals of AI, natural language processing, text analytics and conversational AI, and reinforcement learning.',
       'This programme gives a practical grounding in those areas. The detailed outline is confirmed by the training desk.',
     ],
     learn: ['Explain core AI ideas', 'Apply NLP and text analytics', 'Understand conversational AI', 'Recognise limits and responsible use'],
@@ -1140,7 +1140,7 @@ const DEFS: Def[] = [
     desc: 'Deep learning training: neural network basics, image and text models, training and evaluation, with practical projects. Pune or online.',
     summary: 'Learn how neural networks work and where deep learning is used for images, text and recommendations.',
     intro: [
-      'Deep learning uses layered neural networks to learn from large datasets. The official curriculum lists deep learning concepts and applications, and recommender systems.',
+      'Deep learning uses layered neural networks to learn from large datasets. The curriculum lists deep learning concepts and applications, and recommender systems.',
       'This programme moves from network basics to applied models. The detailed outline is confirmed by the training desk.',
     ],
     learn: ['Explain neural network basics', 'Train image and text models', 'Evaluate deep learning models', 'Build a recommender system'],
@@ -1168,7 +1168,7 @@ const DEFS: Def[] = [
     desc: 'Generative AI training: how generative models work, prompting, and applications in finance, marketing, coding and product management.',
     summary: 'Understand how generative AI tools create text and images, and how to use them well at work.',
     intro: [
-      'Generative AI creates text, images and code from prompts. The official curriculum covers an introduction to generative AI, generative models, prompting and creativity, and applications in finance, digital marketing, coding and product management.',
+      'Generative AI creates text, images and code from prompts. The curriculum covers an introduction to generative AI, generative models, prompting and creativity, and applications in finance, digital marketing, coding and product management.',
       'This programme is hands-on and focused on responsible use. The detailed outline is confirmed by the training desk.',
     ],
     learn: ['Explain how generative models work', 'Write effective prompts', 'Apply generative AI to business tasks', 'Use generative AI responsibly'],
@@ -1197,7 +1197,7 @@ const DEFS: Def[] = [
     summary: 'Turn a business idea into a plan you can act on, from idea assessment to registration and first customers.',
     intro: [
       'Most first-time founders struggle less with ideas than with turning them into a plan: choosing a business model, registering the right entity, understanding basic finance and finding customers.',
-      'This programme draws on the official entrepreneurship syllabus, which covers business models, idea assessment, company types (proprietorship, partnership, private limited and LLP), trademarks, funding and go-to-market strategy.',
+      'This programme draws on the entrepreneurship syllabus, which covers business models, idea assessment, company types (proprietorship, partnership, private limited and LLP), trademarks, funding and go-to-market strategy.',
     ],
     learn: ['Assess a business idea', 'Choose a business model and entity type', 'Read basic financial statements', 'Plan funding and go-to-market'],
     modules: [
@@ -1225,7 +1225,7 @@ const DEFS: Def[] = [
     summary: 'Learn the basics of pricing, costs, cash flow and steady sales growth for a small business.',
     intro: [
       'Many small businesses are busy but not profitable. Understanding pricing, costs, margins and cash flow is often the difference.',
-      'This programme focuses on the numbers and routines of a small business, drawing on the official entrepreneurship syllabus. The detailed outline is confirmed by the training desk.',
+      'This programme focuses on the numbers and routines of a small business, drawing on the entrepreneurship syllabus. The detailed outline is confirmed by the training desk.',
     ],
     learn: ['Price products and services', 'Understand costs and margins', 'Manage cash flow', 'Grow sales steadily'],
     modules: [
@@ -1252,7 +1252,7 @@ const DEFS: Def[] = [
     summary: 'The complete entrepreneurship programme: nine modules from business environment to a team business simulation and business-plan presentation.',
     intro: [
       'The Entrepreneurship Development Programme is the full entrepreneurship syllabus. It covers the business environment, accounting and finance for entrepreneurs, legal foundations, fundraising and valuation, marketing and team, operations, a team business simulation and a final business-plan presentation.',
-      'Module hours on the official syllabus add up to about 130 hours. In the simulation, the batch is split into teams that each run a company and compete.',
+      'Module hours in the syllabus add up to about 130 hours. In the simulation, the batch is split into teams that each run a company and compete.',
     ],
     learn: ['Understand the business environment', 'Read and use financial statements', 'Plan funding and valuation', 'Run a company in a simulation', 'Present a business plan'],
     modules: [
@@ -1328,7 +1328,7 @@ const DEFS: Def[] = [
 ];
 
 function missingInfo(d: Def): string[] {
-  const m = ['Fee (not published on official site)', 'Upcoming batch dates', 'Trainer profiles'];
+  const m = ['Fee (shared by a counsellor)', 'Upcoming batch dates', 'Trainer profiles'];
   if (!d.duration) m.push('Duration');
   if (!d.syllabusFromOfficial && d.verification !== 'source_checked') m.push('Programme-specific syllabus (indicative outline pending trainer confirmation)');
   return m;

@@ -225,7 +225,7 @@ const people = shared('shared-people', 'Leadership, history and recognition note
     codeNote: 'Awards, certifications and student photos are edited in their own lists in the Content library.',
     fields: [
       area('awardsNote', 'Note under the awards', RECOGNITION_COPY.awardsNote, 300),
-      items('panels', 'Original award panels', 'panel', [image('image', 'Image', '')], RECOGNITION_COPY.panels, 8),
+      items('panels', 'Award panels', 'panel', [image('image', 'Image', '')], RECOGNITION_COPY.panels, 8),
       area('certNote', 'Note under the certification marks', RECOGNITION_COPY.certNote, 400),
       area('studentsNote', 'Note under the student photos', RECOGNITION_COPY.studentsNote, 400),
     ],
@@ -354,7 +354,7 @@ const training = shared('shared-training', 'Programme and category page wording'
     fields: labels([
       ['counsellor', 'Main button', 'Talk to a Counsellor', 40],
       ['syllabus', 'Second button', 'Request syllabus & fees', 40],
-      ['outlineNote', 'Note on programmes with an unconfirmed syllabus', 'The current website lists this programme by title. The outline below is a summary; a counsellor will confirm the latest syllabus and batch schedule.', 400],
+      ['outlineNote', 'Note on programmes with an unconfirmed syllabus', 'The outline below is a summary; a counsellor will confirm the latest syllabus and batch schedule.', 400],
       ['navOverview', 'Page menu: overview', 'Overview', 30],
       ['navCurriculum', 'Page menu: curriculum', 'Curriculum', 30],
       ['navSkills', 'Page menu: skills', 'Skills & practice', 30],

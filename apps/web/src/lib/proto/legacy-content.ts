@@ -15,7 +15,7 @@ export const AWARD_AREAS = [
 ] as const;
 
 export interface Milestone { year: number; title: string; text: string; source: string; status: 'verified' | 'source' | 'confirm' }
-export const HISTORY = HIST as { graphic: string; graphicSource: string; founder: { name: string; role: string; photo: string; summary: string; source: string; note: string }; milestones: Milestone[] };
+export const HISTORY = HIST as { graphic: string; graphicSource: string; founder: { name: string; role: string; photo: string; summary: string; source: string }; milestones: Milestone[] };
 
 export const CERTIFICATIONS = CERTS as { id: string; title: string; mark: string; originalUrl: string; shownOn: string; status: string; publicLabel: string; missing: string }[];
-export const STUDENT_SUCCESS = STUDENTS as { id: string; name: string; photo: string; w: number; h: number; source: string; note: string }[];
+export const STUDENT_SUCCESS = STUDENTS as { id: string; name: string; photo: string; w: number; h: number; source: string }[];

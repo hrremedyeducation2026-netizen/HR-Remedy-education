@@ -43,9 +43,9 @@ export const CATEGORIES: TrainingCategory[] = [
       secondaryKeywords: ['online hr training in india', 'hr courses with placement assistance'],
     },
     faqs: [
-      { q: 'Do I need an MBA in HR to join practical HR training?', a: 'No. The official programme pages state that graduates with or without an MBA can join, as can working professionals moving into HR.' },
+      { q: 'Do I need an MBA in HR to join practical HR training?', a: 'No. Graduates with or without an MBA can join, as can working professionals moving into HR.' },
       { q: 'Which HR programme should a fresher start with?', a: 'Most freshers start with HR Generalist Practical Training because it covers recruitment, core HR, payroll, statutory compliance and labour law basics. Specialisations such as HR analytics or payroll can follow.' },
-      { q: 'Is there a weekend batch?', a: 'Weekend batches for working professionals are listed on the official site. A counsellor confirms which weekday and weekend batches are open.' },
+      { q: 'Is there a weekend batch?', a: 'Weekend batches for working professionals are offered. A counsellor confirms which weekday and weekend batches are open.' },
       ...COMMON_FAQS,
     ],
   },
@@ -80,7 +80,7 @@ export const CATEGORIES: TrainingCategory[] = [
     },
     faqs: [
       { q: 'Do I need a technical background for digital marketing?', a: 'No. The training starts from the basics. Comfort with a computer, the internet and spreadsheets is enough to begin.' },
-      { q: 'Can business owners join?', a: 'Yes. The official programme page lists business owners as a key audience, and they can work on their own brand during the programme.' },
+      { q: 'Can business owners join?', a: 'Yes. Business owners are a key audience, and they can work on their own brand during the programme.' },
       ...COMMON_FAQS,
     ],
   },
@@ -91,7 +91,7 @@ export const CATEGORIES: TrainingCategory[] = [
     shortName: 'Clinical Research',
     intro: 'Clinical trials, data management, drug safety, medical coding, regulatory affairs and medical writing, explained in the order a medicine reaches patients.',
     description:
-      'Clinical research training covers how new medicines are tested on people safely and ethically, and the specialist jobs that support that work. The official programme combines classroom or online theory with a practical phase, and covers seven areas: introduction to clinical research, trial monitoring, clinical data management, pharmacovigilance, regulatory affairs, medical writing and medical coding. Each specialisation also runs as a focused programme.',
+      'Clinical research training covers how new medicines are tested on people safely and ethically, and the specialist jobs that support that work. The programme combines classroom or online theory with a practical phase, and covers seven areas: introduction to clinical research, trial monitoring, clinical data management, pharmacovigilance, regulatory affairs, medical writing and medical coding. Each specialisation also runs as a focused programme.',
     eligibility: 'Usually life-science, pharmacy, nursing, medical and allied-health graduates. Employer requirements vary by role, so a counsellor confirms eligibility.',
     methods: ['Classroom training in Pune', 'Live online sessions', 'Case-based learning on study documents', 'Practical phase (details confirmed by the training desk)'],
     careers: [
@@ -115,7 +115,7 @@ export const CATEGORIES: TrainingCategory[] = [
     },
     faqs: [
       { q: 'Who usually joins clinical research training?', a: 'Pharmacy, life-science, nursing, medical and allied-health graduates. Some roles, such as medical coding, also accept other science graduates; employers set their own requirements.' },
-      { q: 'Is there a practical phase?', a: 'The official programme page describes a theory phase followed by a practical phase. The training desk confirms the current arrangement for each batch before you enrol.' },
+      { q: 'Is there a practical phase?', a: 'The programme has a theory phase followed by a practical phase. The training desk confirms the current arrangement for each batch before you enrol.' },
       ...COMMON_FAQS,
     ],
   },
@@ -160,7 +160,7 @@ export const CATEGORIES: TrainingCategory[] = [
     shortName: 'Data Science & AI',
     intro: 'Python, data analytics, machine learning, deep learning and generative AI, practised on projects with real datasets.',
     description:
-      'Data science training moves from Python and data preparation through analytics and visualisation to machine learning, deep learning and generative AI. The official curriculum lists 27 topics, from data-analytics thinking and data mining to recommender systems and applications of generative AI. Learners build projects such as predictive models, sentiment analysis and data-cleaning pipelines to show employers.',
+      'Data science training moves from Python and data preparation through analytics and visualisation to machine learning, deep learning and generative AI. The curriculum lists 27 topics, from data-analytics thinking and data mining to recommender systems and applications of generative AI. Learners build projects such as predictive models, sentiment analysis and data-cleaning pipelines to show employers.',
     eligibility: 'Graduates in engineering, science, commerce, mathematics or statistics, and working professionals. Comfort with numbers helps; programming is taught from the start.',
     methods: ['Classroom training in Pune', 'Live online sessions', 'Projects on real datasets', 'Notebook-based practice'],
     careers: [
@@ -183,7 +183,7 @@ export const CATEGORIES: TrainingCategory[] = [
       secondaryKeywords: ['data science course', 'data science course online', 'data science certification'],
     },
     faqs: [
-      { q: 'How long does data science training take?', a: 'The official data science pages describe a duration of 3 to 6 months, depending on the programme and pace. A counsellor confirms the duration for your batch.' },
+      { q: 'How long does data science training take?', a: 'Our data science programmes have a duration of 3 to 6 months, depending on the programme and pace. A counsellor confirms the duration for your batch.' },
       { q: 'Do I need to know programming?', a: 'No. Python is taught from the basics. Comfort with numbers and logical thinking helps.' },
       ...COMMON_FAQS,
     ],
@@ -195,7 +195,7 @@ export const CATEGORIES: TrainingCategory[] = [
     shortName: 'Entrepreneurship',
     intro: 'Turn an idea into a business plan: business models, finance, legal setup, funding, marketing, operations and a business simulation.',
     description:
-      'The Entrepreneurship Development Programme is organised into nine modules totalling around 130 hours on the official syllabus: an overview of entrepreneurship, the business environment, accounting and finance for entrepreneurs, building a legal foundation, fundraising and valuation, marketing strategy and team, operations, an entrepreneurship simulation in which teams run competing companies, and a final business-plan presentation.',
+      'The Entrepreneurship Development Programme is organised into nine modules totalling around 130 hours in the syllabus: an overview of entrepreneurship, the business environment, accounting and finance for entrepreneurs, building a legal foundation, fundraising and valuation, marketing strategy and team, operations, an entrepreneurship simulation in which teams run competing companies, and a final business-plan presentation.',
     eligibility: 'Aspiring founders, small-business owners, family-business successors, students and professionals planning a venture.',
     methods: ['Classroom training in Pune', 'Live online sessions', 'Business simulation in teams', 'Business plan presentation'],
     careers: [
@@ -218,7 +218,7 @@ export const CATEGORIES: TrainingCategory[] = [
     },
     faqs: [
       { q: 'Do I need a business idea before joining?', a: 'No. The first modules cover idea identification and assessment, so you can join with an idea or to find one.' },
-      { q: 'What is the business simulation?', a: 'According to the official syllabus, the batch is divided into teams and each team runs a company, competing against the others. It takes about 20 hours.' },
+      { q: 'What is the business simulation?', a: 'In the syllabus, the batch is divided into teams and each team runs a company, competing against the others. It takes about 20 hours.' },
       ...COMMON_FAQS,
     ],
   },
@@ -244,7 +244,7 @@ function proposedFamilies(): TrainingCategory[] {
     name,
     shortName,
     intro,
-    description: `${intro} This training area appeared in the approved prototype but is not yet listed on the official HR Remedy India training menu. It stays unpublished until management confirms trainers, syllabus and availability.`,
+    description: `${intro} This training area is proposed and stays unpublished until management confirms trainers, syllabus and availability.`,
     eligibility: 'To be confirmed by management.',
     methods: [],
     careers: [],

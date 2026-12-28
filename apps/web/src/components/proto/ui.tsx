@@ -79,7 +79,7 @@ export function DemoNote({ children }: { children: ReactNode }) {
 
 export function Verify({ children = 'To be verified' }: { children?: ReactNode }) {
   return (
-    <span className="badge badge-verify" title="This detail could not be verified from the original website">
+    <span className="badge badge-verify" title="Please confirm this detail with our counsellors">
       {children}
     </span>
   );

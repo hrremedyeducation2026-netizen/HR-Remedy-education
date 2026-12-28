@@ -1,6 +1,6 @@
 /**
  * Policy pages. DRAFTS prepared for management and legal review — they are rendered with a visible
- * "draft for review" notice and `noindex` until `reviewed` is set true by an administrator in the CMS.
+ * "being updated" notice and `noindex` until `reviewed` is set true by an administrator in the CMS.
  */
 export interface PolicyPage {
   slug: string;
@@ -77,7 +77,7 @@ export const POLICIES: PolicyPage[] = [
     description: 'When and how training fees paid to HR Remedy India Education can be refunded.',
     reviewed: false,
     sections: [
-      { heading: 'Draft notice', paragraphs: ['The refund terms below are a draft structure. Management must confirm the actual refund windows and deductions before this page is published.'] },
+      { heading: 'Refund periods and deductions', paragraphs: ['Ask the training desk for the refund periods and deductions that apply to your enrolment before you pay.'] },
       { heading: 'Requesting a refund', paragraphs: ['Write to ' + CONTACT + ' with your enrolment details. Refund requests are acknowledged and reviewed by the finance team.'] },
       { heading: 'Processing', paragraphs: ['Approved refunds are returned to the original payment method. Refund status is visible in your student dashboard.'] },
     ],
@@ -88,7 +88,7 @@ export const POLICIES: PolicyPage[] = [
     description: 'How to cancel or transfer an enrolment, and what happens if a batch is rescheduled.',
     reviewed: false,
     sections: [
-      { heading: 'Draft notice', paragraphs: ['Cancellation and transfer windows must be confirmed by management before this page is published.'] },
+      { heading: 'Cancellation and transfer periods', paragraphs: ['Ask the training desk for the cancellation and transfer periods that apply to your batch before you enrol.'] },
       { heading: 'Learner cancellation or transfer', paragraphs: ['Contact the training desk to cancel or move to another batch. Eligibility for refund follows the Refund Policy.'] },
       { heading: 'Batch changes', paragraphs: ['If a batch is rescheduled or cancelled by HR Remedy India, you will be offered another batch or a refund according to the Refund Policy.'] },
     ],
@@ -100,7 +100,7 @@ export const POLICIES: PolicyPage[] = [
     reviewed: false,
     sections: [
       { heading: 'Raise a concern', paragraphs: ['Email ' + CONTACT + ' with “Grievance” in the subject, your name, contact details and a description of the issue.'] },
-      { heading: 'Grievance officer', paragraphs: ['Name and contact details of the grievance officer to be confirmed by management.'] },
+      { heading: 'Grievance officer', paragraphs: ['Contact the training desk for the name and contact details of the grievance officer.'] },
       { heading: 'Response', paragraphs: ['We acknowledge grievances and aim to resolve them promptly. You will receive updates by email.'] },
     ],
   },
