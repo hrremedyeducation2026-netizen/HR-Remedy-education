@@ -53,13 +53,13 @@ test('homepage statistics: four cards, each readable once by a screen reader', a
   await page.goto('/');
   const cards = page.locator('.lstats > div');
   await expect(cards).toHaveCount(4);
-  // The founding year is plain text: no count-up from zero, no second copy, no thousands separator.
-  await expect(cards.first().locator('dt')).toHaveText('Founded in Pune');
-  await expect(cards.first().locator('.lstat-n')).toHaveText('2007');
-  // Figures without evidence are not shown (owner, 28 December 2026).
-  await expect(page.locator('.lstats')).not.toContainText(/lakh|100\s*\+|years of operation/i);
-  await expect(page.locator('main')).not.toContainText(/\d+\+ years/i);
-  for (const c of (await cards.all()).slice(1)) {
+  // Protected by the owner (CLAUDE.md, "Protected homepage"): figures, headings and descriptions change only with permission.
+  // The first figure counts 2007 as year one, so it goes up by one each January.
+  const years = new Date().getUTCFullYear() - 2006;
+  await expect(cards.locator('dt')).toHaveText(['Years of Operation', 'Students Trained', 'Organisations Where Learners Have Worked', 'Training Programmes']);
+  await expect(cards.locator('.sr-only')).toHaveText([String(years), '2.5 Lakh', '1 Lakh', '100+']);
+  await expect(cards.locator('.lstat-note')).toHaveText([/^In our \d+(st|nd|rd|th) year of operations\.$/, '', '', 'Across 6 training areas']);
+  for (const c of await cards.all()) {
     await expect(c.locator('dt')).not.toBeEmpty();
     await expect(c.locator('.cu')).toHaveAttribute('aria-hidden', 'true');
     await expect(c.locator('.sr-only')).not.toBeEmpty();

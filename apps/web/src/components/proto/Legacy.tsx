@@ -106,7 +106,7 @@ export function CountUp({
 type StatsState = 'static' | 'armed' | 'in' | 'in-quick';
 
 /**
- * The green-and-gold statistics cards (values from lib/proto/stats.ts).
+ * The five green-and-gold statistics cards (values from lib/proto/stats.ts).
  * Entrance (motion allowed, once per visit): cards rise in turn, each gold divider grows left to right,
  * numbers count up from zero, notes settle. Already on screen at load: counters and dividers only.
  */
@@ -160,23 +160,17 @@ export function LegacyStatistics({ programmeCount = 42, categoryCount = 6, id = 
         <div key={x.id} style={{ ['--i' as string]: i }}>
           <dt>{x.label}</dt>
           <dd className="lstat-n" data-claim={x.id}>
-            {x.prefix && !x.year ? <span aria-hidden="true">{x.prefix}</span> : null}
+            {x.prefix ? <span aria-hidden="true">{x.prefix}</span> : null}
             {/* A word unit (Lakh) is set smaller beside the figure so long values fit the card; symbols (+) stay inline. */}
-            {x.year ? (
-              x.value
-            ) : (
-              <>
-                <CountUp value={x.value} suffix={/[a-z]/i.test(x.suffix) ? '' : x.suffix} group run={counting} delay={state === 'in' ? 0.15 + i * 0.1 : i * 0.08} />
-                {/[a-z]/i.test(x.suffix) ? <span className="lstat-unit" aria-hidden="true">{x.suffix.trim()}</span> : null}
-                <span className="sr-only">
-                  {x.prefix}
-                  {x.value.toLocaleString('en-IN')}
-                  {x.suffix}
-                </span>
-              </>
-            )}
+            <CountUp value={x.value} suffix={/[a-z]/i.test(x.suffix) ? '' : x.suffix} group run={counting} delay={state === 'in' ? 0.15 + i * 0.1 : i * 0.08} />
+            {/[a-z]/i.test(x.suffix) ? <span className="lstat-unit" aria-hidden="true">{x.suffix.trim()}</span> : null}
+            <span className="sr-only">
+              {x.prefix}
+              {x.value.toLocaleString('en-IN')}
+              {x.suffix}
+            </span>
           </dd>
-          {x.note ? <dd className="lstat-note">{x.note}</dd> : null}
+          <dd className="lstat-note">{x.note}</dd>
         </div>
       ))}
     </dl>
