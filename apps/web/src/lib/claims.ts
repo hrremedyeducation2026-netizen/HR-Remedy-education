@@ -5,7 +5,7 @@ import type { ClaimOverride } from '@/lib/proto/stats';
 
 /**
  * The figures management approved in December 2026 (supabase/migrations/20261222000100_homepage_statistics_v2.sql).
- * Shown when the site runs without the CMS or cannot read it, so the cards never change to other numbers.
+ * Shown when the site runs without the CMS, cannot read it or finds no record for a card, so the cards never change to other numbers.
  */
 export const APPROVED_CLAIMS: ClaimOverride[] = [
   { slug: 'years', mode: 'computed', sortOrder: 0 },
@@ -15,13 +15,9 @@ export const APPROVED_CLAIMS: ClaimOverride[] = [
   { slug: 'programmes', mode: 'manual', value: '100', suffix: '+', verification: 'management', sortOrder: 4 },
 ];
 
-/**
- * Published claims (CMS kind "metric") for the statistics cards. If staff emptied the register, returns null and the
- * computed defaults are shown.
- */
-export async function getClaims(): Promise<ClaimOverride[] | null> {
+/** Published claims (CMS kind "metric") for the statistics cards, with the approved figure for a card that has no record. */
+export async function getClaims(): Promise<ClaimOverride[]> {
   const rows = (await fromCms()) ? await listEntries('metric') : null;
-  if (!rows) return APPROVED_CLAIMS;
-  if (!rows.length) return null;
-  return rows.map((r) => ({ ...(r.data as Omit<ClaimOverride, 'slug'>), slug: r.slug, sortOrder: (r.data as { sortOrder?: number }).sortOrder ?? r.sortOrder }));
+  const published: ClaimOverride[] = (rows ?? []).map((r) => ({ ...(r.data as Omit<ClaimOverride, 'slug'>), slug: r.slug, sortOrder: (r.data as { sortOrder?: number }).sortOrder ?? r.sortOrder }));
+  return [...APPROVED_CLAIMS.filter((a) => !published.some((c) => c.slug === a.slug)), ...published];
 }

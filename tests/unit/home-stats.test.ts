@@ -1,20 +1,24 @@
 import { describe, expect, it } from 'vitest';
-import { highlightStats, ordinal, type ClaimOverride } from '../../apps/web/src/lib/proto/stats';
+import { highlightStats, ordinal, shownSuffix, type ClaimOverride } from '../../apps/web/src/lib/proto/stats';
 
 describe('homepage statistics', () => {
   const stats = highlightStats({ programmeCount: 42, categoryCount: 6, now: new Date('2026-12-14T00:00:00Z') });
 
   it('without CMS figures shows only computed cards: students and hours wait for a supplied figure', () => {
-    expect(stats.map((s) => `${s.value}${s.suffix}`)).toEqual(['20', '106', '42']);
+    expect(stats.map((s) => `${s.value}${s.suffix}`)).toEqual(['20+', '106+', '42+']);
     expect(stats.map((s) => s.label)).toEqual(['Years of Operation', 'Organisations Where Learners Have Worked', 'Training Programmes']);
     expect(stats[0].note).toBe('In our 20th year of operations.');
     expect(stats.some((s) => s.id === 'students' || s.id === 'hours')).toBe(false);
   });
 
-  it('rolls the years figure and its wording forward from the 2007 founding year', () => {
+  it('keeps the approved 20+ and counts only its note on from the 2007 founding year', () => {
     const next = highlightStats({ programmeCount: 42, categoryCount: 6, now: new Date('2027-06-01T00:00:00Z') })[0];
-    expect(next.value).toBe(21);
+    expect(`${next.value}${next.suffix}`).toBe('20+');
     expect(next.note).toBe('In our 21st year of operations.');
+  });
+
+  it('ends every figure in a plus and writes lakh as L', () => {
+    expect(['', '+', ' Lakh', ' lakhs', ' Lakh+', 'L', 'L+'].map(shownSuffix)).toEqual(['+', '+', 'L+', 'L+', 'L+', 'L+', 'L+']);
   });
 
   it('writes ordinals correctly', () => {
@@ -32,8 +36,8 @@ describe('approved homepage figures (December 2026)', () => {
   ];
   const out = highlightStats({ programmeCount: 42, categoryCount: 6, now: new Date('2026-12-22T00:00:00Z'), claims });
 
-  it('shows 20, 2.5 Lakh, 1 Lakh and 100+ in order, with the hours card hidden', () => {
-    expect(out.map((s) => `${s.value}${s.suffix}`)).toEqual(['20', '2.5 Lakh', '1 Lakh', '100+']);
+  it('shows 20+, 2.5L+, 1L+ and 100+ in order, with the hours card hidden', () => {
+    expect(out.map((s) => `${s.value}${s.suffix}`)).toEqual(['20+', '2.5L+', '1L+', '100+']);
     expect(out.map((s) => s.label)).toEqual(['Years of Operation', 'Students Trained', 'Organisations Where Learners Have Worked', 'Training Programmes']);
     expect(out[0].note).toBe('In our 20th year of operations.');
   });

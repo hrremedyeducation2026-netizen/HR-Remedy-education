@@ -5,7 +5,8 @@ import SHOW from './data/companies-showcase.json';
  * Homepage statistics (the five green-and-gold cards below the hero). Single source of truth.
  *
  * Every number is derived from verified data, never typed in by hand:
- * - years: year of operation (founding year 2007 counts as year one, see yearsOfHeritage). Rolls over each January.
+ * The owner approved the four cards on 2026-12-28 and they are protected (CLAUDE.md): 20+, 2.5L+, 1L+ and 100+.
+ * - years: fixed at 20 by that approval. Only its note counts on (founding year 2007 is year one, see yearsOfHeritage).
  * - students: learners trained. No computed source exists, so the card is hidden until the CMS supplies a figure.
  * - alumni employers: count from the company-website showcase (scripts/legacy/build_companies.py).
  * - hours: pending until management supplies the training-hours source figure; hidden, never invented.
@@ -75,6 +76,11 @@ export function applyClaims(stats: HighlightStat[], claims: ClaimOverride[] | nu
     .map(({ order: _o, ...s }) => s);
 }
 
+/** Card suffix: " Lakh" becomes "L+", and every figure ends in "+". */
+export const shownSuffix = (s: string) => `${s.replace(/\s*\blakhs?\b/i, 'L').replace(/\+/g, '').trim()}+`;
+/** The CMS record of this card still holds the longer heading of before the approval. */
+const shownLabel = (l: string) => (l === 'Students trained for successful careers' ? 'Students Trained' : l);
+
 export function highlightStats({
   programmeCount,
   categoryCount,
@@ -86,14 +92,16 @@ export function highlightStats({
   now?: Date;
   claims?: ClaimOverride[] | null;
 }): (HighlightStat & { prefix?: string })[] {
-  return applyClaims(computedStats({ programmeCount, categoryCount, now }), claims).filter((s) => !s.pending);
+  return applyClaims(computedStats({ programmeCount, categoryCount, now }), claims)
+    .filter((s) => !s.pending)
+    .map((s) => ({ ...s, suffix: shownSuffix(s.suffix), label: shownLabel(s.label) }));
 }
 
 function computedStats({ programmeCount, categoryCount, now }: { programmeCount: number; categoryCount: number; now: Date }): HighlightStat[] {
   const counts = (SHOW as { counts: { alumni: number } }).counts;
   const years = yearsOfHeritage(now);
   return [
-    { id: 'years', value: years, suffix: '', label: 'Years of Operation', note: `In our ${ordinal(years)} year of operations.` },
+    { id: 'years', value: 20, suffix: '', label: 'Years of Operation', note: `In our ${ordinal(years)} year of operations.` },
     { id: 'students', value: 0, suffix: '', label: 'Students Trained', note: '', pending: true },
     { id: 'alumni', value: counts.alumni, suffix: '', label: 'Organisations Where Learners Have Worked', note: '' },
     { id: 'hours', value: 0, suffix: '', label: 'Hours of Training Delivered', note: '', pending: true },

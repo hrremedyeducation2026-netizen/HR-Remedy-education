@@ -161,13 +161,13 @@ export function LegacyStatistics({ programmeCount = 42, categoryCount = 6, id = 
           <dt>{x.label}</dt>
           <dd className="lstat-n" data-claim={x.id}>
             {x.prefix ? <span aria-hidden="true">{x.prefix}</span> : null}
-            {/* A word unit (Lakh) is set smaller beside the figure so long values fit the card; symbols (+) stay inline. */}
-            <CountUp value={x.value} suffix={/[a-z]/i.test(x.suffix) ? '' : x.suffix} group run={counting} delay={state === 'in' ? 0.15 + i * 0.1 : i * 0.08} />
-            {/[a-z]/i.test(x.suffix) ? <span className="lstat-unit" aria-hidden="true">{x.suffix.trim()}</span> : null}
+            {/* "+" and "L+" stay inline at the size of the figure; a word unit is set smaller so long values fit the card. */}
+            <CountUp value={x.value} suffix={/[a-z]{2}/i.test(x.suffix) ? '' : x.suffix} group run={counting} delay={state === 'in' ? 0.15 + i * 0.1 : i * 0.08} />
+            {/[a-z]{2}/i.test(x.suffix) ? <span className="lstat-unit" aria-hidden="true">{x.suffix.trim()}</span> : null}
             <span className="sr-only">
               {x.prefix}
               {x.value.toLocaleString('en-IN')}
-              {x.suffix}
+              {x.suffix.replace(/^L(?=\+)/, ' lakh').replace('+', ' plus')}
             </span>
           </dd>
           <dd className="lstat-note">{x.note}</dd>
