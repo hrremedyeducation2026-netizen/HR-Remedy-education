@@ -81,7 +81,7 @@ const HR_PAGES: LandingPage[] = [
     programmes: ['generalist', 'pg-diploma-hrm', 'payroll', 'audit', 'hr-business-partner', 'advanced-hr-practices'],
     sections: [
       s('Starting out', 'HR Generalist training covers recruitment, core HR, payroll, compliance and labour law in 100+ hours of learning. It gives you enough range to apply for HR executive and recruiter roles.'),
-      s('Qualifying fully', 'The PG Diploma in Human Resource Management runs for 9 months, as published. It contains the generalist modules and adds strategic HR, HR business partnering, analytics, performance management and AI in HR.'),
+      s('Qualifying fully', 'The PG Diploma in Human Resource Management runs for 9 months. It contains the generalist modules and adds strategic HR, HR business partnering, analytics, performance management and AI in HR.'),
       s('Specialising while you work', 'Master certifications each take one HR function further.', ['Advanced Payroll Management', 'HR Analytics', 'HR Audit', 'Compensation and Benefits', 'Performance Management System', 'HR Business Partner']),
       s('Preparing to lead', 'The Executive Master Certification in Advanced HR Practices is published as 8 to 10 months of practical learning. It suits HR professionals with about 3 to 8 years of experience.'),
       s('Before you choose', ['Write down the job title you want next and compare its duties with the module list on each course page. If two courses fit, ask a counsellor which one repeats less of what you already know.', FEES]),

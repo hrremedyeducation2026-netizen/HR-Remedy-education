@@ -80,7 +80,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
       },
       {
         heading: 'Duration, mode and certificate',
-        body: ['About 2 months of theory followed by about 4 months of practical training, as published. ' + MODE, CERT, COUNSEL],
+        body: ['About 2 months of theory followed by about 4 months of practical training. ' + MODE, CERT, COUNSEL],
       },
       {
         heading: 'Careers after the PG diploma',

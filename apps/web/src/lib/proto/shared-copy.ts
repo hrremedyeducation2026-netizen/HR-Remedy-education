@@ -107,9 +107,9 @@ export const FOUNDER_COPY = {
   summary: F.summary,
   growth:
     'Under his leadership, HR Remedy India has grown since 2007 from an HR consulting and recruitment firm in Pune into a company that also trains students and professionals in the practical work it does every day.',
-  visionLabel: 'Company vision, as condensed from the original About page',
+  visionLabel: 'Our vision',
   vision: 'To emerge as a global leader in HR consulting, training and outsourcing, renowned for innovation and excellence.',
-  note: `${F.note} An approved personal leadership message has not been supplied, so none is shown.`,
+  note: '',
   shortButton: 'About our leadership',
   button: 'Read our story',
 };
@@ -120,10 +120,10 @@ export const DIRECTOR_COPY = {
   role: 'Director of Training Business',
   intro: 'Responsible for the training business of HR Remedy India Education, with a focus on:',
   areas: ['Training strategy', 'Practical training development', 'Training quality', 'Industry expert coordination', 'Student development', 'Career readiness', 'Learning methodology'],
-  note: 'Full name, approved photograph and the exact scope of responsibilities are awaiting management confirmation.',
+  note: '',
   photo: img(''),
   initial: 'S',
-  photoNote: 'Photograph to be supplied',
+  photoNote: '',
 };
 export const MILESTONES_COPY = {
   items: HISTORY.milestones.map((m) => ({ year: String(m.year), title: m.title, text: m.text, source: m.source, confirm: m.status === 'confirm' })),
@@ -135,7 +135,7 @@ export const RECOGNITION_COPY = {
     image: img(src, `Awards panel ${i + 1} from HR Remedy India’s website, listing ${i === 0 ? 'awards 1 to 12' : 'awards 13 to 24'} shown in the list on this page.`),
   })),
   certNote:
-    'These marks appear on the current website. A mark alone does not prove certification, so certificate numbers, issuers and validity dates must be supplied before these are shown as confirmed.',
+    'Certificate numbers, issuers and validity dates will be added here. Ask us if you need them now.',
   studentsNote:
     'Students named and pictured on HR Remedy India’s testimonials page. Their training area, role and employer were not stated in text, so none are shown here.',
 };

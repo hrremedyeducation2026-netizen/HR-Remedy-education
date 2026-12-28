@@ -339,7 +339,7 @@ export function TrainingDirector({ headingLevel = 2, short }: { headingLevel?: 2
         ) : (
           <div className="lead2-ph" aria-hidden="true">
             <span>{D.initial}</span>
-            <small>{D.photoNote}</small>
+            {D.photoNote && <small>{D.photoNote}</small>}
           </div>
         )}
       </div>

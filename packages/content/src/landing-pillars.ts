@@ -36,7 +36,7 @@ export const PILLAR_PAGES: LandingPage[] = [
         body: [
           'HR practical training is an HR course built around tasks, not slides. Instead of only reading about recruitment or payroll, you do the job on the same formats, portals and spreadsheets that HR teams use every day, and a trainer who has done that work reviews it.',
           'That is the difference between a practical HR training course and a theory-only HR course. Employers hiring HR executives, recruiters and payroll executives look for people who can start contributing in the first weeks, which is what practical HR training is designed to prepare you for.',
-          'HR Remedy India has taught practical HR training in Pune since 2007. The programmes below are the ones published on the official programme pages; a counsellor confirms current batches, timings and fees.',
+          'HR Remedy India has taught practical HR training in Pune since 2007. The programmes below are the ones we run; a counsellor confirms current batches, timings and fees.',
         ],
       },
       {
@@ -51,7 +51,7 @@ export const PILLAR_PAGES: LandingPage[] = [
       },
       {
         heading: 'What you learn in HR practical training: the HR Generalist modules',
-        body: ['HR Generalist Practical Training covers five working areas of a core HR role. The topics below are from the official programme brochure.'],
+        body: ['HR Generalist Practical Training covers five working areas of a core HR role. The topics below are from the programme brochure.'],
         bullets: [
           'Recruitment and selection (20 hours): recruitment lifecycle, manpower planning and requisitions, job descriptions and competencies, candidate sourcing and Boolean search, resume screening and shortlisting, interview coordination, campus and bulk recruitment, offers and reference checks, applicant tracking system (ATS) and recruitment reporting.',
           'HR operations, HR administration and core HR (22 hours): joining, onboarding and induction, employee master data and files, HR letters and documentation, attendance, leave and shift administration, grievance recording, probation and confirmation, training needs analysis, HR policies and SOPs, resignation and exit management.',
@@ -62,7 +62,7 @@ export const PILLAR_PAGES: LandingPage[] = [
       },
       {
         heading: 'Advanced HR practical training: what the PG Diploma in HRM adds',
-        body: ['The PG Diploma in Human Resource Management (9 months, as published on the official programme page) includes the HR Generalist modules and adds five advanced modules.'],
+        body: ['The PG Diploma in Human Resource Management (9 months) includes the HR Generalist modules and adds five advanced modules.'],
         bullets: [
           'Strategic Human Resource Management (8 hours): how HR supports business goals, workforce planning and HR metrics.',
           'HR Business Partner, advanced (16 hours): the HRBP operating model, workforce and manpower budgeting, talent management, succession planning, organisational development, retention and HRBP scorecards.',
@@ -92,7 +92,7 @@ export const PILLAR_PAGES: LandingPage[] = [
       {
         heading: 'Who can join HR practical training',
         body: [
-          'The official programme pages state that graduates with or without an MBA can join, as can working professionals moving into or up within HR. You do not need prior HR experience for HR Generalist Practical Training.',
+          'Graduates with or without an MBA can join, as can working professionals moving into or up within HR. You do not need prior HR experience for HR Generalist Practical Training.',
           'Typical learners are final-year students and fresh graduates, career switchers from sales, operations or IT, and HR executives who want to add payroll, analytics or HRBP skills.',
         ],
       },
@@ -141,7 +141,7 @@ export const PILLAR_PAGES: LandingPage[] = [
         body: [
           'Clinical research is the work of testing whether new medicines, devices and treatments are safe and effective in people. Clinical research practical training teaches the roles that make a trial run: the people who monitor sites, manage the data, track drug safety, prepare regulatory submissions and write the documents.',
           'In a practical clinical research course you work on the documents, case forms and coding systems those teams use, rather than only learning the definitions.',
-          'HR Remedy India teaches clinical research in Pune and online. The programme below is the one published on the official programme page; a counsellor confirms current batches, timings and fees.',
+          'HR Remedy India teaches clinical research in Pune and online. The programme below is the one we run; a counsellor confirms current batches, timings and fees.',
         ],
       },
       {
@@ -180,7 +180,7 @@ export const PILLAR_PAGES: LandingPage[] = [
       {
         heading: 'Theory first, then a practical phase',
         body: [
-          'The official programme page describes about 2 months of theory followed by about 4 months of practical training. The training desk confirms in writing how the practical phase is arranged for your batch before you enrol.',
+          'The programme has about 2 months of theory followed by about 4 months of practical training. The training desk confirms in writing how the practical phase is arranged for your batch before you enrol.',
           VENUE,
         ],
       },
@@ -219,7 +219,7 @@ export const PILLAR_PAGES: LandingPage[] = [
       { q: 'What is a clinical research course?', a: 'It is training in how clinical trials are planned, run and reported, and in the specialist jobs around them: monitoring, data management, pharmacovigilance, regulatory affairs, medical writing and medical coding.' },
       { q: 'Can a B.Pharm graduate join a clinical research course?', a: 'Yes. Pharmacy graduates are one of the main groups who join, along with life-science, nursing, medical and allied-health graduates.' },
       { q: 'What does the clinical research course cover?', a: 'Seven areas: introduction to clinical research, clinical trials, clinical data management, pharmacovigilance, regulatory affairs, medical writing and medical coding.' },
-      { q: 'How long is the clinical research course?', a: 'The official page for the PG Diploma in Clinical Research describes about 2 months of theory followed by about 4 months of practical training. A counsellor confirms the current schedule for each batch.' },
+      { q: 'How long is the clinical research course?', a: 'The PG Diploma in Clinical Research has about 2 months of theory followed by about 4 months of practical training. A counsellor confirms the current schedule for each batch.' },
       { q: 'Is there practical training in the clinical research course?', a: 'Yes. The course has a practical phase after the theory phase. The training desk confirms how it is arranged for your batch before enrolment.' },
       { q: 'Can I learn clinical research online?', a: 'Yes. Clinical research programmes run as live online sessions as well as classroom batches in Baner, Pune.' },
       { q: 'Which clinical research specialisation should I choose?', a: 'Choose the full PG Diploma if you want the widest choice of roles. Choose a single specialisation, for example pharmacovigilance or medical coding, if you already know the role you want.' },
