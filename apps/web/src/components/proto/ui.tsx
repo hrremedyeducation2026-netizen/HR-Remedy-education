@@ -211,6 +211,11 @@ export function Tabs({
 const trapStack: HTMLElement[] = [];
 export function useTrap(open: boolean, onClose: () => void) {
   const ref = useRef<HTMLDivElement>(null);
+  // Kept in a ref: a parent that re-renders while the dialog is open must not restart the trap and move the focus.
+  const close = useRef(onClose);
+  useEffect(() => {
+    close.current = onClose;
+  });
   useEffect(() => {
     if (!open || !ref.current) return;
     const prev = document.activeElement as HTMLElement | null;
@@ -228,7 +233,7 @@ export function useTrap(open: boolean, onClose: () => void) {
       if (trapStack[trapStack.length - 1] !== el) return;
       if (e.key === 'Escape') {
         e.stopImmediatePropagation();
-        onClose();
+        close.current();
       }
       if (e.key === 'Tab') {
         const f = focusables();
@@ -259,7 +264,7 @@ export function useTrap(open: boolean, onClose: () => void) {
       dimmed.forEach((n) => n.removeAttribute('inert'));
       prev?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
   return ref;
 }
 
