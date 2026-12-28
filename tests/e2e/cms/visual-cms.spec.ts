@@ -131,7 +131,11 @@ test('mobile layout shows Outline / Preview / Edit tabs', async ({ browser }) =>
   await expect(page.locator('#cms-inspector-h')).toBeFocused();
 });
 
-test('owner edits a programme heading, photo and video; publish reaches raw HTML; rollback restores it', async ({ page, request }) => {
+const text = (html: string, tag: RegExp) => html.match(tag)?.[1].replace(/<[^>]+>/g, '').trim();
+const h1 = (html: string) => text(html, /<h1[^>]*>([\s\S]*?)<\/h1>/);
+const lede = (html: string) => text(html, /<p class="lede"[^>]*>([\s\S]*?)<\/p>/);
+
+test('owner edits a programme summary, photo and video; publish reaches raw HTML; rollback restores it', async ({ page, request }) => {
   test.skip(process.env.CMS_E2E_READ_SOURCE !== 'supabase', 'Needs the dev server running with CMS_READ_SOURCE=supabase (local stack).');
   const marker = `Payroll practice ${Date.now().toString(36)}`;
   page.on('dialog', (d) => d.accept());
@@ -143,7 +147,9 @@ test('owner edits a programme heading, photo and video; publish reaches raw HTML
   const before = await (await request.get(path)).text();
 
   await page.getByRole('button', { name: /^\d+\. Programme heading/ }).click();
-  await page.getByLabel('Page heading (H1)').fill(marker);
+  // A course heading is fixed in code (docs/seo/approved-headings.csv): the summary shows the edit, the H1 stays.
+  await page.getByLabel('Page heading (H1)').fill('Heading typed in the CMS');
+  await page.getByLabel('Summary', { exact: true }).fill(marker);
   await page.getByRole('button', { name: 'Choose from media library' }).click();
   const media = page.getByRole('dialog', { name: 'Choose an image' });
   await media.getByRole('listitem').first().getByRole('button').click();
@@ -157,13 +163,13 @@ test('owner edits a programme heading, photo and video; publish reaches raw HTML
 
   await page.reload();
   await page.getByRole('button', { name: /^\d+\. Programme heading/ }).click();
-  await expect(page.getByLabel('Page heading (H1)')).toHaveValue(marker);
+  await expect(page.getByLabel('Summary', { exact: true })).toHaveValue(marker);
   expect(await (await request.get(path)).text()).not.toContain(marker);
 
   const frame = page.frameLocator('iframe[title^="Preview of"]');
-  await expect(frame.getByRole('heading', { level: 1, name: marker })).toBeVisible({ timeout: 30_000 });
+  await expect(frame.locator('header.course-hero').getByText(marker)).toBeVisible({ timeout: 30_000 });
   await page.getByRole('button', { name: /Phone/ }).click();
-  await expect(frame.getByRole('heading', { level: 1, name: marker })).toBeVisible({ timeout: 30_000 });
+  await expect(frame.locator('header.course-hero').getByText(marker)).toBeVisible({ timeout: 30_000 });
 
   await page.getByRole('group', { name: 'Page actions' }).getByRole('button', { name: 'Publish' }).click();
   await page.getByLabel('Version name (shown in History)').fill('E2E programme edit');
@@ -174,6 +180,7 @@ test('owner edits a programme heading, photo and video; publish reaches raw HTML
 
   const html = await (await request.get(path)).text();
   expect(html).toContain(marker);
+  expect(h1(html)).toBe('Master Certification in Advanced Payroll Management');
   expect(html).toContain('id="programme-video"');
   expect(html).toContain('Play video: Payroll in practice');
   expect(html).toContain('/storage/v1/object/public/');
@@ -185,7 +192,8 @@ test('owner edits a programme heading, photo and video; publish reaches raw HTML
   await history.getByRole('button', { name: /^Restore version/ }).first().click();
   await expect(async () => expect(await (await request.get(path)).text()).not.toContain(marker)).toPass({ timeout: 30_000 });
   const restored = await (await request.get(path)).text();
-  expect(restored.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0]).toBe(before.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0]);
+  expect(h1(restored)).toBe(h1(before));
+  expect(lede(restored)).toBe(lede(before));
 });
 
 const FAMILIES: [string, string[]][] = [

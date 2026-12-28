@@ -1,4 +1,5 @@
 import 'server-only';
+import { withFoundingYear } from '@hrri/shared';
 import type { UserSupabase } from '@/lib/supabase/server';
 import { BASE_TOKENS, resolveDoc } from './server';
 import type { ResolvedBlock, TemplateSpec } from './spec';
@@ -94,7 +95,7 @@ export function newLayoutDoc(t: TemplateSpec): Record<string, any> {
 
 // The document copy must stand on its own, so site-wide tokens are filled; page tokens stay as written.
 // It is cut to the document limits: the page itself shows the full value from the "seo" section.
-const fill = (v: unknown, max: number) => fillTokens(String(v ?? ''), BASE_TOKENS()).slice(0, max);
+const fill = (v: unknown, max: number) => fillTokens(withFoundingYear(String(v ?? '')), BASE_TOKENS()).slice(0, max);
 
 /** Writes edited blocks into a layout document. The home page also keeps its older sections list in step. */
 export function applyLayoutBlocks(t: TemplateSpec, doc: Record<string, any>, blocks: ResolvedBlock[]): Record<string, any> {

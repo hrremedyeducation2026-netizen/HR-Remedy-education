@@ -1,4 +1,5 @@
 import type { LandingPage } from '@hrri/shared';
+import { HR_COUNT, HR_COUNT_CAPITAL } from './live-count';
 
 const UPDATED = '2026-12-22';
 
@@ -42,13 +43,13 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       secondaryKeywords: ['human resource courses', 'hr classes', 'human resource classes', 'list of hr courses', 'which hr course is best'],
     },
     hero: {
-      eyebrow: 'Twelve HR programmes · Classroom in Pune or live online',
-      lead: 'HR courses range from a first practical course for freshers to a nine-month diploma and short specialist certifications for working HR professionals. This page lays out all twelve published HR programmes by level, so you can pick the one that fits where you are now.',
+      eyebrow: `${HR_COUNT_CAPITAL} HR programmes · Classroom in Pune or live online`,
+      lead: `HR courses range from a first practical course for freshers to a nine-month diploma and short specialist certifications for working HR professionals. This page lays out all ${HR_COUNT} published HR programmes by level, so you can pick the one that fits where you are now.`,
     },
     sections: [
       {
         heading: 'HR courses by level',
-        body: ['The published HR programmes fall into four groups.'],
+        body: ['The published HR programmes, grouped by level:'],
         bullets: [
           'Foundation: HR Generalist Practical Training (recruitment, core HR, payroll, statutory compliance and labour laws; published as 100+ hours of learning)',
           'Diploma: PG Diploma in Human Resource Management (ten modules; published as nine months)',
@@ -128,7 +129,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       },
       {
         heading: 'HR courses you can take in Pune',
-        body: ['All twelve published HR programmes are available in the Pune classroom. The most requested are:'],
+        body: [`All ${HR_COUNT} published HR programmes are available in the Pune classroom. The most requested are:`],
         bullets: [
           'HR Generalist Practical Training: the starting course for freshers',
           'PG Diploma in Human Resource Management: ten modules, published as nine months',
@@ -205,7 +206,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       },
       {
         heading: 'Programmes taught',
-        body: ['Twelve HR programmes are published, from a first practical course to specialist certifications:'],
+        body: [`${HR_COUNT_CAPITAL} HR programmes are published, from a first practical course to specialist certifications:`],
         bullets: [
           'HR Generalist Practical Training',
           'PG Diploma in Human Resource Management',
@@ -271,7 +272,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       },
       {
         heading: 'HR programmes available online',
-        body: ['All twelve published HR programmes are offered online, including HR Generalist Practical Training, the PG Diploma in HRM, the master certifications and AI in HR.'],
+        body: [`All ${HR_COUNT} published HR programmes are offered online, including HR Generalist Practical Training, the PG Diploma in HRM, the master certifications and AI in HR.`],
       },
       {
         heading: 'Who online classes suit',

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { ArrowRight, Compass, Gauge, Headphones, MessagesSquare, Repeat, Search, TrendingUp, type LucideIcon } from 'lucide-react';
-import { BRAND, heritageLabel } from '@hrri/shared';
+import { BRAND, SINCE, withFoundingYear } from '@hrri/shared';
 import { ProgrammeExplorerProto, type ExplorerCopy } from '@/components/home/ProgrammeExplorerProto';
 import { MethodBridge } from '@/components/proto/Bridge';
 import { CareerPath } from '@/components/proto/CareerPath';
@@ -48,8 +48,8 @@ export default async function HomePage() {
   // Before the CMS cutover getHomePage() is the repository default, so the copy below is the current approved copy.
   const L = await getPageCopy('home', {}, home === HOME_PAGE_DEFAULT ? null : (home as Record<string, unknown>));
   const c = L.copy;
-  // The promise line keeps the {heritage} token so it renders in the approved bronze: every second part is the label.
-  const promise = (L.blocks.find((b) => b.id === 'hero')!.fields.headingLines as string[]).join(' ').replaceAll('{foundingYear}', String(BRAND.foundingYear)).replaceAll('{siteName}', BRAND.siteName).split(/(\{heritage\})/);
+  // "Since 2007" in the promise line renders in the approved bronze: every second part is the label.
+  const promise = withFoundingYear((L.blocks.find((b) => b.id === 'hero')!.fields.headingLines as string[]).join(' ')).replaceAll('{foundingYear}', String(BRAND.foundingYear)).replaceAll('{siteName}', BRAND.siteName).split(new RegExp(`(${SINCE})`));
   const hero = c.hero;
   const facts = hero.facts as { value: string; label: string }[];
   // CMS-managed illustration; an empty or library-slug value falls back to the approved file.
@@ -81,7 +81,7 @@ export default async function HomePage() {
                 {hero.title}
               </h1>
               <p className="rh-promise" style={{ ['--d' as string]: 2 }}>
-                {promise.map((part, i) => (i % 2 ? <strong key={i}>{heritageLabel()}</strong> : part))}
+                {promise.map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}
               </p>
               <p className="rh-lede" style={{ ['--d' as string]: 3 }}>
                 {hero.lede}
@@ -131,7 +131,7 @@ export default async function HomePage() {
       </section>
     ),
     stats: () => (
-      /* 2. STATISTICS (five green-and-gold cards; values from lib/proto/stats.ts) */
+      /* 2. STATISTICS (green-and-gold cards; values from lib/proto/stats.ts) */
       <section id="statistics" className="hstats" aria-labelledby="hstats-h" data-surface="dark-royal">
         <div className="wrap hstats-wrap">
           <h2 id="hstats-h" className="sr-only">

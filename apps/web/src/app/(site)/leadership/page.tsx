@@ -40,14 +40,6 @@ export default async function LeadershipPage() {
                 </figcaption>
               ) : null}
             </figure> : null}
-            {j.confirm.length ? <div className="card card-pad" style={{ marginTop: 16 }}>
-              <h2 style={{ fontSize: '1.15rem' }}>{j.confirmHeading}</h2>
-              <ul className="small">
-                {(j.confirm as string[]).map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </div> : null}
           </aside>
         </div>
       </section>

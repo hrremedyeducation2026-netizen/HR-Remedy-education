@@ -1,6 +1,6 @@
 import { approvedHeading, publicPath, withoutBrand } from '@hrri/content/paths';
 import 'server-only';
-import { BRAND, heritageLabel } from '@hrri/shared';
+import { BRAND, withFoundingYear } from '@hrri/shared';
 import { cmsPage, listEntries } from '@/lib/cms/read';
 import { fromCms } from '@/lib/data';
 import { fillTokens, resolveLayout, storedLayout } from './resolve';
@@ -14,7 +14,7 @@ import { TEMPLATE_BY_ID } from './templates';
  * the stored layout of the page (published, or the draft in preview) is merged over them.
  */
 
-export const BASE_TOKENS = () => ({ foundingYear: BRAND.foundingYear, heritage: heritageLabel(), siteName: BRAND.siteName });
+export const BASE_TOKENS = () => ({ foundingYear: BRAND.foundingYear, siteName: BRAND.siteName });
 
 /** Named adapters: older document fields that feed a section before code defaults. */
 const LEGACY: Record<string, (doc: Record<string, any>) => Record<string, Record<string, unknown>>> = {
@@ -54,7 +54,7 @@ export interface PageCopy {
 
 export function fillDeep(v: unknown, vars: Record<string, string | number>): any {
   // Links saved before a page moved go straight to its current address.
-  if (typeof v === 'string') return publicPath(fillTokens(v, vars));
+  if (typeof v === 'string') return publicPath(fillTokens(withFoundingYear(v), vars));
   if (Array.isArray(v)) return v.map((x) => fillDeep(x, vars));
   if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fillDeep(x, vars)]));
   return v;

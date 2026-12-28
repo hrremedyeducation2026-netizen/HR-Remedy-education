@@ -1,5 +1,6 @@
 export * from './categories';
 export * from './programmes';
+export * from './live-count';
 export * from './landing';
 export { PILLAR_PAGES, PILLAR_VARIANT_REDIRECTS } from './landing-pillars';
 export { KEYWORD_PAGES } from './landing-keywords';

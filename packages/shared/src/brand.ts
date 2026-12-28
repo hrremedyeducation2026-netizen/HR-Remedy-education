@@ -20,16 +20,18 @@ export const BRAND = {
   logo: { src: '/media/brand/hr-remedy-logo.png', width: 172, height: 78 },
 } as const;
 
-/**
- * Year of operation, counting the founding year as year one (management: "now in our 20th year" in 2026),
- * so 2026 → 20 and the label reads "20+ years". Pass `now` for deterministic tests.
- */
-export function yearsOfHeritage(now: Date = new Date()): number {
-  return Math.max(1, now.getUTCFullYear() - BRAND.foundingYear + 1);
-}
+/** The approved way to say how long the company has worked: the founding year, never a count such as "20+ years". */
+export const SINCE = `Since ${BRAND.foundingYear}`;
 
-export function heritageLabel(now: Date = new Date()): string {
-  return `${yearsOfHeritage(now)}+ years`;
+/**
+ * Texts saved in the CMS may still count the years, with the old {heritage} token or in words. They state the founding
+ * year instead: "{heritage} of practical learning" → "Since 2007: practical learning".
+ */
+export function withFoundingYear(text: string): string {
+  return text
+    .replace(/^\{heritage\} of /, `${SINCE}: `)
+    .replace(/\b(?:for|over|from) (?:\{heritage\}|(?:1[89]|2\d)\+ years)(?! of )/g, SINCE.toLowerCase())
+    .replaceAll('{heritage}', SINCE);
 }
 
 /** Preferred terminology — used by copy lint in the SEO audit. */

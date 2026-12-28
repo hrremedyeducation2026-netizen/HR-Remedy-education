@@ -18,8 +18,8 @@ export async function signIn(page: Page, role: Parameters<typeof devAccount>[0])
   const acc = devAccount(role);
   if (!acc) return false;
   await page.goto('/login');
-  await page.getByLabel('Email address').fill(acc.email);
-  await page.getByLabel('Password', { exact: true }).fill(acc.password);
+  await page.getByRole('textbox', { name: 'Email', exact: true }).fill(acc.email);
+  await page.getByRole('textbox', { name: 'Password', exact: true }).fill(acc.password);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page).not.toHaveURL(/\/login/);
   return true;

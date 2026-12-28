@@ -174,16 +174,14 @@ function MegaMenu({ categories, onClose, feat }: { categories: ChromeCategory[];
 
 function SearchOverlay({ open, onClose, searchDocs }: { open: boolean; onClose: () => void; searchDocs: SearchEntry[] }) {
   const [q, setQ] = useState('');
-  const [act, setAct] = useState(-1);
   const [prevOpen, setPrevOpen] = useState(open);
   if (prevOpen !== open) {
     setPrevOpen(open);
-    if (open) {
-      setQ('');
-      setAct(-1);
-    }
+    if (open) setQ('');
   }
   const router = useRouter();
+  const box = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLUListElement>(null);
 
   const hits = useMemo(() => {
     const raw = q.trim().toLowerCase();
@@ -209,14 +207,14 @@ function SearchOverlay({ open, onClose, searchDocs }: { open: boolean; onClose: 
       .map((x) => x.d);
   }, [q, searchDocs]);
 
-  const go = (to: string) => {
-    onClose();
-    router.push(to);
-  };
-  /** Arrow keys: focus stays in the search box, so the chosen suggestion has to be scrolled into view here. */
-  const move = (n: number) => {
-    setAct(n);
-    document.getElementById(n < 0 ? 'so-q' : `so-${n}`)?.scrollIntoView({ block: 'nearest' });
+  /** Up and Down move the focus between the box and the suggestions. Tab works too: the suggestions are ordinary links. */
+  const onArrow = (e: React.KeyboardEvent) => {
+    if ((e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    const links = [...(list.current?.querySelectorAll('a') ?? [])];
+    const at = links.indexOf(document.activeElement as HTMLAnchorElement);
+    if (!links.length || (at < 0 && e.key === 'ArrowUp')) return;
+    e.preventDefault();
+    (e.key === 'ArrowDown' ? links[at + 1] : (links[at - 1] ?? box.current))?.focus();
   };
 
   return (
@@ -225,8 +223,9 @@ function SearchOverlay({ open, onClose, searchDocs }: { open: boolean; onClose: 
         role="search"
         onSubmit={(e) => {
           e.preventDefault();
-          if (act >= 0 && hits[act]) go(hits[act].to);
-          else if (q.trim()) go(`/search?q=${encodeURIComponent(q.trim())}`);
+          if (!q.trim()) return;
+          onClose();
+          router.push(`/search?q=${encodeURIComponent(q.trim())}`);
         }}
       >
         <label htmlFor="so-q" className="sr-only">
@@ -236,31 +235,16 @@ function SearchOverlay({ open, onClose, searchDocs }: { open: boolean; onClose: 
           <Search size={18} style={{ position: 'absolute', left: 14, top: 15, color: 'var(--ink-500)' }} aria-hidden />
           <input
             id="so-q"
+            ref={box}
+            type="search"
             data-autofocus
             className="input"
             style={{ paddingLeft: 42 }}
             placeholder="Try payroll, SEO, pharmacovigilance…"
             value={q}
             autoComplete="off"
-            role="combobox"
-            aria-autocomplete="list"
-            aria-expanded={hits.length > 0}
-            aria-controls="so-list"
-            aria-activedescendant={act >= 0 ? `so-${act}` : undefined}
-            onChange={(e) => {
-              setQ(e.target.value);
-              setAct(-1);
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'ArrowDown') {
-                e.preventDefault();
-                move(Math.min(hits.length - 1, act + 1));
-              }
-              if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                move(Math.max(-1, act - 1));
-              }
-            }}
+            onChange={(e) => setQ(e.target.value)}
+            onKeyDown={onArrow}
           />
         </div>
       </form>
@@ -277,7 +261,7 @@ function SearchOverlay({ open, onClose, searchDocs }: { open: boolean; onClose: 
                 className="chip"
                 onClick={() => {
                   setQ(s);
-                  document.getElementById('so-q')?.focus();
+                  box.current?.focus();
                 }}
               >
                 {s}
@@ -289,32 +273,33 @@ function SearchOverlay({ open, onClose, searchDocs }: { open: boolean; onClose: 
       <p className="sr-only" role="status">
         {q.trim() ? (hits.length ? `${hits.length} suggestion${hits.length === 1 ? '' : 's'}` : 'No matches') : ''}
       </p>
-      <ul id="so-list" role="listbox" aria-label="Suggestions" hidden={hits.length === 0} style={{ listStyle: 'none', padding: 0, margin: '16px 0 0' }}>
-        {hits.map((h, i) => (
-          // No link inside: an option may not hold another control. Enter and a click both open the page.
-          <li key={h.to} id={`so-${i}`} role="option" aria-selected={i === act} className="so-hit" onMouseDown={(e) => e.preventDefault()} onClick={() => go(h.to)}>
-            <span className="badge">
-              {h.type === 'course' ? 'Programme' : h.type === 'category' ? 'Category' : h.type === 'article' ? 'Article' : 'Page'}
-            </span>
-            <span>
-              <b>{h.title}</b>
-              <br />
-              <span className="xs muted">{h.sub}</span>
-            </span>
+      {/* Real links: Ctrl-click, middle click and the context menu work as on any page. onNavigate leaves those alone.
+          role="list" keeps the list and its count in Safari, which drops them from an unstyled list. */}
+      <ul id="so-list" ref={list} role="list" aria-label="Suggestions" hidden={hits.length === 0} onKeyDown={onArrow} style={{ listStyle: 'none', padding: 0, margin: '16px 0 0' }}>
+        {hits.map((h) => (
+          <li key={h.to}>
+            <Link href={h.to} className="so-hit" onNavigate={onClose}>
+              <span>
+                <b>{h.title}</b>
+                <br />
+                <span className="xs muted">{h.sub}</span>
+              </span>
+              <span className="badge">{h.type === 'course' ? 'Programme' : h.type === 'category' ? 'Category' : h.type === 'article' ? 'Article' : 'Page'}</span>
+            </Link>
           </li>
         ))}
       </ul>
       {q.trim() && hits.length === 0 && (
         <p className="muted">
           No matches for “{q}”. Try a broader word, or{' '}
-          <Link href="/counselling" onClick={onClose}>
+          <Link href="/counselling" onNavigate={onClose}>
             ask a counsellor
           </Link>
           .
         </p>
       )}
       {hits.length > 0 && (
-        <Link className="btn btn-soft btn-block" style={{ marginTop: 16 }} href={`/search?q=${encodeURIComponent(q)}`} onClick={onClose}>
+        <Link className="btn btn-soft btn-block" style={{ marginTop: 16 }} href={`/search?q=${encodeURIComponent(q)}`} onNavigate={onClose}>
           See all results for “{q}”
         </Link>
       )}
@@ -440,17 +425,25 @@ function MobileMenu({ open, onClose, categories, copy }: { open: boolean; onClos
 
 function Toasts() {
   const [list, setList] = useState<Toast[]>([]);
+  const remove = (id: Toast['id']) => setList((l) => l.filter((x) => x.id !== id));
   useEffect(() => {
+    // A message with a link stays until it is used, dismissed or replaced: five seconds are too short to reach it by keyboard.
     const off = onToast((t) => {
-      setList((l) => [...l.slice(-2), t]);
-      setTimeout(() => setList((l) => l.filter((x) => x.id !== t.id)), 5200);
+      setList((l) => [...(t.link ? l.filter((x) => !x.link) : l).slice(-2), t]);
+      if (!t.link) setTimeout(() => remove(t.id), 5200);
     });
     return () => {
       off();
     };
   }, []);
+  const pathname = usePathname();
+  const [prevPath, setPrevPath] = useState(pathname);
+  if (prevPath !== pathname) {
+    setPrevPath(pathname);
+    setList([]);
+  }
   return (
-    <div className="toasts" role="status" aria-live="polite">
+    <div className="toasts" role="status" aria-live="polite" aria-atomic="false">
       {list.map((t) => (
         <div className="toast" key={t.id}>
           <CheckCircle2 size={18} className="ti" aria-hidden />
@@ -462,7 +455,7 @@ function Toasts() {
               </div>
             )}
             {t.link && (
-              <Link href={t.link} className="small">
+              <Link href={t.link} className="small" onNavigate={() => remove(t.id)}>
                 {t.linkLabel ?? 'Open'}
               </Link>
             )}
@@ -472,7 +465,10 @@ function Toasts() {
             className="icon-btn"
             style={{ width: 32, height: 32, color: '#fff' }}
             aria-label="Dismiss"
-            onClick={() => setList((l) => l.filter((x) => x.id !== t.id))}
+            onClick={() => {
+              remove(t.id);
+              document.getElementById('main')?.focus({ preventScroll: true });
+            }}
           >
             <X size={16} />
           </button>
@@ -512,11 +508,8 @@ export function SiteHeaderClient({ categories, searchDocs, copy }: { categories:
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setSrch(true);
-      } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName) && !t.isContentEditable) {
+      // Only a shortcut with a modifier key: a single character such as "/" would fire for people who use speech input (WCAG 2.1.4).
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setSrch(true);
       }
@@ -699,7 +692,7 @@ export function SiteHeaderClient({ categories, searchDocs, copy }: { categories:
             </ul>
           </nav>
           <div className="hdr-tools">
-            <button type="button" className="icon-btn" onClick={() => setSrch(true)} aria-label="Search (Ctrl K)">
+            <button type="button" className="icon-btn" onClick={() => setSrch(true)} aria-label="Search" aria-keyshortcuts="Control+K Meta+K">
               <Search size={20} aria-hidden />
             </button>
             {(saved > 0 || cmp > 0) && (

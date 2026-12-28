@@ -1,10 +1,6 @@
 {
  "graphic": "/assets/legacy/history/our-history.webp",
  "graphicSource": "https://www.hrremedyindia.com/wp-content/uploads/2025/01/HR-Remedy-History_New-img.png",
- "conflicts": [
-  "About us says “Founded in 2007” and also “started … as Job Consultancy in 2008”; the history graphic starts at 2008.",
-  "The 2016 milestone (10K students trained) differs from the homepage claim of 1,00,000+ students; neither figure is used as a statistic."
- ],
  "founder": {
   "name": "Sachin Patle",
   "role": "Founder & CEO",
@@ -55,13 +51,6 @@
    "text": "HR shared services and the first digital marketing training.",
    "source": "Our History graphic (2014).",
    "status": "source"
-  },
-  {
-   "year": 2016,
-   "title": "10K students trained",
-   "text": "The history graphic marks 10,000 students trained by 2016.",
-   "source": "Our History graphic (2016).",
-   "status": "confirm"
   },
   {
    "year": 2018,

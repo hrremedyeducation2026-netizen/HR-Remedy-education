@@ -45,7 +45,8 @@ test('draft is invisible, preview shows it, publish and rollback work, manual ed
   await page.getByRole('link', { name: /digital marketing with ai/i }).first().click();
   await expect(page.getByRole('navigation', { name: 'Page sections' })).toBeVisible();
   await page.getByRole('button', { name: /^\d+\. Programme heading/ }).click();
-  await page.getByLabel('Page heading (H1)').fill(marker);
+  // The course heading is fixed in code (docs/seo/approved-headings.csv), so the edit is made in the summary.
+  await page.getByLabel('Summary', { exact: true }).fill(marker);
   await page.getByRole('group', { name: 'Page actions' }).getByRole('button', { name: 'Save draft' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Draft saved' }).first()).toBeVisible({ timeout: 30_000 });
 
@@ -54,10 +55,11 @@ test('draft is invisible, preview shows it, publish and rollback work, manual ed
   expect(live2).not.toContain(marker);
   expect(moduleCount(live2)).toBe(7);
   const frame = page.frameLocator('iframe[title^="Preview of"]');
-  await expect(frame.getByRole('heading', { level: 1, name: marker })).toBeVisible({ timeout: 30_000 });
+  await expect(frame.locator('header.course-hero').getByText(marker)).toBeVisible({ timeout: 30_000 });
+  await expect(frame.getByRole('heading', { level: 1, name: 'Digital Marketing Course with AI' })).toBeVisible();
   await expect(frame.locator('.curric details')).toHaveCount(15, { timeout: 30_000 });
 
-  // Re-import: nothing changes, the manual heading edit survives.
+  // Re-import: nothing changes, the manual summary edit survives.
   expect(importer()).toMatch(/digital-marketing-with-ai: already imported, no change/);
 
   await page.getByRole('group', { name: 'Page actions' }).getByRole('button', { name: 'Publish' }).click();

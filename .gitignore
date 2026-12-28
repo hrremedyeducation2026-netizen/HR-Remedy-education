@@ -22,6 +22,9 @@ next-env.d.ts
 storage/
 apps/api/storage/
 backups/
+# database dumps written next to package.json (docs/cms-admin); supabase/**/*.sql stays tracked
+/*.sql
+/*.dump
 dev-mail/
 
 # test output

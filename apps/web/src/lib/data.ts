@@ -16,6 +16,7 @@ import {
   STUDENT_TOOLS,
   SUCCESS_STORIES,
   TESTIMONIALS,
+  withLiveHrProgrammes,
   type Organization,
   type SuccessStory,
   type Testimonial,
@@ -107,10 +108,16 @@ async function cmsFullCatalogue(): Promise<Catalogue> {
 /** An area with no programmes is not listed anywhere: menus would show an empty, often duplicate, entry. */
 const withProgrammes = (c: Catalogue): Catalogue => ({ ...c, categories: c.categories.filter((x) => c.programmes.some((p) => p.categorySlug === x.slug)) });
 
+/** The legacy API lists areas and programmes in short form; the pages also need fields such as the FAQs and tools. */
+const complete = (c: Catalogue): Catalogue => ({
+  categories: c.categories.map((x) => ({ ...CATEGORIES.find((r) => r.slug === x.slug), ...x })),
+  programmes: c.programmes.map((x) => ({ ...PROGRAMMES.find((r) => r.categorySlug === x.categorySlug && r.slug === x.slug), ...x })),
+});
+
 export async function getCatalogue(): Promise<Catalogue> {
   if (await fromCms()) return withProgrammes(await cmsFullCatalogue());
   const r = await api<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }>('/catalogue', ['catalogue']);
-  if (r?.categories?.length) return r;
+  if (r?.categories?.length) return complete(r);
   return { categories: published(CATEGORIES).sort((a, b) => a.order - b.order), programmes: published(PROGRAMMES) };
 }
 
@@ -137,7 +144,7 @@ export async function getCategoryPage(slug: string): Promise<{ category: Trainin
     return category && (programmes.length || (await isDraftPreview())) ? { category, programmes } : null;
   }
   const r = await api<{ category: TrainingCategory; programmes: ProgrammeView[] }>(`/categories/${encodeURIComponent(slug)}`, ['catalogue']);
-  if (r) return r;
+  if (r) return { category: r.category, programmes: complete({ categories: [], programmes: r.programmes }).programmes };
   if (r === null) return null;
   const category = CATEGORIES.find((c) => c.slug === slug && c.status === 'published');
   if (!category) return null;
@@ -181,7 +188,7 @@ const RETIRED_ROWS = new Set(['/training/hr/pune', '/training/clinical-research/
  * The rest of a keyword page is the repository copy until staff publish an edit (or preview a draft); then the CMS copy is shown.
  */
 const cmsLandings = async (): Promise<LandingPage[]> => {
-  const [rows, preview] = await Promise.all([cmsOrThrow(cmsLandingPages()), isDraftPreview()]);
+  const [rows, preview, { programmes }] = await Promise.all([cmsOrThrow(cmsLandingPages()), isDraftPreview(), getCatalogue()]);
   const pages = rows
     .filter((p) => !RETIRED_ROWS.has(p.path))
     .map((p) => {
@@ -194,7 +201,8 @@ const cmsLandings = async (): Promise<LandingPage[]> => {
   // The other Pune and classroom pages were always CMS pages: one that staff unpublished stays unpublished.
   const have = new Set(pages.map((p) => p.path));
   const own = new Set([...KEYWORD_LANDINGS.keys(), ...[...RETIRED_ROWS].map(publicPath)]);
-  return [...pages, ...published(LANDING_PAGES).filter((p) => own.has(p.path) && !have.has(p.path) && !cataloguePath(p.path))];
+  // The number of HR programmes in the text is counted from the programmes that are published now.
+  return withLiveHrProgrammes([...pages, ...published(LANDING_PAGES).filter((p) => own.has(p.path) && !have.has(p.path) && !cataloguePath(p.path))], programmes);
 };
 
 export async function getLanding(path: string): Promise<LandingPage | null> {

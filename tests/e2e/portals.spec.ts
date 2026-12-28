@@ -8,7 +8,9 @@ test.describe('signed-in areas', () => {
     await page.goto('/dashboard');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.goto('/admin');
-    await expect(page.getByText(/don.t have access|not allowed|permission/i).first()).toBeVisible();
+    // Accounts without a staff role are sent to the staff sign-in and see nothing of the panel.
+    await expect(page).toHaveURL(/\/admin\/login$/);
+    await expect(page.getByRole('link', { name: 'Enquiry inbox' })).toHaveCount(0);
   });
 
   test('counsellor sees My Today’s Tasks', async ({ page }) => {
@@ -37,7 +39,8 @@ test.describe('signed-in areas', () => {
     const batches = await (await page.request.get('/api/public/batches')).json();
     const b = batches.batches?.find((x: any) => x.feePaise);
     test.skip(!b, 'no batch with a fee');
-    await page.goto(`/checkout?programme=${encodeURIComponent(`${b.categorySlug}/${b.programmeSlug}`)}&batch=${b._id}`);
+    await page.goto(`/checkout?programme=${encodeURIComponent(`${b.programId.categorySlug}/${b.programId.slug}`)}&batch=${b._id}`);
+    await page.getByRole('button', { name: /^Pay ₹/ }).click(); // the local payment simulator, never a real provider
     await expect(page.getByText(/test mode|simulated|no real money/i).first()).toBeVisible();
   });
 });

@@ -53,7 +53,13 @@ test('homepage statistics: four cards, each readable once by a screen reader', a
   await page.goto('/');
   const cards = page.locator('.lstats > div');
   await expect(cards).toHaveCount(4);
-  for (const c of await cards.all()) {
+  // The founding year is plain text: no count-up from zero, no second copy, no thousands separator.
+  await expect(cards.first().locator('dt')).toHaveText('Founded in Pune');
+  await expect(cards.first().locator('.lstat-n')).toHaveText('2007');
+  // Figures without evidence are not shown (owner, 28 December 2026).
+  await expect(page.locator('.lstats')).not.toContainText(/lakh|100\s*\+|years of operation/i);
+  await expect(page.locator('main')).not.toContainText(/\d+\+ years/i);
+  for (const c of (await cards.all()).slice(1)) {
     await expect(c.locator('dt')).not.toBeEmpty();
     await expect(c.locator('.cu')).toHaveAttribute('aria-hidden', 'true');
     await expect(c.locator('.sr-only')).not.toBeEmpty();

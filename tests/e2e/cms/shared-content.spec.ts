@@ -96,9 +96,12 @@ test('placement questions, the FAQ page title and a programme description are ed
   await visitor('/placements', 'Is a job guaranteed (edited)?', 'Does HR Remedy India guarantee a job?');
 
   await open('faq', 'seo');
+  // One heading per page: the title follows the page heading, so a title typed here is not shown.
   await inspector().getByLabel(/title/i).fill('Edited FAQ title');
+  await inspector().getByLabel('Description').fill('Edited FAQ description.');
   await publish();
-  await visitor('/faq', /<title>Edited FAQ title/);
+  await visitor('/faq', 'content="Edited FAQ description."', 'Edited FAQ title');
+  await visitor('/faq', /<title>Frequently Asked Questions</);
 
   await page.goto('/admin/cms?q=generalist');
   await page.getByRole('link', { name: /generalist/i }).first().click();
@@ -112,7 +115,8 @@ test('a published version can be restored', async () => {
   await open('faq', 'hero');
   await inspector().getByLabel(/Page heading/).fill('Second version');
   await publish();
-  await visitor('/faq', 'Second version');
+  await visitor('/faq', /<title>Second version</);
+  await visitor('/faq', /<h1[^>]*>Second version</);
   page.once('dialog', (d) => d.accept());
   await actions().getByRole('button', { name: 'History' }).click();
   await page.getByRole('button', { name: /^Restore version/ }).last().click();

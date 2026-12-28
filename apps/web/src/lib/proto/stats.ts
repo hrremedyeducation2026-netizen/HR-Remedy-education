@@ -1,22 +1,23 @@
-import { BRAND, yearsOfHeritage } from '@hrri/shared';
+import { BRAND } from '@hrri/shared';
 import SHOW from './data/companies-showcase.json';
 
 /**
- * Homepage statistics (the five green-and-gold cards below the hero). Single source of truth.
+ * Homepage statistics (the green-and-gold cards below the hero). Single source of truth.
  *
- * Every number is derived from verified data, never typed in by hand:
- * - years: year of operation (founding year 2007 counts as year one, see yearsOfHeritage). Rolls over each January.
- * - students: learners trained. No computed source exists, so the card is hidden until the CMS supplies a figure.
- * - alumni employers: count from the company-website showcase (scripts/legacy/build_companies.py).
- * - hours: pending until management supplies the training-hours source figure; hidden, never invented.
- * Management-provided figures (verification "management") are shown but never labelled independently verified.
- * Evidence and verification wording stay in the CMS: a public note never mentions them (see INTERNAL_NOTE).
- * The programmes card is a headline figure: a CMS value replaces the catalogue count on the card only.
+ * Every number can be checked on this website or in the company records (owner's decision, 2026-12-28):
+ * - founded: the founding year, a plain year that never counts up.
+ * - alumni employers: the organisations listed by name on /industry-connections (scripts/legacy/build_companies.py).
  * - programmes / areas: the published catalogue, passed in by the page.
+ * - students / hours: no source that can be counted, so the cards stay hidden until a verified figure is published.
+ * A figure typed in the CMS replaces the counted one only when it is marked verified, with evidence. A figure that
+ * management supplied without evidence (verification "management") is kept in the CMS but not shown.
+ * Evidence and verification wording stay in the CMS: a public note never mentions them (see INTERNAL_NOTE).
  */
 export interface HighlightStat {
-  id: 'years' | 'students' | 'alumni' | 'hours' | 'programmes';
+  id: 'founded' | 'students' | 'alumni' | 'hours' | 'programmes' | 'areas';
   value: number;
+  /** A calendar year: shown as it is, without counting up and without a thousands separator. */
+  year?: true;
   suffix: string;
   label: string;
   note: string;
@@ -40,17 +41,18 @@ export interface ClaimOverride {
 
 /** Where each homepage claim appears (shown in the claims register before publishing). */
 export const CLAIM_USAGE: Record<HighlightStat['id'], string[]> = {
-  years: ['/', '/about', '/placements'],
+  founded: ['/', '/about', '/placements'],
   students: ['/', '/about', '/placements'],
   alumni: ['/', '/about', '/placements'],
-  hours: ['/'],
+  hours: ['/', '/about', '/placements'],
   programmes: ['/', '/about', '/placements'],
+  areas: ['/', '/about', '/placements'],
 };
 
 /**
- * Applies published claims over the computed defaults. Wording (prefix, suffix, label, note), order and visibility
- * always apply. A typed value replaces the computed one only for a manual claim marked verified, so an
- * unverified or invented number can never reach the page.
+ * Applies published claims over the computed defaults. Label, note, order and visibility always apply. A typed value
+ * replaces the computed one only for a manual claim marked verified, so an unverified number can never reach the page.
+ * Its prefix and unit belong to the typed figure ("1" + " Lakh") and are never put on a counted one.
  */
 /** Review wording that belongs in the CMS evidence field, never on the public card. */
 const INTERNAL_NOTE = /management[\s-]*(provided|supplied)|unverified|not (yet )?(independently )?verified|awaiting|evidence/i;
@@ -65,10 +67,10 @@ export function applyClaims(stats: HighlightStat[], claims: ClaimOverride[] | nu
       if (!c) return { ...s, order: i };
       if (c.visible === false) return null;
       const n = Number(String(c.value ?? '').replace(/[,\s]/g, ''));
-      const accepted = c.mode === 'manual' && (c.verification === 'verified' || c.verification === 'management') && Number.isFinite(n) && n >= 0 && (!s.pending || n > 0);
+      const accepted = c.mode === 'manual' && !s.year && c.verification === 'verified' && Number.isFinite(n) && n >= 0 && (!s.pending || n > 0);
       const value = accepted ? n : s.value;
       const { pending: _p, ...rest } = s;
-      return { ...(accepted ? rest : s), value, prefix: c.prefix || undefined, suffix: c.suffix ?? s.suffix, label: c.label || s.label, note: publicNote(c.note || s.note), order: c.sortOrder ?? i };
+      return { ...(accepted ? rest : s), value, prefix: (accepted && c.prefix) || undefined, suffix: accepted ? (c.suffix ?? s.suffix) : s.suffix, label: c.label || s.label, note: publicNote(c.note || s.note), order: c.sortOrder ?? i };
     })
     .filter((s): s is HighlightStat & { prefix?: string; order: number } => s !== null)
     .sort((a, b) => a.order - b.order)
@@ -78,34 +80,25 @@ export function applyClaims(stats: HighlightStat[], claims: ClaimOverride[] | nu
 export function highlightStats({
   programmeCount,
   categoryCount,
-  now = new Date(),
   claims,
 }: {
   programmeCount: number;
   categoryCount: number;
-  now?: Date;
   claims?: ClaimOverride[] | null;
 }): (HighlightStat & { prefix?: string })[] {
-  return applyClaims(computedStats({ programmeCount, categoryCount, now }), claims).filter((s) => !s.pending);
+  return applyClaims(computedStats({ programmeCount, categoryCount }), claims).filter((s) => !s.pending);
 }
 
-function computedStats({ programmeCount, categoryCount, now }: { programmeCount: number; categoryCount: number; now: Date }): HighlightStat[] {
+function computedStats({ programmeCount, categoryCount }: { programmeCount: number; categoryCount: number }): HighlightStat[] {
   const counts = (SHOW as { counts: { alumni: number } }).counts;
-  const years = yearsOfHeritage(now);
   return [
-    { id: 'years', value: years, suffix: '', label: 'Years of Operation', note: `In our ${ordinal(years)} year of operations.` },
+    { id: 'founded', value: BRAND.foundingYear, year: true, suffix: '', label: 'Founded in Pune', note: 'Working in HR since then.' },
     { id: 'students', value: 0, suffix: '', label: 'Students Trained', note: '', pending: true },
-    { id: 'alumni', value: counts.alumni, suffix: '', label: 'Organisations Where Learners Have Worked', note: '' },
+    { id: 'alumni', value: counts.alumni, suffix: '', label: 'Organisations Where Learners Have Worked', note: 'Listed by name on our industry connections page.' },
     { id: 'hours', value: 0, suffix: '', label: 'Hours of Training Delivered', note: '', pending: true },
-    { id: 'programmes', value: programmeCount, suffix: '', label: 'Training Programmes', note: `Across ${categoryCount} training areas` },
+    { id: 'programmes', value: programmeCount, suffix: '', label: 'Training Programmes', note: 'Published on this website.' },
+    { id: 'areas', value: categoryCount, suffix: '', label: 'Training Areas', note: 'From human resources to data and technology.' },
   ];
-}
-
-/** 20 → "20th", 21 → "21st", 112 → "112th". */
-export function ordinal(n: number): string {
-  const t = n % 100;
-  const suf = t >= 11 && t <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th';
-  return `${n}${suf}`;
 }
 
 export interface AreaStat {
