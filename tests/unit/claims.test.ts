@@ -3,7 +3,7 @@ import { applyClaims, highlightStats } from '../../apps/web/src/lib/proto/stats'
 import { publishBlockers } from '../../apps/web/src/lib/cms/kinds';
 import { SOCIAL_DEFAULTS, safeSocial } from '../../apps/web/src/lib/social';
 
-const base = highlightStats({ programmeCount: 42, categoryCount: 6, now: new Date('2026-12-17') });
+const base = highlightStats({ programmeCount: 42, categoryCount: 6 });
 const alumni = (s: ReturnType<typeof highlightStats>) => s.find((x) => x.id === 'alumni')!;
 
 describe('claims register', () => {
@@ -14,6 +14,7 @@ describe('claims register', () => {
   it('uses a typed figure only when manual and verified', () => {
     expect(alumni(applyClaims(base, [{ slug: 'alumni', mode: 'manual', value: '70', verification: 'verified' }])).value).toBe(70);
     expect(alumni(applyClaims(base, [{ slug: 'alumni', mode: 'manual', value: '70', verification: 'pending' }])).value).toBe(106);
+    expect(alumni(applyClaims(base, [{ slug: 'alumni', mode: 'manual', value: '70', verification: 'management' }])).value).toBe(106);
     expect(alumni(applyClaims(base, [{ slug: 'alumni', mode: 'computed', value: '70', verification: 'verified' }])).value).toBe(106);
     expect(alumni(applyClaims(base, [{ slug: 'alumni', mode: 'manual', value: 'lots', verification: 'verified' }])).value).toBe(106);
   });
@@ -23,14 +24,20 @@ describe('claims register', () => {
       { slug: 'alumni', label: 'employer organisations', suffix: '+', sortOrder: -1 },
       { slug: 'awards', visible: false },
     ]);
-    expect(out[0]).toMatchObject({ id: 'alumni', label: 'employer organisations', suffix: '+' });
+    expect(out[0]).toMatchObject({ id: 'alumni', label: 'employer organisations', value: 106, suffix: '' });
+    // A unit left over from a typed figure never lands on the counted one ("106 Lakh").
+    expect(alumni(applyClaims(base, [{ slug: 'alumni', mode: 'computed', value: '', prefix: 'over ', suffix: ' Lakh' }]))).toMatchObject({ value: 106, prefix: undefined, suffix: '' });
+    expect(alumni(applyClaims(base, [{ slug: 'alumni', mode: 'manual', value: '120', suffix: '+', verification: 'verified' }]))).toMatchObject({ value: 120, suffix: '+' });
     expect(out.some((s) => s.id === 'awards')).toBe(false);
   });
 
   it('blocks publishing an unverified manual claim', () => {
     expect(publishBlockers('metric', { mode: 'manual', value: '70', verification: 'pending' }).length).toBeGreaterThan(0);
     expect(publishBlockers('metric', { mode: 'manual', value: '70', verification: 'verified', verifiedAt: '2026-12-17', reviewer: 'Owner' })).toEqual([]);
+    expect(publishBlockers('metric', { mode: 'manual', value: '70', verification: 'management', verifiedAt: '2026-12-17', reviewer: 'Owner' }).length).toBeGreaterThan(0);
     expect(publishBlockers('metric', { mode: 'computed' })).toEqual([]);
+    // A card can always be hidden, whatever its figure.
+    expect(publishBlockers('metric', { mode: 'manual', value: '70', verification: 'management', visible: false })).toEqual([]);
   });
 });
 

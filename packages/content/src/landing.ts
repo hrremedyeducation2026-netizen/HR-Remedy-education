@@ -129,7 +129,7 @@ export const LANDING_PAGES: LandingPage[] = [
     status: 'published',
     seo: {
       title: 'Clinical Research Training in Pune',
-      description: 'Clinical research training in Pune: trials, CDM, pharmacovigilance and medical coding in a Baner classroom, with a practical phase. For pharmacy and life-science graduates.',
+      description: 'Clinical research training in Pune: trials, CDM, pharmacovigilance, medical coding. Baner classroom, practical phase, for pharmacy and life-science graduates.',
       h1: 'Clinical Research Training in Pune',
       primaryKeyword: 'clinical research training in pune',
       secondaryKeywords: ['clinical research training in baner', 'clinical research practical training in pune'],

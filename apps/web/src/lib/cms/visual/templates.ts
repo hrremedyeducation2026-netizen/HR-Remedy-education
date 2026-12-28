@@ -69,7 +69,7 @@ const home: TemplateSpec = {
   binding: 'layout',
   reorderable: true,
   addable: ['text', 'callout', 'faq', 'cta'],
-  tokens: ['{heritage}', '{foundingYear}', '{siteName}'],
+  tokens: ['{foundingYear}', '{siteName}'],
   seo: { title: HOME_PAGE_DEFAULT.seo.title, description: 'Practical training in HR, digital marketing, clinical research, pharmaceuticals, data science and entrepreneurship. HR Remedy India, active since {foundingYear}.' },
   note: 'The hero, facts, quick-paths and counselling copy are also kept in the page’s legacy “sections” list, which this editor updates together.',
   sections: withChrome([
@@ -83,7 +83,7 @@ const home: TemplateSpec = {
       heading: true,
       codeNote: 'The scroll motion of the illustration and the “Since {foundingYear}” brand line are developer-managed.',
       fields: [
-        lines('headingLines', 'Line under the heading', ['{heritage} of', 'practical learning,', 'now in one place.'], 4, { min: 1, required: true, hint: 'Shown as one sentence, up to four parts of 80 characters. {heritage} shows the “19+ years” label. The heading above it is set by the developer.' }),
+        lines('headingLines', 'Line under the heading', ['Since {foundingYear}:', 'practical learning,', 'now in one place.'], 4, { min: 1, required: true, hint: 'Shown as one sentence, up to four parts of 80 characters. “Since {foundingYear}” is shown in the brand colour. The heading above it is set by the developer.' }),
         area('lede', 'Introduction', 'Practical training taught by industry experts: Human Resources, digital marketing, finance, supply chain, healthcare, data, information technology, AI, cloud and more. Learn the work, then practise it.', 600),
         link('primaryCta', 'Main button', { label: 'Explore Practical Training', href: '/training' }, { required: true }),
         link('secondaryCta', 'Second button', { label: 'Talk to a Counsellor', href: '/counselling' }),
@@ -95,7 +95,7 @@ const home: TemplateSpec = {
         ], 3, { min: 3, hint: 'The hero layout shows exactly three facts.' }),
       ],
     },
-    { id: 'stats', label: 'Statistics', kind: 'Statistics', component: 'components/proto/Legacy.tsx', selector: 'section.hstats', control: 'partial', optional: true, fields: [text('heading', 'Heading for screen readers', 'HR Remedy India in numbers', 90, { required: true })], codeNote: 'Edit each figure, its wording, order and visibility in Claims & statistics (/admin/content?kind=metric). Computed figures are counted from published programmes and the verified statistics file; a typed figure shows only when marked verified with evidence.' },
+    { id: 'stats', label: 'Statistics', kind: 'Statistics', component: 'components/proto/Legacy.tsx', selector: 'section.hstats', control: 'partial', optional: true, fields: [text('heading', 'Heading for screen readers', 'HR Remedy India in numbers', 90, { required: true })], codeNote: 'Edit each figure, its wording, order and visibility in Claims & statistics (/admin/content?kind=metric). Computed figures are counted from published programmes and the verified statistics file; a typed figure shows only when marked verified with evidence, a review date and a reviewer.' },
     { id: 'paths', label: 'Quick career choices', kind: 'Links', component: H, selector: 'section.paths-band', control: 'editable', optional: true, fields: [text('heading', 'Question', 'What would you like to do next?', 120, { required: true }), items('links', 'Choices', 'choice', [link('link', 'Link', { label: '', href: '' }, { required: true }), text('icon', 'Icon', 'find', 12, { hint: 'One of: start, change, upskill, find, interview, talk.' })], [
       { link: { label: 'Start My Career', href: '/free-student-tools/career-path-finder?goal=start' }, icon: 'start' },
       { link: { label: 'Switch My Career', href: '/free-student-tools/career-path-finder?goal=change' }, icon: 'change' },
@@ -304,7 +304,7 @@ const about: TemplateSpec = {
       control: 'partial',
       optional: true,
       codeNote: 'The statistic cards are counted from published records.',
-      fields: [text('heading', 'Heading', '{heritage} in numbers', 90, { required: true }), link('primary', 'First button', { label: 'Explore our industry connections', href: '/industry-connections' }), link('secondary', 'Second button', { label: 'Awards & recognition', href: '/certifications-and-awards' })],
+      fields: [text('heading', 'Heading', 'HR Remedy India in numbers', 90, { required: true }), link('primary', 'First button', { label: 'Explore our industry connections', href: '/industry-connections' }), link('secondary', 'Second button', { label: 'Awards & recognition', href: '/certifications-and-awards' })],
     },
     reused('leadership', 'Founder profile', 'People', 'components/proto/People.tsx', 'section.lead1', 't:shared-people', 'Name, role, photo and text.', true),
     reused('director', 'Training director', 'People', 'components/proto/People.tsx', 'section.lead2', 't:shared-people', 'Name, role, photo and focus areas.', true),
@@ -332,7 +332,7 @@ const information: TemplateSpec[] = [
   simple('leadership', 'Leadership and our journey', '/leadership', 'app/(site)/leadership/page.tsx', ['Our journey through the years', 'Leadership and Company History', 'How an HR consulting firm in Pune grew a practical training institute alongside its recruitment, payroll and HR services.'], [
     {
       id: 'timeline',
-      label: 'History graphic and notes',
+      label: 'History graphic',
       kind: 'Timeline',
       component: 'app/(site)/leadership/page.tsx',
       selector: '#our-journey',
@@ -341,8 +341,6 @@ const information: TemplateSpec[] = [
       codeNote: 'The milestones are used on several pages.',
       fields: [
         image('graphic', 'History graphic', HISTORY.graphic, 'HR Remedy India’s original “Our History” graphic: milestones from 2008 to 2025, matching the timeline on this page.', { default: { src: HISTORY.graphic, alt: 'HR Remedy India’s original “Our History” graphic: milestones from 2008 to 2025, matching the timeline on this page.', decorative: false, caption: 'The original “Our History” graphic from hrremedyindia.com.', focalX: 50, focalY: 50 } }),
-        text('confirmHeading', 'Notes heading', 'Points for management to confirm', 90, { required: true }),
-        lines('confirm', 'Notes', HISTORY.conflicts, 12, { hint: 'One note per line. Remove all lines to hide this box from the page.' }),
       ],
     },
     reused('profiles', 'Founder and training director', 'People', 'components/proto/People.tsx', 'section.lead1', 't:shared-people', 'Names, roles, photos and text.'),
@@ -370,7 +368,7 @@ const information: TemplateSpec[] = [
     { id: 'notes', label: 'How relationships are described', kind: 'Text', component: PC, selector: '.cd-note', control: 'editable', fields: [
       text('heading', 'Heading', 'How these relationships are described', 90, { required: true }),
       items('items', 'Notes', 'note', [text('term', 'Term', '', 60), area('text', 'Text', '', 400, { required: true })], [
-        { term: 'Listed client', text: 'shown under “We are serving our clients from 19+ years” on HR Remedy India’s website. The site does not say which service each client used, or whether the relationship is current.' },
+        { term: 'Listed client', text: 'shown in the client list on HR Remedy India’s website. The site does not say which service each client used, or whether the relationship is current.' },
         { term: 'Learners worked here', text: 'shown under “Our Students are working with” on the original Home page. It does not mean the company recruits from any particular practical training programme.' },
         { term: '', text: 'Company names and logos belong to their owners. Showing them does not imply endorsement, partnership or guaranteed employment.' },
         { term: '', text: 'Some logos are from older brand identities and are kept as they appeared on the original site.' },
@@ -418,7 +416,7 @@ const information: TemplateSpec[] = [
     { id: 'tools', label: 'Free student tools', kind: 'Cards', component: PC, selector: 'section[aria-labelledby="pl-tools"]', control: 'editable', optional: true, editIn: 't:shared-sections', codeNote: 'The tool cards are used on several pages.', fields: [text('heading', 'Heading', 'Free Tools for Today', 90, { required: true })] },
     { id: 'faq', label: 'Placement questions', kind: 'FAQ', component: PC, selector: 'section[aria-labelledby="pl-faq"]', control: 'editable', optional: true, fields: [text('heading', 'Heading', 'Placement FAQs', 90, { required: true }), items('items', 'Questions', 'question', [text('q', 'Question', '', 300, { required: true }), area('a', 'Answer', '', 2000, { required: true })], PLACEMENT_FAQ, 20, { min: 1, hint: 'Do not promise jobs, percentages or salaries.' })] },
     { id: 'form', label: 'Placement counselling form', kind: 'Form', component: PC, selector: '#pl-form', control: 'partial', codeNote: 'Form fields, consent wording, validation and delivery are application-controlled.', fields: [text('heading', 'Heading', 'Placement counselling', 90, { required: true }), area('lede', 'Text', 'Tell us your background and the role you want. A counsellor will explain how placement support works for you.', 300)] },
-  ], { title: 'Placements & Career Support', description: 'Placement assistance built on {heritage} of recruitment work at {siteName}: CV preparation, mock interviews, and job openings shared with learners.' }, [link('primary', 'Main button', { label: 'Check My Readiness', href: '/free-student-tools/industry-readiness' }), link('secondary', 'Second button', { label: 'Explore Practical Training', href: '/training' }), link('tertiary', 'Third button', { label: 'Talk to a Placement Counsellor', href: '#pl-form' })]),
+  ], { title: 'Placements & Career Support', description: 'Placement assistance from a company that has worked in HR since {foundingYear}: CV preparation, mock interviews, and job openings shared with learners.' }, [link('primary', 'Main button', { label: 'Check My Readiness', href: '/free-student-tools/industry-readiness' }), link('secondary', 'Second button', { label: 'Explore Practical Training', href: '/training' }), link('tertiary', 'Third button', { label: 'Talk to a Placement Counsellor', href: '#pl-form' })]),
   simple('gallery', 'Gallery', '/gallery', 'app/(site)/gallery/page.tsx', ['Life at HR Remedy India', 'Photo Gallery', 'Batches, classrooms, certificates and celebrations. Use arrow keys or swipe in the viewer.'], [{ id: 'photos', label: 'Photos', kind: 'Gallery', component: 'components/proto/Gallery.tsx', selector: 'ul.gallery', control: 'editable', fields: [items('photos', 'Photos', 'photo', [image('image', 'Photo', '')], Object.entries(PHOTOS).map(([src, p]) => ({ image: { src, alt: p.alt, decorative: false, caption: p.caption, focalX: 50, focalY: 50 } })), 60, { min: 1, hint: 'Publish photos of learners only with their permission.' })] }], { title: 'Photo Gallery', description: 'Batches, classrooms, certificates and celebrations at HR Remedy India Education.' }),
   simple('contact', 'Contact and location', '/contact', PC, ['Talk to the training desk', 'Contact Us', 'Call, email, visit our office or send an enquiry.'], [
     { id: 'details', label: 'Contact cards and enquiry form', kind: 'Form', component: PC, selector: '.contact-grid', control: 'partial', editIn: 't:shared-contact', codeNote: 'The phone, email, address and hours are used on every page. Form fields, consent and delivery are application-controlled.', fields: [

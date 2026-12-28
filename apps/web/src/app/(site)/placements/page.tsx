@@ -1,4 +1,3 @@
-import { BRAND, heritageLabel } from '@hrri/shared';
 import { PlacementsClient } from '@/components/proto/PagesClient';
 import { getCatalogue } from '@/lib/data';
 import { getClaims } from '@/lib/claims';

@@ -16,6 +16,7 @@ import {
   STUDENT_TOOLS,
   SUCCESS_STORIES,
   TESTIMONIALS,
+  withLiveHrProgrammes,
   type Organization,
   type SuccessStory,
   type Testimonial,
@@ -181,7 +182,7 @@ const RETIRED_ROWS = new Set(['/training/hr/pune', '/training/clinical-research/
  * The rest of a keyword page is the repository copy until staff publish an edit (or preview a draft); then the CMS copy is shown.
  */
 const cmsLandings = async (): Promise<LandingPage[]> => {
-  const [rows, preview] = await Promise.all([cmsOrThrow(cmsLandingPages()), isDraftPreview()]);
+  const [rows, preview, { programmes }] = await Promise.all([cmsOrThrow(cmsLandingPages()), isDraftPreview(), getCatalogue()]);
   const pages = rows
     .filter((p) => !RETIRED_ROWS.has(p.path))
     .map((p) => {
@@ -194,7 +195,8 @@ const cmsLandings = async (): Promise<LandingPage[]> => {
   // The other Pune and classroom pages were always CMS pages: one that staff unpublished stays unpublished.
   const have = new Set(pages.map((p) => p.path));
   const own = new Set([...KEYWORD_LANDINGS.keys(), ...[...RETIRED_ROWS].map(publicPath)]);
-  return [...pages, ...published(LANDING_PAGES).filter((p) => own.has(p.path) && !have.has(p.path) && !cataloguePath(p.path))];
+  // The number of HR programmes in the text is counted from the programmes that are published now.
+  return withLiveHrProgrammes([...pages, ...published(LANDING_PAGES).filter((p) => own.has(p.path) && !have.has(p.path) && !cataloguePath(p.path))], programmes);
 };
 
 export async function getLanding(path: string): Promise<LandingPage | null> {

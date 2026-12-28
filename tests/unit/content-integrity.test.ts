@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ARTICLES, CATEGORIES, LANDING_PAGES, PROGRAMMES, TESTIMONIALS } from '@hrri/content';
-import { BRAND, DISCOURAGED_NAV_TERMS, heritageLabel, isValidSlug, VERIFIED_LOCATIONS, yearsOfHeritage } from '@hrri/shared';
+import { BRAND, DISCOURAGED_NAV_TERMS, isValidSlug, SINCE, VERIFIED_LOCATIONS, withFoundingYear } from '@hrri/shared';
 
 /**
  * Guards the "never invent" rules: no fees, ratings, placement numbers or unverified programmes slip into published content.
@@ -52,9 +52,13 @@ describe('content integrity', () => {
     for (const t of TESTIMONIALS) expect(t.source, t.slug).toBeTruthy();
   });
 
-  it('computes heritage dynamically from the founding year', () => {
+  it('states the founding year and never counts the years, also in texts saved in the CMS', () => {
     expect(BRAND.foundingYear).toBe(2007);
-    expect(yearsOfHeritage(new Date('2026-06-01'))).toBe(20);
-    expect(heritageLabel(new Date('2026-06-01'))).toMatch(/20\+ years/);
+    expect(SINCE).toBe('Since 2007');
+    expect(withFoundingYear('{heritage} of practical learning, now in one place.')).toBe('Since 2007: practical learning, now in one place.');
+    expect(withFoundingYear('It has offered practical training alongside its HR services for 20+ years.')).toBe('It has offered practical training alongside its HR services since 2007.');
+    expect(withFoundingYear('{heritage} in numbers')).toBe('Since 2007 in numbers');
+    // A person's experience is not the age of the company.
+    for (const s of ['A trainer with 20+ years of experience.', 'For 20+ years of work he led the team.', 'Working with us for the last 7 years']) expect(withFoundingYear(s)).toBe(s);
   });
 });

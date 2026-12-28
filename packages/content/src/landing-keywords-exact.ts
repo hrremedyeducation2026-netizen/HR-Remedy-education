@@ -1,4 +1,5 @@
 import type { LandingPage } from '@hrri/shared';
+import { HR_COUNT, HR_COUNT_CAPITAL } from './live-count';
 import { keywordPath } from './paths';
 import { PROGRAMMES } from './programmes';
 
@@ -209,18 +210,18 @@ const HR_PAGES: LandingPage[] = [
     related: ['/hr-generalist-training-pune', '/hr-courses-in-pune', '/hr-courses-pune', '/hr-classes-pune', '/payroll-training-pune'],
   }),
   hr('HR Courses Pune', {
-    description: 'HR courses Pune: a side-by-side list of twelve HR programmes with level, main skill and published duration, taught in Baner and live online.',
-    eyebrow: 'Twelve programmes at a glance',
+    description: `HR courses Pune: a side-by-side list of ${HR_COUNT} HR programmes with level, main skill and published duration, taught in Baner and live online.`,
+    eyebrow: `${HR_COUNT_CAPITAL} HR programmes at a glance`,
     lead: 'This is the quick list of HR courses Pune learners can choose from, with the main skill each one builds and its duration where one is published.',
     programmes: ['generalist', 'pg-diploma-hrm', 'payroll', 'analytics', 'audit', 'compensation-benefits', 'performance-management', 'hr-business-partner', 'advanced-hr-practices', 'digital-hr', 'ai-in-hr', 'global-payroll'],
     sections: [
-      s('Entry level', 'For freshers and career changers.', ['HR Generalist: all-round HR operations, 100+ hours of learning', 'PG Diploma in Human Resource Management: complete HR qualification, 9 months', 'Digital HR: using HR portals, digital onboarding and self-service tools']),
+      s('Entry level', 'For freshers and career changers.', ['HR Generalist Practical Training: all-round HR operations, 100+ hours of learning', 'PG Diploma in Human Resource Management: complete HR qualification, 9 months', 'Digital HR: using HR portals, digital onboarding and self-service tools']),
       s('Specialist level', 'For people already working in HR, payroll or accounts.', ['Advanced Payroll Management: monthly payroll and statutory deductions', 'HR Analytics: Excel and Power BI dashboards', 'HR Audit: audit steps, sampling and reports', 'Compensation and Benefits: salary bands and total rewards', 'Performance Management System: scorecards and review cycles', 'AI in HR: prompts and responsible use of AI', 'Global Payroll: multi-country payroll checks']),
       s('Senior level', 'For experienced HR staff.', ['HR Business Partner: budgets, metrics and consulting skills', 'Advanced HR Practices: five specialisms and salary benchmarking, 8 to 10 months']),
       s('How to shortlist', ['Cross out anything that repeats your current job, then compare the practice tasks of the two or three that remain.', `${VENUE} ${FEES}`]),
     ],
     faqs: [
-      ['How many HR courses are there?', 'Twelve published HR programmes, from generalist training to an executive master certification.'],
+      ['How many HR courses are there?', `${HR_COUNT_CAPITAL} published HR programmes, from entry level to an executive master certification.`],
       ['Why do some courses show no duration?', 'Only durations that are officially published are listed. The training desk confirms the rest.'],
       ['Can I attend these courses online?', 'Yes. The HR programmes are offered in the Pune classroom and as live online sessions.'],
     ],

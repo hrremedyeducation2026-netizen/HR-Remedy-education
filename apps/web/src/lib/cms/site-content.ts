@@ -1,5 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
+import { withFoundingYear } from '@hrri/shared';
 import { cmsDocs } from '@/lib/cms/read';
 import { fromCms } from '@/lib/data';
 import { COMPANIES } from '@/lib/proto/legacy';
@@ -65,6 +66,6 @@ export async function getStudentVideos() {
 
 /** General questions (home page teaser and placements), from the FAQs list when it holds any. */
 export async function getGeneralFaqs(): Promise<{ q: string; a: string }[]> {
-  const rows = (await fromCms()) ? (await cmsDocs('faq'))?.filter((f) => f.group === 'general').map((f) => ({ q: String(f.question), a: String(f.answer) })) : null;
+  const rows = (await fromCms()) ? (await cmsDocs('faq'))?.filter((f) => f.group === 'general').map((f) => ({ q: String(f.question), a: withFoundingYear(String(f.answer)) })) : null;
   return rows?.length ? rows : GENERAL_FAQS;
 }

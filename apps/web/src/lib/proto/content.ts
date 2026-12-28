@@ -1,5 +1,4 @@
 // Verified content migrated from hrremedyindia.com (see docs/content-migration-report.md).
-import { heritageLabel } from '@hrri/shared';
 import testimonials from './data/testimonials.json';
 
 export interface Video { id: string; area: 'hr' | 'cr' | 'dm'; n: number; thumb: string; }
@@ -19,7 +18,7 @@ export const STUDENT_NAMES = ['Luvtej Sandhu', 'Vanaja Goswami', 'Ramesh Walekar
 export const CLIENT_QUOTES: { name: string; text: string; source: string }[] = (testimonials as any).clients;
 
 export const GENERAL_FAQS = [
-  { q: 'How long has HR Remedy India been training learners?', a: `HR Remedy India was founded in 2007 in Pune and has offered practical training alongside its HR services for ${heritageLabel()}.` },
+  { q: 'How long has HR Remedy India been training learners?', a: 'HR Remedy India was founded in 2007 in Pune and offers practical training alongside its HR services.' },
   { q: 'Are classes held in a classroom or online?', a: 'Most programmes are offered as classroom training and as live online sessions. Ask a counsellor which formats are open for the programme you want.' },
   { q: 'What are the fees?', a: 'Fees depend on the programme, batch and format. Contact the training desk for current training fees. This prototype does not publish fees.' },
   { q: 'Do I get a certificate?', a: 'Programmes include a certificate from HR Remedy India on completion. The exact certificate wording for each programme is confirmed by the training desk.' },
@@ -37,7 +36,7 @@ export const CLAIMS_REGISTER = [
   { claim: '1200+ clients', where: 'Homepage', status: 'Needs evidence – excluded' },
   { claim: '90% placement rate', where: 'About us', status: 'Placement claim – excluded' },
   { claim: '500+ professionals, 2,000+ consultants, 1,000+ trainers', where: 'About us', status: 'Needs evidence – excluded' },
-  { claim: '“18+ years” vs “19+ years”', where: 'Homepage, About us', status: 'Conflict – 19+ used (management confirmed founding in 2007)' },
+  { claim: '“18+ years” vs “19+ years”', where: 'Homepage, About us', status: 'Replaced by “Since 2007” (management confirmed founding in 2007)' },
   { claim: '“Job Consultancy in 2008” vs “Founded in 2007”', where: 'About us', status: 'Conflict – flagged for management' },
   { claim: 'India’s First HR Practical Training Hand Book in 2013', where: 'About us', status: 'Shown with “Confirm” tag' },
   { claim: 'Lorem ipsum placeholder text and theme demo events', where: 'About us, Homepage events, programme sidebar', status: 'Template leftovers – excluded' },
