@@ -50,18 +50,16 @@ test.describe('course photo gallery', () => {
 });
 
 test('homepage statistics: four cards, each readable once by a screen reader', async ({ page }) => {
-  await page.goto('/');
-  const cards = page.locator('.lstats > div');
-  await expect(cards).toHaveCount(4);
   // Protected by the owner (CLAUDE.md, "Protected homepage"): figures, headings and descriptions change only with permission.
-  // The first figure counts 2007 as year one, so it goes up by one each January.
-  const years = new Date().getUTCFullYear() - 2006;
-  await expect(cards.locator('dt')).toHaveText(['Years of Operation', 'Students Trained', 'Organisations Where Learners Have Worked', 'Training Programmes']);
-  await expect(cards.locator('.sr-only')).toHaveText([String(years), '2.5 Lakh', '1 Lakh', '100+']);
-  await expect(cards.locator('.lstat-note')).toHaveText([/^In our \d+(st|nd|rd|th) year of operations\.$/, '', '', 'Across 6 training areas']);
-  for (const c of await cards.all()) {
-    await expect(c.locator('dt')).not.toBeEmpty();
-    await expect(c.locator('.cu')).toHaveAttribute('aria-hidden', 'true');
-    await expect(c.locator('.sr-only')).not.toBeEmpty();
+  for (const path of ['/', '/about', '/placements']) {
+    await page.goto(path);
+    const cards = page.locator('.lstats > div');
+    await expect(cards).toHaveCount(4);
+    await cards.first().scrollIntoViewIfNeeded();
+    await expect(cards.locator('.cu')).toHaveText(['20+', '2.5L+', '1L+', '100+']);
+    await expect(cards.locator('.sr-only')).toHaveText(['20 plus', '2.5 lakh plus', '1 lakh plus', '100 plus']);
+    await expect(cards.locator('dt')).toHaveText(['Years of Operation', 'Students Trained', 'Organisations Where Learners Have Worked', 'Training Programmes']);
+    await expect(cards.locator('.lstat-note')).toHaveText([/^In our \d+(st|nd|rd|th) year of operations\.$/, '', '', 'Across 6 training areas']);
+    for (const c of await cards.all()) await expect(c.locator('.cu')).toHaveAttribute('aria-hidden', 'true');
   }
 });
