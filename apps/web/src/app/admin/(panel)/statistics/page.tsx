@@ -11,7 +11,7 @@ import { CLAIM_USAGE } from '@/lib/proto/stats';
 export const metadata = { title: 'Homepage statistics' };
 
 const DONE: Record<string, string> = { saved: 'Card saved as a draft. Check the preview, then publish.', published: 'Published. The homepage, About and Placements pages show the new statistics now.', nothing: 'Nothing to publish: the website already shows these cards.' };
-const AUTO: Record<string, string> = { alumni: 'Count the organisations listed on the industry connections page', programmes: 'Count the published programmes automatically' };
+const AUTO: Record<string, string> = { years: 'Count automatically from the founding year (2007 is year one, so it rolls over each January)', programmes: 'Count the published programmes automatically' };
 
 export default async function StatisticsPage({ searchParams }: { searchParams: Promise<{ done?: string; error?: string }> }) {
   const staff = await requireStaff('content.view');
@@ -29,7 +29,7 @@ export default async function StatisticsPage({ searchParams }: { searchParams: P
       <PageHeader
         title="Homepage statistics"
         crumbs={[{ href: '/admin', label: 'Dashboard' }]}
-        description="The green statistics cards on the homepage (also on About and Placements). Edit a card, save it, check the preview, then publish. A typed figure is shown only when it is verified with evidence; until then the card shows the number counted from this website, or stays hidden. Internal notes stay in the admin panel and never appear on the website."
+        description="The green statistics cards on the homepage (also on About and Placements). Edit a card, save it, check the preview, then publish. Internal notes stay in the admin panel and never appear on the website."
         actions={
           canPublish ? (
             <form action={publishStatisticsAction}>
@@ -51,20 +51,17 @@ export default async function StatisticsPage({ searchParams }: { searchParams: P
             const d = r.d as Record<string, any>;
             const id = `s-${r.id}`;
             const auto = d.mode === 'computed';
-            // What the website really shows for this card (same rule as applyClaims in lib/proto/stats.ts).
-            const typed = !auto && d.verification === 'verified';
-            const shown = d.visible === false ? 'hidden' : !(r.slug in CLAIM_USAGE) ? 'not used' : typed ? 'shown' : AUTO[r.slug] || auto ? 'counted number shown' : 'hidden until verified';
             return (
               <li key={r.id} id={id} tabIndex={-1} className="scroll-mt-20 outline-none focus-visible:outline-2 focus-visible:outline-brand-700 rounded-lg border border-line bg-white p-4">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <h2 className="font-sans text-base font-semibold text-brand-950">
                     {i + 1}. {d.label || r.slug}{' '}
                     <span className="text-sm font-normal text-ink-muted">
-                      {auto ? '(counted automatically)' : `${d.prefix ?? ''}${d.value || '—'}${d.suffix ?? ''}${typed ? '' : ' (typed figure, not shown)'}`}
+                      {auto ? '(counted automatically)' : `${d.prefix ?? ''}${d.value || '—'}${d.suffix ?? ''}`}
                     </span>
                   </h2>
                   <span className="flex flex-wrap items-center gap-1">
-                    <Badge value={shown === 'shown' || shown === 'counted number shown' ? 'published' : 'archived'} label={shown} />
+                    {d.visible === false ? <Badge value="archived" label="hidden" /> : <Badge value="published" label="shown" />}
                     {r.changed ? <Badge value="changes" label="unpublished changes" /> : null}
                     {canPublish
                       ? (['up', 'down'] as const).map((dir) => (
@@ -109,7 +106,7 @@ export default async function StatisticsPage({ searchParams }: { searchParams: P
                     <div className="md:col-span-2">
                       <label htmlFor={`${id}-s`} className={labelCls}>Source of the figure</label>
                       <select id={`${id}-s`} name="verification" defaultValue={d.verification ?? 'pending'} className={inputCls}>
-                        <option value="management">Supplied by management (not shown until verified)</option>
+                        <option value="management">Supplied by management</option>
                         <option value="verified">Verified with evidence</option>
                         <option value="pending">Not confirmed (typed figure not used)</option>
                       </select>
@@ -134,7 +131,7 @@ export default async function StatisticsPage({ searchParams }: { searchParams: P
         </ol>
         <aside className="space-y-4">
           <DevicePreview src="/admin/preview?key=t:home#statistics" title="Homepage statistics" />
-          <Notice kind="info">The founding year, the training programmes and the training areas come from the website itself. To publish a typed figure, choose “Verified with evidence” and add the review date and the reviewer under “All fields”.</Notice>
+          <Notice kind="info">The training programmes card is a headline figure. It does not change the number of programmes in the catalogue.</Notice>
         </aside>
       </div>
     </>

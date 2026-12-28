@@ -5,6 +5,28 @@ npm-workspaces monorepo: `apps/web` (Next.js 16 App Router, React 19, Tailwind v
 Next.js rules for the web app live in `apps/web/AGENTS.md` (managed by `next dev`, do not edit by hand):
 @apps/web/AGENTS.md
 
+## Protected homepage
+
+The homepage is a protected page. Without explicit permission from Abhishek Nagargoje, never modify:
+
+- Homepage content or wording
+- Statistics and numerical values
+- Headlines and descriptions
+- Hero section
+- Images and videos
+- Colours and typography
+- Layout and spacing
+- Animations and transitions
+- Buttons and calls to action
+- Homepage SEO metadata
+- Section ordering
+- Business claims
+- Mobile or desktop appearance
+
+This restriction also applies to shared components, CMS updates and global changes affecting the homepage.
+
+If any improvement is recommended, explain it first and obtain explicit approval before implementation. SEO optimization is not permission to rewrite business content or homepage statistics.
+
 ## Frontend ground rules
 
 - Keep the existing styling system: `src/app/globals.css` (Tailwind `@theme` tokens) plus `src/styles/*.css` layers (`tokens`, `system`, `legacy`, `enhance`, `refine`, …). Do not replace it with shadcn themes or add new CSS variable sets without asking.
