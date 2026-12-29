@@ -1,5 +1,6 @@
 import { CourseCard } from '@/components/proto/CourseCard';
 import type { ProgrammeView } from '@/lib/data';
+import { plainDuration } from '@/lib/site';
 
 export function ProgrammeCard({
   p,
@@ -12,5 +13,5 @@ export function ProgrammeCard({
   photo?: boolean;
   categoryName?: string;
 }) {
-  return <CourseCard p={p} categoryName={categoryName} photo={photo} headingLevel={headingLevel === 'h2' ? 2 : 3} />;
+  return <CourseCard p={{ ...p, duration: plainDuration(p.duration) }} categoryName={categoryName} photo={photo} headingLevel={headingLevel === 'h2' ? 2 : 3} outlineBadge={false} />;
 }

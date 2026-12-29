@@ -8,8 +8,11 @@
  */
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/** "hr courses in pune" and "hr courses pune" are two keywords with two pages, so only the second can be /hr-courses-pune. */
-const KEEPS_IN = new Set(['hr-courses-in-pune']);
+/**
+ * "hr courses in pune" and "hr courses pune" are two keywords with two pages, so only the second can be /hr-courses-pune.
+ * The other two course addresses keep "in" too (2026-12-29).
+ */
+const KEEPS_IN = new Set(['hr-courses-in-pune', 'hr-analytics-course-in-pune', 'qa-qc-course-in-pune']);
 
 /** "HR Training in Pune" gives "/hr-training-pune". */
 export const keywordPath = (keyword: string) => {
@@ -100,6 +103,7 @@ const HEADINGS: Record<string, string> = {
   '/blog/pharmacovigilance-career-guide': 'Pharmacovigilance Career',
   '/blog/practical-training-vs-theory': 'Practical Training vs Theoretical Education',
   '/blog/seo-interview-questions': 'SEO Interview Questions for Freshers',
+  '/blog/digital-marketing-career-scope': 'Digital Marketing Career Scope',
 };
 
 /** Keyword landing pages that used to live at /training/<keyword> (and, before that, redirected from /<keyword>). */

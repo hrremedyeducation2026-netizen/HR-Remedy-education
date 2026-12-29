@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { KEYWORD_PAGES, PILLAR_PAGES, STUDENT_TOOLS, publicPath, punePath } from '@hrri/content';
+import { KEYWORD_PAGES, PILLAR_PAGES, STUDENT_TOOLS, SUPPORT_CONTENT, SUPPORT_UPDATED, publicPath, punePath } from '@hrri/content';
 import { getSitemapData } from '@/lib/data';
 import { SITE_URL } from '@/lib/site';
 
@@ -11,14 +11,19 @@ const SITE_CHANGED = '2026-12-26';
 /** Only published, indexable, canonical URLs. Utility pages (search, compare, saved, dashboards) are excluded. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const d = await getSitemapData();
-  const u = (path: string, lastModified?: string, priority = 0.6): MetadataRoute.Sitemap[number] => ({ url: `${SITE_URL}${publicPath(path)}`, lastModified: new Date(lastModified && lastModified > SITE_CHANGED ? lastModified : SITE_CHANGED), priority });
-  const statics = ['/', ...[...PILLAR_PAGES, ...KEYWORD_PAGES].map((k) => k.path), punePath('hr'), punePath('clinical-research'), '/training', '/online-training', '/blog', '/free-student-tools', '/about', '/contact', '/counselling', '/faq', '/gallery', '/industry-connections', '/student-success-stories', '/placements', '/training-methodology', '/industry-expert-trainers', '/certifications-and-awards', '/leadership'];
+  const u = (path: string, lastModified = '', priority = 0.6): MetadataRoute.Sitemap[number] => {
+    const supported = SUPPORT_CONTENT[publicPath(path)] ? SUPPORT_UPDATED : '';
+    return { url: `${SITE_URL}${publicPath(path)}`, lastModified: new Date([lastModified, supported, SITE_CHANGED].sort().at(-1)!), priority };
+  };
+  const keywordPages = [...PILLAR_PAGES, ...KEYWORD_PAGES];
+  const statics = ['/', punePath('hr'), punePath('clinical-research'), '/training', '/online-training', '/blog', '/free-student-tools', '/about', '/contact', '/counselling', '/faq', '/gallery', '/industry-connections', '/student-success-stories', '/placements', '/training-methodology', '/industry-expert-trainers', '/certifications-and-awards', '/leadership'];
   const tools = STUDENT_TOOLS.filter((t) => !['compare', 'saved'].includes(t.slug)).map((t) => `/free-student-tools/${t.slug}`);
   const pagePaths = new Set(d.pages.map((p) => p.path));
   const seen = new Set<string>();
   // shortcut: one sitemap file; switch to generateSitemaps() partitions before ~45,000 URLs (limit 50,000 / 50 MB).
   return [
     ...statics.filter((p) => !pagePaths.has(p)).map((p) => u(p, undefined, p === '/' ? 1 : 0.7)),
+    ...keywordPages.filter((p) => !pagePaths.has(p.path)).map((p) => u(p.path, p.updatedAt, 0.7)),
     ...tools.map((p) => u(p, undefined, 0.5)),
     ...d.categories.map((c) => u(`/training/${c.slug}`, c.updatedAt, 0.9)),
     ...d.programmes.map((p) => u(`/training/${p.categorySlug}/${p.slug}`, p.updatedAt, 0.8)),

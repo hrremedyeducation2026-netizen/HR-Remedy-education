@@ -56,11 +56,13 @@ export function CourseCard({
   categoryName,
   photo = true,
   headingLevel = 3,
+  outlineBadge = true,
 }: {
   p: ProgrammeView;
   categoryName?: string;
   photo?: boolean;
   headingLevel?: 2 | 3;
+  outlineBadge?: boolean;
 }) {
   const famId = CAT_SLUG_TO_FAMILY[p.categorySlug] ?? 'hr';
   const cat = catById(famId);
@@ -97,7 +99,7 @@ export function CourseCard({
             <MonitorPlay size={14} aria-hidden />
             {hasDelivery ? 'Classroom / online' : 'Mode on request'}
           </span>
-          {!verified && (
+          {outlineBadge && !verified && (
             <span className="badge badge-verify" style={{ fontSize: '.7rem' }}>
               Outline to be confirmed
             </span>

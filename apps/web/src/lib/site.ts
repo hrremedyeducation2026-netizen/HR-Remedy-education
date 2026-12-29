@@ -107,3 +107,6 @@ export const FOOTER_LINKS: { heading: string; links: NavItem[] }[] = [
     ],
   },
 ];
+
+/** A programme's duration for visitors: without a note on where the figure comes from, such as “(as published)”. */
+export const plainDuration = <T extends string | null | undefined>(d: T) => (d ? d.replace(/\s*\((?:as|sum of) published[^)]*\)\s*$/i, '') : d);

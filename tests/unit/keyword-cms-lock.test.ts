@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CATEGORIES, getLandingPage, PROGRAMMES } from '@hrri/content';
+import { CATEGORIES, getLandingPage, PROGRAMMES, SUPPORT_CONTENT } from '@hrri/content';
 
 const cms = vi.hoisted(() => ({ rows: [] as unknown[], categories: [] as unknown[], programmes: [] as unknown[], preview: false }));
 vi.mock('server-only', () => ({}));
@@ -51,6 +51,27 @@ describe('CMS content on exact-keyword pages', () => {
     expect([p.seo.title, p.seo.h1, p.hero.lead]).toEqual(['Data Science Course in Pune', 'Data Science Course in Pune', 'Staff copy']);
     expect(p.related).toEqual(['/practical-hr-training']);
     expect(await getLanding('/training/data-science/pune')).toBeNull();
+  });
+
+  it('adds the support text once, after the staff copy', async () => {
+    const pharma = getLandingPage('/pharma-courses-pune')!;
+    const support = SUPPORT_CONTENT['/pharma-courses-pune'];
+    const added = support.sections![0].heading;
+    const staff = { heading: 'Staff section', body: ['Staff text'] };
+    for (const sections of [[staff], [staff, ...support.sections!]]) {
+      cms.rows = [{ ...pharma, updatedAt: '2027-01-05', sections, faqs: [] }];
+      const headings = (await getLanding('/pharma-courses-pune'))!.sections.map((s) => s.heading);
+      expect(headings[0]).toBe('Staff section');
+      expect(headings.filter((h) => h === added)).toHaveLength(1);
+    }
+  });
+
+  it('serves a new keyword page that has no CMS row, and the staff copy once it has one', async () => {
+    const page = getLandingPage('/payroll-course')!;
+    cms.rows = [];
+    expect((await getLanding('/payroll-course'))!.hero).toEqual(page.hero);
+    cms.rows = [{ ...page, updatedAt: '2027-01-05', hero: { ...page.hero, lead: 'Staff copy' } }];
+    expect((await getLanding('/payroll-course'))!.hero.lead).toBe('Staff copy');
   });
 
   it('uses the heading of a page created in the CMS as its title too, without the company name', async () => {

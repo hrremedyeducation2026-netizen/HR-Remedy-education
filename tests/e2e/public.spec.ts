@@ -32,6 +32,14 @@ test.describe('public site', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
+  test('course, area and company pages show no internal notes', async ({ page }) => {
+    for (const path of ['/training', '/practical-hr-training', '/hr-courses-for-freshers', '/pgdhrm-syllabus', '/pg-diploma-in-clinical-research-syllabus', '/leadership', '/placements']) {
+      await page.goto(path);
+      const text = await page.locator('#main').innerText();
+      expect(text, path).not.toMatch(/to be confirmed|to confirm\b|as published|sum of published|source:|confirmed by management|unverified/i);
+    }
+  });
+
   test('robots and sitemap are served', async ({ request }) => {
     const robots = await request.get('/robots.txt');
     expect(robots.ok()).toBe(true);

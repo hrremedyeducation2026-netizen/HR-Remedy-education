@@ -2,8 +2,9 @@ import { CmsVideo } from '@/components/cms/CmsVideo';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Award, Clock, GraduationCap, Info, MonitorPlay } from 'lucide-react';
-import { PROGRAMMES, publicPath, punePath } from '@hrri/content';
+import { PROGRAMMES, publicPath, punePath, withSupportFaqs } from '@hrri/content';
 import { ContactPhone } from '@/components/cms/SiteContent';
+import { SupportSections } from '@/components/landing/SupportSections';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
 import { CompareButton, SaveButton } from '@/components/proto/CourseCard';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
@@ -24,7 +25,7 @@ import { STAGE_EXAMPLES } from '@/lib/proto/methodology';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { catById } from '@/lib/proto/site';
 import { buildMetadata, courseJsonLd, NOT_FOUND_METADATA } from '@/lib/seo';
-import { photo as photoName } from '@/lib/site';
+import { photo as photoName, plainDuration } from '@/lib/site';
 
 // Programme photos are a built-in photo name or, once replaced in the CMS, a media-library URL.
 const photo = (src: string) => (src.includes('/') ? src : photoName(src));
@@ -71,8 +72,10 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
   const local = landings.filter((l) => l.type === 'location' && l.categorySlug === p.categorySlug && l.programmeSlugs.includes(p.slug));
   const localPage = local.find((l) => l.seo.h1.includes('Baner')) ?? local[0];
   const path = `/training/${p.categorySlug}/${p.slug}`;
+  const faqs = withSupportFaqs(publicPath(path), p.faqs);
   const openBatches = batches.filter((b) => b.enrolmentOpen && b.seatsTaken < b.capacity);
   const feePaise = p.feePaise ?? null;
+  const duration = plainDuration(p.duration);
   const famId = CAT_SLUG_TO_FAMILY[p.categorySlug] ?? 'hr';
   const protoCat = catById(famId);
   const fam = { ...familyDefaults(famId, { EXPERTISE, STAGE_EXAMPLES }), ...content?.copy[`fam-${famId}`] };
@@ -93,7 +96,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
           path,
           code: p.code,
           modes: p.modes,
-          duration: p.duration,
+          duration,
           image: photo(p.image),
           feePaise,
           batches: openBatches.map((b) => ({ startDate: b.startDate, mode: b.mode })),
@@ -144,7 +147,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
               ['experts', t.navExperts],
               ['careers', t.navCareers],
               ['batches', t.navBatches],
-              ['faq', t.navFaq],
+              ...(faqs.length ? [['faq', t.navFaq]] : []),
               ['enquire', t.navEnquire],
             ].map(([id, l]) => (
               <li key={id}>
@@ -164,7 +167,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
                 <dt>
                   <Clock size={16} aria-hidden /> {t.durationLabel}
                 </dt>
-                <dd>{p.duration ?? <span className="muted">{t.durationEmpty}</span>}</dd>
+                <dd>{duration ?? <span className="muted">{t.durationEmpty}</span>}</dd>
               </div>
               <div>
                 <dt>
@@ -383,10 +386,12 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
             </div>
           </section>
 
-          {p.faqs.length > 0 && (
+          <SupportSections path={path} />
+
+          {faqs.length > 0 && (
             <section id="faq" aria-labelledby="faq-h">
               <h2 id="faq-h">{t.faqHeading}</h2>
-              <Accordion items={p.faqs.map((f) => ({ title: f.q, body: <p>{f.a}</p> }))} />
+              <Accordion items={faqs.map((f) => ({ title: f.q, body: <p>{f.a}</p> }))} />
             </section>
           )}
         </div>

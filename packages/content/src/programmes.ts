@@ -735,7 +735,7 @@ const DEFS: Def[] = [
     tools: ['Sample study protocols', 'CRF templates', 'Safety case forms'],
     practise: ['Reviewing an informed consent form', 'Data queries on sample CRFs', 'An adverse event case narrative'],
     suits: ['Pharmacy and life-science graduates', 'Nursing and allied-health graduates', 'Healthcare professionals moving into research'],
-    faqs: [{ q: 'How long is the PG Diploma in Clinical Research?', a: 'The official page describes about two months of theory followed by about four months of practical training. A counsellor confirms current dates and arrangements.' }],
+    faqs: [{ q: 'How long is the PG Diploma in Clinical Research?', a: 'About two months of theory followed by about four months of practical training. A counsellor confirms current dates and arrangements.' }],
     duration: 'About 2 months of theory followed by about 4 months of practical training (as published)',
     verification: 'source_checked',
     syllabusFromOfficial: true,

@@ -1,5 +1,6 @@
 import type { LandingPage } from '@hrri/shared';
 import { DEPTH_SECTIONS } from './landing-keywords-depth';
+import { COURSE_GUIDE_PAGES } from './landing-course-guides';
 import { EXACT_KEYWORD_PAGES } from './landing-keywords-exact';
 import { HR_KEYWORD_PAGES } from './landing-keywords-hr';
 
@@ -955,5 +956,5 @@ export const KEYWORD_PAGES: LandingPage[] = [
 
 
 // The HR clusters live in their own file; every consumer (route, sitemap, category links, tests) reads these two lists.
-KEYWORD_PAGES.push(...HR_KEYWORD_PAGES, ...EXACT_KEYWORD_PAGES);
+KEYWORD_PAGES.push(...HR_KEYWORD_PAGES, ...EXACT_KEYWORD_PAGES, ...COURSE_GUIDE_PAGES);
 for (const p of KEYWORD_PAGES) if (DEPTH_SECTIONS[p.path]) p.sections.push(DEPTH_SECTIONS[p.path]);

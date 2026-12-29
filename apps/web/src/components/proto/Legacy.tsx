@@ -209,15 +209,12 @@ export function HeritageTimeline({ variant = 'rail' }: { variant?: 'rail' | 'ful
   if (variant === 'full') {
     return (
       <ol className="htl-full">
-        {ms.map((m) => (
+        {ms.filter((m) => !m.confirm).map((m) => (
           <li key={`${m.year}-${m.title}`} id={`ms-${m.year}`} tabIndex={-1}>
             <span className="htl-year">{m.year}</span>
             <div>
-              <h3>
-                {m.title} {status(m.confirm)}
-              </h3>
+              <h3>{m.title}</h3>
               <p>{m.text}</p>
-              {m.source && <p className="xs muted">Source: {m.source}</p>}
             </div>
           </li>
         ))}

@@ -17,6 +17,7 @@ import {
   SUCCESS_STORIES,
   TESTIMONIALS,
   withLiveHrProgrammes,
+  withSupport,
   type Organization,
   type SuccessStory,
   type Testimonial,
@@ -195,7 +196,8 @@ const cmsLandings = async (): Promise<LandingPage[]> => {
       const path = publicPath(p.path);
       const repo = KEYWORD_LANDINGS.get(path);
       if (repo && !preview && p.updatedAt <= KEYWORD_IMPORT_DAY) return repo;
-      return { ...p, path, seo: repo ? { ...p.seo, title: repo.seo.title, h1: repo.seo.h1 } : exactSeo(path, p.seo), related: p.related?.map(publicPath) };
+      // shortcut: support text always follows the CMS text, so staff cannot remove it in the CMS; store it in the row if they need to.
+      return withSupport({ ...p, path, seo: repo ? { ...p.seo, title: repo.seo.title, h1: repo.seo.h1 } : exactSeo(path, p.seo), related: p.related?.map(publicPath) });
     });
   // A keyword page that is not in the CMS yet is served from the repository, so a deploy never 404s.
   // The other Pune and classroom pages were always CMS pages: one that staff unpublished stays unpublished.

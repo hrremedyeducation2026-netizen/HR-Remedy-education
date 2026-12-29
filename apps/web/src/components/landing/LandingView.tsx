@@ -64,13 +64,13 @@ export async function LandingView({ page, programmes }: { page: LandingPage; pro
       <Section tone="white">
         <div className="prose-hrri max-w-3xl">
           {page.sections.map((s) => (
-            <section key={s.heading} aria-label={s.heading}>
+            <section key={s.heading}>
               <h2>{s.heading}</h2>
               {s.body.map((b) => (
                 <p key={b.slice(0, 40)}>{b}</p>
               ))}
               {s.bullets?.length ? (
-                <ul className="!list-none !pl-0">
+                <ul className="!list-none !pl-0" role="list">
                   {s.bullets.map((b) => (
                     <li key={b} className="flex gap-3">
                       <IconCheck size={18} className="mt-1 shrink-0 text-brand-700" />
@@ -87,7 +87,7 @@ export async function LandingView({ page, programmes }: { page: LandingPage; pro
       {programmes.length > 0 && (
         <Section id="programmes" tone="tint">
           <SectionHeading id="programmes-title" title="Programmes available" />
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" role="list">
             {programmes.map((p) => (
               <li key={p.code}>
                 <ProgrammeCard p={p} />
@@ -100,7 +100,7 @@ export async function LandingView({ page, programmes }: { page: LandingPage; pro
       {page.type === 'hub' && page.categorySlug && (
         <Section tone="white">
           <SectionHeading id="explore-title" title="Explore more" />
-          <ul className="grid max-w-4xl gap-3 sm:grid-cols-2">
+          <ul className="grid max-w-4xl gap-3 sm:grid-cols-2" role="list">
             <li>
               <Link className="text-brand-700 underline" href={publicPath(`/training/${page.categorySlug}`)}>
                 All {CATEGORIES.find((c) => c.slug === page.categorySlug)?.shortName ?? ''} programmes and certifications
@@ -135,7 +135,7 @@ export async function LandingView({ page, programmes }: { page: LandingPage; pro
       {page.related && page.related.length > 0 && (
         <Section tone="white">
           <SectionHeading id="related-title" title="Related pages" />
-          <ul className="grid max-w-4xl gap-3 sm:grid-cols-2">
+          <ul className="grid max-w-4xl gap-3 sm:grid-cols-2" role="list">
             {page.related.map((path) => {
               const o = getLandingPage(path);
               return o ? (
