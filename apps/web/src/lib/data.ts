@@ -73,7 +73,7 @@ async function api<T>(path: string, tags: string[] = []): Promise<T | null | und
  * includes a note on where a duration comes from, such as "(as published)".
  */
 const withoutNotes = <T extends ProgrammeView>(p: T): T => ({ ...p, sourceNotes: '', missingInfo: [], duration: p.duration?.replace(/\s*\((?:as|sum of) published[^)]*\)\s*$/i, '') });
-const SITE_PROGRAMMES = PROGRAMMES.map(withoutNotes);
+export const SITE_PROGRAMMES = PROGRAMMES.map(withoutNotes);
 
 const published = <T extends { status: string }>(xs: T[]) => xs.filter((x) => x.status === 'published');
 
@@ -166,7 +166,7 @@ export async function getProgrammePage(category: string, slug: string): Promise<
     return programme ? { programme, related: resolveProgrammeRefs(programme.relatedSlugs ?? [], category, c.programmes), batches: [] } : null;
   }
   const r = await api<{ programme: ProgrammeView; related: ProgrammeView[]; batches: BatchView[]; redirect?: string }>(`/programmes/${encodeURIComponent(category)}/${encodeURIComponent(slug)}`, ['catalogue', 'batches']);
-  if (r) return r;
+  if (r) return { ...r, programme: withoutNotes(r.programme), related: r.related.map(withoutNotes) };
   if (r === null) return null;
   const programme = SITE_PROGRAMMES.find((p) => p.categorySlug === category && p.slug === slug && p.status === 'published');
   if (!programme) return null;

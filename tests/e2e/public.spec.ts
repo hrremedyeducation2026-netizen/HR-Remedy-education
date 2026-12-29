@@ -33,7 +33,7 @@ test.describe('public site', () => {
   });
 
   test('the homepage and the course, area and company pages show no internal notes', async ({ page }) => {
-    for (const path of ['/', '/training', '/practical-hr-training', '/pg-diploma-in-hr', '/hr-courses-for-freshers', '/pgdhrm-syllabus', '/pg-diploma-in-clinical-research-syllabus', '/leadership', '/placements', '/certifications-and-awards', '/student-success-stories']) {
+    for (const path of ['/', '/training', '/practical-hr-training', '/pg-diploma-in-hr', '/hr-courses-for-freshers', '/pgdhrm-syllabus', '/pg-diploma-in-clinical-research-syllabus', '/leadership', '/placements', '/certifications-and-awards', '/student-success-stories', '/compare', '/saved']) {
       await page.goto(path);
       const text = await page.locator('#main').innerText();
       expect(text, path).not.toMatch(/to be confirmed|to confirm\b|will be added|details pending|as published|published as|sum of published|source:|confirmed by management|unverified/i);
