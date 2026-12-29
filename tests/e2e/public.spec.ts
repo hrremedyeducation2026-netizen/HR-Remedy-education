@@ -32,11 +32,13 @@ test.describe('public site', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
-  test('course, area and company pages show no internal notes', async ({ page }) => {
-    for (const path of ['/training', '/practical-hr-training', '/hr-courses-for-freshers', '/pgdhrm-syllabus', '/pg-diploma-in-clinical-research-syllabus', '/leadership', '/placements']) {
+  test('the homepage and the course, area and company pages show no internal notes', async ({ page }) => {
+    for (const path of ['/', '/training', '/practical-hr-training', '/pg-diploma-in-hr', '/hr-courses-for-freshers', '/pgdhrm-syllabus', '/pg-diploma-in-clinical-research-syllabus', '/leadership', '/placements', '/certifications-and-awards', '/student-success-stories']) {
       await page.goto(path);
       const text = await page.locator('#main').innerText();
-      expect(text, path).not.toMatch(/to be confirmed|to confirm\b|as published|sum of published|source:|confirmed by management|unverified/i);
+      expect(text, path).not.toMatch(/to be confirmed|to confirm\b|will be added|details pending|as published|published as|sum of published|source:|confirmed by management|unverified/i);
+      // Nor in the page data the browser receives: editors' notes on a programme are for the CMS only.
+      expect(await page.content(), path).not.toMatch(/checked 20\d\d-|official (page|training menu|syllabus|brochure)|management approval/i);
     }
   });
 

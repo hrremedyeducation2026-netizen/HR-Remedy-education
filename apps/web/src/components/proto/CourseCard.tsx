@@ -56,20 +56,17 @@ export function CourseCard({
   categoryName,
   photo = true,
   headingLevel = 3,
-  outlineBadge = true,
 }: {
   p: ProgrammeView;
   categoryName?: string;
   photo?: boolean;
   headingLevel?: 2 | 3;
-  outlineBadge?: boolean;
 }) {
   const famId = CAT_SLUG_TO_FAMILY[p.categorySlug] ?? 'hr';
   const cat = catById(famId);
   const tilt = useTilt<HTMLElement>(3);
   const H = `h${headingLevel}` as 'h2' | 'h3';
   const key = `${p.categorySlug}/${p.slug}`;
-  const verified = p.verification === 'source_checked';
   const hasDelivery = p.modes && p.modes.length > 0;
 
   return (
@@ -99,11 +96,6 @@ export function CourseCard({
             <MonitorPlay size={14} aria-hidden />
             {hasDelivery ? 'Classroom / online' : 'Mode on request'}
           </span>
-          {outlineBadge && !verified && (
-            <span className="badge badge-verify" style={{ fontSize: '.7rem' }}>
-              Outline to be confirmed
-            </span>
-          )}
         </div>
       </div>
       <div className="cc-act">

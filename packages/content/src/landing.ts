@@ -27,14 +27,14 @@ export const LANDING_PAGES: LandingPage[] = [
       primaryKeyword: 'hr training in pune',
       secondaryKeywords: ['practical hr training in pune', 'hr certification in pune'],
     },
-    hero: { eyebrow: 'Compare your options · Pune', lead: 'HR training in Pune comes in several forms, from a short practical course to a nine-month diploma. This page compares the options, shows which path fits which starting point and gives you the questions to settle before you pick one.' },
+    hero: { eyebrow: 'Compare your options · Pune', lead: 'HR training in Pune comes in several forms, from a short practical course to a full diploma. This page compares the options, shows which path fits which starting point and gives you the questions to settle before you pick one.' },
     sections: [
       {
         heading: 'HR training options in Pune compared',
         body: ['The options differ in length, depth and what you can show an employer at the end.'],
         bullets: [
-          'General practical course: HR Generalist Practical Training covers recruitment, core HR, payroll, compliance and labour laws in 100+ hours of learning',
-          'Diploma: the PG Diploma in Human Resource Management is published as nine months and adds analytics, audit and business partnering',
+          'General practical course: HR Generalist Practical Training covers recruitment, core HR, payroll, compliance and labour laws in five modules',
+          'Diploma: the PG Diploma in Human Resource Management has ten modules and adds analytics, audit and business partnering',
           'Specialist certification: payroll, HR analytics, HR audit, compensation and benefits, or performance management, for one skill in depth',
           'University degree: an MBA in HR is an academic route. Practical training does not replace it, but it can follow one',
         ],

@@ -254,7 +254,7 @@ export const DEPTH_SECTIONS: Record<string, { heading: string; body: string[]; b
   },
   // ───────── HR: diploma ─────────
   '/post-graduate-diploma-in-hr': {
-    heading: 'Fitting nine months around the rest of your life',
+    heading: 'Fitting the diploma around the rest of your life',
     body: [
       'Before you enrol, write down the hours you can really give each week, including practice time. Payroll and analytics both need regular work in Excel between classes. If you are also preparing for entrance exams or working full-time, say so, and ask which batch pattern suits you.',
       'It also helps to agree with yourself when job applications begin. Many learners wait until the last month. A better plan is to prepare a basic CV after the recruitment module, because you will have just learned how recruiters read one, and to add each project as you finish it.',

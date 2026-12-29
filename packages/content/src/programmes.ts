@@ -90,11 +90,11 @@ const DEFS: Def[] = [
     short: 'HR Generalist',
     kw: 'hr generalist practical training',
     secondary: ['hr generalist course', 'hr generalist certification', 'hr practical training for freshers', 'hr generalist syllabus'],
-    desc: 'HR Generalist Practical Training: recruitment, core HR, payroll, PF, ESIC and labour law on real formats. 100+ hours, classroom in Pune or live online.',
+    desc: 'HR Generalist Practical Training: recruitment, core HR, payroll, PF, ESIC and labour law on real formats. Five modules, classroom in Pune or live online.',
     summary: 'Learn the day-to-day work of an HR generalist by doing it: hiring, core HR administration, payroll, statutory compliance and labour law, practised on real formats.',
     intro: [
       'An HR generalist is the person managers and employees go to for almost everything: a new hire, a salary question, a PF transfer, a warning letter or an exit. This programme teaches that breadth through practice. You source candidates on job portals with Boolean search, prepare joining documentation, build salary structures and run a mock payroll in Excel from attendance to payslip.',
-      'The syllabus is organised into five modules — recruitment, HR administration (core HR), payroll management, statutory compliances and labour laws — and is published as 100+ hours of learning. It suits freshers starting in HR, MBA HR students who want practical exposure, and professionals moving into HR from other roles.',
+      'The syllabus is organised into five modules — recruitment, HR administration (core HR), payroll management, statutory compliances and labour laws. It suits freshers starting in HR, MBA HR students who want practical exposure, and professionals moving into HR from other roles.',
     ],
     learn: ['Plan manpower needs and source candidates on job portals', 'Prepare pre-joining and joining documentation', 'Turn attendance and leave into payable days and a mock payroll', 'Prepare EPF and ESIC working and understand registration steps', 'Recognise the labour laws that shape daily HR work'],
     modules: [
@@ -109,7 +109,7 @@ const DEFS: Def[] = [
     projects: ['Close a hiring requirement from job description to offer', 'Run one month of payroll for a sample company'],
     suits: ['Fresh graduates who want to start in HR, with or without an MBA', 'MBA HR students who want hands-on practice', 'Working professionals moving into HR'],
     faqs: [
-      { q: 'How long is HR Generalist Practical Training?', a: 'It is 100+ hours of learning. The schedule depends on whether you join a weekday or weekend batch.' },
+      { q: 'How long is HR Generalist Practical Training?', a: 'It has five modules. The schedule depends on whether you join a weekday or weekend batch.' },
       { q: 'Do I need an MBA to join?', a: 'No. Graduates with or without an MBA can join, as can working professionals.' },
     ],
     duration: '100+ hours of learning',
@@ -131,7 +131,7 @@ const DEFS: Def[] = [
     summary: 'A longer, structured HR programme that moves from HR basics through recruitment, payroll and compliance to compensation, analytics, audit and business partnering.',
     intro: [
       'The PG Diploma in Human Resource Management is for graduates who want a complete, practical grounding in HR rather than a single skill. It starts with the basics of human resource management and works through the operational core — recruitment, HR administration, payroll and statutory compliance — before moving to the specialist areas that lead to senior roles.',
-      'The syllabus lists ten modules and the programme is described as a nine-month HR diploma after graduation that includes practical learning. Because it combines the generalist foundation with several specialisations, it suits learners who want depth and a broader portfolio of HR work.',
+      'The syllabus has ten modules and includes practical learning. Because it combines the generalist foundation with several specialisations, it suits learners who want depth and a broader portfolio of HR work.',
     ],
     learn: ['Understand how an HR function is organised', 'Handle recruitment, core HR and payroll end to end', 'Work through PF, ESIC and the main labour laws', 'Read HR data and contribute to HR audits', 'Understand the HR business partner role'],
     modules: [
@@ -151,7 +151,7 @@ const DEFS: Def[] = [
     projects: ['An HR policy and audit review for a sample organisation'],
     suits: ['Graduates who want a complete HR qualification', 'MBA students adding practical HR depth', 'Professionals switching to HR'],
     faqs: [
-      { q: 'How long is the PG Diploma in HRM?', a: 'It is a nine-month HR diploma after graduation, including a practical-learning component. A counsellor confirms the schedule for the current batch.' },
+      { q: 'How long is the PG Diploma in HRM?', a: 'The schedule depends on the batch. Ask the training desk for the month-by-month plan, including the practical phase, before you enrol.' },
       { q: 'How is it different from HR Generalist training?', a: 'HR Generalist training focuses on the five operational modules. The PG Diploma adds compensation and benefits, HR analytics, HR audit and HR business partnering, so it takes longer.' },
     ],
     duration: '9 months (as published on the official page)',
@@ -376,7 +376,7 @@ const DEFS: Def[] = [
     summary: 'A longer, combined programme that brings together the five HR master certifications for learners who want breadth and depth.',
     intro: [
       'The Executive Master Certification combines the content of all five HR master certifications — HR analytics, HR audit, performance management, HR business partnering and compensation and benefits — into one programme.',
-      'It is published as 8–10 months of practical learning with live cases, which makes it suitable for HR professionals preparing for manager-level and specialist roles.',
+      'It has 8–10 months of practical learning with live cases, which makes it suitable for HR professionals preparing for manager-level and specialist roles.',
     ],
     learn: ['Work across five HR specialisations', 'Complete practical assignments on live cases', 'Build a portfolio of HR analysis and policy work'],
     modules: [

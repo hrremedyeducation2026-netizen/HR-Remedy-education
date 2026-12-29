@@ -113,7 +113,7 @@ const HR: LandingPage[] = [
         'Neither one is required for every HR job. Many entry roles ask for a graduate who can run a hiring process, keep records and handle payroll inputs. Read ten job adverts for the role you want and count how many of them name an MBA or PGDM.',
       ]),
       s('Where practical HR training fits', [
-        'We do not offer an MBA or a PGDM. Our PG Diploma in Human Resource Management is a nine-month practical training programme with a completion certificate from HR Remedy India. It suits graduates who want working skills soon, and MBA or PGDM students who want practice that their course does not give them.',
+        'We do not offer an MBA or a PGDM. Our PG Diploma in Human Resource Management is a practical training programme with a completion certificate from HR Remedy India. It suits graduates who want working skills soon, and MBA or PGDM students who want practice that their course does not give them.',
         'It does not replace a degree where an employer or a university asks for one. Decide first whether you need the qualification, the skills or both.',
       ]),
       s('A simple way to decide', 'Write down your answers to these four questions before you compare institutes.', [
@@ -428,7 +428,7 @@ const CR: LandingPage[] = [
     sections: [
       s('Exercise one: a drug safety case', [
         'An invented email reads: “My father took the new blood pressure tablet for four days and fainted on the fourth day. He is fine now.”',
-        'Your output is a safety case. You list the reporter, the patient, the medicine and the event. You see that the patient’s age, the dose and any hospital visit are missing, and you write a short, polite follow-up question. Then you write two neutral sentences that tell the story in date order.',
+        'Your output is a safety case. You list the reporter, the patient, the medicine and the event. You see that the name of the tablet, the patient’s age, the dose and any hospital visit are missing, and you write a short, polite follow-up question. Then you write two neutral sentences that tell the story in date order.',
       ]),
       s('Exercise two: a data review', [
         'An invented table lists five participants with a date of birth, a visit date and a pulse reading. One visit date is a Sunday, one pulse reading is 710 and one date of birth would make the participant four years old in a study for adults.',
@@ -716,7 +716,7 @@ const PHARMA: LandingPage[] = [
     lead: 'A medical representative explains medicines to doctors, checks stock with chemists and manages a territory. The skills are taught in our Pharma Sales and Marketing Management programme. Plan a field day here and see whether the work suits you.',
     programmes: ['sales-marketing'],
     sections: [
-      s('Plan a field day', 'You have an invented territory with six doctors and four chemists. Try to put these in order before you read on.', [
+      s('Plan a field day', 'Your invented plan for the day has four doctors and two chemists. Try to put the visits in order before you read on.', [
         'Dr A sees representatives only from 10.00 to 10.30',
         'Dr B and Dr C share one clinic and are free after 1.00',
         'Dr D asked last week for information about a dosage question',

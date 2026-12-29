@@ -204,7 +204,6 @@ export function HeritageTimeline({ variant = 'rail' }: { variant?: 'rail' | 'ful
     const el = rail.current;
     if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: prefersReduced() ? 'auto' : 'smooth' });
   };
-  const status = (confirm: boolean) => (confirm ? <span className="badge badge-verify">To confirm</span> : null);
 
   if (variant === 'full') {
     return (
@@ -240,7 +239,6 @@ export function HeritageTimeline({ variant = 'rail' }: { variant?: 'rail' | 'ful
             <span className="htl-year">{m.year}</span>
             <h3>{m.title}</h3>
             <p>{m.text}</p>
-            {status(m.confirm)}
           </li>
         ))}
       </ol>
@@ -329,7 +327,6 @@ export function CertificationsPanel() {
               <p className="small">
                 <b>{c.publicLabel}</b>
               </p>
-              {c.missing && <p className="xs muted">{c.missing}</p>}
             </div>
           </li>
         ))}

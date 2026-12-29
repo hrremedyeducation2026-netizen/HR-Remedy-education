@@ -48,6 +48,12 @@ it('sends both old HR Training in Pune addresses straight to the page', () => {
   }
 });
 
+it('describes programmes in plain words, and leaves the length of the two HR programmes to the training desk', () => {
+  const copy = JSON.stringify([LANDING_PAGES, SUPPORT_CONTENT, CATEGORIES, ARTICLES]);
+  expect(copy).not.toMatch(/\b(nine|9)[ -]months?\b|100\+ hours/i);
+  expect(copy).not.toMatch(/(is|are|was|,|;) published as|official (page|site|syllabus|programme page)|as published/i);
+});
+
 describe('support text', () => {
   it('belongs to pages that exist, and links only to pages that exist', () => {
     for (const [page, x] of Object.entries(SUPPORT_CONTENT)) {

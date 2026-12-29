@@ -25,7 +25,7 @@ import { STAGE_EXAMPLES } from '@/lib/proto/methodology';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { catById } from '@/lib/proto/site';
 import { buildMetadata, courseJsonLd, NOT_FOUND_METADATA } from '@/lib/seo';
-import { photo as photoName, plainDuration } from '@/lib/site';
+import { photo as photoName } from '@/lib/site';
 
 // Programme photos are a built-in photo name or, once replaced in the CMS, a media-library URL.
 const photo = (src: string) => (src.includes('/') ? src : photoName(src));
@@ -75,7 +75,6 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
   const faqs = withSupportFaqs(publicPath(path), p.faqs);
   const openBatches = batches.filter((b) => b.enrolmentOpen && b.seatsTaken < b.capacity);
   const feePaise = p.feePaise ?? null;
-  const duration = plainDuration(p.duration);
   const famId = CAT_SLUG_TO_FAMILY[p.categorySlug] ?? 'hr';
   const protoCat = catById(famId);
   const fam = { ...familyDefaults(famId, { EXPERTISE, STAGE_EXAMPLES }), ...content?.copy[`fam-${famId}`] };
@@ -96,7 +95,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
           path,
           code: p.code,
           modes: p.modes,
-          duration,
+          duration: p.duration,
           image: photo(p.image),
           feePaise,
           batches: openBatches.map((b) => ({ startDate: b.startDate, mode: b.mode })),
@@ -167,7 +166,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
                 <dt>
                   <Clock size={16} aria-hidden /> {t.durationLabel}
                 </dt>
-                <dd>{duration ?? <span className="muted">{t.durationEmpty}</span>}</dd>
+                <dd>{p.duration ?? <span className="muted">{t.durationEmpty}</span>}</dd>
               </div>
               <div>
                 <dt>

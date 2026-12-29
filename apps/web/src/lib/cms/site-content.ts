@@ -47,7 +47,7 @@ export const getSiteContent = cache(async (): Promise<SiteContent | null> => {
   if (orgs?.hidden) orgs.hidden = COMPANIES.map((c) => c.displayName || c.name).filter((n) => orgHidden(orgs, n));
   out.tech = techOverride(tools, areas);
   out.awards = changed(awards && awardsFromDocs(awards), ACHIEVEMENTS.awards, ['year', 'title', 'issuer', 'area']);
-  out.certifications = changed(certs && certificationsFromDocs(certs, CERTIFICATIONS), CERTIFICATIONS, ['title', 'mark', 'publicLabel']);
+  out.certifications = changed(certs && certificationsFromDocs(certs), CERTIFICATIONS, ['title', 'mark', 'publicLabel']);
   out.students = changed(stories && studentsFromDocs(stories, STUDENT_SUCCESS), STUDENT_SUCCESS, ['name', 'photo']);
   out.videos = changed(stories && videosFromDocs(stories), STUDENT_VIDEOS, ['id', 'area', 'n', 'thumb']);
   out.quotes = changed(quotes && quotesFromDocs(quotes), CLIENT_QUOTES, ['name', 'text']);

@@ -793,7 +793,7 @@ export function CertsClient({ copy: c }: { copy: PageFields }) {
   const list = useMemo(() => {
     const docs: Doc[] = [
       ...documents.filter((d) => d.image.src).map((d, i): Doc => ({ id: `aw${i + 1}`, type: 'award', title: d.title, thumb: d.preview.src || d.image.src, full: d.image.src, w: 1400, h: 1981, status: d.status, alt: d.image.alt || d.title })),
-      ...certs.filter((x) => x.mark).map((x): Doc => ({ id: x.id, type: 'registration', title: x.title, thumb: x.mark, full: x.mark, w: 400, h: 200, status: [x.publicLabel, x.missing].filter(Boolean).join('. '), alt: `${x.title} mark` })),
+      ...certs.filter((x) => x.mark).map((x): Doc => ({ id: x.id, type: 'registration', title: x.title, thumb: x.mark, full: x.mark, w: 400, h: 200, status: x.publicLabel, alt: `${x.title} mark` })),
     ];
     return docs.filter((d) => type === 'all' || d.type === type);
   }, [type, documents, certs]);

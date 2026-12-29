@@ -388,7 +388,7 @@ const training = shared('shared-training', 'Programme and category page wording'
       ['assessmentHeading', 'Assessment heading', 'Assessment and projects', 90],
       ['modulesEmpty', 'Text without modules', 'The detailed module list is shared by the training desk.', 160],
       ['skillsHeading', 'Skills heading', 'Skills & practical work', 90],
-      ['practiseEmpty', 'Text without activities', 'Practical activities for this programme will be confirmed by the training desk.', 160],
+      ['practiseEmpty', 'Text without activities', 'Ask the training desk which practical activities the current batch includes.', 160],
       ['toolsHeading', 'Tools heading', 'Tools and formats you practise with', 90],
       ['projectsHeading', 'Projects heading', 'Practical projects', 90],
       ['methodHeading', 'Methodology heading', 'Training methodology', 90],

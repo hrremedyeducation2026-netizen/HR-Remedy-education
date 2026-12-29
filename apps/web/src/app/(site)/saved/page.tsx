@@ -2,7 +2,6 @@ import { PROGRAMMES } from '@hrri/content';
 import { CompareView } from '@/components/programme/CompareView';
 import { Section } from '@/components/ui/Section';
 import { buildMetadata } from '@/lib/seo';
-import { plainDuration } from '@/lib/site';
 
 const HEADING = 'Saved Practical Training';
 export const metadata = buildMetadata({ title: HEADING, description: 'Practical training programmes you have saved on this device.', path: '/saved', noindex: true });
@@ -13,7 +12,7 @@ export default function Page() {
     categorySlug: p.categorySlug,
     title: p.title,
     summary: p.summary,
-    duration: plainDuration(p.duration),
+    duration: p.duration,
     modes: p.modes,
     eligibility: p.eligibility,
     certificate: p.certificate,

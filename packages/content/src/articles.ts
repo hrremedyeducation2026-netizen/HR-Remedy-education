@@ -68,7 +68,7 @@ export const ARTICLES: Article[] = [
         heading: 'How to prepare for the role',
         paragraphs: [
           'Most generalist interviews test whether you can actually do the work: explaining a CTC break-up, describing how you would close a requirement, or walking through joining documentation. Practising those tasks on real formats is the fastest way to prepare.',
-          'HR Generalist Practical Training covers recruitment, core HR administration, payroll management, statutory compliance and labour law basics, and is published as 100+ hours of learning.',
+          'HR Generalist Practical Training covers recruitment, core HR administration, payroll management, statutory compliance and labour law basics.',
         ],
       },
     ],

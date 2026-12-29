@@ -51,7 +51,7 @@ export const PILLAR_PAGES: LandingPage[] = [
       },
       {
         heading: 'What you learn in HR practical training: the HR Generalist modules',
-        body: ['HR Generalist Practical Training covers five working areas of a core HR role. The topics below are from the programme brochure.'],
+        body: ['HR Generalist Practical Training covers five working areas of a core HR role.'],
         bullets: [
           'Recruitment and selection (20 hours): recruitment lifecycle, manpower planning and requisitions, job descriptions and competencies, candidate sourcing and Boolean search, resume screening and shortlisting, interview coordination, campus and bulk recruitment, offers and reference checks, applicant tracking system (ATS) and recruitment reporting.',
           'HR operations, HR administration and core HR (22 hours): joining, onboarding and induction, employee master data and files, HR letters and documentation, attendance, leave and shift administration, grievance recording, probation and confirmation, training needs analysis, HR policies and SOPs, resignation and exit management.',
@@ -62,7 +62,7 @@ export const PILLAR_PAGES: LandingPage[] = [
       },
       {
         heading: 'Advanced HR practical training: what the PG Diploma in HRM adds',
-        body: ['The PG Diploma in Human Resource Management (9 months) includes the HR Generalist modules and adds five advanced modules.'],
+        body: ['The PG Diploma in Human Resource Management includes the HR Generalist modules and adds five advanced modules.'],
         bullets: [
           'Strategic Human Resource Management (8 hours): how HR supports business goals, workforce planning and HR metrics.',
           'HR Business Partner, advanced (16 hours): the HRBP operating model, workforce and manpower budgeting, talent management, succession planning, organisational development, retention and HRBP scorecards.',
@@ -74,7 +74,7 @@ export const PILLAR_PAGES: LandingPage[] = [
       {
         heading: 'Choose your HR practical training programme',
         body: [
-          'Fresher or career switcher: start with HR Generalist Practical Training (published as 100+ hours of learning). It covers recruitment, core HR, payroll, statutory compliance and labour-law basics.',
+          'Fresher or career switcher: start with HR Generalist Practical Training. It covers recruitment, core HR, payroll, statutory compliance and labour-law basics.',
           'Graduate who wants a complete HR qualification: the PG Diploma in Human Resource Management adds strategy, HRBP, analytics, performance management and AI in HR.',
           'Working HR professional: add a focused master certification in HR Analytics, HR Audit, Advanced Payroll Management, Compensation and Benefits, Performance Management System, HR Business Partner, Digital HR, AI in HR or Global Payroll.',
           'Experienced HR leader: the Executive Master Certification in Advanced HR Practices runs over 8 to 10 months of practical learning, covering HR analytics and AI, strategic HRBP, total rewards, HR audit, digital performance management and salary benchmarking.',
@@ -109,7 +109,7 @@ export const PILLAR_PAGES: LandingPage[] = [
       { q: 'What is the difference between practical HR training and an HR course?', a: 'A practical HR training course spends most of its time on hands-on work such as mock payroll, job-portal sourcing and interview practice. A theory-based HR course focuses on concepts. HR Remedy India teaches the concepts, then makes you apply them.' },
       { q: 'Is HR practical training good for freshers?', a: 'Yes. HR Generalist Practical Training is designed for freshers and career switchers and starts from the basics of recruitment, core HR, payroll and compliance.' },
       { q: 'What will I learn in HR practical training?', a: 'Recruitment and selection, HR operations and documentation, payroll and statutory compliance (EPF, ESI, professional tax, TDS), labour laws and POSH. The PG Diploma in HRM adds strategic HRM, HRBP, HR analytics, performance management and AI in HR.' },
-      { q: 'How long is HR practical training?', a: 'It depends on the programme. HR Generalist Practical Training is published as 100+ hours of learning, the PG Diploma in HRM as 9 months, and the Executive Master Certification in Advanced HR Practices as 8 to 10 months. A counsellor confirms the current schedule.' },
+      { q: 'How long is HR practical training?', a: 'It depends on the programme. HR Generalist Practical Training has five modules, the PG Diploma in HRM has ten, and the Executive Master Certification in Advanced HR Practices takes 8 to 10 months. A counsellor gives you the current schedule.' },
       { q: 'Can I do practical HR training online?', a: 'Yes. The same HR programmes run as live online sessions as well as classroom batches in Baner, Pune.' },
       { q: 'Do I need an MBA to join?', a: 'No. Graduates with or without an MBA in HR can join, as can working professionals.' },
       { q: 'Do I learn payroll in HR practical training?', a: 'Yes. The HR Generalist programme has a 24-hour payroll and statutory compliance module covering salary structure, gross-to-net, EPF, ESI, professional tax, TDS on salary, full and final settlement and payroll audit.' },
