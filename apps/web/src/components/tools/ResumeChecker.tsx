@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useRef, useState } from 'react';
-import { checkResume, RESUME_ROLE_KEYWORDS } from '@hrri/content';
+import { checkResume, RESUME_ROLE_KEYWORDS } from '@hrri/content/tools';
 import { track } from '@/lib/analytics';
 import { buttonClass } from '../ui/Button';
 import { IconCheck, IconInfo } from '../ui/icons';

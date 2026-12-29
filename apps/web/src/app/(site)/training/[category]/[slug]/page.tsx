@@ -18,6 +18,7 @@ import { PROGRAMME_TOOLS } from '@/lib/proto/software';
 import { logoByName } from '@/lib/proto/tool-logos';
 import { getSiteContent } from '@/lib/cms/site-content';
 import { fillDeep, getPageCopy, getSharedCopy } from '@/lib/cms/visual/server';
+import { BATCH_SCHEDULE } from '@/lib/batch-schedule';
 import { getCatalogue, getLandingPages, getProgrammePage } from '@/lib/data';
 import { EXPERTISE } from '@/lib/proto/expertise';
 import { familyDefaults } from '@/lib/proto/family-copy';
@@ -166,7 +167,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
                 <dt>
                   <Clock size={16} aria-hidden /> {t.durationLabel}
                 </dt>
-                <dd>{p.duration ?? <span className="muted">{t.durationEmpty}</span>}</dd>
+                <dd>{p.duration === '' ? BATCH_SCHEDULE : (p.duration ?? <span className="muted">{t.durationEmpty}</span>)}</dd>
               </div>
               <div>
                 <dt>

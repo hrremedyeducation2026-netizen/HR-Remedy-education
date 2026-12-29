@@ -88,10 +88,12 @@ export function CourseCard({
         </H>
         <p className="cc-sum">{p.summary}</p>
         <div className="cc-meta">
-          <span>
-            <Clock size={14} aria-hidden />
-            {p.duration ?? 'Ask a counsellor'}
-          </span>
+          {p.duration !== '' && (
+            <span>
+              <Clock size={14} aria-hidden />
+              {p.duration ?? 'Ask a counsellor'}
+            </span>
+          )}
           <span>
             <MonitorPlay size={14} aria-hidden />
             {hasDelivery ? 'Classroom / online' : 'Mode on request'}

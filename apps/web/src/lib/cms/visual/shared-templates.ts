@@ -8,13 +8,13 @@ import {
   FOUNDER_COPY,
   BRANDING_COPY,
   LOGOS_COPY,
-  MILESTONES_COPY,
   QUESTIONS_COPY,
   RECOGNITION_COPY,
   TECH_COPY,
   TOOL_CARDS_COPY,
 } from '../../proto/shared-copy';
 import { CONTACT_COPY } from '../../proto/contact';
+import { MILESTONES_COPY } from '../../proto/milestones';
 import { FAMILY_IDS, familyDefaults } from '../../proto/family-copy';
 import { TECH_AREAS, TECH_TOOLS } from '../../proto/technology';
 import { CATEGORIES } from '../../proto/site';
@@ -211,7 +211,7 @@ const people = shared('shared-people', 'Leadership, history and recognition note
         text('title', 'Title', '', 100, { required: true }),
         area('text', 'Text', '', 500),
         area('source', 'Source', '', 300, { hint: 'Where this fact comes from. For staff only: it is not shown on the website.' }),
-        { id: 'confirm', label: 'Still to be confirmed', type: 'bool', default: false, hint: 'While this is on, the Leadership page leaves the milestone out.' },
+        { id: 'confirm', label: 'Still to be confirmed', type: 'bool', default: false, hint: 'While this is on, the website leaves the milestone out.' },
       ], MILESTONES_COPY.items, 40, { min: 1, hint: 'Shown in this order.' }),
     ],
   },

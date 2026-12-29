@@ -3,7 +3,7 @@
 import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { useId, useRef, useState } from 'react';
-import { analyseSkillGap, buildRoadmap, ROLE_SKILLS } from '@hrri/content';
+import { analyseSkillGap, buildRoadmap, ROLE_SKILLS } from '@hrri/content/tools';
 import { track } from '@/lib/analytics';
 import { buttonClass } from '../ui/Button';
 

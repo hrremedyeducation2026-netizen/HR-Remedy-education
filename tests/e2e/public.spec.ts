@@ -42,6 +42,30 @@ test.describe('public site', () => {
     }
   });
 
+  test('scripts carry no editors’ notes, and the length of the HR diploma is left to the training desk', async ({ page, request }) => {
+    const scripts = new Set<string>();
+    for (const path of ['/', '/leadership', '/pg-diploma-in-hr', '/practical-hr-training', '/pgdhrm-syllabus', '/free-student-tools/career-path-finder', '/free-student-tools/resume-checker']) {
+      const res = await page.goto(path);
+      expect(res?.status(), path).toBe(200);
+      expect(await res!.text(), path).not.toMatch(/\b(9|nine)[ -]months?\b|100\+ hours/i);
+      for (const src of await page.locator('script[src]').evaluateAll((els) => els.map((e) => (e as HTMLScriptElement).src))) if (src.includes('/_next/')) scripts.add(src);
+    }
+    expect(scripts.size).toBeGreaterThan(5);
+    for (const src of scripts) expect(await (await request.get(src)).text(), src).not.toMatch(/confirmed by management|sourceNotes:|About us text|\b9 months\b/i);
+    await page.goto('/pgdhrm-syllabus');
+    await expect(page.getByText('Contact the training team for the current batch schedule.').first()).toBeVisible();
+  });
+
+  test('the homepage and the Leadership page show the same milestones', async ({ page }) => {
+    await page.goto('/leadership');
+    const full = await page.locator('.htl-full h3').allInnerTexts();
+    await page.goto('/');
+    expect(full.length).toBeGreaterThan(1);
+    expect(await page.locator('.htl-rail h3').allInnerTexts()).toEqual(full);
+    const years = await page.locator('.htl-rail .htl-year').allInnerTexts();
+    await expect(page.locator('.htl-rail')).toHaveAccessibleName(`Company milestones ${years[0]} to ${years.at(-1)}, scrollable`);
+  });
+
   test('robots and sitemap are served', async ({ request }) => {
     const robots = await request.get('/robots.txt');
     expect(robots.ok()).toBe(true);

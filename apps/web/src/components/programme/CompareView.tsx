@@ -1,6 +1,7 @@
 'use client';
 
 import { publicPath } from '@hrri/content/paths';
+import { BATCH_SCHEDULE } from '@/lib/batch-schedule';
 import Link from 'next/link';
 import type { Programme } from '@hrri/shared';
 import { useList } from '@/lib/saved';
@@ -64,7 +65,7 @@ export function CompareView({ all, mode }: { all: Lite[]; mode: 'compare' | 'sav
 
   const rows: [string, (p: Lite) => React.ReactNode][] = [
     ['Summary', (p) => p.summary],
-    ['Duration', (p) => p.duration ?? 'Ask a counsellor'],
+    ['Duration', (p) => (p.duration === '' ? BATCH_SCHEDULE : (p.duration ?? 'Ask a counsellor'))],
     ['Modes', (p) => p.modes.join(', ') || '—'],
     ['Eligibility', (p) => p.eligibility || '—'],
     ['Modules', (p) => (p.modules.length ? <ul className="list-disc pl-5">{p.modules.slice(0, 8).map((m) => <li key={m}>{m}</li>)}</ul> : 'On request')],

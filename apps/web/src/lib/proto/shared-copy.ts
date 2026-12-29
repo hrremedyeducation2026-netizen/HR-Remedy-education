@@ -125,10 +125,6 @@ export const DIRECTOR_COPY = {
   initial: 'S',
   photoNote: '',
 };
-export const MILESTONES_COPY = {
-  items: HISTORY.milestones.map((m) => ({ year: String(m.year), title: m.title, text: m.text, source: m.source, confirm: m.status === 'confirm' })),
-};
-
 export const RECOGNITION_COPY = {
   awardsNote: ACHIEVEMENTS.status,
   panels: ACHIEVEMENTS.panels.map((src, i) => ({

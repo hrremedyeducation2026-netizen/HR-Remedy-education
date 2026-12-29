@@ -3,7 +3,7 @@
 import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
-import { CAREER_QUESTIONS, FAMILY_LABELS, scoreCareerPath } from '@hrri/content';
+import { CAREER_QUESTIONS, FAMILY_LABELS, scoreCareerPath } from '@hrri/content/tools';
 import { track } from '@/lib/analytics';
 import { buttonClass } from '../ui/Button';
 
