@@ -17,12 +17,14 @@ import {
   SUCCESS_STORIES,
   TESTIMONIALS,
   withLiveHrProgrammes,
+  withSupport,
   type Organization,
   type SuccessStory,
   type Testimonial,
 } from '@hrri/content';
 import { resolveProgrammeRefs, type Article, type Faq, type LandingPage, type Programme, type TrainingCategory } from '@hrri/shared';
 import { IS_DEMO_MODE } from '@/config/app';
+import { articleSchedule, landingSchedule, programmeSchedule } from '@/lib/batch-schedule';
 import { HOME_PAGE_DEFAULT } from '@/lib/cms/kinds';
 import { cmsArticles, cmsCatalogue, cmsDocs, cmsLandingPages, cmsPage, cmsSetting, isDraftPreview } from '@/lib/cms/read';
 import { cmsReadSource } from '@/lib/server/config';
@@ -67,6 +69,14 @@ async function api<T>(path: string, tags: string[] = []): Promise<T | null | und
   }
 }
 
+/**
+ * The editors' working notes on a programme stay on the server, because page data reaches every visitor's browser. That
+ * includes a note on where a duration comes from, such as "(as published)".
+ */
+const withoutNotes = <T extends ProgrammeView>(p: T): T =>
+  programmeSchedule({ ...p, sourceNotes: '', missingInfo: [], duration: p.duration?.replace(/\s*\((?:as|sum of) published[^)]*\)\s*$/i, '') });
+export const SITE_PROGRAMMES = PROGRAMMES.map(withoutNotes);
+
 const published = <T extends { status: string }>(xs: T[]) => xs.filter((x) => x.status === 'published');
 
 /**
@@ -92,12 +102,12 @@ const withThumbnails = <T extends { categorySlug: string; slug: string; thumbnai
 
 /** Course and area pages: the SEO title and the H1 are the exact keyword (paths.ts), whatever the CMS row holds. */
 const exactCategory = (c: TrainingCategory): TrainingCategory => ({ ...c, seo: exactSeo(`/training/${c.slug}`, { ...c.seo, h1: c.seo.h1 || c.name }) });
-const exactProgramme = <T extends ProgrammeView>(p: T): T => ({ ...p, seo: exactSeo(`/training/${p.categorySlug}/${p.slug}`, { ...p.seo, h1: p.seo.h1 || p.title }) });
+const exactProgramme = <T extends ProgrammeView>(p: T): T => ({ ...withoutNotes(p), seo: exactSeo(`/training/${p.categorySlug}/${p.slug}`, { ...p.seo, h1: p.seo.h1 || p.title }) });
 
 /** Articles: the heading is also the title in lists, cards and search. */
 const exactArticle = (a: Article): Article => {
   const seo = exactSeo(`/blog/${a.slug}`, { ...a.seo, title: a.seo?.title || a.title, description: a.seo?.description || a.excerpt, h1: a.seo?.h1 || a.title });
-  return { ...a, title: seo.h1, seo };
+  return articleSchedule({ ...a, title: seo.h1, seo });
 };
 
 type Catalogue = { categories: TrainingCategory[]; programmes: ProgrammeView[] };
@@ -111,14 +121,14 @@ const withProgrammes = (c: Catalogue): Catalogue => ({ ...c, categories: c.categ
 /** The legacy API lists areas and programmes in short form; the pages also need fields such as the FAQs and tools. */
 const complete = (c: Catalogue): Catalogue => ({
   categories: c.categories.map((x) => ({ ...CATEGORIES.find((r) => r.slug === x.slug), ...x })),
-  programmes: c.programmes.map((x) => ({ ...PROGRAMMES.find((r) => r.categorySlug === x.categorySlug && r.slug === x.slug), ...x })),
+  programmes: c.programmes.map((x) => withoutNotes({ ...PROGRAMMES.find((r) => r.categorySlug === x.categorySlug && r.slug === x.slug), ...x })),
 });
 
 export async function getCatalogue(): Promise<Catalogue> {
   if (await fromCms()) return withProgrammes(await cmsFullCatalogue());
   const r = await api<{ categories: TrainingCategory[]; programmes: ProgrammeView[] }>('/catalogue', ['catalogue']);
   if (r?.categories?.length) return complete(r);
-  return { categories: published(CATEGORIES).sort((a, b) => a.order - b.order), programmes: published(PROGRAMMES) };
+  return { categories: published(CATEGORIES).sort((a, b) => a.order - b.order), programmes: published(SITE_PROGRAMMES) };
 }
 
 export async function getTrainingCategories(): Promise<TrainingCategory[]> {
@@ -148,7 +158,7 @@ export async function getCategoryPage(slug: string): Promise<{ category: Trainin
   if (r === null) return null;
   const category = CATEGORIES.find((c) => c.slug === slug && c.status === 'published');
   if (!category) return null;
-  return { category, programmes: published(PROGRAMMES).filter((p) => p.categorySlug === slug) };
+  return { category, programmes: published(SITE_PROGRAMMES).filter((p) => p.categorySlug === slug) };
 }
 
 export async function getProgrammePage(category: string, slug: string): Promise<{ programme: ProgrammeView; related: ProgrammeView[]; batches: BatchView[]; redirect?: string } | null> {
@@ -158,11 +168,11 @@ export async function getProgrammePage(category: string, slug: string): Promise<
     return programme ? { programme, related: resolveProgrammeRefs(programme.relatedSlugs ?? [], category, c.programmes), batches: [] } : null;
   }
   const r = await api<{ programme: ProgrammeView; related: ProgrammeView[]; batches: BatchView[]; redirect?: string }>(`/programmes/${encodeURIComponent(category)}/${encodeURIComponent(slug)}`, ['catalogue', 'batches']);
-  if (r) return r;
+  if (r) return { ...r, programme: withoutNotes(r.programme), related: r.related.map(withoutNotes) };
   if (r === null) return null;
-  const programme = PROGRAMMES.find((p) => p.categorySlug === category && p.slug === slug && p.status === 'published');
+  const programme = SITE_PROGRAMMES.find((p) => p.categorySlug === category && p.slug === slug && p.status === 'published');
   if (!programme) return null;
-  const related = resolveProgrammeRefs(programme.relatedSlugs, category, published(PROGRAMMES));
+  const related = resolveProgrammeRefs(programme.relatedSlugs, category, published(SITE_PROGRAMMES));
   return { programme, related, batches: [] };
 }
 
@@ -195,7 +205,8 @@ const cmsLandings = async (): Promise<LandingPage[]> => {
       const path = publicPath(p.path);
       const repo = KEYWORD_LANDINGS.get(path);
       if (repo && !preview && p.updatedAt <= KEYWORD_IMPORT_DAY) return repo;
-      return { ...p, path, seo: repo ? { ...p.seo, title: repo.seo.title, h1: repo.seo.h1 } : exactSeo(path, p.seo), related: p.related?.map(publicPath) };
+      // shortcut: support text always follows the CMS text, so staff cannot remove it in the CMS; store it in the row if they need to.
+      return landingSchedule(withSupport({ ...p, path, seo: repo ? { ...p.seo, title: repo.seo.title, h1: repo.seo.h1 } : exactSeo(path, p.seo), related: p.related?.map(publicPath) }));
     });
   // A keyword page that is not in the CMS yet is served from the repository, so a deploy never 404s.
   // The other Pune and classroom pages were always CMS pages: one that staff unpublished stays unpublished.
@@ -208,7 +219,7 @@ const cmsLandings = async (): Promise<LandingPage[]> => {
 export async function getLanding(path: string): Promise<LandingPage | null> {
   if (await fromCms()) return (await cmsLandings()).find((p) => p.path === path) ?? null;
   const r = await api<{ page: LandingPage }>(`/seo-page?path=${encodeURIComponent(path)}`, ['seo-pages']);
-  if (r) return r.page;
+  if (r) return landingSchedule(r.page);
   if (r === null) return null;
   const p = getLandingPage(path);
   return p && p.status === 'published' ? p : null;
@@ -222,7 +233,7 @@ export async function getLandingPages(): Promise<LandingPage[]> {
 export async function getArticles(): Promise<Article[]> {
   if (await fromCms()) return (await cmsOrThrow(cmsArticles())).map((a) => exactArticle(a)).sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
   const r = await api<{ items: Article[] }>('/articles?limit=100', ['articles']);
-  if (r?.items?.length) return r.items;
+  if (r?.items?.length) return r.items.map(articleSchedule);
   return published(ARTICLES).map(exactArticle).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
@@ -233,7 +244,7 @@ export async function getBlogArticles(): Promise<Article[]> {
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
   if (await fromCms()) return (await getArticles()).find((a) => a.slug === slug) ?? null;
   const r = await api<{ article: Article }>(`/articles/${encodeURIComponent(slug)}`, ['articles']);
-  if (r) return r.article;
+  if (r) return articleSchedule(r.article);
   if (r === null) return null;
   const a = getArticle(slug);
   return a && a.status === 'published' ? exactArticle(a) : null;
@@ -320,7 +331,7 @@ export async function getSitemapData() {
   if (r?.programmes?.length) return r;
   return {
     categories: published(CATEGORIES).filter((c) => !c.seo.noindex).map((c) => ({ slug: c.slug, updatedAt: '2026-12-14' })),
-    programmes: published(PROGRAMMES).filter((p) => !p.seo.noindex).map((p) => ({ slug: p.slug, categorySlug: p.categorySlug, updatedAt: p.updatedAt })),
+    programmes: published(SITE_PROGRAMMES).filter((p) => !p.seo.noindex).map((p) => ({ slug: p.slug, categorySlug: p.categorySlug, updatedAt: p.updatedAt })),
     pages: published(LANDING_PAGES).filter((p) => !p.seo.noindex).map((p) => ({ path: p.path, updatedAt: p.updatedAt })),
     articles: published(ARTICLES).map((a) => ({ slug: a.slug, updatedAt: a.updatedAt })),
   };

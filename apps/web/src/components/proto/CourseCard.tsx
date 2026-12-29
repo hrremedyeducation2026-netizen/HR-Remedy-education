@@ -67,7 +67,6 @@ export function CourseCard({
   const tilt = useTilt<HTMLElement>(3);
   const H = `h${headingLevel}` as 'h2' | 'h3';
   const key = `${p.categorySlug}/${p.slug}`;
-  const verified = p.verification === 'source_checked';
   const hasDelivery = p.modes && p.modes.length > 0;
 
   return (
@@ -89,19 +88,16 @@ export function CourseCard({
         </H>
         <p className="cc-sum">{p.summary}</p>
         <div className="cc-meta">
-          <span>
-            <Clock size={14} aria-hidden />
-            {p.duration ?? 'Ask a counsellor'}
-          </span>
+          {p.duration !== '' && (
+            <span>
+              <Clock size={14} aria-hidden />
+              {p.duration ?? 'Ask a counsellor'}
+            </span>
+          )}
           <span>
             <MonitorPlay size={14} aria-hidden />
             {hasDelivery ? 'Classroom / online' : 'Mode on request'}
           </span>
-          {!verified && (
-            <span className="badge badge-verify" style={{ fontSize: '.7rem' }}>
-              Outline to be confirmed
-            </span>
-          )}
         </div>
       </div>
       <div className="cc-act">

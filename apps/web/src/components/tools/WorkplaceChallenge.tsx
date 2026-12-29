@@ -3,7 +3,7 @@
 import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { useState } from 'react';
-import { FAMILY_LABELS, WORKPLACE_CHALLENGES } from '@hrri/content';
+import { FAMILY_LABELS, WORKPLACE_CHALLENGES } from '@hrri/content/tools';
 import { track } from '@/lib/analytics';
 import { IconCheck, IconInfo } from '../ui/icons';
 

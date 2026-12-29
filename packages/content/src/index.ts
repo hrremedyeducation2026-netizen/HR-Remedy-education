@@ -6,6 +6,8 @@ export { PILLAR_PAGES, PILLAR_VARIANT_REDIRECTS } from './landing-pillars';
 export { KEYWORD_PAGES } from './landing-keywords';
 export { DEPTH_SECTIONS } from './landing-keywords-depth';
 export { EXACT_KEYWORD_PAGES } from './landing-keywords-exact';
+export { COURSE_GUIDE_PAGES } from './landing-course-guides';
+export * from './support-sections';
 export * from './paths';
 export * from './articles';
 export * from './site';

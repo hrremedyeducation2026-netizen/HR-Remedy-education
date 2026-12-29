@@ -3,7 +3,7 @@
 Date: 23 December 2026 (second revision). Rule set by the owner: one page = one primary keyword = one clean heading. The H1 and the SEO title are the keyword and nothing else. The URL is the keyword at the site root, without "in" before the place name: "HR Training in Pune" is `/hr-training-pune`. This replaces the `/training/<keyword>` addresses used earlier the same day, and the "one URL per search intent" decisions in `HR-KEYWORD-MASTER-MAP.md` and `KEYWORD-MAP.md`.
 
 - `packages/content/src/paths.ts` holds the slug rule, the keyword of every area and course page, and the list of old addresses. Links, canonicals, the sitemap and the redirects all read it.
-- One exception to the slug rule: `hr courses in pune` keeps `/hr-courses-in-pune`, because `/hr-courses-pune` belongs to the separate keyword `hr courses pune`.
+- Exceptions to the slug rule: `hr courses in pune` keeps `/hr-courses-in-pune`, because `/hr-courses-pune` belongs to the separate keyword `hr courses pune`. Since 29 December 2026 `/hr-analytics-course-in-pune` and `/qa-qc-course-in-pune` keep "in" too. The list is `KEEPS_IN` in `paths.ts`.
 - Area and course pages follow the same rule. Their keywords are in `HR_REMEDY_SEO_HEADING_URL_AUDIT.md`. In the CMS they keep their catalogue address (`/training/<area>/<course>`); the site maps it to the public one.
 - To add a keyword page: add one entry to `packages/content/src/landing-keywords-exact.ts` and one line to `tests/unit/keyword-pages.test.ts`.
 

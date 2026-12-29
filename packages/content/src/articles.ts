@@ -68,7 +68,7 @@ export const ARTICLES: Article[] = [
         heading: 'How to prepare for the role',
         paragraphs: [
           'Most generalist interviews test whether you can actually do the work: explaining a CTC break-up, describing how you would close a requirement, or walking through joining documentation. Practising those tasks on real formats is the fastest way to prepare.',
-          'HR Generalist Practical Training covers recruitment, core HR administration, payroll management, statutory compliance and labour law basics, and is published as 100+ hours of learning.',
+          'HR Generalist Practical Training covers recruitment, core HR administration, payroll management, statutory compliance and labour law basics.',
         ],
       },
     ],
@@ -349,6 +349,92 @@ export const ARTICLES: Article[] = [
       h1: 'SEO Interview Questions for Freshers',
       primaryKeyword: 'seo interview questions for freshers',
       secondaryKeywords: ['seo interview preparation', 'seo executive interview questions'],
+    },
+  },
+  {
+    slug: 'digital-marketing-career-scope',
+    category: 'digital-marketing-careers',
+    title: 'Digital Marketing Career Scope',
+    excerpt: 'Where digital marketing can take you: first jobs, how roles grow, which skills last as tools change, and a simple way to test whether the work suits you.',
+    author: 'training-desk',
+    publishedAt: '2026-12-29',
+    updatedAt: '2026-12-29',
+    // Becomes public once a trainer has reviewed it and staff publish it in the CMS.
+    status: 'draft',
+    relatedProgrammes: ['digital-marketing/digital-marketing-with-ai', 'digital-marketing/seo', 'digital-marketing/performance-marketing'],
+    body: [
+      {
+        heading: 'What scope means in digital marketing',
+        paragraphs: [
+          'People who ask about scope usually want to know three things: is there work, can it grow and will it last? Digital marketing gives a fair answer to the first two. Shops, hospitals, schools, factories and software companies all need customers to find them online, so the work is spread across many industries and not tied to one.',
+          'The third answer depends on you. The tools change every year. People who only learn where to click have to start again each time, and people who understand customers and numbers carry that knowledge to the next tool.',
+        ],
+      },
+      {
+        heading: 'First jobs to look for',
+        paragraphs: ['Job titles differ from company to company, so read the tasks in the advert and not only the title. These are common starting points.'],
+        bullets: [
+          'SEO executive: keyword research, page improvements and monthly search reports',
+          'Social media executive: content calendars, posts, replies and basic reporting',
+          'Paid ads or PPC executive: campaign set-up, budgets and daily checks',
+          'Content writer or content executive: articles, product pages and email copy',
+          'Digital marketing executive: a little of everything, often in a small company',
+        ],
+      },
+      {
+        heading: 'How a career can grow',
+        paragraphs: [
+          'Growth usually follows one of two directions. In the first you go deeper into one channel, for example from SEO executive to SEO specialist and then to a lead who plans the work of others. In the second you go wider, learn how the channels support each other and move towards campaign or marketing management.',
+          'Both need the same proof: you can say what you changed, what happened and what you learned. Keep a record of that from your first month. Titles and pay depend on the employer, the city and your results, so compare current adverts instead of trusting a figure in a blog.',
+        ],
+      },
+      {
+        heading: 'Agency, company or freelance',
+        paragraphs: ['The same skill feels different in different workplaces.'],
+        bullets: [
+          'Agency: several clients at once, quick learning and many deadlines',
+          'In-house team: one brand, deeper knowledge of its customers and closer contact with sales',
+          'Freelance: freedom to choose the work, but you also find clients, write proposals and follow up payments. Most people find it easier after some experience',
+        ],
+      },
+      {
+        heading: 'What AI changes, and what it does not',
+        paragraphs: [
+          'AI tools now draft captions, suggest keywords and summarise reports in seconds. Routine production takes less time, so a junior marketer who only produces basic text has less to offer than before.',
+          'Someone still has to decide which customer to speak to, check that a claim is true, choose between two ideas and explain a poor result to the business owner. Learn to use the tools, and spend the time you save on that part of the work.',
+        ],
+      },
+      {
+        heading: 'A one-week test before you decide',
+        paragraphs: ['You can find out whether you enjoy the work before you pay for any course. Choose a small local business, real or imaginary, and give it one hour a day.'],
+        bullets: [
+          'Day 1: describe its best customer in five lines',
+          'Day 2: list twenty phrases that this customer might type into a search engine',
+          'Day 3: write one useful page or post that answers one of those phrases',
+          'Day 4: design a simple image for it',
+          'Day 5: decide how you would spend a small advertising budget, and why',
+          'Day 6: write down which three numbers you would check after a week',
+          'Day 7: explain the whole plan to a friend in five minutes',
+        ],
+      },
+      {
+        heading: 'What to do next',
+        paragraphs: [
+          'If you enjoyed days two and three, look at SEO and content. If day five was the best part, look at paid ads. If you liked all of it, a broad course is a sensible start. The syllabus of our Digital Marketing with AI programme covers all these areas in 15 modules, and a counsellor can tell you which starting point fits your background.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Is digital marketing a good career for freshers?', a: 'It can be, because you can show your ability with a small portfolio even before your first job. It suits people who like writing or design as well as numbers, and who do not mind learning new tools often.' },
+      { q: 'Do I need a degree in marketing?', a: 'Not always. Many employers ask for graduation in any subject and then look at your work. Read the adverts for the roles you want and note what they really ask for.' },
+      { q: 'Will AI replace digital marketing jobs?', a: 'AI is already taking over parts of the routine work. Planning, judgement, checking facts and explaining results still need a person, so build those skills along with the tools.' },
+    ],
+    seo: {
+      title: 'Digital Marketing Career Scope',
+      description: 'Digital marketing career scope explained: first jobs, how roles grow, agency or in-house work, what AI changes and a one-week test before you choose a course.',
+      h1: 'Digital Marketing Career Scope',
+      primaryKeyword: 'digital marketing career scope',
+      secondaryKeywords: ['scope of digital marketing', 'digital marketing jobs for freshers'],
     },
   },
 ];

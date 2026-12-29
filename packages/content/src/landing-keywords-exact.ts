@@ -19,7 +19,7 @@ const ONLINE = 'The same programme can be attended as live online sessions.';
 const CERT = 'After the training and assessments you receive a programme completion certificate from HR Remedy India. It is a training certificate, not a university degree or a licence from an external body.';
 const FEES = 'Fees and batch dates are not published on this page; a counsellor confirms them when you enquire.';
 const SUPPORT = 'Placement assistance covers CV preparation, interview practice and job-portal guidance. It does not promise a job or a salary.';
-const PHASE = 'The clinical research diploma is published as about 2 months of theory followed by about 4 months of practical training. The training desk confirms the format of the practical phase for each batch.';
+const PHASE = 'The clinical research diploma has about 2 months of theory followed by about 4 months of practical training. The training desk confirms the format of the practical phase for each batch.';
 
 const modules = (slug: string) => PROGRAMMES.find((p) => p.slug === slug)!.modules.map((m) => m.title);
 const s = (heading: string, body: string | string[], bullets?: string[]) => ({ heading, body: [body].flat(), ...(bullets ? { bullets } : {}) });
@@ -62,15 +62,15 @@ const HR_PAGES: LandingPage[] = [
     lead: 'HR training prepares you for the work an HR team does each day: hiring people, keeping their records, paying them correctly and following labour law. This page explains what that work involves and how the training covers it.',
     programmes: ['generalist', 'pg-diploma-hrm', 'payroll', 'analytics'],
     sections: [
-      s('The five areas HR training covers', 'The HR Generalist programme is the usual starting point. Its brochure gives these hours for each area.', ['Recruitment and selection: 20 hours', 'HR operations, administration and core HR: 22 hours', 'Payroll and statutory compliance: 24 hours', 'Labour laws: 2 hours', 'Prevention of Sexual Harassment (POSH): 2 hours']),
+      s('The five areas HR training covers', 'The HR Generalist programme is the usual starting point. These are the hours for each area.', ['Recruitment and selection: 20 hours', 'HR operations, administration and core HR: 22 hours', 'Payroll and statutory compliance: 24 hours', 'Labour laws: 2 hours', 'Prevention of Sexual Harassment (POSH): 2 hours']),
       s('What you do in the training', 'You work on the formats an HR desk uses, and a trainer reviews the result.', ['Source candidates on job portals with Boolean search', 'Prepare joining documents and employee files', 'Turn attendance and leave into a mock payroll in Excel', 'Work out EPF and ESIC on sample data']),
-      s('From basics to a specialism', ['Once the core work is familiar, you can go deeper into one area. Payroll suits people who like accuracy and rules. Analytics suits people who like data. HR audit and HR business partnering suit those with some experience.', 'A graduate who wants the full range in one programme can take the nine-month PG diploma instead.']),
+      s('From basics to a specialism', ['Once the core work is familiar, you can go deeper into one area. Payroll suits people who like accuracy and rules. Analytics suits people who like data. HR audit and HR business partnering suit those with some experience.', 'A graduate who wants the full range in one programme can take the PG diploma instead.']),
       s('Who HR training is for', [HR_WHO, FEES]),
     ],
     faqs: [
       ['What is HR training?', 'It is structured teaching in the work of a human resources team: recruitment, employee records, payroll, statutory compliance and labour law.'],
       ['Do I need HR experience first?', 'No. HR Generalist training starts from the basics and suits freshers as well as people changing career.'],
-      ['How long does it take?', 'HR Generalist training is published as 100+ hours of learning and the PG Diploma in Human Resource Management as 9 months.'],
+      ['How long does it take?', 'It depends on the programme. HR Generalist training is the shorter route, with five modules, and the PG Diploma in Human Resource Management has ten. The training desk gives you the schedule of the current batch.'],
     ],
     related: ['/hr-training-courses', '/hr-training-pune', '/hr-training-online-classes', '/hr-practical-training', '/hr-courses'],
   }),
@@ -80,10 +80,10 @@ const HR_PAGES: LandingPage[] = [
     lead: 'HR training courses differ mostly in how much experience they expect. Use this page to match a course to your stage: starting out, qualifying fully, specialising or preparing to lead.',
     programmes: ['generalist', 'pg-diploma-hrm', 'payroll', 'audit', 'hr-business-partner', 'advanced-hr-practices'],
     sections: [
-      s('Starting out', 'HR Generalist training covers recruitment, core HR, payroll, compliance and labour law in 100+ hours of learning. It gives you enough range to apply for HR executive and recruiter roles.'),
-      s('Qualifying fully', 'The PG Diploma in Human Resource Management runs for 9 months. It contains the generalist modules and adds strategic HR, HR business partnering, analytics, performance management and AI in HR.'),
+      s('Starting out', 'HR Generalist training covers recruitment, core HR, payroll, compliance and labour law. It gives you enough range to apply for HR executive and recruiter roles.'),
+      s('Qualifying fully', 'The PG Diploma in Human Resource Management contains the generalist modules and adds strategic HR, HR business partnering, analytics, performance management and AI in HR.'),
       s('Specialising while you work', 'Master certifications each take one HR function further.', ['Advanced Payroll Management', 'HR Analytics', 'HR Audit', 'Compensation and Benefits', 'Performance Management System', 'HR Business Partner']),
-      s('Preparing to lead', 'The Executive Master Certification in Advanced HR Practices is published as 8 to 10 months of practical learning. It suits HR professionals with about 3 to 8 years of experience.'),
+      s('Preparing to lead', 'The Executive Master Certification in Advanced HR Practices has 8 to 10 months of practical learning. It suits HR professionals with about 3 to 8 years of experience.'),
       s('Before you choose', ['Write down the job title you want next and compare its duties with the module list on each course page. If two courses fit, ask a counsellor which one repeats less of what you already know.', FEES]),
     ],
     faqs: [
@@ -197,9 +197,9 @@ const HR_PAGES: LandingPage[] = [
     lead: 'Most people searching for an HR course in Pune want a single course that gets them started. For most freshers that is HR Generalist training. Here is why, and when to choose something else.',
     programmes: ['generalist', 'pg-diploma-hrm', 'payroll'],
     sections: [
-      s('Why the generalist course is the usual first choice', 'Smaller employers expect one HR person to do a little of everything. The generalist course reflects that: hiring, records, payroll, compliance and labour law in 100+ hours of learning.'),
+      s('Why the generalist course is the usual first choice', 'Smaller employers expect one HR person to do a little of everything. The generalist course reflects that: hiring, records, payroll, compliance and labour law.'),
       s('What you can show at the end', 'You leave with work to talk about in an interview.', ['A hiring requirement taken from job description to offer', 'One month of payroll for a sample company', 'EPF and ESIC workings on sample data']),
-      s('When a different course fits better', ['Choose the PG diploma if you want a nine-month qualification after graduation. Choose payroll if you come from commerce or accounts and already know that is the work you want.']),
+      s('When a different course fits better', ['Choose the PG diploma if you want a full HR qualification after graduation. Choose payroll if you come from commerce or accounts and already know that is the work you want.']),
       s('Studying in Pune', [VENUE, ONLINE, FEES]),
     ],
     faqs: [
@@ -210,12 +210,12 @@ const HR_PAGES: LandingPage[] = [
     related: ['/hr-generalist-training-pune', '/hr-courses-in-pune', '/hr-courses-pune', '/hr-classes-pune', '/payroll-training-pune'],
   }),
   hr('HR Courses Pune', {
-    description: `HR courses Pune: a side-by-side list of ${HR_COUNT} HR programmes with level, main skill and published duration, taught in Baner and live online.`,
+    description: `HR courses Pune: a side-by-side list of ${HR_COUNT} HR programmes with level, main skill and how to choose, taught in Baner and live online.`,
     eyebrow: `${HR_COUNT_CAPITAL} HR programmes at a glance`,
     lead: 'This is the quick list of HR courses Pune learners can choose from, with the main skill each one builds and its duration where one is published.',
     programmes: ['generalist', 'pg-diploma-hrm', 'payroll', 'analytics', 'audit', 'compensation-benefits', 'performance-management', 'hr-business-partner', 'advanced-hr-practices', 'digital-hr', 'ai-in-hr', 'global-payroll'],
     sections: [
-      s('Entry level', 'For freshers and career changers.', ['HR Generalist Practical Training: all-round HR operations, 100+ hours of learning', 'PG Diploma in Human Resource Management: complete HR qualification, 9 months', 'Digital HR: using HR portals, digital onboarding and self-service tools']),
+      s('Entry level', 'For freshers and career changers.', ['HR Generalist Practical Training: all-round HR operations in five modules', 'PG Diploma in Human Resource Management: complete HR qualification in ten modules', 'Digital HR: using HR portals, digital onboarding and self-service tools']),
       s('Specialist level', 'For people already working in HR, payroll or accounts.', ['Advanced Payroll Management: monthly payroll and statutory deductions', 'HR Analytics: Excel and Power BI dashboards', 'HR Audit: audit steps, sampling and reports', 'Compensation and Benefits: salary bands and total rewards', 'Performance Management System: scorecards and review cycles', 'AI in HR: prompts and responsible use of AI', 'Global Payroll: multi-country payroll checks']),
       s('Senior level', 'For experienced HR staff.', ['HR Business Partner: budgets, metrics and consulting skills', 'Advanced HR Practices: five specialisms and salary benchmarking, 8 to 10 months']),
       s('How to shortlist', ['Cross out anything that repeats your current job, then compare the practice tasks of the two or three that remain.', `${VENUE} ${FEES}`]),
@@ -253,7 +253,7 @@ const HR_PAGES: LandingPage[] = [
     programmes: ['pg-diploma-hrm', 'hr-business-partner', 'performance-management', 'compensation-benefits', 'advanced-hr-practices'],
     sections: [
       s('Administration and management are different jobs', 'Administration keeps records and payroll correct. Management decides how many people are needed, how they are rewarded and how performance is judged. You need the first to do the second well.'),
-      s('The diploma route', 'The nine-month PG Diploma in Human Resource Management teaches both. Its management modules include Strategic HRM (8 hours), HR Business Partner (16 hours), HR Analytics (18 hours) and Performance Management System (12 hours).'),
+      s('The diploma route', 'The PG Diploma in Human Resource Management teaches both. Its management modules include Strategic HRM (8 hours), HR Business Partner (16 hours), HR Analytics (18 hours) and Performance Management System (12 hours).'),
       s('Shorter management courses', 'If you already work in HR, one certification may be enough.', ['HR Business Partner, for advising a business unit', 'Performance Management System, for running reviews', 'Compensation and Benefits, for pay and rewards', 'Advanced HR Practices, for a combined executive programme']),
       s('Attending in Pune', [VENUE, ONLINE, FEES]),
     ],
@@ -265,20 +265,20 @@ const HR_PAGES: LandingPage[] = [
     related: ['/pg-diploma-in-human-resource-management', '/human-resource-courses', '/hr-business-partner-certification', '/hr-courses-in-pune', '/advanced-hr-certification'],
   }),
   hr('HR Generalist Training in Pune', {
-    description: 'HR generalist training in Pune: recruitment, core HR, payroll, compliance and labour law in 100+ hours of learning, with a mock payroll and project work.',
-    eyebrow: '100+ hours of learning · Baner',
+    description: 'HR generalist training in Pune: recruitment, core HR, payroll, compliance and labour law in five modules, with a mock payroll and project work.',
+    eyebrow: 'Five modules · Baner',
     lead: 'HR generalist training in Pune teaches the full range of everyday HR work, so that you can handle a new hire, a salary question or an employee exit without passing it to someone else.',
     programmes: ['generalist', 'pg-diploma-hrm', 'payroll'],
     sections: [
       s('What an HR generalist does', 'A generalist is the first person managers and employees approach on almost any people matter. The role mixes hiring, onboarding, records, payroll inputs, compliance and employee questions.'),
       s('HR generalist modules', 'The programme is organised into these modules.', modules('generalist')),
-      s('Hours by module', 'The brochure lists 20 hours for recruitment, 22 for HR operations and core HR, 24 for payroll and statutory compliance, and 2 each for labour laws and POSH.'),
+      s('Hours by module', 'The course has 20 hours for recruitment, 22 for HR operations and core HR, 24 for payroll and statutory compliance, and 2 each for labour laws and POSH.'),
       s('Practice and project work', 'You complete tasks that mirror a real HR desk.', ['Boolean search and sourcing on job portals', 'A mock payroll in Excel, from attendance to payslip', 'EPF and ESIC working on sample data', 'A practical HR project and CV preparation']),
       s('Who should join', ['It suits fresh graduates, MBA HR students who want hands-on practice, and professionals moving into HR from another role.', HR_WHO]),
       s('Location, certificate and fees', [VENUE, ONLINE, CERT, FEES]),
     ],
     faqs: [
-      ['How long is HR generalist training?', 'It is published as 100+ hours of learning. The schedule depends on whether you join a weekday or weekend batch.'],
+      ['How long is HR generalist training?', 'It has five modules, with the hours for each one listed on this page. The schedule depends on whether you join a weekday or weekend batch.'],
       ['Do I need an MBA for HR generalist training?', 'No. Graduates with or without an MBA can join.'],
       ['Which jobs does it prepare me for?', 'Roles such as HR executive, HR generalist, recruiter and payroll executive. Placement assistance is given, but a job is not promised.'],
       ['What can I study afterwards?', 'Payroll, HR analytics or the PG diploma are the usual next steps.'],
@@ -362,14 +362,14 @@ const HR_PAGES: LandingPage[] = [
   }),
   // ───────────────────────── PG diploma ─────────────────────────
   hr('Post Graduate Diploma in HR', {
-    description: 'Post graduate diploma in HR for recent graduates: when it makes sense, what the nine months cover and how to decide between it and a shorter course.',
-    eyebrow: 'After graduation · 9 months',
+    description: 'Post graduate diploma in HR for recent graduates: when it makes sense, what the programme covers and how to decide between it and a shorter course.',
+    eyebrow: 'After graduation · Ten modules',
     lead: 'A post graduate diploma in HR is for people who have finished a degree and want a focused HR qualification before, or instead of, a longer management course.',
     programmes: ['pg-diploma-hrm', 'generalist'],
     sections: [
-      s('When a diploma makes sense', 'It fits if you are sure about HR, want more depth than a first course gives and can commit to nine months.', ['Your degree is in another subject and you need HR knowledge', 'You want analytics and business partnering as well as operations', 'You prefer one programme to several short ones']),
-      s('When a shorter course is better', 'If you mainly need to start applying soon, generalist training covers the operational core in 100+ hours of learning. You can specialise later.'),
-      s('What the nine months cover', 'The programme moves from operations to strategy: recruitment, core HR, payroll, compliance, labour laws and POSH, then strategic HR, business partnering, analytics, performance management and AI in HR.'),
+      s('When a diploma makes sense', 'It fits if you are sure about HR, want more depth than a first course gives and can commit to a longer programme.', ['Your degree is in another subject and you need HR knowledge', 'You want analytics and business partnering as well as operations', 'You prefer one programme to several short ones']),
+      s('When a shorter course is better', 'If you mainly need to start applying soon, generalist training covers the operational core. You can specialise later.'),
+      s('What the diploma covers', 'The programme moves from operations to strategy: recruitment, core HR, payroll, compliance, labour laws and POSH, then strategic HR, business partnering, analytics, performance management and AI in HR.'),
       s('Eligibility and certificate', [HR_WHO, CERT, FEES]),
     ],
     faqs: [
@@ -395,7 +395,7 @@ const HR_PAGES: LandingPage[] = [
     faqs: [
       ['Is the operational part the same as generalist training?', 'It covers the same working areas. The diploma then adds five advanced modules.'],
       ['Do I need Excel?', 'Yes, for payroll and later for analytics. It is practised during the modules.'],
-      ['How long is the whole diploma?', 'It is published as 9 months.'],
+      ['How long is the whole diploma?', 'Ask the training desk for the month-by-month schedule of the current batch. The diploma has ten modules, followed by practical learning.'],
     ],
     related: ['/pg-diploma-in-hr', '/pg-diploma-in-hrm', '/pg-diploma-in-human-resource-management', '/payroll-training-pune', '/human-resource-courses'],
   }),
@@ -420,21 +420,21 @@ const HR_PAGES: LandingPage[] = [
     related: ['/pg-diploma-in-hr', '/pg-diploma-in-human-resource', '/hr-analytics-course', '/hr-business-partner-certification', '/performance-management-system-training'],
   }),
   hr('PG Diploma in Human Resource Management', {
-    description: 'PG diploma in human resource management: all ten modules, the nine-month published duration, practical work, tools, eligibility and certificate.',
-    eyebrow: 'Ten modules · 9 months',
+    description: 'PG diploma in human resource management: all ten modules, the schedule, practical work, tools, eligibility and certificate.',
+    eyebrow: 'Ten modules · Pune or online',
     lead: 'The PG diploma in human resource management is the most complete HR programme for graduates on this site. This page sets out the whole programme: modules, practice, tools and eligibility.',
     programmes: ['pg-diploma-hrm'],
     sections: [
-      s('The ten modules', 'The published module list is:', modules('pg-diploma-hrm')),
+      s('The ten modules', 'The modules are:', modules('pg-diploma-hrm')),
       s('Practical work', 'You complete three larger pieces of work during the programme.', ['Mock payroll and statutory working', 'An HR audit checklist on sample records', 'An HR metrics dashboard']),
       s('Tools used', 'The tools listed for the programme include Naukri, Foundit, an applicant tracking system, Keka, Darwinbox, Excel, an introduction to Power BI, ChatGPT and Microsoft Copilot.'),
       s('Who it suits', ['Graduates who want a complete HR qualification, MBA students adding practical depth and professionals switching to HR.', HR_WHO]),
-      s('Duration, mode and certificate', ['It is published as 9 months. Classroom batches run in Baner, Pune, and live online sessions are available.', CERT, FEES]),
+      s('Duration, mode and certificate', ['The training desk gives you the month-by-month schedule of the current batch. Classroom batches run in Baner, Pune, and live online sessions are available.', CERT, FEES]),
       s('Career direction', ['The programme describes a path from HR Executive to HR Officer, HR Manager, HR Business Partner and CHRO. Progress depends on your experience and the employer.', SUPPORT]),
     ],
     faqs: [
       ['How many modules are in the diploma?', 'Ten, from recruitment and payroll to strategic HRM, analytics and AI in HR.'],
-      ['What is the duration?', 'It is published as 9 months. The training desk confirms the schedule for your batch.'],
+      ['What is the duration?', 'The schedule depends on the batch. Ask the training desk for the month-by-month plan, including the practical phase, before you enrol.'],
       ['Can working professionals join?', 'Yes. Ask about weekend and live online batches.'],
       ['What does it cost?', 'Fees are not published online. A counsellor shares the current fee.'],
     ],
@@ -447,7 +447,7 @@ const HR_PAGES: LandingPage[] = [
     programmes: ['pg-diploma-hrm', 'generalist', 'advanced-hr-practices'],
     sections: [
       s('Compared with an MBA in HR', 'An MBA is a university degree with finance, marketing and other management subjects. The diploma is professional training in HR only. Choose the MBA if a job you want requires the degree.'),
-      s('Compared with HR generalist training', 'Generalist training is shorter, at 100+ hours of learning, and stays with operations. The diploma runs for 9 months and adds strategy, analytics, performance management and business partnering.'),
+      s('Compared with HR generalist training', 'Generalist training is shorter and stays with operations. The diploma has ten modules and adds strategy, analytics, performance management and business partnering.'),
       s('Compared with the executive certification', 'Advanced HR Practices is for people with roughly 3 to 8 years in HR. The diploma assumes no HR experience.'),
       s('Questions to settle first', 'Your answers usually make the choice clear.', ['Does your target job ask for a specific degree?', 'How many months can you commit?', 'Do you already do HR work?', 'Do you want breadth or a single skill?']),
       s('Eligibility, certificate and fees', [HR_WHO, CERT, FEES]),
@@ -467,7 +467,7 @@ const HR_PAGES: LandingPage[] = [
     programmes: ['analytics', 'pg-diploma-hrm'],
     sections: [
       s('Questions HR data can answer', 'Good analysis begins with something a manager wants to know.', ['Which teams lose people, and after how long?', 'How long does it take to fill a role?', 'Where is absence rising?', 'How is headcount cost changing?']),
-      s('Course modules', 'The published modules are:', modules('analytics')),
+      s('Course modules', 'The modules are:', modules('analytics')),
       s('Working with imperfect data', 'HR records often have missing dates, duplicate entries and job titles written in several ways. You practise cleaning and checking data before drawing any conclusion.'),
       s('Practice project', 'You analyse attrition on a sample HR dataset, build an Excel dashboard and publish a Power BI report for managers.'),
       s('Who can join, certificate and fees', ['It suits HR executives, MBA HR students and managers who present to leadership.', CERT, FEES]),
@@ -626,7 +626,7 @@ const HR_PAGES: LandingPage[] = [
       s('Who it suits, certificate and fees', ['HR professionals with about 3 to 8 years of experience and those preparing for manager roles.', CERT, FEES]),
     ],
     faqs: [
-      ['How long is the programme?', 'It is published as 8 to 10 months of practical learning.'],
+      ['How long is the programme?', 'It has 8 to 10 months of practical learning.'],
       ['How much experience do I need?', 'It is aimed at HR professionals with about 3 to 8 years of experience. A counsellor confirms the fit.'],
       ['Is it the same as the PG diploma?', 'No. The diploma starts from the basics. This programme assumes you already do HR work.'],
     ],
@@ -708,7 +708,7 @@ const CR_PAGES: LandingPage[] = [
     faqs: [
       ['How many clinical research courses are there?', 'Seven published programmes: one diploma and six single-area courses.'],
       ['Are all of them taught in Pune?', 'They are offered in the Baner classroom, with live online theory sessions as an alternative.'],
-      ['Which is the longest?', 'The PG diploma, published as about 2 months of theory and about 4 months of practical training.'],
+      ['Which is the longest?', 'The PG diploma, with about 2 months of theory and about 4 months of practical training.'],
     ],
     related: ['/clinical-research-course-pune', '/clinical-research-courses', '/clinical-research-training-pune', '/pg-diploma-in-clinical-research-pune', '/clinical-research-institute'],
   }),
@@ -726,7 +726,7 @@ const CR_PAGES: LandingPage[] = [
       s('Eligibility, certificate and fees', [CR_WHO, CERT, FEES]),
     ],
     faqs: [
-      ['How long is the post graduate diploma?', 'It is published as about 2 months of theory followed by about 4 months of practical training.'],
+      ['How long is the post graduate diploma?', 'It has about 2 months of theory followed by about 4 months of practical training.'],
       ['Is it a university diploma?', 'No. HR Remedy India runs it as professional training and issues the completion certificate itself.'],
       ['Can I specialise afterwards?', 'Yes. Because the diploma covers seven areas, many learners use it to decide which one to pursue.'],
     ],
@@ -803,7 +803,7 @@ const CR_PAGES: LandingPage[] = [
     faqs: [
       ['Where is the course held?', 'At the training centre in Baner, Pune. Live online theory sessions are also available.'],
       ['What software is used?', 'Practice uses sample electronic case report forms and Microsoft Excel.'],
-      ['How long is the course?', 'A duration is not published for this programme. The training desk confirms it with the batch dates.'],
+      ['How long is the course?', 'It depends on the batch. The training desk gives you the duration together with the batch dates.'],
     ],
     related: ['/clinical-data-management-course', '/courses-in-clinical-data-management', '/clinical-data-management', '/clinical-research-course-pune', '/clinical-research-courses-pune'],
   }),
@@ -839,7 +839,7 @@ const CR_PAGES: LandingPage[] = [
       s('Eligibility, certificate and fees', ['Life-science, pharmacy, nursing and allied-health graduates are listed for the programme.', CERT, FEES]),
     ],
     faqs: [
-      ['Do the classes teach ICD-10 and CPT?', 'The published syllabus centres on MedDRA and WHODD. Ask the training desk if you need billing code sets.'],
+      ['Do the classes teach ICD-10 and CPT?', 'The syllabus centres on MedDRA and WHODD. Ask the training desk if you need billing code sets.'],
       ['Do I need to know anatomy first?', 'A science background helps. Anatomy and terminology are covered in the early classes.'],
       ['Are there tests?', 'Yes. Mock tests are part of the syllabus.'],
     ],

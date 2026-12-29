@@ -8,7 +8,7 @@ import { DURATION } from '@/animations/config/motionTokens';
 import { prefersReduced } from '@/hooks/useReducedMotion';
 import { useSharedCopy, useSiteContent } from '@/components/cms/SiteContent';
 import { ACHIEVEMENTS, AWARD_AREAS, CERTIFICATIONS, STUDENT_SUCCESS } from '@/lib/proto/legacy-content';
-import { MILESTONES_COPY, RECOGNITION_COPY } from '@/lib/proto/shared-copy';
+import { RECOGNITION_COPY } from '@/lib/proto/shared-copy';
 import { highlightStats, type ClaimOverride } from '@/lib/proto/stats';
 import { Modal } from './ui';
 
@@ -177,8 +177,8 @@ export function LegacyStatistics({ programmeCount = 42, categoryCount = 6, id = 
   );
 }
 
-export function HeritageTimeline({ variant = 'rail' }: { variant?: 'rail' | 'full' }) {
-  const ms = useSharedCopy('milestones', MILESTONES_COPY).items;
+/** `items` comes from getMilestones(), which leaves out what is still to be confirmed. */
+export function HeritageTimeline({ items: ms, variant = 'rail' }: { items: { year: string; title: string; text: string }[]; variant?: 'rail' | 'full' }) {
   const rail = useRef<HTMLOListElement>(null);
   const [prog, setProg] = useState(0);
   const [atEnd, setAtEnd] = useState<[boolean, boolean]>([true, false]);
@@ -204,8 +204,8 @@ export function HeritageTimeline({ variant = 'rail' }: { variant?: 'rail' | 'ful
     const el = rail.current;
     if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: prefersReduced() ? 'auto' : 'smooth' });
   };
-  const status = (confirm: boolean) => (confirm ? <span className="badge badge-verify">To confirm</span> : null);
 
+  if (!ms.length) return null;
   if (variant === 'full') {
     return (
       <ol className="htl-full">
@@ -213,11 +213,8 @@ export function HeritageTimeline({ variant = 'rail' }: { variant?: 'rail' | 'ful
           <li key={`${m.year}-${m.title}`} id={`ms-${m.year}`} tabIndex={-1}>
             <span className="htl-year">{m.year}</span>
             <div>
-              <h3>
-                {m.title} {status(m.confirm)}
-              </h3>
+              <h3>{m.title}</h3>
               <p>{m.text}</p>
-              {m.source && <p className="xs muted">Source: {m.source}</p>}
             </div>
           </li>
         ))}
@@ -226,24 +223,31 @@ export function HeritageTimeline({ variant = 'rail' }: { variant?: 'rail' | 'ful
   }
   return (
     <div className="htl">
-      <div className="htl-ctrl">
-        <div className="htl-bar" aria-hidden="true">
-          <span style={{ transform: `scaleX(${Math.max(0.06, prog)})` }} />
+      {ms.length > 1 && (
+        <div className="htl-ctrl">
+          <div className="htl-bar" aria-hidden="true">
+            <span style={{ transform: `scaleX(${Math.max(0.06, prog)})` }} />
+          </div>
+          <button type="button" className="icon-btn" onClick={() => move(-1)} disabled={atEnd[0]} aria-label="Earlier milestones" aria-controls={id}>
+            <ChevronLeft size={20} aria-hidden />
+          </button>
+          <button type="button" className="icon-btn" onClick={() => move(1)} disabled={atEnd[1]} aria-label="Later milestones" aria-controls={id}>
+            <ChevronRight size={20} aria-hidden />
+          </button>
         </div>
-        <button type="button" className="icon-btn" onClick={() => move(-1)} disabled={atEnd[0]} aria-label="Earlier milestones" aria-controls={id}>
-          <ChevronLeft size={20} aria-hidden />
-        </button>
-        <button type="button" className="icon-btn" onClick={() => move(1)} disabled={atEnd[1]} aria-label="Later milestones" aria-controls={id}>
-          <ChevronRight size={20} aria-hidden />
-        </button>
-      </div>
-      <ol className="htl-rail" ref={rail} id={id} tabIndex={0} aria-label={`Company milestones ${ms[0].year} to ${ms[ms.length - 1].year}, scrollable`}>
+      )}
+      <ol
+        className="htl-rail"
+        ref={rail}
+        id={id}
+        tabIndex={ms.length > 1 ? 0 : undefined}
+        aria-label={ms.length > 1 ? `Company milestones ${ms[0].year} to ${ms[ms.length - 1].year}, scrollable` : `Company milestone ${ms[0].year}`}
+      >
         {ms.map((m) => (
           <li key={`${m.year}-${m.title}`}>
             <span className="htl-year">{m.year}</span>
             <h3>{m.title}</h3>
             <p>{m.text}</p>
-            {status(m.confirm)}
           </li>
         ))}
       </ol>
@@ -332,7 +336,6 @@ export function CertificationsPanel() {
               <p className="small">
                 <b>{c.publicLabel}</b>
               </p>
-              {c.missing && <p className="xs muted">{c.missing}</p>}
             </div>
           </li>
         ))}

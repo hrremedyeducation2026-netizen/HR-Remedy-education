@@ -1,5 +1,6 @@
 import type { LandingPage } from '@hrri/shared';
 import { DEPTH_SECTIONS } from './landing-keywords-depth';
+import { COURSE_GUIDE_PAGES } from './landing-course-guides';
 import { EXACT_KEYWORD_PAGES } from './landing-keywords-exact';
 import { HR_KEYWORD_PAGES } from './landing-keywords-hr';
 
@@ -40,7 +41,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: 'Post graduate diploma · Pune and live online',
-      lead: 'A PG diploma in clinical research is a structured programme that takes you through all seven working areas of the field, from the basics of a clinical trial to drug safety, regulatory work, medical writing and medical coding. This programme is published as about two months of theory followed by about four months of practical training.',
+      lead: 'A PG diploma in clinical research is a structured programme that takes you through all seven working areas of the field, from the basics of a clinical trial to drug safety, regulatory work, medical writing and medical coding. The programme has about two months of theory followed by about four months of practical training.',
     },
     sections: [
       {
@@ -52,7 +53,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
       },
       {
         heading: 'PG diploma in clinical research syllabus: seven modules',
-        body: ['The published module list is:'],
+        body: ['The modules are:'],
         bullets: [
           'Module 1: Introduction to clinical research',
           'Module 2: Clinical trials',
@@ -90,7 +91,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     faqs: [
       { q: 'What is a PG diploma in clinical research?', a: 'It is a structured post graduate programme covering the main areas of clinical research: trials, data management, pharmacovigilance, regulatory affairs, medical writing and medical coding.' },
       { q: 'Is "PG diploma in clinical research" the same as "post graduate diploma in clinical research"?', a: 'Yes. They are two ways of writing the same programme.' },
-      { q: 'How long is the PG diploma in clinical research?', a: 'It is published as about 2 months of theory followed by about 4 months of practical training. The training desk confirms the exact schedule for your batch.' },
+      { q: 'How long is the PG diploma in clinical research?', a: 'It has about 2 months of theory followed by about 4 months of practical training. The training desk confirms the exact schedule for your batch.' },
       { q: 'Who can join the PG diploma in clinical research?', a: 'Usually life-science, pharmacy, nursing, medical and allied-health graduates. A counsellor confirms eligibility for your degree.' },
       { q: 'Can I study the PG diploma online?', a: 'Theory can be attended as live online sessions. The practical phase format is confirmed for each batch.' },
     ],
@@ -117,7 +118,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
       {
         heading: 'What "diploma" means here',
         body: [
-          'HR Remedy India publishes one diploma-level clinical research programme: the PG diploma in clinical research. It covers all seven working areas and is published as about 2 months of theory followed by about 4 months of practical training.',
+          'HR Remedy India offers one diploma-level clinical research programme: the PG diploma in clinical research. It covers all seven working areas and has about 2 months of theory followed by about 4 months of practical training.',
           'It does not publish a separate, shorter non-PG diploma, so this page does not describe one.',
         ],
       },
@@ -143,7 +144,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     faqs: [
       { q: 'Is there a diploma in clinical research?', a: 'Yes, at post graduate level: the PG diploma in clinical research. Shorter single-area courses are also available.' },
       { q: 'What is the difference between a diploma and a PG diploma?', a: 'In general a PG diploma assumes you already hold a degree. Here eligibility is usually life-science, pharmacy, nursing, medical and allied-health graduates, and a counsellor confirms it for your degree.' },
-      { q: 'Which is faster, the diploma or a single-area course?', a: 'A single-area course covers one function, so it is narrower. The PG diploma is published as about 2 months of theory plus about 4 months of practical training.' },
+      { q: 'Which is faster, the diploma or a single-area course?', a: 'A single-area course covers one function, so it is narrower. The PG diploma has about 2 months of theory plus about 4 months of practical training.' },
       { q: 'Can I take the diploma online?', a: 'Theory is available as live online sessions; the practical phase format is confirmed for each batch.' },
     ],
     related: ['/pg-diploma-in-clinical-research', '/clinical-research-courses', '/clinical-research-certification', '/clinical-research-course'],
@@ -425,7 +426,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     sections: [
       {
         heading: 'What you learn',
-        body: ['The published modules are the CDM lifecycle, CRF design, validation and queries, and database lock.'],
+        body: ['The modules are the CDM lifecycle, CRF design, validation and queries, and database lock.'],
         bullets: ['Design and review case report forms', 'Write and run validation checks', 'Raise and resolve data queries', 'Prepare for database lock'],
       },
       {
@@ -570,7 +571,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     sections: [
       {
         heading: 'What pharmacovigilance courses teach',
-        body: ['The published modules are pharmacovigilance basics, case processing, coding and narratives, and reporting and signals.'],
+        body: ['The modules are pharmacovigilance basics, case processing, coding and narratives, and reporting and signals.'],
         bullets: ['Understand adverse event reporting', 'Process safety cases', 'Write case narratives', 'Meet regulatory timelines'],
       },
       {
@@ -675,7 +676,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     faqs: [
       { q: 'Is a job promised after the pharmacovigilance course?', a: 'No. Placement assistance covers CV preparation, interview practice and job-portal guidance. No job or salary is promised.' },
       { q: 'What roles does the course prepare for?', a: 'Entry-level drug safety associate roles.' },
-      { q: 'Do you publish placement percentages?', a: 'Not on this page. Only evidence that can be checked is published.' },
+      { q: 'Do you publish placement percentages?', a: 'No. This page explains what our placement assistance includes instead.' },
     ],
     related: ['/pharmacovigilance-courses', '/pharmacovigilance-training-online', '/placements'],
   }),
@@ -785,7 +786,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
     sections: [
       {
         heading: 'Syllabus',
-        body: ['The published modules are:'],
+        body: ['The modules are:'],
         bullets: [
           'Introduction to clinical trials',
           'Anatomy, terminology and pathophysiology',
@@ -933,7 +934,7 @@ export const KEYWORD_PAGES: LandingPage[] = [
       },
       {
         heading: 'What HR Remedy India offers',
-        body: ['A medical coding course with a published module list, case studies, a demo on the MedDRA website and mock tests, taught in Baner or live online by a Pune training organisation founded in 2007. ' + CERT],
+        body: ['A medical coding course with a clear module list, case studies, a demo on the MedDRA website and mock tests, taught in Baner or live online by a Pune training organisation founded in 2007. ' + CERT],
       },
       {
         heading: 'Placement help',
@@ -955,5 +956,5 @@ export const KEYWORD_PAGES: LandingPage[] = [
 
 
 // The HR clusters live in their own file; every consumer (route, sitemap, category links, tests) reads these two lists.
-KEYWORD_PAGES.push(...HR_KEYWORD_PAGES, ...EXACT_KEYWORD_PAGES);
+KEYWORD_PAGES.push(...HR_KEYWORD_PAGES, ...EXACT_KEYWORD_PAGES, ...COURSE_GUIDE_PAGES);
 for (const p of KEYWORD_PAGES) if (DEPTH_SECTIONS[p.path]) p.sections.push(DEPTH_SECTIONS[p.path]);

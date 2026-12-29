@@ -23,7 +23,7 @@ import { SuccessStoriesCta } from '@/components/home/SuccessStoriesCta';
 import { PaperAccent } from '@/components/paper/PaperAccent';
 import { PlacementScene } from '@/components/placements/PlacementScene';
 import { getCatalogue, getHomePage, getVideoSettings } from '@/lib/data';
-import { getContact, getGeneralFaqs, getSiteContent, getStudentVideos } from '@/lib/cms/site-content';
+import { getContact, getGeneralFaqs, getMilestones, getSiteContent, getStudentVideos } from '@/lib/cms/site-content';
 import { applySpecialisation } from '@/lib/proto/family-copy';
 import { SPECIALISATIONS } from '@/lib/proto/placements';
 import { catById } from '@/lib/proto/site';
@@ -44,7 +44,7 @@ export async function generateMetadata() {
 const PATH_ICONS: Record<string, LucideIcon> = { start: Compass, change: Repeat, upskill: TrendingUp, find: Search, interview: MessagesSquare, talk: Headphones };
 
 export default async function HomePage() {
-  const [{ categories, programmes }, home, videos, claims, content, stories, faqs, contact] = await Promise.all([getCatalogue(), getHomePage(), getVideoSettings(), getClaims(), getSiteContent(), getStudentVideos(), getGeneralFaqs(), getContact()]);
+  const [{ categories, programmes }, home, videos, claims, content, stories, faqs, contact, milestones] = await Promise.all([getCatalogue(), getHomePage(), getVideoSettings(), getClaims(), getSiteContent(), getStudentVideos(), getGeneralFaqs(), getContact(), getMilestones()]);
   // Before the CMS cutover getHomePage() is the repository default, so the copy below is the current approved copy.
   const L = await getPageCopy('home', {}, home === HOME_PAGE_DEFAULT ? null : (home as Record<string, unknown>));
   const c = L.copy;
@@ -326,20 +326,22 @@ export default async function HomePage() {
     ),
     heritage: () => (
       /* 13. HERITAGE + LEADERSHIP */
-      <section className="section her-band" aria-labelledby="her-h" data-surface="dark-sage">
+      <section className="section her-band" aria-labelledby={milestones.length ? 'her-h' : undefined} data-surface="dark-sage">
         <div className="wrap ach-grid2">
           <Directors short headingLevel={2} />
-          <div>
-            {c.heritage.eyebrow ? <span className="eyebrow">{c.heritage.eyebrow}</span> : null}
-            <AnimatedHeading id="her-h">{c.heritage.heading}</AnimatedHeading>
-            {c.heritage.lede ? <p className="muted">{c.heritage.lede}</p> : null}
-            <HeritageTimeline />
-            {c.heritage.cta.label && c.heritage.cta.href ? (
-              <Link href={c.heritage.cta.href} className="btn btn-ghost btn-sm" style={{ marginTop: 6 }}>
-                {c.heritage.cta.label} <span aria-hidden="true">→</span>
-              </Link>
-            ) : null}
-          </div>
+          {milestones.length > 0 && (
+            <div>
+              {c.heritage.eyebrow ? <span className="eyebrow">{c.heritage.eyebrow}</span> : null}
+              <AnimatedHeading id="her-h">{c.heritage.heading}</AnimatedHeading>
+              {c.heritage.lede ? <p className="muted">{c.heritage.lede}</p> : null}
+              <HeritageTimeline items={milestones} />
+              {c.heritage.cta.label && c.heritage.cta.href ? (
+                <Link href={c.heritage.cta.href} className="btn btn-ghost btn-sm" style={{ marginTop: 6 }}>
+                  {c.heritage.cta.label} <span aria-hidden="true">→</span>
+                </Link>
+              ) : null}
+            </div>
+          )}
         </div>
       </section>
     ),

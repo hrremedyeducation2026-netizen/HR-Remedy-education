@@ -18,6 +18,6 @@ export const PLACEMENT_FAQ = [
   },
   {
     q: 'Where are placement statistics?',
-    a: 'Placement figures will be published only once HR Remedy India verifies them. Unverified percentages and salary packages are not shown.',
+    a: 'We do not publish placement percentages or salary packages. A placement counsellor can explain how placement assistance works for your course.',
   },
 ];

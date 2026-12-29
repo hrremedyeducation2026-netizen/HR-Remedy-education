@@ -36,6 +36,7 @@ export const getSiteContent = cache(async (): Promise<SiteContent | null> => {
       const values = shared[i].copy[s.id];
       if (s.id === 'technology') tools = values.tools;
       else if (s.id === 'tech-areas') areas = values.areas;
+      else if (s.id === 'milestones') continue; // getMilestones() below: these rows hold editors’ notes
       else {
         const diff = Object.fromEntries(s.fields.filter((f) => !same(values[f.id], f.default)).map((f) => [f.id, values[f.id]]));
         if (Object.keys(diff).length) out.copy[s.id] = diff;
@@ -47,7 +48,7 @@ export const getSiteContent = cache(async (): Promise<SiteContent | null> => {
   if (orgs?.hidden) orgs.hidden = COMPANIES.map((c) => c.displayName || c.name).filter((n) => orgHidden(orgs, n));
   out.tech = techOverride(tools, areas);
   out.awards = changed(awards && awardsFromDocs(awards), ACHIEVEMENTS.awards, ['year', 'title', 'issuer', 'area']);
-  out.certifications = changed(certs && certificationsFromDocs(certs, CERTIFICATIONS), CERTIFICATIONS, ['title', 'mark', 'publicLabel']);
+  out.certifications = changed(certs && certificationsFromDocs(certs), CERTIFICATIONS, ['title', 'mark', 'publicLabel']);
   out.students = changed(stories && studentsFromDocs(stories, STUDENT_SUCCESS), STUDENT_SUCCESS, ['name', 'photo']);
   out.videos = changed(stories && videosFromDocs(stories), STUDENT_VIDEOS, ['id', 'area', 'n', 'thumb']);
   out.quotes = changed(quotes && quotesFromDocs(quotes), CLIENT_QUOTES, ['name', 'text']);
@@ -58,6 +59,12 @@ export const getSiteContent = cache(async (): Promise<SiteContent | null> => {
 /** Contact details for server components, metadata and structured data. */
 export async function getContact() {
   return contactDetails({ ...CONTACT_COPY, ...(await getSiteContent())?.copy.contact });
+}
+
+/** Company milestones for visitors. The source of a fact, and a milestone that is still to be confirmed, stay on the server. */
+export async function getMilestones(): Promise<{ year: string; title: string; text: string }[]> {
+  const { items } = (await getSharedCopy('shared-people')).copy.milestones;
+  return (items as { year: string; title: string; text: string; confirm?: boolean }[]).filter((m) => !m.confirm).map(({ year, title, text }) => ({ year, title, text }));
 }
 
 export async function getStudentVideos() {

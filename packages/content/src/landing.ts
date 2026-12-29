@@ -2,6 +2,7 @@ import type { LandingPage } from '@hrri/shared';
 import { PILLAR_PAGES } from './landing-pillars';
 import { KEYWORD_PAGES } from './landing-keywords';
 import { approvedHeading, publicPath } from './paths';
+import { withSupport } from './support-sections';
 
 const UPDATED = '2026-12-14';
 const VENUE = 'Classroom batches run from the HR Remedy India training centre in Baner, Pune. Learners who cannot travel can join the same programmes as live online sessions.';
@@ -26,14 +27,14 @@ export const LANDING_PAGES: LandingPage[] = [
       primaryKeyword: 'hr training in pune',
       secondaryKeywords: ['practical hr training in pune', 'hr certification in pune'],
     },
-    hero: { eyebrow: 'Compare your options · Pune', lead: 'HR training in Pune comes in several forms, from a short practical course to a nine-month diploma. This page compares the options, shows which path fits which starting point and gives you the questions to settle before you pick one.' },
+    hero: { eyebrow: 'Compare your options · Pune', lead: 'HR training in Pune comes in several forms, from a short practical course to a full diploma. This page compares the options, shows which path fits which starting point and gives you the questions to settle before you pick one.' },
     sections: [
       {
         heading: 'HR training options in Pune compared',
         body: ['The options differ in length, depth and what you can show an employer at the end.'],
         bullets: [
-          'General practical course: HR Generalist Practical Training covers recruitment, core HR, payroll, compliance and labour laws in 100+ hours of learning',
-          'Diploma: the PG Diploma in Human Resource Management is published as nine months and adds analytics, audit and business partnering',
+          'General practical course: HR Generalist Practical Training covers recruitment, core HR, payroll, compliance and labour laws in five modules',
+          'Diploma: the PG Diploma in Human Resource Management has ten modules and adds analytics, audit and business partnering',
           'Specialist certification: payroll, HR analytics, HR audit, compensation and benefits, or performance management, for one skill in depth',
           'University degree: an MBA in HR is an academic route. Practical training does not replace it, but it can follow one',
         ],
@@ -340,89 +341,10 @@ export const LANDING_PAGES: LandingPage[] = [
   },
 ];
 
-/**
- * Review drafts (2026-12-17 keyword research, docs/seo-audit/TRAINING-KEYWORDS.csv). status 'draft' keeps them off
- * the site, the sitemap and search until management checks the facts and publishes them. Every statement below is
- * taken from the published programme records; nothing about fees, dates or outcomes is added.
- */
-LANDING_PAGES.push(
-  {
-    path: '/training/hr/freshers',
-    type: 'guide',
-    intent: 'commercial',
-    location: null,
-    categorySlug: 'hr',
-    programmeSlugs: ['generalist', 'payroll', 'pg-diploma-hrm', 'digital-hr'],
-    status: 'draft',
-    seo: {
-      title: 'HR Practical Training for Freshers – Start an HR Career',
-      description: 'HR practical training for freshers and recent graduates: recruitment, onboarding, payroll and HR operations practised on real formats. Classroom in Pune or online.',
-      h1: 'HR practical training for freshers',
-      primaryKeyword: 'hr training for freshers',
-      secondaryKeywords: ['hr course for freshers', 'hr training for graduates', 'how to start a career in hr', 'hr jobs for freshers training'],
-    },
-    hero: { eyebrow: 'HR Practical Training · for freshers', lead: 'For graduates with no HR experience who want to learn the daily work of an HR executive before their first interview.' },
-    sections: [
-      {
-        heading: 'Where freshers usually start',
-        body: [
-          'Freshers usually begin with HR Generalist Practical Training: recruitment, onboarding, employee records and day-to-day HR operations. Graduates who want a complete qualification choose the PG Diploma in Human Resource Management.',
-          'Commerce graduates often add payroll, because payroll sits between HR and accounts. Employer requirements vary, so a counsellor helps you choose.',
-        ],
-        bullets: ['Sourcing and screening practice on job portals', 'Onboarding and employee record formats', 'Monthly payroll and statutory working in Excel', 'CV preparation and interview practice'],
-      },
-      {
-        heading: 'Who it suits',
-        body: ['Graduates and postgraduates (BBA, MBA HR, B.Com and others), with or without an MBA. Eligibility for each programme is confirmed by a counsellor.'],
-      },
-      {
-        heading: 'Roles freshers prepare for',
-        body: ['HR Executive or HR Generalist, Recruiter or Talent Acquisition Associate, and Payroll Executive. Placement assistance covers CV preparation, mock interviews and job openings shared with learners; no placement is guaranteed.'],
-      },
-    ],
-    faqs: [
-      { q: 'Can I join HR training without HR experience?', a: 'Yes. The HR Generalist and PG Diploma programmes are designed for graduates starting in HR. A counsellor confirms eligibility.' },
-      { q: 'Is the training available online?', a: 'Yes. The HR programmes run as classroom batches in Baner, Pune and as live online sessions.' },
-      { q: 'What is the fee?', a: 'The fee depends on the programme, batch and mode. Use “Request fee details” and the training desk will share the current fee.' },
-    ],
-    updatedAt: '2026-12-17',
-  },
-  {
-    path: '/training/clinical-research/life-science-graduates',
-    type: 'guide',
-    intent: 'commercial',
-    location: null,
-    categorySlug: 'clinical-research',
-    programmeSlugs: ['pg-diploma-clinical-research', 'clinical-data-management', 'pharmacovigilance', 'medical-coding'],
-    status: 'draft',
-    seo: {
-      title: 'Clinical Research Practical Training for Life Science Graduates',
-      description: 'Clinical research practical training for life science, pharmacy, nursing and allied-health graduates: trials, data management, pharmacovigilance and coding.',
-      h1: 'Clinical research practical training for life science graduates',
-      primaryKeyword: 'clinical research course for life science graduates',
-      secondaryKeywords: ['clinical research after bsc', 'clinical research after b pharm', 'pharmacovigilance course for freshers', 'cdm course for life science graduates'],
-    },
-    hero: { eyebrow: 'Clinical Research Practical Training', lead: 'For life science and pharmacy graduates choosing between clinical trials, clinical data management, pharmacovigilance and medical coding.' },
-    sections: [
-      {
-        heading: 'Choosing a clinical research area',
-        body: ['The PG Diploma in Clinical Research covers the whole trial process. Graduates who already know their area can take a focused practical training: Clinical Data Management, Pharmacovigilance or Medical Coding.'],
-      },
-      {
-        heading: 'How the training runs',
-        body: [VENUE],
-      },
-    ],
-    faqs: [
-      { q: 'Which graduates can join?', a: 'Usually life-science, pharmacy, nursing, medical and allied-health graduates. Employer requirements vary by role, so a counsellor confirms eligibility.' },
-      { q: 'What is the fee?', a: 'The fee depends on the programme, batch and mode. Use “Request fee details” and the training desk will share the current fee.' },
-    ],
-    updatedAt: '2026-12-17',
-  },
-);
-
 // Keyword pillar pages (hr-practical-training, clinical-research-course, ...).
 LANDING_PAGES.push(...PILLAR_PAGES, ...KEYWORD_PAGES);
+// In place: the site also reads PILLAR_PAGES and KEYWORD_PAGES directly, and they hold the same objects.
+for (const p of LANDING_PAGES) Object.assign(p, withSupport(p));
 
 export const PUBLISHED_LANDING_PAGES = LANDING_PAGES.filter((p) => p.status === 'published');
 export const getLandingPage = (path: string) => LANDING_PAGES.find((p) => p.path === path);

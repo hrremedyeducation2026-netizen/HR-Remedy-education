@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CATEGORIES, KEYWORD_PAGES, PILLAR_PAGES, publicPath, punePath } from '@hrri/content';
+import { SupportSections } from '@/components/landing/SupportSections';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
 import { ToolLogo } from '@/components/proto/ToolLogo';
@@ -202,6 +203,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           </div>
         </section>
       )}
+
+      <SupportSections path={`/training/${c.slug}`} area />
 
       {others.length > 0 && (
         <section className="section cat-related" aria-labelledby="r-h">

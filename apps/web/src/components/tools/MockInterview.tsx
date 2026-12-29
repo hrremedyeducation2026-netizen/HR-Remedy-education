@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useState } from 'react';
-import { INTERVIEW_BANKS } from '@hrri/content';
+import { INTERVIEW_BANKS } from '@hrri/content/tools';
 import { track } from '@/lib/analytics';
 import { buttonClass } from '../ui/Button';
 

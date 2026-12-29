@@ -44,17 +44,17 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     },
     hero: {
       eyebrow: `${HR_COUNT_CAPITAL} HR programmes · Classroom in Pune or live online`,
-      lead: `HR courses range from a first practical course for freshers to a nine-month diploma and short specialist certifications for working HR professionals. This page lays out all ${HR_COUNT} published HR programmes by level, so you can pick the one that fits where you are now.`,
+      lead: `HR courses range from a first practical course for freshers to a full diploma and short specialist certifications for working HR professionals. This page lays out all ${HR_COUNT} published HR programmes by level, so you can pick the one that fits where you are now.`,
     },
     sections: [
       {
         heading: 'HR courses by level',
         body: ['The published HR programmes, grouped by level:'],
         bullets: [
-          'Foundation: HR Generalist Practical Training (recruitment, core HR, payroll, statutory compliance and labour laws; published as 100+ hours of learning)',
-          'Diploma: PG Diploma in Human Resource Management (ten modules; published as nine months)',
+          'Foundation: HR Generalist Practical Training (recruitment, core HR, payroll, statutory compliance and labour laws)',
+          'Diploma: PG Diploma in Human Resource Management (ten modules)',
           'Specialist master certifications: Advanced Payroll Management, HR Analytics, HR Audit, Compensation and Benefits, Performance Management System and HR Business Partner',
-          'Combined and new-skill programmes: Executive Master Certification in Advanced HR Practices (published as 8 to 10 months), Digital HR, AI in HR and Global Payroll',
+          'Combined and new-skill programmes: Executive Master Certification in Advanced HR Practices (8 to 10 months), Digital HR, AI in HR and Global Payroll',
         ],
       },
       {
@@ -132,7 +132,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
         body: [`All ${HR_COUNT} published HR programmes are available in the Pune classroom. The most requested are:`],
         bullets: [
           'HR Generalist Practical Training: the starting course for freshers',
-          'PG Diploma in Human Resource Management: ten modules, published as nine months',
+          'PG Diploma in Human Resource Management: ten modules, from HR basics to business partnering',
           'Master Certification in Advanced Payroll Management',
           'Master Certification in HR Analytics, with Excel and Power BI',
           'Master Certification in HR Audit',
@@ -225,7 +225,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       },
     ],
     faqs: [
-      { q: 'How do I choose an HR training institute in Pune?', a: 'Compare the published syllabus, the share of practical work, the trainers’ HR experience, what placement assistance includes, the certificate and whether fees are confirmed in writing.' },
+      { q: 'How do I choose an HR training institute in Pune?', a: 'Compare the syllabus, the share of practical work, the trainers’ HR experience, what placement assistance includes, the certificate and whether fees are confirmed in writing.' },
       { q: 'Where is the institute located?', a: '3rd Floor, Unity Commercial, Main Road, Baner, Pune 411045.' },
       { q: 'Since when has the institute been training HR learners?', a: 'HR Remedy India was founded in Pune in 2007.' },
       { q: 'Does the institute guarantee a job?', a: 'No. It gives placement assistance: CV preparation, interview practice and job-portal guidance.' },
@@ -307,7 +307,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     sections: [
       {
         heading: 'The HR certification courses',
-        body: ['Each master certification has its own published modules:'],
+        body: ['Each master certification has its own modules:'],
         bullets: [
           'Advanced Payroll Management: salary structuring, statutory deductions, payroll processing, settlements and bonus',
           'HR Analytics: HR metrics, analytics in Excel, Excel dashboards and Power BI',
@@ -326,7 +326,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
           'HR compliance or HR consulting: HR Audit',
           'Reward or C&B roles: Compensation and Benefits',
           'HR manager or HRBP: Performance Management System and HR Business Partner',
-          'All five specialisms together: the Executive Master Certification in Advanced HR Practices, published as 8 to 10 months',
+          'All five specialisms together: the Executive Master Certification in Advanced HR Practices, 8 to 10 months',
         ],
       },
       {
@@ -363,14 +363,14 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     programmeSlugs: ['pg-diploma-hrm'],
     seo: {
       title: 'PG Diploma in HR',
-      description: 'PG diploma in HR with ten modules, from HR basics and payroll to analytics, audit and HRBP, published as nine months. Classroom in Pune or live online.',
+      description: 'PG diploma in HR with ten modules, from HR basics and payroll to analytics and business partnering. For graduates. Classroom in Pune or live online.',
       h1: 'PG Diploma in HR',
       primaryKeyword: 'pg diploma in hr',
       secondaryKeywords: ['post graduate diploma in hr', 'pg diploma in human resource', 'pg diploma in hrm', 'pg diploma in human resource management', 'post graduate diploma in human resource management'],
     },
     hero: {
       eyebrow: 'Post graduate diploma · Pune and live online',
-      lead: 'A PG diploma in HR is for graduates who want a complete grounding in human resource management rather than a single skill. This programme, the PG Diploma in Human Resource Management, has ten modules and is published as a nine-month HR diploma after graduation that includes practical learning.',
+      lead: 'A PG diploma in HR is for graduates who want a complete grounding in human resource management rather than a single skill. This programme, the PG Diploma in Human Resource Management, has ten modules and includes practical learning.',
     },
     sections: [
       {
@@ -381,7 +381,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       },
       {
         heading: 'PG diploma in HR modules',
-        body: ['The published syllabus has ten modules:'],
+        body: ['The syllabus has ten modules:'],
         bullets: [
           'Basics of human resource management',
           'Recruitment',
@@ -407,14 +407,14 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       {
         heading: 'Duration, mode and certificate',
         body: [
-          'The programme is published as nine months. ' + ONLINE,
+          'The training desk gives you the month-by-month schedule of the current batch. ' + ONLINE,
           'You receive a programme completion certificate from HR Remedy India after the training and assessments. The diploma is not presented as a university degree or as accredited by an external body.',
           COUNSEL,
         ],
       },
       {
         heading: 'PG diploma or HR generalist training?',
-        body: ['HR generalist training covers five operational modules and is published as 100+ hours of learning, so you can start work sooner. The PG diploma adds HR basics, compensation, analytics, audit and business partnering, which prepares you for a wider range of roles.'],
+        body: ['HR generalist training covers five operational modules, so you can start work sooner. The PG diploma adds HR basics, compensation, analytics, audit and business partnering, which prepares you for a wider range of roles.'],
       },
       {
         heading: 'Careers after the PG diploma in HR',
@@ -423,7 +423,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       },
     ],
     faqs: [
-      { q: 'How long is the PG diploma in HR?', a: 'It is published as nine months. The training desk confirms the schedule for your batch.' },
+      { q: 'How long is the PG diploma in HR?', a: 'The schedule depends on the batch. Ask the training desk for the month-by-month plan, including the practical phase, before you enrol.' },
       { q: 'Is a PG diploma in HRM the same as a PG diploma in HR?', a: 'Yes. They are two names for the same kind of programme.' },
       { q: 'Who can join the PG diploma in HR?', a: 'Graduates and postgraduates, with or without an MBA, and professionals moving into HR. A counsellor confirms eligibility.' },
       { q: 'Is the PG diploma accredited or a university degree?', a: 'No. You receive a programme completion certificate from HR Remedy India after the training and assessments.' },
@@ -452,7 +452,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     sections: [
       {
         heading: 'HR analytics course syllabus',
-        body: ['The published syllabus has ten modules:'],
+        body: ['The syllabus has ten modules:'],
         bullets: [
           'Introduction to people analytics',
           'Value through data and HR metrics',
@@ -482,7 +482,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       },
       {
         heading: 'Mode, certificate and fees',
-        body: [ONLINE, VENUE, CERT, 'The duration is not published yet. ' + COUNSEL],
+        body: [ONLINE, VENUE, CERT, 'The duration depends on the batch. ' + COUNSEL],
       },
       {
         heading: 'Careers',
@@ -493,7 +493,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       { q: 'What tools does the HR analytics course use?', a: 'Microsoft Excel, Power BI and HR dashboard templates.' },
       { q: 'Do I need Power BI experience before joining?', a: 'No. Connecting, visualising and publishing HR data in Power BI are taught in the course.' },
       { q: 'Is the human resource analytics course the same as this HR analytics course?', a: 'Yes. Both names describe the same subject.' },
-      { q: 'How long is the HR analytics course?', a: 'The duration is not published yet. A counsellor confirms it with the batch dates.' },
+      { q: 'How long is the HR analytics course?', a: 'It depends on the batch. A counsellor gives you the duration together with the batch dates.' },
     ],
     related: ['/hr-analytics-certification-course-online', '/hr-certification-courses', '/pg-diploma-in-hr', '/hr-courses'],
   }),
@@ -567,7 +567,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
     sections: [
       {
         heading: 'HR audit course modules',
-        body: ['The published syllabus has six modules:'],
+        body: ['The syllabus has six modules:'],
         bullets: ['Introduction to audit', 'Steps in conducting an HR management audit', 'Types of HR management audit', 'Audit methodologies and tools', 'HR audit skills', 'HR management audit report'],
       },
       {
@@ -593,7 +593,7 @@ export const HR_KEYWORD_PAGES: LandingPage[] = [
       },
       {
         heading: 'Mode and fees',
-        body: [ONLINE, VENUE, 'The duration is not published yet. ' + COUNSEL],
+        body: [ONLINE, VENUE, 'The duration depends on the batch. ' + COUNSEL],
       },
     ],
     faqs: [

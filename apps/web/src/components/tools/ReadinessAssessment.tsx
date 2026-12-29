@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRef, useState } from 'react';
-import { READINESS_SKILLS, scoreReadiness } from '@hrri/content';
+import { READINESS_SKILLS, scoreReadiness } from '@hrri/content/tools';
 import { track } from '@/lib/analytics';
 import { buttonClass } from '../ui/Button';
 

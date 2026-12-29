@@ -130,7 +130,7 @@ export function Accordion({
               className={`acc-panel ${isOpen ? 'open' : ''}`}
               id={`${base}-${i}`}
               role={items.length <= 6 ? 'region' : undefined}
-              aria-labelledby={`${base}-b${i}`}
+              aria-labelledby={items.length <= 6 ? `${base}-b${i}` : undefined}
               inert={!isOpen ? true : undefined}
             >
               <div>

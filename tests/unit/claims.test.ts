@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { applyClaims, highlightStats } from '../../apps/web/src/lib/proto/stats';
 import { publishBlockers } from '../../apps/web/src/lib/cms/kinds';
-import { HISTORY } from '../../apps/web/src/lib/proto/legacy-content';
+import { MILESTONES_COPY } from '../../apps/web/src/lib/proto/milestones';
 import { SOCIAL_DEFAULTS, safeSocial } from '../../apps/web/src/lib/social';
 
 const base = highlightStats({ programmeCount: 42, categoryCount: 6, now: new Date('2026-12-17') });
@@ -31,7 +31,7 @@ describe('claims register', () => {
   });
 
   it('has no learner total in the company history: no record supports one', () => {
-    expect(JSON.stringify(HISTORY.milestones)).not.toMatch(/\d+\s*K\b|\d,\d{3}|students trained/i);
+    expect(JSON.stringify(MILESTONES_COPY.items)).not.toMatch(/\d+\s*K\b|\d,\d{3}|students trained/i);
   });
 
   it('blocks publishing an unverified manual claim', () => {

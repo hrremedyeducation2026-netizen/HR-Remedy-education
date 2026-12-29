@@ -8,13 +8,13 @@ import {
   FOUNDER_COPY,
   BRANDING_COPY,
   LOGOS_COPY,
-  MILESTONES_COPY,
   QUESTIONS_COPY,
   RECOGNITION_COPY,
   TECH_COPY,
   TOOL_CARDS_COPY,
 } from '../../proto/shared-copy';
 import { CONTACT_COPY } from '../../proto/contact';
+import { MILESTONES_COPY } from '../../proto/milestones';
 import { FAMILY_IDS, familyDefaults } from '../../proto/family-copy';
 import { TECH_AREAS, TECH_TOOLS } from '../../proto/technology';
 import { CATEGORIES } from '../../proto/site';
@@ -210,8 +210,8 @@ const people = shared('shared-people', 'Leadership, history and recognition note
         text('year', 'Year', '', 12, { required: true }),
         text('title', 'Title', '', 100, { required: true }),
         area('text', 'Text', '', 500),
-        area('source', 'Source', '', 300, { hint: 'Where this fact comes from. Shown on the Leadership page.' }),
-        { id: 'confirm', label: 'Still to be confirmed', type: 'bool', default: false },
+        area('source', 'Source', '', 300, { hint: 'Where this fact comes from. For staff only: it is not shown on the website.' }),
+        { id: 'confirm', label: 'Still to be confirmed', type: 'bool', default: false, hint: 'While this is on, the website leaves the milestone out.' },
       ], MILESTONES_COPY.items, 40, { min: 1, hint: 'Shown in this order.' }),
     ],
   },
@@ -388,7 +388,7 @@ const training = shared('shared-training', 'Programme and category page wording'
       ['assessmentHeading', 'Assessment heading', 'Assessment and projects', 90],
       ['modulesEmpty', 'Text without modules', 'The detailed module list is shared by the training desk.', 160],
       ['skillsHeading', 'Skills heading', 'Skills & practical work', 90],
-      ['practiseEmpty', 'Text without activities', 'Practical activities for this programme will be confirmed by the training desk.', 160],
+      ['practiseEmpty', 'Text without activities', 'Ask the training desk which practical activities the current batch includes.', 160],
       ['toolsHeading', 'Tools heading', 'Tools and formats you practise with', 90],
       ['projectsHeading', 'Projects heading', 'Practical projects', 90],
       ['methodHeading', 'Methodology heading', 'Training methodology', 90],

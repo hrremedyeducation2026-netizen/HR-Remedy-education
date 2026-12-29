@@ -30,7 +30,6 @@ export interface CertificationView {
   title: string;
   mark: string;
   publicLabel: string;
-  missing: string;
 }
 export interface StudentView {
   id: string;
@@ -60,8 +59,8 @@ export const awardsFromDocs = (docs: Doc[]): Award[] =>
     const area = parts.length > 1 && AWARD_AREA_IDS.includes(parts[parts.length - 1].trim()) ? parts.pop()!.trim() : AWARD_AREA_IDS.includes(parts[0]?.trim()) ? parts.pop()!.trim() : 'training';
     return { id: String(d.slug), year: Number(d.year) || 0, title: String(d.title ?? ''), issuer: parts.join(' · '), area: area as Award['area'], panel: 0 };
   });
-export const certificationsFromDocs = (docs: Doc[], known: CertificationView[]): CertificationView[] =>
-  docs.map((d) => ({ id: String(d.slug), title: String(d.title ?? ''), mark: String(d.mark ?? ''), publicLabel: String(d.publicLabel ?? ''), missing: known.find((k) => k.title === d.title)?.missing ?? '' }));
+export const certificationsFromDocs = (docs: Doc[]): CertificationView[] =>
+  docs.map((d) => ({ id: String(d.slug), title: String(d.title ?? ''), mark: String(d.mark ?? ''), publicLabel: String(d.publicLabel ?? '') }));
 export const studentsFromDocs = (docs: Doc[], known: StudentView[]): StudentView[] =>
   docs.filter((d) => d.photo && !d.youtubeId).map((d) => {
     const k = known.find((x) => x.name === d.name);

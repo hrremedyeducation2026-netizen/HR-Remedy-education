@@ -52,7 +52,7 @@ Read this first. Statuses: PASS, FAILED, PENDING, BLOCKED, NOT VERIFIED. "Live" 
    6. Sign out and confirm that `/admin/cms` redirects to the sign-in page.
 3. Total Blocking Time is high (home page: 7.4 s mobile and 3.0 s desktop in the lab). With reduced motion forced, desktop TBT falls to 0.8 s, so the start-up of decorative animations causes most of it. Next step: start those effects after the page becomes idle or visible, then measure again. This changes the site, so it needs its own reviewed release.
 4. Titles: 67 of 93 key pages have titles over 60 characters, but the part before the brand is 61 characters or fewer on every page. Search results therefore show the full keyword part and cut only the brand suffix. Shortening the suffix would drop "Education" from the brand, so titles were left unchanged. Ten titles use the shorter suffix "| HR Remedy India" on purpose to stay within 60 characters.
-4. Two draft guide pages need review before publishing: `/training/hr/freshers` and `/training/clinical-research/life-science-graduates`.
+4. The two draft guide pages (`/training/hr/freshers` and `/training/clinical-research/life-science-graduates`) were removed on 2026-12-29. `/hr-courses-for-freshers` and `/clinical-research-courses-for-life-science-graduates` replace them.
 5. Tools without an approved logo show an icon and the full name. Upload logos only with permission.
 6. `VideoObject` structured data needs real upload dates for the videos, which are not recorded.
 
