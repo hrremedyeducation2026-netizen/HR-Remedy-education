@@ -6,7 +6,8 @@ const UPDATED = '2026-12-29';
 /**
  * Course guide pages added on 2026-12-29. One keyword = one page; the title and the H1 are the keyword. Facts come only
  * from the published programme records: no fees, no unpublished durations, no placement numbers and no laboratory or
- * software access that is not confirmed. Every worked example uses invented sample data and says so.
+ * software access that is not confirmed. A worked example uses invented sample data and says so. Clinical research, pharma and
+ * payroll pages describe the programme only, without worked examples.
  */
 
 const VENUE = 'Classroom batches run from the training centre at 3rd Floor, Unity Commercial, Main Road, Baner, Pune 411045.';
@@ -173,27 +174,27 @@ const HR: LandingPage[] = [
   }),
 
   hr('Payroll Course', {
-    description: 'Payroll course for HR and commerce graduates: salary structures, PF, ESIC, PT, TDS and settlements. Follow a sample employee from attendance to payslip.',
-    eyebrow: 'From attendance sheet to payslip',
-    lead: 'A payroll course should leave you able to produce something: a correct payslip, a register that balances and an answer when an employee asks why the net pay changed. This page shows how that work is built up.',
+    description: 'Payroll course for HR and commerce graduates: salary structures, PF, ESIC, PT, TDS and settlements. See the outline, the practice work and who can join.',
+    eyebrow: 'Salary, deductions and settlements',
+    lead: 'A payroll course should cover the whole monthly cycle, from the salary structure to the final settlement. This page shows what our programme teaches, what you practise and how it differs from two related certifications.',
     programmes: ['payroll', 'global-payroll', 'compensation-benefits'],
     sections: [
-      s('From attendance to payslip: a sample month', [
-        'Meet an invented employee with a monthly gross salary of 30,000 rupees in a 30-day month. The attendance sheet shows two days of leave without pay.',
-        'Pay for the month is therefore 30,000 divided by 30 and multiplied by 28, which gives 28,000. Next come the deductions that apply to this employee, such as provident fund and professional tax, and any tax to be held back. What remains is the net pay, and each step appears as its own line on the payslip.',
-        'The arithmetic is short. The skill lies in checking the inputs: was the leave approved, did the salary change mid-month, is this person covered by the scheme you are deducting for?',
-      ]),
-      s('What the payroll course covers', 'The Advanced Payroll Management certification has four modules.', [
-        'Salary structuring: CTC, gross pay, net pay, earnings and deduction heads',
+      s('What the payroll course covers', 'The outline of the Advanced Payroll Management certification has four parts. The training desk shares the current module plan before you enrol.', [
+        'Salary structuring: CTC, gross and net pay, earnings and deduction heads',
         'Statutory deductions: Provident Fund, ESIC, Professional Tax and TDS on salary',
-        'Payroll processing: attendance and leave inputs, the monthly run, checks, payslips and registers',
+        'Payroll processing: attendance and leave inputs, the monthly run and checks, payslips and registers',
         'Settlements and bonus: full-and-final settlement and bonus calculation',
       ]),
-      s('What you produce', 'The main project is a payroll for 25 sample employees with the statutory reports that go with it. By the end you have your own set of working files.', [
-        'A salary structure that adds up to the agreed CTC',
-        'A monthly register with new joiners, leavers and unpaid leave',
-        'Payslips that match the register line by line',
-        'A full-and-final settlement with each item explained',
+      s('Practice work in the course', 'You work in Microsoft Excel and with statutory return formats. The practice work includes these tasks.', [
+        'A monthly payroll run for a sample company',
+        'PF and ESIC challan working',
+        'A full-and-final settlement',
+        'A payroll project for a group of sample employees, with statutory reports',
+      ]),
+      s('Payroll, global payroll or compensation', 'Three of our certifications deal with pay. Compare what each one teaches.', [
+        'Advanced Payroll Management: the monthly payroll, statutory deductions and settlements',
+        'Global Payroll: in-house, aggregator and partner models, differences between countries, and controls',
+        'Compensation and Benefits: total rewards, pay structures, salary bands, benefits and recognition',
       ]),
       s('Payroll training, certification and management: what the names mean', [
         'These phrases are used for the same kind of learning. Training usually means the practice, certification means that you are assessed and receive a certificate, and payroll management means running the whole monthly cycle rather than one calculation. The Advanced Payroll Management programme covers all three.',
@@ -217,14 +218,18 @@ const HR: LandingPage[] = [
 
 const CR: LandingPage[] = [
   cr('Clinical Research Course Online', {
-    description: 'Clinical research course online with live classes: how remote sessions run, a sample group review of a study record, what you need and how feedback works.',
+    description: 'Clinical research course online with live classes: what you need at home, how feedback and assessment work, and what to settle before you enrol.',
     eyebrow: 'Live online classes',
-    lead: 'Clinical research is learned by working on documents, and documents travel well. This page shows what an online learner does in a session, what to set up at home and which parts of the training need a separate conversation.',
+    lead: 'Our clinical research programmes also run as live online sessions. This page shows what to set up at home, how your work is assessed and which parts of the training need a separate conversation.',
     programmes: ['pg-diploma-clinical-research', 'clinical-trials', 'clinical-data-management', 'pharmacovigilance'],
     sections: [
-      s('A group review, step by step', [
-        'Picture a live session in which the trainer shares an invented study record. The consent form is dated 12 March, but the first blood sample is dated 11 March. Small groups read the record and write down what is wrong.',
-        'Most groups notice the dates. The better question is what to do next. The group writes one factual sentence for the site, without guessing the reason and without changing the record. The trainer then compares the sentences from each group and explains which ones a study site could act on.',
+      s('Before you enrol: a checklist for online learners', 'Settle these points with the training desk before you pay a fee.', [
+        'The programme you will join, and its current module plan',
+        'The class days and timings of the next live batch',
+        'How recorded sessions are shared for revision',
+        'How you submit assignments, and who reviews them',
+        'Where the practical phase takes place, if you choose the PG diploma',
+        'The programme name that will be printed on your certificate',
       ]),
       s('What you need at home', 'You do not need special software to begin.', [
         'A laptop. A phone is too small for reading study documents',
@@ -258,16 +263,16 @@ const CR: LandingPage[] = [
   }),
 
   cr('Clinical Research Courses for Life Science Graduates', {
-    description: 'Clinical research courses for life science graduates: compare trials, data management, drug safety and medical coding by starting skill and daily output.',
+    description: 'Clinical research courses for life science graduates: compare the syllabus for trials, data management, drug safety and coding, and check eligibility.',
     eyebrow: 'B.Sc · M.Sc · B.Pharm · Biotechnology',
-    lead: 'A life science degree opens several doors in clinical research, and each one leads to a different desk. Compare four areas by the skill you start with and the work you would hand over at the end of a day.',
+    lead: 'A life science degree lets you apply for several clinical research programmes. Compare four areas by what the syllabus teaches, and see which of your subjects help you in each one.',
     programmes: ['pg-diploma-clinical-research', 'clinical-trials', 'clinical-data-management', 'pharmacovigilance', 'medical-coding'],
     sections: [
-      s('Four areas compared', 'Match your strongest habit with the output that sounds most satisfying.', [
-        'Clinical trials: start with planning and communication. You hand over a completed visit file with every form signed and dated.',
-        'Clinical data management: start with patience for tables. You hand over a clean list of data with open queries clearly worded.',
-        'Pharmacovigilance: start with pharmacology and careful reading. You hand over a safety case with events in order and a short narrative.',
-        'Medical coding: start with anatomy and medical terms. You hand over reported terms matched to standard dictionary terms.',
+      s('Four areas compared by syllabus', 'The PG Diploma in Clinical Research has a module on each of these areas. These are some of the topics.', [
+        'Clinical trials: trial phases, routine monitoring visits, investigational drug management, audits and inspections',
+        'Clinical data management: CRF selection and design, data entry, data validation and discrepancy management',
+        'Pharmacovigilance: pharmacology, drug discovery and development, and clinical safety',
+        'Medical coding: medical terminology, medical records, medical ethics and diagnostic coding',
       ]),
       s('Using what your degree already taught you', 'Your subjects give you a head start in some areas. None of them closes the others.', [
         'Microbiology and biotechnology: laboratory documentation and study design will feel familiar',
@@ -275,9 +280,9 @@ const CR: LandingPage[] = [
         'Pharmacy: pharmacology and drug names help most in pharmacovigilance and regulatory work',
         'Botany and general science: data management rewards accuracy more than a particular subject',
       ]),
-      s('After B.Pharm: a worked example', [
-        'Take an imaginary B.Pharm graduate who enjoyed pharmacology and dislikes travel. Clinical trials would involve site visits, so it drops down the list. Pharmacovigilance uses drug knowledge at a desk, and regulatory affairs uses pharmacy law and documentation. The graduate tries a sample safety case and a sample dossier exercise, then chooses.',
-        'Pharmacy graduates are eligible for the clinical research programmes. The same method works for other degrees: remove what you would not do daily, then test what is left.',
+      s('Clinical research courses after B.Pharm', [
+        'Pharmacy graduates are among the usual learners of our clinical research programmes. After B.Pharm you can apply for the PG Diploma in Clinical Research or for one subject, such as Clinical Trials, Clinical Data Management, Pharmacovigilance, Regulatory Affairs or Medical Coding.',
+        'Send the training desk your degree, your final-year subjects and your year of passing. A counsellor confirms your eligibility and shares the module plan of the programme you are considering.',
       ]),
       s('One subject or the full diploma', [
         'The PG Diploma in Clinical Research covers seven areas in one programme and suits graduates who want to see the whole field. A single programme goes deeper into one area and suits graduates who have already decided.',
@@ -297,31 +302,36 @@ const CR: LandingPage[] = [
   }),
 
   cr('Clinical Research Coordinator Course', {
-    description: 'Clinical research coordinator course guide: what a coordinator does at a study site, which modules teach it and a sample visit day to plan for yourself.',
+    description: 'Clinical research coordinator course: which programmes and modules fit the role, the practice work, eligibility and what to check in a job advert.',
     eyebrow: 'Site coordination skills',
     lead: 'A clinical research coordinator keeps a study running at the hospital or clinic. Coordinator skills are taught inside our Clinical Trials programme and the PG diploma. There is no separate coordinator certificate, and this page shows which modules matter for the role.',
     programmes: ['clinical-trials', 'pg-diploma-clinical-research'],
     sections: [
-      s('What a coordinator is responsible for', 'The coordinator works for the study site, under the investigator, and is often the person participants know best.', [
-        'Checking possible participants against the entry criteria',
-        'Supporting the consent process and filing signed forms',
-        'Booking visits inside the allowed dates',
-        'Completing study forms from the source record',
-        'Preparing for monitoring visits and closing open queries',
+      s('Two programmes that fit the role', [
+        'Clinical Trials is a programme on one subject. The PG Diploma in Clinical Research covers seven subjects, including clinical trials, data management and regulatory affairs, with about two months of theory followed by about four months of practical training.',
+        'Choose the single programme if you have already decided on trial work. Choose the diploma if you want to see the other areas before you apply for site jobs.',
       ]),
-      s('Coordinator or clinical research associate?', [
-        'The two titles are easy to confuse. A coordinator is based at one site and looks after participants, visits and records. A clinical research associate usually works for the sponsor or a research organisation, travels between sites and checks that each one follows the protocol.',
-        'Many people start on the site side, because it teaches how a study really runs. Others begin in an office-based trial assistant role. Compare the travel and the contact with participants before you decide.',
+      s('Site topics in the PG diploma syllabus', 'The diploma has these topics on site work and study documents.', [
+        'Clinical trials module: site visit flow, routine monitoring visits, investigational drug management, audits and inspections',
+        'Data management module: CRF completion guidelines, clinical data entry, data validation and discrepancy management',
+        'Regulatory affairs module: informed consent, study design, ICMR guidelines and the clinical trial rules of 2019',
       ]),
-      s('Plan a visit day: a sample exercise', [
-        'An invented study has three visits on the same morning. Participant A needs a fasting blood sample. Participant B is on the last permitted day of the visit window. Participant C has called to say there may be a side effect.',
-        'A sensible order is to alert the investigator about participant C at once, take the fasting sample from A early so that the person can eat, and make sure B is seen today, because tomorrow would be a deviation. Then write down what was done and when. In training you learn to justify that order from the protocol.',
+      s('Practice work with study documents', 'The PG diploma lists three practice tasks. Ask the training desk how they are arranged for your batch.', [
+        'Reviewing an informed consent form',
+        'Data queries on sample CRFs',
+        'An adverse event case narrative',
       ]),
-      s('Modules that teach these skills', 'In the Clinical Trials programme, coordination runs through all four modules.', [
-        'Trial design and protocols: phases, endpoints and eligibility criteria',
-        'Site management: feasibility, initiation and participant visits',
+      s('What the Clinical Trials programme covers', 'The outline has four parts. A counsellor confirms the current module plan.', [
+        'Trial design and protocols: phases, endpoints and eligibility',
+        'Site management: feasibility, initiation and visits',
         'Documentation: essential documents and source data',
-        'Monitoring and close-out: preparing for visits and finishing the study',
+        'Monitoring and close-out: monitoring visits and close-out activities',
+      ]),
+      s('What to check in a coordinator job advert', 'Employers decide who qualifies for the post. Read several adverts and note these points before you choose a course.', [
+        'The degree and the experience the employer asks for',
+        'Whether the post is at one hospital or covers several sites',
+        'Whether a good clinical practice certificate is required, and who must issue it',
+        'The working days and the length of the contract',
       ]),
       s('Who can apply, and how to begin', [
         CR_WHO,
@@ -329,9 +339,9 @@ const CR: LandingPage[] = [
       ]),
     ],
     faqs: [
-      ['Do you award a clinical research coordinator certificate?', 'No separate coordinator certificate is awarded. You receive the completion certificate of the programme you take, and the coordinator tasks form part of its syllabus.'],
+      ['Do you award a clinical research coordinator certificate?', 'No separate coordinator certificate is awarded. You receive the completion certificate of the programme you take, for example Clinical Trials or the PG Diploma in Clinical Research.'],
       ['Can a nurse become a clinical research coordinator?', 'Nursing graduates are among our usual learners, and experience with patients and records is valuable at a study site. Each hospital sets its own requirements.'],
-      ['Does a coordinator need to travel?', 'Usually much less than a clinical research associate, because the coordinator is based at one site. Ask about travel in every interview, since some organisations cover several sites.'],
+      ['Can I study for coordinator work online?', 'Yes. Both programmes run as live online sessions and in the Baner classroom. If you choose the PG diploma online, ask where the practical phase takes place for your batch.'],
     ],
     related: ['/clinical-trials-course', '/clinical-research-course', '/pg-diploma-in-clinical-research', '/clinical-research-training-pune', '/clinical-research-courses-for-life-science-graduates'],
   }),
@@ -380,7 +390,7 @@ const CR: LandingPage[] = [
   }),
 
   cr('Medical Coding Course Eligibility', {
-    description: 'Medical coding course eligibility by background: pharmacy, nursing, life science and freshers. Includes a readiness check and how outside exams differ.',
+    description: 'Medical coding course eligibility by background: pharmacy, nursing, life science and freshers. See what the course starts with and how outside exams differ.',
     eyebrow: 'Can I join?',
     lead: 'There are two separate questions here: can you join a training course, and can you sit an outside examination? This page answers the first by background and shows you where to check the second.',
     programmes: ['medical-coding'],
@@ -392,11 +402,8 @@ const CR: LandingPage[] = [
         'Medical graduates: you know the terms, so your practice focuses on the coding rules',
         'Graduates from other streams: speak to a counsellor first, because employers often ask for a science or healthcare degree',
       ]),
-      s('Medical coding for freshers: a readiness check', [
-        'You do not need work experience to join. Try this invented line from a report: “Patient had shortness of breath and swelling of both ankles after starting the tablet.”',
-        'Can you pick out the two events? Can you find the medical word for shortness of breath? Did you notice that the tablet is not named? If you found this interesting rather than tiring, you are ready to start. If the words were new, spend two weeks on basic anatomy and medical terms before the course begins.',
-      ]),
-      s('What the course starts with', [
+      s('Medical coding for freshers: what the course starts with', [
+        'You do not need work experience to join, because the course begins with the basics.',
         'The programme opens with clinical trial basics, medical terminology, anatomy and how diseases affect the body. After that come the MedDRA dictionary for medical events and the WHODD dictionary for medicines, with examples, queries and mock tests.',
         'That order means a fresher is not expected to know the dictionaries on the first day.',
       ]),
@@ -421,27 +428,29 @@ const CR: LandingPage[] = [
   }),
 
   cr('Pharmacovigilance and Clinical Data Management', {
-    description: 'Pharmacovigilance and clinical data management compared through two sample exercises, so you can choose drug safety or data work, or plan to study both.',
+    description: 'Pharmacovigilance and clinical data management compared by syllabus, practice material and certificate, so you can choose one or plan to study both.',
     eyebrow: 'Drug safety or trial data',
-    lead: 'Both fields work with medical information, both need accuracy and both are open to life-science graduates. The difference is in the question you answer all day. Try two short exercises and see which one holds your attention.',
+    lead: 'Both fields work with medical information, both need accuracy and both are open to life-science graduates. Compare what the two subjects teach, then decide whether you want one of them or both.',
     programmes: ['pharmacovigilance', 'clinical-data-management', 'pg-diploma-clinical-research'],
     sections: [
-      s('Exercise one: a drug safety case', [
-        'An invented email reads: “My father took the new blood pressure tablet for four days and fainted on the fourth day. He is fine now.”',
-        'Your output is a safety case. You list the reporter, the patient, the medicine and the event. You see that the name of the tablet, the patient’s age, the dose and any hospital visit are missing, and you write a short, polite follow-up question. Then you write two neutral sentences that tell the story in date order.',
+      s('The two subjects in the PG diploma syllabus', 'The PG Diploma in Clinical Research has one module on each subject. These are some of the topics.', [
+        'Pharmacovigilance: pharmacology, routes of drug administration, pharmacokinetics, pharmacodynamics, drug development and clinical safety',
+        'Clinical data management: CRF selection and design, data entry, data validation, discrepancy management, clinical data coding, SAE reconciliation and quality assurance',
       ]),
-      s('Exercise two: a data review', [
-        'An invented table lists five participants with a date of birth, a visit date and a pulse reading. One visit date is a Sunday, one pulse reading is 710 and one date of birth would make the participant four years old in a study for adults.',
-        'Your output is a set of queries. The pulse of 710 and the date of birth each need a question to the site. The Sunday visit may be perfectly correct, so you check the site’s working days before you raise anything. Knowing what not to query is part of the skill.',
+      s('The two single programmes', 'Each subject is also a programme of its own, with an outline in four parts. A counsellor confirms the current module plan.', [
+        'Pharmacovigilance: basics, case processing, coding and narratives, and reporting and signals',
+        'Clinical Data Management: the data lifecycle, CRF design, validation and queries, and database lock',
       ]),
-      s('What the two exercises tell you', 'Think about which one you wanted to continue.', [
-        'Pharmacovigilance deals with one person’s story at a time. It uses pharmacology, writing and judgement about seriousness and deadlines.',
-        'Clinical data management deals with many records at once. It uses logic, consistency checks and clear, short questions.',
-        'Safety teams report to regulators against fixed deadlines. Data teams work towards database lock, the point where a study’s data is final.',
+      s('How to choose between them', 'Look at the material you would like to work with.', [
+        'Choose Pharmacovigilance for sample safety case forms, medical dictionaries and narrative writing',
+        'Choose Clinical Data Management for sample electronic case report forms, Microsoft Excel and query management',
+        'Choose the PG diploma if you want a module on each subject before you decide',
       ]),
-      s('Where the two teams meet', [
-        'Serious events are recorded in both the safety database and the trial database, and the two must agree. Comparing them is called reconciliation. Someone who understands both sides finds the difference between “fainted” in one system and “dizziness” in the other, and knows whom to ask.',
-        'This is why some learners study one area first and add the other later.',
+      s('Questions to ask before you enrol', 'The answers depend on the batch, so ask for them in writing.', [
+        'Which programme starts next, and on which days?',
+        'How long does each option take?',
+        'Can I add the second subject later, and what would it cost?',
+        'Which programme name will be on each certificate?',
       ]),
       s('How to study one or both', [
         'Pharmacovigilance and Clinical Data Management are two separate programmes, each with its own completion certificate. We do not run them as one combined certificate. The PG Diploma in Clinical Research includes a module on each, along with five other areas.',
@@ -684,9 +693,11 @@ const PHARMA: LandingPage[] = [
         'Quality control and quality assurance: for people who are careful and like rules. You study testing concepts, documentation, audits and corrective action.',
         'Production and manufacturing: for people who like processes and teams. You study planning, manufacturing practice and cost control.',
       ]),
-      s('The same problem, seen from four desks', [
-        'Suppose sales of an invented cough syrup fall in one district. The sales manager asks whether doctors were visited and chemists had stock. The brand manager asks whether the message still makes sense. The quality team asks whether there were complaints about the bottle. The production planner asks whether a batch was late.',
-        'All four are management questions. Notice which one you would ask first, because it points to your path.',
+      s('How the four syllabuses differ', 'Each programme has its own module plan. These modules show where they part ways.', [
+        'Sales and marketing, eight modules: market research, promotional strategies, distribution networks, and sales monitoring and control',
+        'Brand management, seven modules: promotional material, marketing strategy, costing and budgeting, and impact analysis',
+        'Quality control and quality assurance, nine modules: the QC laboratory, GMP, safety testing, ISO 9000 and quality audits',
+        'Production and manufacturing, seven modules: technical operations, GMP, production management and the regulatory framework',
       ]),
       s('Entry after B.Pharm and other degrees', [
         PHARMA_WHO,
@@ -711,24 +722,14 @@ const PHARMA: LandingPage[] = [
   }),
 
   pharma('Medical Representative Course', {
-    description: 'Medical representative course guide: plan a sample field day, practise a doctor call and see which sales modules prepare you for pharma field roles.',
+    description: 'Medical representative course: the pharma sales modules that prepare you for field roles, who can join, the certificate and what to check in a job advert.',
     eyebrow: 'Pharma field sales',
-    lead: 'A medical representative explains medicines to doctors, checks stock with chemists and manages a territory. The skills are taught in our Pharma Sales and Marketing Management programme. Plan a field day here and see whether the work suits you.',
+    lead: 'A medical representative explains medicines to doctors, checks stock with chemists and manages a territory. The subject is taught in our Pharma Sales and Marketing Management programme. This page shows the modules, the entry rules and the certificate.',
     programmes: ['sales-marketing'],
     sections: [
-      s('Plan a field day', 'Your invented plan for the day has four doctors and two chemists. Try to put the visits in order before you read on.', [
-        'Dr A sees representatives only from 10.00 to 10.30',
-        'Dr B and Dr C share one clinic and are free after 1.00',
-        'Dr D asked last week for information about a dosage question',
-        'Two chemists near Dr A reported low stock',
-      ]),
-      s('How a good plan looks', [
-        'Visit the two chemists first, because their stock position gives you something useful to know before you meet Dr A at 10.00. Prepare the answer for Dr D from approved material and make that visit in the late morning. See Dr B and Dr C together after 1.00. Finish by writing the call report on the same day.',
-        'The plan saves travel, keeps a promise and leaves time for questions. That is territory management on a small scale.',
-      ]),
-      s('What a doctor call sounds like', [
-        'A call may last three minutes. You greet, give one clear message about one product, answer or note the question and agree on the next step. You speak only from approved information. If you do not know an answer, you say so and come back with it.',
-        'You do not advise patients, and you never promise results that the product information does not support.',
+      s('MR training and pharmaceutical sales representative training', [
+        'MR training, medical representative course and pharmaceutical sales representative training are different names for the same preparation. We teach it as one three-month programme, Pharma Sales and Marketing Management.',
+        'Use that programme name when you ask for the module plan and when you list the course on your CV, because it is the name on the completion certificate.',
       ]),
       s('What you study', 'The three-month programme covers the knowledge behind the visits.', [
         'Pharma markets, product life cycle and segmentation',
@@ -736,6 +737,17 @@ const PHARMA: LandingPage[] = [
         'Stockists, chemists and hospital supply',
         'Targets, field reports and territory management',
         'Basic anatomy, physiology and pharmacology for product discussions',
+      ]),
+      s('What to check in a field job advert', 'Each company sets its own conditions. Note these points while you compare vacancies.', [
+        'The degree the company accepts',
+        'The territory, and how many days of travel it involves',
+        'Whether you need your own vehicle and a driving licence',
+        'How targets, incentives and travel expenses are handled',
+      ]),
+      s('What to ask before you enrol', 'A counsellor can answer these questions for the next batch.', [
+        'Does the batch meet in the Baner classroom or live online, and at what time?',
+        'What is the current fee for that mode?',
+        'What does placement assistance include?',
       ]),
       s('Entry, certificate and career steps', [
         PHARMA_WHO,
@@ -778,9 +790,10 @@ const PHARMA: LandingPage[] = [
         'Is a visit to a plant or laboratory included in writing, or only mentioned?',
         'Will the certificate describe practical work that I really did?',
       ]),
-      s('A document check you can try', [
-        'Read this invented extract from a batch record: “Mixing started 09.10. Mixing ended 09.40. Mixing time required: 45 minutes. Checked by: R.K.” The signature is there, so a hurried reader moves on.',
-        'A quality person sees that the mixing took 30 minutes, not 45. The batch cannot simply be passed. The difference has to be recorded, investigated and decided on by the right person. Good manufacturing practice is made of small checks like this one.',
+      s('QC modules and QA modules', 'The syllabus has nine modules. Some belong mainly to one side.', [
+        'Mainly QC: roles in the QC department, setting up a QC laboratory, functions of quality control, and safety testing',
+        'Mainly QA: GMP and quality integration, ISO 9000 standards, and quality audits with SOPs and CAPA',
+        'Both: principles of pharma management and an introduction to quality concepts',
       ]),
       s('Joining in Pune', [
         VENUE,

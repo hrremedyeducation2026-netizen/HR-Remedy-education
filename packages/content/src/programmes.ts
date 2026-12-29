@@ -506,7 +506,7 @@ const DEFS: Def[] = [
     practise: ['Live projects and assignments', 'Live case studies', 'Campaign simulations', 'Business owners can run their own live marketing'],
     projects: ['A 30-day multichannel campaign plan for a local business'],
     suits: ['Students and job seekers', 'Business owners and entrepreneurs', 'Working professionals', 'People returning after a career break'],
-    faqs: [{ q: 'Is there an internship?', a: 'There is an internship opportunity. The training desk confirms in writing what is offered for your batch before you enrol.' }],
+    faqs: [{ q: 'Is there an internship?', a: 'Ask the training desk whether an internship is offered for your batch. It confirms the answer in writing before you enrol.' }],
     verification: 'source_checked',
     syllabusFromOfficial: true,
     official: 'ai-in-digital-marketing-courses/',

@@ -6,7 +6,8 @@ import type { LandingPage } from '@hrri/shared';
  *
  * Landing pages in this repository get them in landing.ts. Course pages, area pages and landing pages whose text lives in
  * the CMS get them at render time, after the CMS text, so staff edits are never replaced. Facts come only from the
- * published programme records, and every worked example uses invented sample data.
+ * published programme records, and a worked example uses invented sample data. Clinical research, pharma and payroll pages
+ * describe the programme only, without worked examples.
  */
 export interface SupportContent {
   sections?: LandingPage['sections'];
@@ -112,9 +113,8 @@ export const SUPPORT_CONTENT: Record<string, SupportContent> = {
     related: ['/payroll-course'],
     sections: [
       s('PF, ESI and statutory compliance in payroll training', [
-        'The statutory part of the course covers four deductions: Provident Fund (PF), Employees’ State Insurance (ESI or ESIC), Professional Tax and tax deducted at source on salary. For each one you learn what it is for, which employees and wages it applies to, how it is worked out on a sample payslip and which record supports it.',
-        'You practise with a simple rule: never type a rate from memory. Look at the official notification, note its date in your working sheet and then calculate. Rates and wage limits change, and a sheet that shows its source is easy to correct.',
-        'The course teaches payroll work. It is not legal advice, and companies still consult a professional for difficult cases.',
+        'The statutory part of the outline covers Provident Fund (PF), Employees’ State Insurance (ESI or ESIC), Professional Tax and TDS on salary. The practice work includes PF and ESIC challan working.',
+        'Statutory rates and limits change, so check the official notification before you use a figure. The course teaches payroll work and is not legal advice.',
       ]),
     ],
   },
@@ -168,12 +168,6 @@ export const SUPPORT_CONTENT: Record<string, SupportContent> = {
     ],
   },
   '/master-certification-in-compensation-and-benefits': {
-    sections: [
-      s('A compensation task: place a job in a pay band', [
-        'An invented company has a pay band of 4 to 6 lakh rupees a year for team leaders. A strong internal candidate earns 3.6 lakh and an outside candidate asks for 6.4 lakh. You have to recommend an offer for each.',
-        'You look at the band, at what other team leaders earn, at the skills each person brings and at the benefits that cost the company money but do not show in the monthly pay. Then you write two short recommendations with reasons. If the outside candidate gets more than every present team leader, you must be able to explain it.',
-      ]),
-    ],
     faqs: [q('How is the compensation and benefits certification assessed?', 'You complete the training, the practice work and the assessments, including the project: a total rewards proposal for a growing company. The completion certificate is issued by HR Remedy India.')],
   },
 
@@ -207,9 +201,9 @@ export const SUPPORT_CONTENT: Record<string, SupportContent> = {
   '/clinical-trials-course': {
     related: ['/clinical-research-coordinator-course'],
     sections: [
-      s('For future clinical research associates', [
-        'A clinical research associate, or CRA, visits study sites for the sponsor or a research organisation. On a visit the CRA compares study forms with source records, checks consent forms, counts the study medicine and writes a report with follow-up actions.',
-        'The monitoring and close-out module teaches the thinking behind those visits, and the documentation module teaches what a complete file looks like. The certificate names the Clinical Trials programme. There is no separate CRA certificate, and employers often fill CRA posts with people who have already worked at a site or in a trial team.',
+      s('Is this a clinical research associate course?', [
+        'There is no separate clinical research associate (CRA) certificate. The completion certificate names the Clinical Trials programme.',
+        'The outline covers trial design and protocols, site management, documentation, and monitoring and close-out. Ask the training desk for the current module plan and compare it with the CRA vacancies you want to apply for.',
       ]),
     ],
   },
@@ -236,14 +230,14 @@ export const SUPPORT_CONTENT: Record<string, SupportContent> = {
   '/medical-coding-training': {
     related: ['/medical-coding-course-eligibility'],
     sections: [
-      s('ICD-10, CPT and HCPCS: what each code set is for', 'Medical coding uses different code sets for different purposes. The curriculum includes these three along with medical terminology and anatomy.', [
-        'ICD-10 describes the diagnosis: why the patient needed care',
-        'CPT describes procedures and services: what was done',
-        'HCPCS covers items and services such as supplies, equipment and some medicines',
+      s('ICD-10, CPT and HCPCS in this training', [
+        'The curriculum lists ICD-10, CPT and HCPCS along with medical terminology and anatomy. The syllabus gives most of its modules to MedDRA and WHODD, the dictionaries used in clinical research.',
+        'If you need ICD-10 or CPT for hospital or insurance coding, ask the training desk before you enrol how many sessions your batch spends on them.',
       ]),
-      s('MedDRA and WHODD in clinical research', [
-        'Clinical trials and drug safety use a second family of dictionaries. MedDRA is for medical events and WHODD is for medicines. They have their own modules in this programme, with examples, coding queries and two mock tests.',
-        'If your goal is hospital or insurance coding, tell the counsellor before you enrol and ask how many sessions your batch spends on ICD-10 and CPT. If your goal is clinical trial or safety coding, ask the same about MedDRA and WHODD.',
+      s('MedDRA and WHODD in the syllabus', 'Both dictionaries have their own modules, and two mock tests follow.', [
+        'MedDRA: conventions, general coding guidelines, query management and the hierarchy',
+        'Examples, case studies and a demonstration on the MedDRA website',
+        'WHODD: conventions, B3 and C3 coding, drug classes and query management',
       ]),
     ],
   },
@@ -257,27 +251,19 @@ export const SUPPORT_CONTENT: Record<string, SupportContent> = {
   '/clinical-data-management-practical-training': {
     related: ['/pharmacovigilance-and-clinical-data-management'],
     sections: [
-      s('A data query review, step by step', [
-        'An invented form records a tablet count. The site gave 30 tablets, the participant should have taken 14, and 20 came back. The numbers do not add up, because 16 should have been returned.',
-        'First you check that you are reading the right visit. Then you write one query that states the three numbers and asks the site to verify them against the source record. When the answer arrives, you confirm that the data was corrected at the source and close the query. You never change the number yourself.',
+      s('Data management training: a programme or a diploma module?', [
+        'Clinical Data Management is a programme of its own, and it is also one of the seven modules of the PG Diploma in Clinical Research.',
+        'The diploma module lists CRF design, user acceptance testing (UAT), data entry, data validation, discrepancy management, SAE reconciliation and quality assurance. Choose the single programme if data work is your goal, or the diploma if you want to see all seven areas.',
       ]),
-      s('Working with electronic data capture', [
-        'In electronic data capture, or EDC, the site types data directly into an electronic case report form. The system can stop some mistakes at once. It can refuse a date in the future or ask for a missing value. These rules are called edit checks.',
-        'You work with sample electronic forms to see which mistakes a rule can catch and which ones need a person. A pulse of 720 is easy for a rule. Two forms that are each possible but contradict one another need a careful reader. The training explains these principles and does not certify you in a particular vendor’s EDC product.',
+      s('Electronic data capture (EDC) in this training', [
+        'The programme uses sample electronic case report forms and Microsoft Excel. Its outline includes paper and electronic CRF design, edit checks and query management.',
+        'It does not certify you in the EDC product of a particular vendor. If a vacancy names one, ask the employer how new staff learn it.',
       ]),
     ],
   },
   '/pharmacovigilance-practical-training': {
     related: ['/pharmacovigilance-and-clinical-data-management'],
-    sections: [
-      s('Drug safety associate: how the modules match the role', 'A drug safety associate is a common starting role in pharmacovigilance. This is how the four modules line up with a normal working day.', [
-        'Morning inbox: decide which messages contain a possible adverse event (pharmacovigilance basics)',
-        'Case entry: record the patient, the reporter, the medicine and the event, then set the priority (case processing)',
-        'Writing: choose the dictionary term and prepare a short narrative (coding and narratives)',
-        'Deadlines: check when the case must be submitted and what is still missing (reporting and signals)',
-      ]),
-    ],
-    faqs: [q('Is there a separate drug safety associate certificate?', 'No. The completion certificate names the Pharmacovigilance programme. Drug safety associate is a job title, and employers decide who qualifies for it.')],
+    faqs: [q('Is there a separate drug safety associate certificate?', 'No. The completion certificate names the Pharmacovigilance programme. Its outline covers the basics, case processing, coding and narratives, and reporting and signals. Drug safety associate is a job title, and employers decide who qualifies for it.')],
   },
   '/regulatory-affairs-course': {
     faqs: [
@@ -438,41 +424,36 @@ export const SUPPORT_CONTENT: Record<string, SupportContent> = {
   '/pharmaceutical-production-training': {
     sections: [
       s('Pharmaceutical operations management in the syllabus', [
-        'Operations management in a plant means getting the right batch made, at the right time, with the right people, material and records. The production management module covers planning, scheduling, resource allocation and performance measures.',
-        'Consider an invented week. Two products need the same tablet press, one has a longer cleaning time and one has an urgent order. If you run the urgent order first, you lose half a day to cleaning later. A planner writes down both sequences, compares the lost hours and checks that neither one tempts the team to skip a cleaning record.',
+        'The production management module covers planning, scheduling, resource allocation and performance metrics. Other modules add technical operations, good manufacturing practice, productivity analysis and cost control.',
+        'If operations management is your goal, ask the counsellor how much class time your batch gives to the production management module.',
       ]),
     ],
     faqs: [q('Is this a pharmaceutical operations management course?', 'Operations topics such as planning, scheduling, productivity and cost control are part of it, along with manufacturing processes and good manufacturing practice. The certificate names the production and manufacturing programme.')],
   },
   '/pharmaceutical-brand-management-course': {
     sections: [
-      s('Product management or brand management?', 'In pharma companies the two titles overlap, and one person often does both. The difference is easier to see in the questions they ask.', [
-        'Product work: which strengths and packs do we sell, what do doctors still need and is stock available?',
-        'Brand work: what should doctors remember about us, and does every visit and printed piece say the same thing?',
-        'Shared work: the yearly plan, the budget, the launch and the training of the field team',
+      s('Product management and brand management in the syllabus', 'The first module covers the core principles of brand and product oversight. The later modules add these topics.', [
+        'Strategy: segmentation, targeting, positioning, the marketing mix, competitor analysis and campaign planning',
+        'Promotion: advertising, promotional material, medico-marketing and compliance',
+        'Money and results: budgets for marketing aids, ROI measurement and impact analysis',
       ]),
-      s('A brand decision to try', [
-        'An invented antacid brand is well known, but its share is falling. The team has money for one of three things: a new pack design, a doctor education programme or a price offer to chemists. You list what the falling share might mean and what you would check before you spend. If chemists have stopped stocking the brand, a new design will not help.',
-        'The course covers positioning, promotional material, budgets and the measurement of results. It does not award a separate product management title.',
+      s('The certificate for this course', [
+        'The completion certificate names the Pharmaceutical Brand Management programme. There is no separate product management certificate, so look for the words brand and product in a job advert and compare its tasks with the modules above.',
       ]),
     ],
   },
   '/pharma-sales-and-marketing-course': {
     related: ['/medical-representative-course'],
     sections: [
-      s('A field-visit planning exercise', [
-        'An invented area manager looks after four representatives. One district has many doctors and weak sales. Another has few doctors and strong sales. The third has good prescriptions, but chemists run out of stock. The manager has five days to spend in the field this month.',
-        'Many learners spend all five days in the weakest district. Look again at the third one: the demand is there already and only the supply fails, so a single day with the stockist may bring the fastest result. Then plan two joint visits in the weak district, and one day to learn what works in the strong one. Keep the last day for reviews.',
-      ]),
-      s('Sales management, territory work and marketing', 'The syllabus covers both sides of the commercial team. This is how the topics match the jobs people search for.', [
-        'Pharma sales management: targets, performance tracking and field-force productivity',
-        'Territory management: coverage, visit frequency, stockists and chemists',
-        'Area sales manager preparation: reading team numbers and planning joint fieldwork',
-        'Pharmaceutical marketing: segments, positioning, pricing and promotion to doctors',
+      s('Sales management, territory work and marketing', 'The syllabus covers both sides of the commercial team. This is where to find the topics people ask about.', [
+        'Pharma sales management: KPI tracking and field-force productivity, in the sales monitoring and control module',
+        'Territory management: part of the same module, with territory planning templates',
+        'Distribution: wholesalers, stockists, chemists and hospital supply chains',
+        'Pharmaceutical marketing: segmentation, targeting, positioning, pricing and promotion',
       ]),
     ],
     faqs: [
-      q('Is pharma sales training available online?', 'Yes. The three-month programme runs as live online sessions and in the Pune classroom. Role plays of doctor visits can be practised on video as well.'),
+      q('Is pharma sales training available online?', 'Yes. The three-month programme runs as live online sessions and in the Pune classroom. Ask the training desk for the timings of the next online batch.'),
       q('Will this course make me an area sales manager?', 'It prepares you for the thinking the role needs. Companies usually promote people to area manager after some years of field results, so treat the course as one step.'),
       q('What should I look for in a pharma sales training institute?', 'Look for a published module list, practice with visit and territory planning, clear ethical rules on promotion and an honest description of placement assistance.'),
     ],
@@ -487,26 +468,21 @@ export const SUPPORT_CONTENT: Record<string, SupportContent> = {
         'Standard operating procedures: writing them and keeping them current',
         'Audits, deviations and corrective and preventive action (CAPA)',
       ]),
-      s('A sample QA task: review a batch record', [
-        'A batch manufacturing record tells the story of one batch, and a batch packing record does the same for its packing. An invented record shows that 100 kg of granules went in and 91 kg of tablets came out. The permitted range is 95 to 100. The operator signed, the supervisor signed and the next step has already started.',
-        'You stop at the yield, not at the signatures. Where did the missing material go? Was it spilled, sampled, left in the machine or weighed wrongly? You note the deviation, ask for an investigation and make sure that the batch waits. You practise with batch record and procedure templates.',
+      s('BMR and BPR documentation', [
+        'A batch manufacturing record (BMR) and a batch packing record (BPR) belong to the quality documents of a pharma plant. In this programme you work with SOP and batch record templates.',
+        'The syllabus also covers documentation in the QC department, ISO 9000 documentation and writing standard operating procedures.',
       ]),
-      s('Quality control in pharma: what you study', 'Quality control (QC) checks the material itself. The programme explains the concepts behind the work of a QC team.', [
+      s('Quality control in pharma: what you study', 'Quality control (QC) checks the material itself. The programme explains the concepts behind the work of a QC team. Hands-on practice on analytical instruments is not listed in the syllabus.', [
         'Duties, documentation and compliance in the QC department',
         'How a laboratory is set up, with calibration and validation',
         'Raw material testing, finished product inspection and stability studies',
         'Safety testing: microbiological, pyrogen and stability protocols',
       ]),
-      s('A sample QC task: check a results record', [
-        'The invented record lists three assay results for one batch: 99.1, 98.7 and 89.9. The limit is 95 to 105. Someone has written “average 95.9, passes” at the bottom.',
-        'An average must not hide a result that is out of specification. You mark the third value, check whether a clear laboratory error was recorded at the time and ask for the investigation that the procedure requires. You do not repeat the test until you get a number you like.',
-        'These are exercises on paper. The syllabus explains testing and equipment as concepts and does not list hands-on practice on analytical instruments.',
-      ]),
     ],
     faqs: [
       q('Are quality assurance and quality control separate courses?', 'No. They are taught together in one three-month programme with one completion certificate from HR Remedy India. If you want to work in only one of the two, you still benefit from understanding the other side.'),
       q('Can I join after B.Pharm or M.Sc Chemistry?', 'Yes. B.Pharm, M.Pharm and chemistry graduates are the learners the programme is planned for, including freshers. D.Pharm and other science graduates should ask a counsellor to confirm eligibility.'),
-      q('Can I take the QA QC course online?', 'Yes. The programme runs as live online sessions and in the Pune classroom. Document reviews and case exercises work well on a shared screen.'),
+      q('Can I take the QA QC course online?', 'Yes. The programme runs as live online sessions and in the Pune classroom. Ask the training desk for the timings of the next online batch.'),
       q('How do I get the fee, and is there placement assistance?', 'The training desk shares the current fee for your mode and batch. Placement assistance covers CV preparation, interview practice and job-portal guidance, without a promise of a job.'),
     ],
   },
