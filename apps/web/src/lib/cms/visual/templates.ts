@@ -201,7 +201,7 @@ const home: TemplateSpec = {
       control: 'partial',
       optional: true,
       editIn: 't:shared-people', codeNote: 'The founder profile and milestones are used on several pages.',
-      fields: [text('eyebrow', 'Label', 'Our heritage', 60), text('heading', 'Heading', 'Since {foundingYear}: our journey through the years', 90, { required: true }), area('lede', 'Text', 'From a Pune job consultancy to a practical training institute. Milestones come from the “Our History” graphic and About page on the company website.', 300), link('cta', 'Link', { label: 'The full timeline', href: '/leadership' })],
+      fields: [text('eyebrow', 'Label', 'Our heritage', 60), text('heading', 'Heading', 'Since {foundingYear}: our journey through the years', 90, { required: true }), area('lede', 'Text', 'From a Pune job consultancy to a practical training institute.', 300), link('cta', 'Link', { label: 'The full timeline', href: '/leadership' })],
     },
     {
       id: 'faq',

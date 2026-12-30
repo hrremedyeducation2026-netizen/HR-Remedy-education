@@ -5,6 +5,7 @@ import { getStaff } from '@/lib/admin/auth';
 import { can } from '@/lib/admin/permissions';
 import { createPublicSupabase } from '@/lib/supabase/public';
 import type { ContentKind } from './kinds';
+import { publicAnswer } from './public-answer';
 
 /**
  * Public CMS reads (after cutover, CMS_READ_SOURCE=supabase).
@@ -73,7 +74,7 @@ export async function cmsCatalogue(): Promise<{ categories: TrainingCategory[]; 
   const categories = cats.map((c) => ({ ...(c.data as any), slug: c.slug, order: c.sortOrder, status: 'published', updatedAt: day(c.publishedAt) }) as TrainingCategory);
   const programmes = progs
     .filter((p) => p.parentId && bySlug.has(p.parentId))
-    .map((p) => ({ ...(p.data as any), slug: p.slug, categorySlug: bySlug.get(p.parentId!)!, status: 'published', updatedAt: day(p.publishedAt) }) as Programme);
+    .map((p) => ({ ...(p.data as any), faqs: ((p.data.faqs ?? []) as { q: string; a: string }[]).map((f) => ({ ...f, a: publicAnswer(f.a) })), slug: p.slug, categorySlug: bySlug.get(p.parentId!)!, status: 'published', updatedAt: day(p.publishedAt) }) as Programme);
   return { categories, programmes };
 }
 
