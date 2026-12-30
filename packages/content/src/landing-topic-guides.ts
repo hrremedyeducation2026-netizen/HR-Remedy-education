@@ -25,13 +25,13 @@ export const TOPIC_GUIDE_PAGES: LandingPage[] = [
         'Course certificate: an institute confirms that you completed its classes, assignments and assessment. The certificate from HR Remedy India is of this kind.',
         'What we are not: we are not a certification partner of Google, Meta or HubSpot, and we do not issue their certificates.',
       ]),
-      s('Google digital marketing courses and certificates', 'Google has several, and job adverts often mix up the names.', [
+      s('Google digital marketing courses and certificates', 'Google has several, and their names are similar.', [
         'Google Ads certifications: separate tests for Search, Display, Video, Shopping and Apps on Skillshop, Google’s learning website. The pass mark is 80 per cent, and a certification is valid for one year.',
-        'Google Analytics Certification: one test on Google Analytics 4. Google offers free courses to prepare for it, also on Skillshop.',
+        'Google Analytics Certification: one test, also on Skillshop. Google offers four free courses that prepare you for it.',
         'Google Digital Marketing & E-commerce Certificate: a beginner series of seven courses on Coursera. Google suggests six months at ten hours a week. Check the current Coursera price before you start.',
       ]),
       s('Meta certification', [
-        'Meta’s tests are about advertising on Facebook, Instagram and Messenger. The entry level is Digital Marketing Associate. Media buying, media planning and creative strategy come next, and marketing science is the advanced level.',
+        'Meta’s tests are about advertising on Facebook, Instagram and Messenger. The entry level is Digital Marketing Associate. Media buying, media planning and creative strategy come next, and marketing science is the advanced level. The entry certificate is valid for 24 months.',
         'Meta offers free courses, study guides and practice tests. You then register for an online exam. Look up the fee for India on Meta’s website, because it can change.',
       ]),
       s('HubSpot certification', [
@@ -45,7 +45,7 @@ export const TOPIC_GUIDE_PAGES: LandingPage[] = [
         'Not sure yet: take a broad course first, and pick a test once you know which channel you enjoy',
       ]),
       s('How our course helps you prepare', [
-        'Digital Marketing with AI takes three months and has 15 modules. The modules on Google Ads, Meta Ads, analytics and automation teach the ideas behind these tests: campaign structure, audiences, conversion tracking and reports. You also practise them on a project, which no online test asks for.',
+        'Digital Marketing with AI takes three months and has 15 modules. The modules on Google Ads, Meta Ads, analytics and automation teach the ideas behind these tests: campaign structure, audiences, conversion tracking and reports. You also use them in a campaign project.',
         'You book and pass the platform tests yourself, on the platform’s own website. Our completion certificate is separate and names the programme you took.',
       ]),
       s('Putting a certificate on your CV', 'Interviewers will ask about it, so be exact.', [
@@ -56,9 +56,9 @@ export const TOPIC_GUIDE_PAGES: LandingPage[] = [
     ],
     faqs: [
       ['Can I get a Google certificate from your institute?', 'No. Google issues its own certificates through its own websites. We teach the skills and give you a completion certificate from HR Remedy India.'],
-      ['Is a free certificate worth anything?', 'It shows that you know the basics of a tool and that you finish what you start. Employers still want to see work, so prepare one campaign plan or report that you can explain.'],
-      ['How often do I have to renew a Google Ads certification?', 'Every year. The test must be passed again, because the platform changes quickly.'],
-      ['Do I need a certificate to work in digital marketing?', 'It is not a legal requirement. It can help a fresher to get a first interview, and after that your results count for more.'],
+      ['Is a free certificate worth anything?', 'It shows that you passed a test on one tool. It does not show your own work, so prepare one campaign plan or report that you can explain in an interview.'],
+      ['How often do I have to renew a Google Ads certification?', 'Every year. The certification is valid for one year, and you pass the test again to renew it.'],
+      ['Do I need a certificate to work in digital marketing?', 'That is up to the employer. Read the adverts for the role you want: they show whether a certificate, work samples or both are expected.'],
     ],
     related: ['/digital-marketing-course', '/digital-marketing-course-syllabus', '/content-writing-course', '/seo-course'],
   }),
@@ -128,38 +128,38 @@ export const TOPIC_GUIDE_PAGES: LandingPage[] = [
         'Training certificate: an institute confirms that you completed its course. Ours comes from HR Remedy India.',
         'We are not a licensed training partner of AAPC or AHIMA. We do not register you for their exams, and our certificate is not a CPC or a CCS.',
       ]),
-      s('CPC: Certified Professional Coder, from AAPC', 'AAPC is a professional body in the United States. The CPC covers three code sets for physician services: ICD-10-CM for diagnoses, CPT for procedures and HCPCS Level II for supplies and other services.', [
+      s('CPC: Certified Professional Coder, from AAPC', 'AAPC is a professional body in the United States. The CPC covers three code sets for outpatient and physician services: ICD-10-CM for diagnoses, CPT for procedures and HCPCS Level II for supplies and other services.', [
         'Format: 100 multiple-choice questions in four hours. You need 70 correct answers.',
         'Place: at a testing centre, or online with a live proctor. Check on AAPC’s website which option is open to you in India.',
-        'Books: only the approved code books for that year are allowed.',
-        'Little experience: if you pass with less than two years of coding experience, the title is CPC-A. The A stands for apprentice.',
+        'Books: you may use the approved code books, and AAPC recommends the current year’s editions.',
+        'Little experience: if you pass without two years of coding experience, the title is CPC-A. The A stands for apprentice, and AAPC explains how to remove it.',
         'Renewal: you keep up your AAPC membership and earn 36 continuing education units every two years.',
       ]),
       s('CCS: Certified Coding Specialist, from AHIMA', [
-        'AHIMA is the American Health Information Management Association. Its CCS is for people who code hospital records, both inpatient and outpatient. The association describes it as a next step for coders with experience.',
-        'The entry rules change soon. Until 2 May 2027, coursework or experience is recommended. From 3 May 2027, candidates must meet one of the listed conditions, for example coursework in a set list of subjects or at least one year of paid full-time coding work. Read the current list on AHIMA’s website before you plan a date.',
+        'AHIMA is the American Health Information Management Association. Its CCS is for people who code hospital records, both inpatient and outpatient. The association describes it as a natural next step for people with that experience or with its CCA credential.',
+        'The entry rules change soon. Until 2 May 2027, coursework or experience is recommended but not required. From 3 May 2027, candidates need a high school diploma or its equivalent and one of four things: coursework in a set list of subjects, at least one year of paid full-time coding work (two years if part-time), the CCA credential plus six months of paid full-time coding work, or an active CCS-P, RHIT or RHIA credential. Read the current list on AHIMA’s website before you plan a date.',
       ]),
       s('Which one fits your goal?', 'Start from the work, not from the title.', [
-        'Coding for doctors’ services and US insurance claims: adverts usually ask for CPC',
+        'Coding for doctors’ and outpatient services: this is the work the CPC exam tests',
         'Hospital inpatient coding: look at the CCS',
-        'Clinical trial data and drug safety: companies code medical terms with the MedDRA and WHO Drug (WHODD) dictionaries, and CPC is not the usual requirement',
+        'Clinical trial data and drug safety: medical terms are coded with the MedDRA and WHO Drug (WHODD) dictionaries, which are not among the code sets of the CPC exam',
       ]),
       s('What our medical coding training covers', [
-        'The programme has eight modules. It begins with medical terminology and anatomy, introduces ICD-10, CPT and HCPCS, and gives most of its time to MedDRA and WHODD, the dictionaries used in clinical research. Mock tests and a revision session close the course.',
+        'The programme begins with medical terminology and anatomy, introduces ICD-10, CPT and HCPCS, and gives most of its time to MedDRA and WHODD, the dictionaries used in clinical research. Mock tests are part of the course.',
         'If the CPC is your goal, tell the counsellor before you enrol. Ask how many sessions go to CPT and ICD-10 in your batch, and plan extra time for full-length practice papers.',
       ]),
       s('Questions for any institute that advertises CPC training', 'Ask for the answers in writing.', [
-        'Is the institute licensed by AAPC, and can I check that on AAPC’s website?',
+        'Does AAPC itself confirm that the institute may teach its course?',
         'Does the fee include the exam, the membership and the code books?',
         'Whose name will be on the certificate I receive at the end?',
         'How many full-length practice exams are there, and who explains the wrong answers?',
       ]),
     ],
     faqs: [
-      ['Is CPC certification compulsory for a medical coding job in India?', 'No law requires it. Some employers ask for it, some train freshers first and expect the exam later. Read each advert.'],
+      ['Is CPC certification compulsory for a medical coding job in India?', 'The CPC is a credential from a professional body, not a government licence. Each employer decides whether to ask for it, so read the advert and ask when you must have it.'],
       ['Does your course include medical billing?', 'No. Billing deals with claims and payments after the codes have been assigned. The syllabus covers coding only.'],
       ['Who can join the medical coding training?', 'Learners usually have a life-science, pharmacy, nursing, medical or allied-health background. A counsellor checks your degree against the roles you want.'],
-      ['Which should I do first, the training or the exam?', 'Learn the terminology and practise coding first. A failed attempt costs money, so book the exam when your practice scores are steady.'],
+      ['Which should I do first, the training or the exam?', 'Learn the terminology and practise coding first. The exam has a fee, so book it when your practice scores are steady.'],
     ],
     related: ['/medical-coding-course', '/medical-coding-course-eligibility', '/medical-coding-course-pune', '/medical-coding-classes-online'],
   }),
@@ -168,37 +168,41 @@ export const TOPIC_GUIDE_PAGES: LandingPage[] = [
     updated,
     description: 'SHRM certification India guide: who can apply for SHRM-CP and SHRM-SCP, the 2027 exam windows, the HRCI options and how to plan your preparation.',
     eyebrow: 'SHRM-CP · SHRM-SCP · HRCI',
-    lead: 'People search for SHRM certification India because the title appears in job adverts of large companies. The exam is the same as in other countries. This guide covers who can apply, when the exam takes place in 2027, how HRCI’s certificates differ and what neither of them teaches you.',
+    lead: 'SHRM certification India: this guide is for people here who are thinking about the SHRM-CP or SHRM-SCP exam. It covers who can apply, when the exam takes place in 2027, how HRCI’s certificates differ and what our own HR courses do and do not cover.',
     programmes: ['pg-diploma-hrm', 'hr-business-partner', 'payroll'],
     sections: [
       s('SHRM-CP and SHRM-SCP: who can apply', 'SHRM stands for Society for Human Resource Management, a professional association based in the United States. It has two certificates.', [
-        'SHRM-CP is for people in general HR work, and for students and others who are starting an HR career. You do not need an HR title, a degree or earlier HR experience. SHRM recommends a basic working knowledge of HR.',
-        'SHRM-SCP is for people with at least three years of strategic HR work. A year counts when you spent 1,000 hours or more on such work.',
+        'SHRM-CP is for people in general HR work, and for students and others who want an HR career. You do not need an HR title, a degree or earlier HR experience. SHRM recommends a basic working knowledge of HR or a degree from an academically aligned programme.',
+        'SHRM-SCP, first route: you have done strategic HR work for at least three years. A calendar year counts when you spent at least 1,000 hours on it. Part-time work and consulting for clients can qualify.',
+        'SHRM-SCP, second route: you have held the SHRM-CP for at least three years, and you work in a strategic role or are moving into one',
+        'On both SHRM-SCP routes you need no HR title and no degree. Students must meet the same conditions as everybody else.',
+        'SHRM has separate notes for members of the United States armed forces and their spouses.',
+        'SHRM checks a random share of applications, so keep proof of your work history.',
       ]),
       s('Exam windows for 2027', 'You apply first and then take the exam in person at a Prometric testing centre. SHRM lists two windows.', [
         '1 May to 15 July 2027: applications from 4 January to 28 May 2027',
         '1 December 2027 to 15 February 2028: applications from 7 June to 17 December 2027',
-        'Fees are in US dollars, and they are lower if you apply early or are a SHRM member',
+        'Fees are in US dollars. They are lower if you apply early, are a SHRM member or study in an HR degree programme',
         'Before you pay, check which test centres in India have free dates in your window',
       ]),
       s('HRCI certification: aPHRi, PHRi and SPHRi', 'HRCI is a separate organisation with its own exams. Three of its certificates are designed for people who work outside the United States.', [
         'aPHRi, the Associate Professional in Human Resources – International: for people at the start of an HR career. No HR experience is needed. The exam has 65 scored questions and 25 trial questions in 1 hour and 45 minutes, at a Pearson VUE centre or online.',
-        'PHRi: for HR professionals who run HR programmes',
-        'SPHRi: for senior people who set HR strategy',
+        'PHRi: for practitioners. You need professional-level HR experience: one year with a master’s degree, two years with a bachelor’s degree or four years without a degree.',
+        'SPHRi: for leaders who shape HR strategy. You need four years with a master’s degree, five with a bachelor’s degree or seven without, and documented knowledge of local employment laws.',
         'The aPHRi is valid for three years. You renew it with 45 credits or by taking the exam again.',
       ]),
-      s('How to choose', 'An international certificate costs real money, so begin with the job you want.', [
+      s('How to choose', 'Each of these exams has a fee, so begin with the job you want.', [
         'You work, or want to work, for a multinational company: look for SHRM or HRCI in its adverts',
         'You have no HR experience: compare SHRM-CP with aPHRi, first on content and then on total cost',
-        'You want a first HR job in an Indian company: recruitment, payroll and compliance skills usually come first',
-        'You have led HR strategy for years: SHRM-SCP or SPHRi',
+        'You want a first HR job in an Indian company: read ten adverts and count how many ask for a certificate and how many ask for recruitment, payroll or compliance skills',
+        'You have several years of strategic HR work, or have held the SHRM-CP for three years: compare the conditions of SHRM-SCP and SPHRi above',
       ]),
       s('What our HR courses do', [
         'We are not a partner of SHRM or HRCI, and we do not run a preparation course for their exams. Our programmes teach the daily work of an HR team in India: hiring, employee records, salary calculation, PF and ESIC, labour laws and HR reports.',
         'That knowledge helps you in the job, whichever certificate you hold. Our completion certificate comes from HR Remedy India.',
         SUPPORT,
       ]),
-      s('A simple preparation plan', 'Three to four months is comfortable for most people who work full time.', [
+      s('A simple preparation plan', 'This example takes about 14 weeks. Stretch or shorten it to fit your working hours.', [
         'Week 1: read the entry rules and the exam outline on the organisation’s website',
         'Week 2: take a sample test to find your weak subjects',
         'Weeks 3 to 10: study one subject a week and write short notes in your own words',
@@ -207,10 +211,11 @@ export const TOPIC_GUIDE_PAGES: LandingPage[] = [
       ]),
     ],
     faqs: [
-      ['Is SHRM certification valid in India?', 'It is an international professional certificate, not a government licence. Some employers in India value it, mostly large and multinational companies. Others do not ask for it at all.'],
-      ['Can a fresher take the SHRM-CP exam?', 'Yes, SHRM does not ask for HR experience. The questions describe situations at work, so the exam is easier if you have done an internship or practical training.'],
-      ['Is the “SHRM” module in an HR diploma the same thing?', 'No. In a syllabus, SHRM often stands for strategic human resource management. That is a subject. The SHRM certificate comes only from the association of the same name.'],
-      ['Do SHRM certificates expire?', 'Yes, they must be renewed. Read the recertification rules on SHRM’s website before you apply, so that you know the later costs too.'],
+      ['Is SHRM certification valid in India?', 'It is a professional certificate from an association in the United States, not a government licence. The entry rules on SHRM’s website name no country. Each employer decides how much the certificate counts.'],
+      ['Can I take the SHRM-SCP exam without the SHRM-CP?', 'Yes, if you have at least three years of strategic HR work as SHRM counts it. Otherwise you first hold the SHRM-CP for at least three years and work in, or move towards, a strategic role.'],
+      ['Can a fresher take the SHRM-CP exam?', 'Yes, SHRM does not ask for HR experience. It recommends a basic working knowledge of HR, so learn how an HR department works before you book.'],
+      ['Is the “SHRM” module in an HR diploma the same thing?', 'No. In a syllabus, SHRM can stand for strategic human resource management. That is a subject. The SHRM certificate comes only from the association of the same name.'],
+      ['Do SHRM certificates expire?', 'Yes, they run in three-year cycles. You renew with 60 professional development credits and a fee, or by taking the exam again.'],
     ],
     related: ['/hr-certification-courses', '/mba-vs-pgdm-in-hr', '/advanced-hr-certification', '/hr-business-partner-certification'],
   }),
@@ -228,8 +233,8 @@ export const TOPIC_GUIDE_PAGES: LandingPage[] = [
         'Working with customers: sales and negotiation',
         'A fair workplace: POSH, diversity and inclusion, and disability awareness',
       ]),
-      s('POSH training for employees and the Internal Committee', 'POSH stands for the prevention of sexual harassment. The law of 2013 on sexual harassment of women at work applies to every employer. A workplace with ten or more employees needs an Internal Committee.', [
-        'The employer must hold awareness programmes for employees at regular intervals, and orientation programmes for the committee',
+      s('POSH training for employees and the Internal Committee', 'POSH stands for the prevention of sexual harassment. The Act of 2013 on sexual harassment of women at work covers public and private workplaces. A workplace with ten or more workers needs an Internal Committee. For smaller workplaces, complaints go to the Local Committee of the district.', [
+        'The employer must organise workshops and awareness programmes for employees, and training for the committee members',
         'Employees need clear examples of what is not acceptable, and must know whom to contact',
         'Managers need to know what to do when somebody tells them about an incident',
         'Committee members need the complaint process, the time limits and the rules on confidentiality',
@@ -240,7 +245,7 @@ export const TOPIC_GUIDE_PAGES: LandingPage[] = [
         'Bring one of your own problems, without personal data. A payroll team might bring a full-and-final settlement that caused a dispute. A recruitment team might bring a vacancy that stayed open for four months.',
       ]),
       s('Digital marketing training for company teams', [
-        'Marketing teams can ask for the same kind of plan. Say which channel matters now: search, social advertising, email or analytics. Also say who will do the work after the training. A team that has an agency needs to read reports and ask good questions. A team that runs its own campaigns needs practice inside the tools.',
+        'Our digital marketing programme is an open course. If you want a session for your own marketing team, ask the training desk whether it is possible. Say which channel matters now: search, social advertising, email or analytics. Also say who will do the work after the training. A team that has an agency needs to read reports and ask good questions. A team that runs its own campaigns needs practice inside the tools.',
       ]),
       s('What to send with your enquiry', 'With these details we can suggest an outline instead of a brochure.', [
         'The problem you want to solve, in one or two sentences',
@@ -257,8 +262,8 @@ export const TOPIC_GUIDE_PAGES: LandingPage[] = [
     ],
     faqs: [
       ['Can the training take place at our office?', 'Yes. Sessions are planned for your location or online. Tell us the city and the size of the room, so that the trainer can plan the exercises.'],
-      ['What does corporate training cost?', 'It depends on the subject, the length, the group and the place. The training desk sends a quotation once these points are clear.'],
-      ['Is POSH training compulsory?', 'The law makes the employer responsible for awareness programmes and for the orientation of the Internal Committee. Ask your legal adviser which other duties apply to your company.'],
+      ['What does corporate training cost?', 'It depends on the subject, the length, the group and the place. Ask the training desk for a quotation once these points are clear.'],
+      ['Is POSH training compulsory?', 'The Act makes the employer responsible for awareness programmes and for training the Internal Committee. Ask your legal adviser which other duties apply to your company.'],
       ['Do participants get a certificate?', 'Say in your enquiry if you need one and what it should state. We agree on it before the session.'],
     ],
     related: ['/hr-courses', '/payroll-course', '/digital-marketing-course', '/shrm-certification-india'],

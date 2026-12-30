@@ -7,7 +7,8 @@ const q = (question: string, a: string) => ({ q: question, a });
 const updated = '2026-12-30';
 
 const AICTE = { label: 'AICTE Approval Process Handbook 2024-27 (PDF)', url: 'https://aicte.gov.in/sites/default/files/APH%20Final.pdf' };
-const LABOUR = { label: 'Ministry of Labour and Employment: Labour Codes', url: 'https://www.labour.gov.in/labour-codes' };
+const LABOUR = { label: 'Government of India: the four Labour Codes, press release of 21 November 2025', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463' };
+const LABOUR_MH = { label: 'Labour Department of Maharashtra: Labour Codes', url: 'https://labour.maharashtra.gov.in/en/publication/new-labour-code' };
 
 /**
  * Text added on 2026-12-30, merged into SUPPORT_CONTENT. It names topics that are part of a syllabus but that no page
@@ -20,6 +21,7 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
     sources: [
       { label: 'Google Ads certifications', url: 'https://support.google.com/google-ads/answer/9702955' },
       { label: 'Google Skillshop', url: 'https://skillshop.withgoogle.com/' },
+      { label: 'Google Analytics courses and certification', url: 'https://support.google.com/analytics/answer/15068052' },
       { label: 'Google Digital Marketing & E-commerce Certificate', url: 'https://grow.google/certificates/digital-marketing-ecommerce/' },
       { label: 'Meta certification', url: 'https://www.facebook.com/business/learn/certification' },
       { label: 'HubSpot Academy', url: 'https://academy.hubspot.com/' },
@@ -36,12 +38,14 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
     sources: [
       { label: 'SHRM: exam options and fees', url: 'https://www.shrm.org/credentials/certification/exam-options-fees' },
       { label: 'SHRM: eligibility criteria', url: 'https://www.shrm.org/credentials/certification/eligibility-criteria' },
+      { label: 'SHRM: recertification', url: 'https://www.shrm.org/credentials/certification/recertification' },
       { label: 'HRCI: aPHRi', url: 'https://www.hrci.org/certifications/individual-certifications/aphri' },
-      { label: 'HRCI: all individual certifications', url: 'https://www.hrci.org/certifications/individual-certifications' },
+      { label: 'HRCI: PHRi', url: 'https://www.hrci.org/certifications/individual-certifications/phri' },
+      { label: 'HRCI: SPHRi', url: 'https://www.hrci.org/certifications/individual-certifications/sphri' },
     ],
   },
   '/corporate-hr-training-programs': {
-    sources: [{ label: 'India Code: the Act of 2013 on sexual harassment of women at the workplace', url: 'https://www.indiacode.nic.in/handle/123456789/2104' }],
+    sources: [{ label: 'Government of India, SHe-Box: questions and answers on the Act of 2013', url: 'https://shebox.wcd.gov.in/faq' }],
   },
 
   // ───────────────────────── HR ─────────────────────────
@@ -73,13 +77,13 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
     sections: [
       s('Labour laws and the four Labour Codes', [
         'The labour law module is an overview for HR staff, not a law course. It covers wages, working hours, leave, social security, contract labour and the records that a company must keep.',
-        'The subject has changed. Four Labour Codes came into force on 21 November 2025 and replaced 29 central laws. The rules of the states follow at different speeds, so an HR executive has to check which rules apply in the state where people work. Older books and notes still describe the earlier Acts. When you study, always ask for the date of the material.',
+        'The subject has changed. Four Labour Codes took effect on 21 November 2025 and bring together 29 central laws. Each state also makes its own rules, so an HR executive has to check which rules apply in the state where people work. Older books and notes still describe the earlier Acts. When you study, always ask for the date of the material.',
       ]),
       s('POSH: what HR staff need to know', 'POSH stands for the prevention of sexual harassment at work. The diploma teaches the basics that every HR executive needs.', [
         'What the law calls sexual harassment, with examples of conduct at work',
         'The duties of the employer and the rights of employees',
         'The Internal Committee and the path of a complaint',
-        'Confidentiality, and protection against retaliation',
+        'Confidentiality, and the interim measures that a committee can recommend',
         'What you may say, and to whom, when someone comes to you with a complaint',
       ]),
       s('Learning and development, engagement and organisational development', 'These three are not separate courses. You meet them in different parts of the diploma.', [
@@ -91,13 +95,13 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
     faqs: [
       q('Will I receive a separate POSH or labour law certificate?', 'No. Both are taught within the PG Diploma in Human Resource Management, and the completion certificate names the diploma programme.'),
     ],
-    sources: [LABOUR],
+    sources: [LABOUR, LABOUR_MH],
   },
   '/mba-vs-pgdm-in-hr': {
     updated,
     sections: [
       s('Online, executive and corporate PGDM: what the names mean', 'The word in front of PGDM tells you how it is taught or for whom. It does not tell you whether the programme is approved.', [
-        'PGDM: a full-time programme of about two years after a bachelor’s degree. The institute needs approval from AICTE.',
+        'PGDM: a full-time programme of at least 21 months after a bachelor’s degree. The institute needs approval from AICTE.',
         'Executive PGDM: shorter, 15 or 18 months, for people with at least five years of managerial or supervisory experience',
         'Online PGDM: a separate permission is needed for online or distance teaching. Approval for the classroom programme is not enough.',
         'Corporate PGDM: not a category of its own in the AICTE handbook. Ask what the company partner does, and check the approval as for any other PGDM.',
@@ -154,13 +158,16 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
     sections: [
       s('ICH-GCP: the standard behind every trial', [
         'Good Clinical Practice (GCP) is the international standard for designing, running, recording and reporting trials with people. It protects the participants and makes the results reliable. The guideline comes from the International Council for Harmonisation (ICH) and has the number E6.',
-        'The current revision is E6(R3). The European Union has applied its main part since 23 July 2025. Older study notes describe R2, so check which revision your material uses.',
+        'The current revision is E6(R3). The European Union has applied its principles and Annex 1 since 23 July 2025. Annex 2, on newer trial designs, follows there on 15 January 2027. Older study notes describe R2, so check which revision your material uses.',
       ]),
       s('Is this an ICH-GCP certification?', [
-        'No. GCP is taught as part of the clinical research theory, and our completion certificate names the programme. Trial sponsors often ask site staff for a separate GCP certificate with a recent date. Many organisations offer such short courses. Ask your future employer which ones they accept before you pay for one.',
+        'No. GCP is taught as part of the clinical research theory, and our completion certificate names the programme. An employer or trial sponsor may ask for a separate GCP certificate. Ask which ones they accept before you pay for one.',
       ]),
     ],
-    sources: [{ label: 'ICH: efficacy guidelines, including E6(R3)', url: 'https://www.ich.org/page/efficacy-guidelines' }],
+    sources: [
+      { label: 'ICH: guidelines, including E6(R3)', url: 'https://ich.org/guidelines-products/' },
+      { label: 'European Medicines Agency: ICH E6 Good clinical practice', url: 'https://www.ema.europa.eu/en/scientific-guidelines/ich-e6-good-clinical-practice' },
+    ],
   },
   '/pg-diploma-in-clinical-research': {
     updated,
@@ -187,7 +194,7 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
   '/digital-marketing-course': {
     updated,
     related: ['/digital-marketing-certification', '/content-writing-course'],
-    faqs: [q('Is this a diploma or PG diploma in digital marketing?', 'No. It is a three-month practical programme, and you receive a completion certificate. A PG diploma normally takes longer and has a university or an approved institute behind it. If a job or a visa needs a diploma, check the awarding body first. If you need skills and work samples, compare the syllabus instead.')],
+    faqs: [q('Is this a diploma or PG diploma in digital marketing?', 'No. It is a three-month practical programme, and you receive a completion certificate. If a job or a visa needs a diploma, ask which awarding bodies are accepted before you choose any course. If you need skills and work samples, compare the syllabus instead.')],
   },
   '/digital-marketing-course-online': {
     updated,
@@ -239,7 +246,7 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
       ]),
       s('WhatsApp marketing', [
         'WhatsApp belongs to the mobile marketing and automation topics. You set up a business profile, plan quick replies and broadcast lists, and see how chatbots and the business platform work for larger companies.',
-        'The first rule is permission. A coaching class that messages 2,000 strangers gets blocked. The same class can write to 60 parents who asked for the exam timetable, and most of them will read it.',
+        'The first rule is permission. A coaching class that messages 2,000 strangers annoys them and risks being blocked. The same class can write to 60 parents who asked for the exam timetable.',
       ]),
       s('Marketing to other companies (B2B)', [
         'There is no separate B2B module, but several topics apply directly: LinkedIn pages, lead forms, webinars, lead scoring and CRM. The difference is time and people. A buyer of office software compares for months and has to convince a manager, so useful documents and patient follow-up work better than discounts.',
@@ -417,6 +424,7 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
         'The benefits you really need, because each one has its own process',
       ]),
     ],
+    sources: [{ label: 'Government of India: revised startup recognition framework, 5 February 2026', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2224069' }],
   },
   '/training/entrepreneurship/start-up-india-learning-programme': {
     updated,
@@ -439,7 +447,7 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
     sections: [
       s('MBA, PGDM, PG diploma or certificate in pharmaceutical management', 'The names sound alike, but different bodies stand behind them. Decide which award you need before you compare fees.', [
         'MBA: a two-year university degree. Choose it if an employer or a later course asks for a master’s degree.',
-        'PGDM: about two years, at an institute with AICTE approval. Look for a pharmaceutical or healthcare specialisation in the approved programme.',
+        'PGDM: at least 21 months, at an institute with AICTE approval. Look for a pharmaceutical or healthcare specialisation in the approved programme.',
         'PG diploma: the length and the value depend on who awards it. Ask for the name of the awarding body in writing.',
         'Certificate programme: a few months, built around one job. Our four pharma programmes are of this kind.',
       ]),
@@ -454,14 +462,14 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
     updated,
     faqs: [
       q('Is this a PG diploma in pharmaceutical marketing?', 'No. It is a three-month programme with a completion certificate from HR Remedy India. For a diploma or degree in pharmaceutical marketing, look for a university or an approved institute.'),
-      q('Does the course cover digital marketing for pharma?', 'Digital promotion is one topic among the promotional strategies, next to detailing, sampling and work with key opinion leaders. For search, social media and analytics in depth, compare the Digital Marketing with AI programme. Rules on advertising medicines to the public are strict, whatever the channel.'),
+      q('Does the course cover digital marketing for pharma?', 'Digital promotion is one topic among the promotional strategies, next to detailing, sampling and work with key opinion leaders. For search, social media and analytics in depth, compare the Digital Marketing with AI programme.'),
       q('Does it cover the pharmaceutical supply chain?', 'It covers the distribution side: wholesalers, stockists, chemists and hospital supply. Procurement, warehousing and cold-chain logistics are not separate subjects here.'),
     ],
   },
   '/qc-qa-training-for-pharma': {
     updated,
     faqs: [
-      q('Will I get a GMP certificate?', 'Good manufacturing practice is part of the syllabus, and the completion certificate names the quality programme. It is not a GMP certificate for a factory. Such certificates are given to manufacturing sites by regulators and inspection bodies, not to students.'),
+      q('Will I get a GMP certificate?', 'Good manufacturing practice is part of the syllabus, and the completion certificate names the quality programme. It is not a GMP certificate for a factory. Authorities issue such certificates for a manufacturing site after an inspection, not to students.'),
       q('Does the course cover validation?', 'Yes, as a concept: calibration and validation when a laboratory is set up, and validation protocols with the GMP topics. Computer system validation and the validation of analytical methods are not separate topics.'),
       q('Are ISO quality standards part of the course?', 'Yes. The ISO 9000 topics cover documentation, audits and the evaluation of packaging material. The course does not qualify you as an ISO lead auditor.'),
       q('Is this a PG diploma in pharmaceutical quality assurance?', 'No. It is a three-month programme in quality control and quality assurance with a completion certificate from HR Remedy India.'),
