@@ -7,6 +7,7 @@ export { KEYWORD_PAGES } from './landing-keywords';
 export { DEPTH_SECTIONS } from './landing-keywords-depth';
 export { EXACT_KEYWORD_PAGES } from './landing-keywords-exact';
 export { COURSE_GUIDE_PAGES } from './landing-course-guides';
+export { TOPIC_GUIDE_PAGES } from './landing-topic-guides';
 export * from './support-sections';
 export * from './paths';
 export * from './articles';

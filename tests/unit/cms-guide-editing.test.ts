@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CATEGORIES, COURSE_GUIDE_PAGES, LANDING_PAGES, PROGRAMMES, SUPPORT_CONTENT, cataloguePath, getLandingPage, withSupport } from '@hrri/content';
+import { CATEGORIES, COURSE_GUIDE_PAGES, LANDING_PAGES, PROGRAMMES, SUPPORT_CONTENT, TOPIC_GUIDE_PAGES, cataloguePath, getLandingPage, withSupport } from '@hrri/content';
 
 const cms = vi.hoisted(() => ({ rows: [] as unknown[], faqs: [] as unknown[] }));
 vi.mock('server-only', () => ({}));
@@ -40,7 +40,7 @@ const record = ({ status: _s, updatedAt: _u, ...data }: Doc): Doc => ({ sortOrde
 const SUPPORTED = Object.keys(SUPPORT_CONTENT).map((path) => {
   const landing = getLandingPage(path);
   if (landing) return { path, kind: 'landing_page' as const, stored: path, own: record(landing) };
-  const stored = cataloguePath(path)!;
+  const stored = cataloguePath(path) ?? path; // a course without a keyword address keeps its catalogue address
   const [, , area, slug] = stored.split('/');
   const own = slug ? PROGRAMMES.find((p) => p.categorySlug === area && p.slug === slug)! : CATEGORIES.find((c) => c.slug === area)!;
   return { path, kind: slug ? ('programme' as const) : ('category' as const), stored, own: record(own) };
@@ -53,7 +53,7 @@ beforeEach(() => {
 
 describe('a guide that has only its built-in text', () => {
   it('opens as a complete draft that can be saved and published', async () => {
-    expect(BUILT_IN_PAGES).toEqual(expect.arrayContaining(COURSE_GUIDE_PAGES));
+    expect(BUILT_IN_PAGES).toEqual(expect.arrayContaining([...COURSE_GUIDE_PAGES, ...TOPIC_GUIDE_PAGES]));
     for (const p of BUILT_IN_PAGES) {
       const doc = newFromBuiltIn(p.path)!;
       expect(validateDocument('landing_page', doc), p.path).toMatchObject({ ok: true });
@@ -99,7 +99,8 @@ describe('support text on an existing page', () => {
       // Opened again, or shown on the page: nothing is added, also after staff removed everything.
       expect(editableDoc(row(kind, stored), data)).toEqual({ doc: data, filled: null });
       const emptied = { ...data, sections: [], faqs: [], related: [] } as any;
-      expect(withSupport(emptied, path), path).toBe(emptied);
+      const { sources } = SUPPORT_CONTENT[path];
+      expect(withSupport(emptied, path), path).toEqual({ ...emptied, ...(sources ? { sources } : {}) });
     }
   });
 
@@ -117,8 +118,8 @@ describe('support text on an existing page', () => {
   });
 
   it('leaves records of other pages alone', () => {
-    const own = record(PROGRAMMES.find((p) => p.slug === 'python')!);
-    expect(editableDoc(row('programme', '/training/data-science/python'), own)).toEqual({ doc: own, filled: null });
+    const own = record(PROGRAMMES.find((p) => p.slug === 'global-payroll')!);
+    expect(editableDoc(row('programme', '/training/hr/global-payroll'), own)).toEqual({ doc: own, filled: null });
   });
 });
 

@@ -12,7 +12,8 @@ const SITE_CHANGED = '2026-12-26';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const d = await getSitemapData();
   const u = (path: string, lastModified = '', priority = 0.6): MetadataRoute.Sitemap[number] => {
-    const supported = SUPPORT_CONTENT[publicPath(path)] ? SUPPORT_UPDATED : '';
+    const support = SUPPORT_CONTENT[publicPath(path)];
+    const supported = support ? (support.updated ?? SUPPORT_UPDATED) : '';
     return { url: `${SITE_URL}${publicPath(path)}`, lastModified: new Date([lastModified, supported, SITE_CHANGED].sort().at(-1)!), priority };
   };
   const keywordPages = [...PILLAR_PAGES, ...KEYWORD_PAGES];

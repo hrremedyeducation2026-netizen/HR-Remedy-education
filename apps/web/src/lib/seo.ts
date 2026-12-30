@@ -126,7 +126,6 @@ export function courseJsonLd(p: {
   image?: string;
   feePaise?: number | null;
   batches?: { startDate: string; mode: string }[];
-  keywords?: string[];
 }) {
   const modeMap: Record<string, string> = { classroom: 'Onsite', online: 'Online', hybrid: 'Blended' };
   const instances = (p.batches ?? []).length
@@ -143,7 +142,6 @@ export function courseJsonLd(p: {
     provider: { '@id': orgId, '@type': 'EducationalOrganization', name: BRAND.siteName, sameAs: SITE_URL },
     inLanguage: 'en-IN',
     ...(p.image ? { image: abs(p.image) } : {}),
-    ...(p.keywords?.length ? { keywords: p.keywords.slice(0, 10).join(', ') } : {}),
     hasCourseInstance: instances,
     ...(p.feePaise ? { offers: { '@type': 'Offer', category: 'Paid', price: (p.feePaise / 100).toFixed(2), priceCurrency: 'INR', url: abs(p.path) } } : {}),
   };
