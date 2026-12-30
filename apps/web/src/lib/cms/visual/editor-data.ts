@@ -1,5 +1,6 @@
 import 'server-only';
 import { withFoundingYear } from '@hrri/shared';
+import { editableDoc, type EntryRow } from '@/lib/admin/editable';
 import type { UserSupabase } from '@/lib/supabase/server';
 import { BASE_TOKENS, resolveDoc } from './server';
 import type { ResolvedBlock, TemplateSpec } from './spec';
@@ -125,6 +126,7 @@ export interface EditorSnapshot {
   published: ResolvedBlock[];
   doc: Record<string, any> | null;
   path: string | null;
+  row?: EntryRow;
 }
 
 export async function loadSnapshot(db: UserSupabase, k: PageKey): Promise<EditorSnapshot> {
@@ -132,9 +134,12 @@ export async function loadSnapshot(db: UserSupabase, k: PageKey): Promise<Editor
     const blocks = resolveDoc(k.t, null);
     return { version: null, status: null, publishedVersion: null, updatedAt: null, draft: blocks, published: blocks, doc: null, path: k.t.binding === 'layout' ? k.t.route : null };
   }
-  const { data: e } = await db.from('content_entries').select('id, kind, path, status, published, published_version, content_drafts(data, version, updated_at)').eq('id', k.entryId).single();
+  const { data: e } = await db.from('content_entries').select('id, kind, path, status, published, published_at, published_version, content_drafts(data, version, updated_at)').eq('id', k.entryId).single();
   const d = (Array.isArray((e as any).content_drafts) ? (e as any).content_drafts[0] : (e as any).content_drafts) as { data: Record<string, any>; version: number; updated_at: string };
-  const toBlocks = (doc: Record<string, any> | null) => (k.t.binding === 'entity' ? entityBlocks(k.t, doc ?? {}) : resolveDoc(k.t, doc));
+  const row = e as unknown as EntryRow;
+  // Staff edit (and compare with) what the page shows, including built-in text that the record does not hold yet.
+  const own = (doc: Record<string, any>) => (k.t.binding === 'entity' ? editableDoc(row, doc).doc : doc);
+  const toBlocks = (doc: Record<string, any> | null) => (k.t.binding === 'entity' ? entityBlocks(k.t, doc ? own(doc) : {}) : resolveDoc(k.t, doc));
   return {
     version: d.version,
     status: e!.status,
@@ -142,7 +147,8 @@ export async function loadSnapshot(db: UserSupabase, k: PageKey): Promise<Editor
     updatedAt: d.updated_at,
     draft: toBlocks(d.data),
     published: e!.published ? toBlocks(e!.published as Record<string, any>) : resolveDoc(k.t, null),
-    doc: d.data,
+    doc: own(d.data),
+    row,
     path: e!.path ?? (k.t.binding === 'layout' ? k.t.route : null),
   };
 }

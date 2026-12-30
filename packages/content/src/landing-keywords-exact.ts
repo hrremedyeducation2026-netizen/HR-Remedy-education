@@ -222,7 +222,7 @@ const HR_PAGES: LandingPage[] = [
     ],
     faqs: [
       ['How many HR courses are there?', `${HR_COUNT_CAPITAL} published HR programmes, from entry level to an executive master certification.`],
-      ['Why do some courses show no duration?', 'Only durations that are officially published are listed. The training desk confirms the rest.'],
+      ['Why do some courses show no duration?', 'The schedule of those courses depends on the batch. The training desk confirms it before you enrol.'],
       ['Can I attend these courses online?', 'Yes. The HR programmes are offered in the Pune classroom and as live online sessions.'],
     ],
     related: ['/hr-courses-in-pune', '/hr-course-pune', '/hr-training-courses-pune', '/hr-courses', '/hr-certification-courses'],

@@ -23,6 +23,7 @@ import { SuccessStoriesCta } from '@/components/home/SuccessStoriesCta';
 import { PaperAccent } from '@/components/paper/PaperAccent';
 import { PlacementScene } from '@/components/placements/PlacementScene';
 import { getCatalogue, getHomePage, getVideoSettings } from '@/lib/data';
+import { toExplorerCard } from '@/lib/programme-props';
 import { getContact, getGeneralFaqs, getMilestones, getSiteContent, getStudentVideos } from '@/lib/cms/site-content';
 import { applySpecialisation } from '@/lib/proto/family-copy';
 import { SPECIALISATIONS } from '@/lib/proto/placements';
@@ -45,6 +46,8 @@ const PATH_ICONS: Record<string, LucideIcon> = { start: Compass, change: Repeat,
 
 export default async function HomePage() {
   const [{ categories, programmes }, home, videos, claims, content, stories, faqs, contact, milestones] = await Promise.all([getCatalogue(), getHomePage(), getVideoSettings(), getClaims(), getSiteContent(), getStudentVideos(), getGeneralFaqs(), getContact(), getMilestones()]);
+  const cards = programmes.map(toExplorerCard);
+  const areas = categories.map(({ slug, name, shortName }) => ({ slug, name, shortName }));
   // Before the CMS cutover getHomePage() is the repository default, so the copy below is the current approved copy.
   const L = await getPageCopy('home', {}, home === HOME_PAGE_DEFAULT ? null : (home as Record<string, unknown>));
   const c = L.copy;
@@ -174,7 +177,7 @@ export default async function HomePage() {
     explorer: () => (
       /* 3. PRACTICAL TRAINING EXPLORER */
       <div data-surface="mist">
-        <ProgrammeExplorerProto categories={categories} programmes={programmes} copy={c.explorer as ExplorerCopy} />
+        <ProgrammeExplorerProto categories={areas} programmes={cards} copy={c.explorer as ExplorerCopy} />
       </div>
     ),
     'career-path': () => (
@@ -187,7 +190,7 @@ export default async function HomePage() {
             {c['career-path'].lede ? <p className="muted">{c['career-path'].lede}</p> : null}
           </div>
           <div className="card card-pad">
-            <CareerPath headingLevel={3} programmes={programmes} />
+            <CareerPath headingLevel={3} programmes={cards} />
           </div>
         </div>
       </section>
@@ -383,7 +386,7 @@ export default async function HomePage() {
             <PaperAccent variant="envelope" tone="dark" size={164} className="cta-accent" />
           </div>
           <div className="card card-pad">
-            <EnquiryForm compact source="Homepage counselling enquiry" programmes={programmes} categories={categories} />
+            <EnquiryForm compact source="Homepage counselling enquiry" programmes={cards} categories={areas} />
           </div>
         </div>
       </section>

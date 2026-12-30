@@ -2,7 +2,7 @@ import { CmsVideo } from '@/components/cms/CmsVideo';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Award, Clock, GraduationCap, Info, MonitorPlay } from 'lucide-react';
-import { PROGRAMMES, publicPath, punePath, withSupportFaqs } from '@hrri/content';
+import { PROGRAMMES, publicPath, punePath, withSupport } from '@hrri/content';
 import { ContactPhone } from '@/components/cms/SiteContent';
 import { SupportSections } from '@/components/landing/SupportSections';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
@@ -20,6 +20,7 @@ import { getSiteContent } from '@/lib/cms/site-content';
 import { fillDeep, getPageCopy, getSharedCopy } from '@/lib/cms/visual/server';
 import { BATCH_SCHEDULE } from '@/lib/batch-schedule';
 import { getCatalogue, getLandingPages, getProgrammePage } from '@/lib/data';
+import { enquiryChoices } from '@/lib/programme-props';
 import { EXPERTISE } from '@/lib/proto/expertise';
 import { familyDefaults } from '@/lib/proto/family-copy';
 import { STAGE_EXAMPLES } from '@/lib/proto/methodology';
@@ -67,13 +68,13 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
   ]);
   if (!data) return redirectOrNotFound(`/training/${category}/${slug}`);
   if (data.redirect) permanentRedirect(data.redirect);
-  const { programme: p, related, batches } = data;
+  const { related, batches } = data;
+  const p = withSupport(data.programme, publicPath(`/training/${category}/${slug}`));
   const cat = catalogue.categories.find((c) => c.slug === p.categorySlug);
   const catName = cat?.name ?? p.categorySlug;
   const local = landings.filter((l) => l.type === 'location' && l.categorySlug === p.categorySlug && l.programmeSlugs.includes(p.slug));
   const localPage = local.find((l) => l.seo.h1.includes('Baner')) ?? local[0];
   const path = `/training/${p.categorySlug}/${p.slug}`;
-  const faqs = withSupportFaqs(publicPath(path), p.faqs);
   const openBatches = batches.filter((b) => b.enrolmentOpen && b.seatsTaken < b.capacity);
   const feePaise = p.feePaise ?? null;
   const famId = CAT_SLUG_TO_FAMILY[p.categorySlug] ?? 'hr';
@@ -147,7 +148,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
               ['experts', t.navExperts],
               ['careers', t.navCareers],
               ['batches', t.navBatches],
-              ...(faqs.length ? [['faq', t.navFaq]] : []),
+              ...(p.faqs.length ? [['faq', t.navFaq]] : []),
               ['enquire', t.navEnquire],
             ].map(([id, l]) => (
               <li key={id}>
@@ -386,12 +387,12 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
             </div>
           </section>
 
-          <SupportSections path={path} />
+          <SupportSections page={p} />
 
-          {faqs.length > 0 && (
+          {p.faqs.length > 0 && (
             <section id="faq" aria-labelledby="faq-h">
               <h2 id="faq-h">{t.faqHeading}</h2>
-              <Accordion items={faqs.map((f) => ({ title: f.q, body: <p>{f.a}</p> }))} />
+              <Accordion items={p.faqs.map((f) => ({ title: f.q, body: <p>{f.a}</p> }))} />
             </section>
           )}
         </div>
@@ -406,8 +407,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
               courseId={p.code}
               source={`Programme sidebar – ${p.title}`}
               compact
-              programmes={catalogue.programmes}
-              categories={catalogue.categories}
+              {...enquiryChoices(catalogue)}
             />
           </div>
         </aside>

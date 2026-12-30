@@ -9,6 +9,7 @@ import { applyEntityBlocks, applyLayoutBlocks, loadSnapshot, newLayoutDoc, parse
 import { brokenInternalLinks, validateLayout } from '@/lib/cms/visual/resolve';
 import type { ResolvedBlock } from '@/lib/cms/visual/spec';
 import { dbMessage, staffFor } from '../auth';
+import { pageBlockers } from '../editable';
 
 /**
  * Visual CMS server actions. Every action re-checks the staff session and permission, validates
@@ -94,7 +95,7 @@ export async function publishVisual(input: { pageKey: string; version: number; n
   const snap = await loadSnapshot(db, k);
   if (snap.version !== input.version) return { ok: false, message: 'This page changed after you opened it. Reload before publishing.' };
   const kind = (k.t.binding === 'shared' ? 'setting' : k.t.binding === 'layout' ? 'page' : k.t.entityKind) as ContentKind;
-  const blockers = publishBlockers(kind, snap.doc ?? {}, hasApprovedHeading(snap.path));
+  const blockers = [...publishBlockers(kind, snap.doc ?? {}, hasApprovedHeading(snap.path)), ...(k.t.binding === 'entity' && snap.row ? await pageBlockers(snap.row, snap.doc ?? {}) : [])];
   const check = validateLayout(k.t, snap.draft);
   if (!check.ok) blockers.push('Some saved fields are no longer valid. Open the page, fix the highlighted fields and save.');
   if (blockers.length) return { ok: false, message: `Not published yet: ${blockers.join(' ')}` };

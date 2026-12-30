@@ -2,6 +2,7 @@ import { Check } from 'lucide-react';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
 import { PageHero } from '@/components/proto/ui';
 import { getCatalogue } from '@/lib/data';
+import { enquiryChoices } from '@/lib/programme-props';
 import { getPageCopy } from '@/lib/cms/visual/server';
 import { CmsExtraBlocks } from '@/components/cms/CmsBlocks';
 import { pageMetadata } from '@/lib/cms/visual/metadata';
@@ -39,7 +40,7 @@ export default async function CounsellingPage({ searchParams }: { searchParams: 
           </div>
           <div className="card card-pad">
             <h2 style={{ fontSize: '1.4rem' }}>{L.copy.form.formHeading}</h2>
-            <EnquiryForm courseId={initialProg} source="Counselling page" programmes={programmes} categories={categories} />
+            <EnquiryForm courseId={initialProg} source="Counselling page" {...enquiryChoices({ programmes, categories })} />
           </div>
         </div>
       </section>

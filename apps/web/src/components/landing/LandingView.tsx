@@ -2,7 +2,7 @@ import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import type { LandingPage } from '@hrri/shared';
 import { BRAND } from '@hrri/shared';
-import { CATEGORIES, PILLAR_PAGES, getLandingPage, punePath } from '@hrri/content';
+import { CATEGORIES, PILLAR_PAGES, punePath } from '@hrri/content';
 import { EnquiryForm } from '../forms/EnquiryForm';
 import { ProgrammeCard } from '../programme/ProgrammeCard';
 import { JsonLd } from '../seo/JsonLd';
@@ -14,11 +14,12 @@ import type { ProgrammeView } from '@/lib/data';
 import { localBusinessJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { getContact } from '@/lib/cms/site-content';
+import { pageLinks } from '@/lib/page-links';
 
 /** Template for location and mode landing pages. Each page has its own copy from the CMS (no spun text). */
 export async function LandingView({ page, programmes }: { page: LandingPage; programmes: ProgrammeView[] }) {
   const isLocal = page.type === 'location' || page.path === '/classroom-training-pune';
-  const contact = await getContact();
+  const [contact, related] = await Promise.all([getContact(), pageLinks(page.related)]);
   return (
     <>
       {isLocal && <JsonLd data={localBusinessJsonLd(contact)} />}
@@ -132,20 +133,17 @@ export async function LandingView({ page, programmes }: { page: LandingPage; pro
         </Section>
       )}
 
-      {page.related && page.related.length > 0 && (
+      {related.length > 0 && (
         <Section tone="white">
           <SectionHeading id="related-title" title="Related pages" />
           <ul className="grid max-w-4xl gap-3 sm:grid-cols-2" role="list">
-            {page.related.map((path) => {
-              const o = getLandingPage(path);
-              return o ? (
-                <li key={path}>
-                  <Link className="text-brand-700 underline" href={path}>
-                    {o.seo.h1}
-                  </Link>
-                </li>
-              ) : null;
-            })}
+            {related.map((o) => (
+              <li key={o.path}>
+                <Link className="text-brand-700 underline" href={o.path}>
+                  {o.title}
+                </Link>
+              </li>
+            ))}
           </ul>
         </Section>
       )}

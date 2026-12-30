@@ -4,7 +4,7 @@ import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowRight, Bookmark, BookmarkCheck, Clock, Columns3, MonitorPlay } from 'lucide-react';
-import type { ProgrammeView } from '@/lib/data';
+import type { CourseCardProgramme } from '@/lib/programme-props';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { catById } from '@/lib/proto/site';
 import { protoActions, useProtoStore } from '@/lib/proto/store';
@@ -57,7 +57,7 @@ export function CourseCard({
   photo = true,
   headingLevel = 3,
 }: {
-  p: ProgrammeView;
+  p: CourseCardProgramme;
   categoryName?: string;
   photo?: boolean;
   headingLevel?: 2 | 3;

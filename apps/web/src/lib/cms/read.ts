@@ -4,7 +4,9 @@ import type { Article, LandingPage, Programme, TrainingCategory } from '@hrri/sh
 import { getStaff } from '@/lib/admin/auth';
 import { can } from '@/lib/admin/permissions';
 import { createPublicSupabase } from '@/lib/supabase/public';
+import { sameValue } from '@/lib/same-value';
 import type { ContentKind } from './kinds';
+import { publicAnswer } from './public-answer';
 
 /**
  * Public CMS reads (after cutover, CMS_READ_SOURCE=supabase).
@@ -18,8 +20,13 @@ export interface Row {
   parentId: string | null;
   sortOrder: number;
   publishedAt: string | null;
+  /** Staff preview only: the draft differs from the published version, or was never published. */
+  draft?: boolean;
   data: Record<string, any>;
 }
+
+/** True when two versions of a record say the same. Reordering a list changes only the position. */
+export const sameDocument = (a: unknown, b: unknown) => sameValue({ ...(a as object), sortOrder: 0 }, { ...(b as object), sortOrder: 0 });
 
 export const tagFor = {
   kind: (k: ContentKind) => `cms:kind:${k}`,
@@ -47,14 +54,15 @@ export async function listEntries(kind: ContentKind): Promise<Row[] | null> {
   if (preview) {
     const { data, error } = await preview
       .from('content_entries')
-      .select('id, slug, parent_id, sort_order, published_at, status, content_drafts(data)')
+      .select('id, slug, parent_id, sort_order, published_at, published, status, content_drafts(data)')
       .eq('kind', kind)
       .neq('status', 'archived')
       .order('sort_order');
     if (error) return null;
     return (data ?? []).map((r: any) => {
-      const draft = (Array.isArray(r.content_drafts) ? r.content_drafts[0] : r.content_drafts)?.data ?? {};
-      return { id: r.id, slug: draft.slug ?? r.slug, parentId: r.parent_id, sortOrder: draft.sortOrder ?? r.sort_order, publishedAt: r.published_at, data: draft };
+      const d = Array.isArray(r.content_drafts) ? r.content_drafts[0] : r.content_drafts;
+      const draft = d?.data ?? {};
+      return { id: r.id, slug: draft.slug ?? r.slug, parentId: r.parent_id, sortOrder: draft.sortOrder ?? r.sort_order, publishedAt: r.published_at, draft: !sameDocument(draft, r.published), data: draft };
     });
   }
   const db = createPublicSupabase([tagFor.kind(kind)]);
@@ -73,13 +81,13 @@ export async function cmsCatalogue(): Promise<{ categories: TrainingCategory[]; 
   const categories = cats.map((c) => ({ ...(c.data as any), slug: c.slug, order: c.sortOrder, status: 'published', updatedAt: day(c.publishedAt) }) as TrainingCategory);
   const programmes = progs
     .filter((p) => p.parentId && bySlug.has(p.parentId))
-    .map((p) => ({ ...(p.data as any), slug: p.slug, categorySlug: bySlug.get(p.parentId!)!, status: 'published', updatedAt: day(p.publishedAt) }) as Programme);
+    .map((p) => ({ ...(p.data as any), faqs: ((p.data.faqs ?? []) as { q: string; a: string }[]).map((f) => ({ ...f, a: publicAnswer(f.a) })), slug: p.slug, categorySlug: bySlug.get(p.parentId!)!, status: 'published', updatedAt: day(p.publishedAt) }) as Programme);
   return { categories, programmes };
 }
 
-export async function cmsLandingPages(): Promise<LandingPage[] | null> {
+export async function cmsLandingPages(): Promise<(LandingPage & { draft?: boolean })[] | null> {
   const rows = await listEntries('landing_page');
-  return rows?.map((r) => ({ ...(r.data as any), status: 'published', updatedAt: day(r.publishedAt) }) as LandingPage) ?? null;
+  return rows?.map((r) => ({ ...(r.data as any), status: 'published', updatedAt: day(r.publishedAt), ...(r.draft ? { draft: true } : {}) }) as LandingPage) ?? null;
 }
 
 export async function cmsArticles(): Promise<Article[] | null> {

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Badge, btn, inputCls, Notice, PageHeader } from '@/components/admin/ui';
 import { deleteEntryAction } from '@/lib/admin/actions/content';
 import { requireStaff } from '@/lib/admin/auth';
+import { builtInPage } from '@/lib/admin/editable';
 import { effectiveMedia } from '@/lib/admin/programme-media';
 import { docTitle, isContentKind, KIND_META, publicPathFor } from '@/lib/cms/kinds';
 
@@ -24,6 +25,7 @@ export default async function DeletePage({ params, searchParams }: { params: Pro
   const media = e.kind === 'programme' ? effectiveMedia(parent?.slug ?? '', data) : null;
   const title = docTitle(e.kind, data);
   const neverPublished = !e.first_published_at;
+  const builtIn = !!builtInPage(e.kind, e.path ?? data.path);
   const fallback = e.kind === 'programme' && parent?.slug ? publicPath(`/training/${parent.slug}`) : e.kind === 'article' ? '/blog' : '/';
   return (
     <>
@@ -64,11 +66,11 @@ export default async function DeletePage({ params, searchParams }: { params: Pro
 
         <section aria-labelledby="h-archive" className="space-y-3 rounded-lg border border-line bg-white p-5">
           <h2 id="h-archive" className="font-sans text-base font-semibold text-brand-950">Archive (recommended)</h2>
-          <p className="text-sm text-ink-soft">The item leaves the website, sitemap and listings. Every version is kept, and it can be restored as a draft at any time.</p>
+          <p className="text-sm text-ink-soft">{builtIn ? 'The website shows the built-in text of this page, at the same address.' : 'The item leaves the website, sitemap and listings.'} Every version is kept, and it can be restored as a draft at any time.</p>
           <form action={deleteEntryAction} className="space-y-3">
             <input type="hidden" name="id" value={id} />
             <input type="hidden" name="mode" value="archive" />
-            {url && !neverPublished ? (
+            {url && !neverPublished && !builtIn ? (
               <>
                 <input type="hidden" name="source" value={url} />
                 <div>

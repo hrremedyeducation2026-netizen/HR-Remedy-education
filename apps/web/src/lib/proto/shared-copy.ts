@@ -16,7 +16,7 @@ export const LOGOS_COPY = {
   eyebrow: 'Our industry connections',
   heading: 'Since 2007, a legacy built across industries.',
   intro:
-    'Over the years, HR Remedy India has worked with organisations across industries through recruitment and HR services, and our learners have gone on to work at many of them. Every logo below comes from HR Remedy India’s own website.',
+    'Over the years, HR Remedy India has worked with organisations across industries through recruitment and HR services, and our learners have gone on to work at many of them.',
   clientsHeading: 'Organisations listed as clients on our website',
   learnersHeading: 'Where our learners have worked',
   cta: 'Explore All {count} Companies',
@@ -87,7 +87,7 @@ export const EXPERTS_COPY = {
   modulesText: 'Dedicated expertise across practical skills',
   modulesHeading: EXPERT_INTRO.modulesHeading,
   modulesBody: EXPERT_INTRO.modulesBody,
-  note: 'Expertise areas describe the kind of professionals who support each programme. Individual trainer names, photographs and personal credentials are not published. Experience ranges are shown only where management has confirmed them.',
+  note: 'Expertise areas describe the kind of professionals who support each programme. Individual trainer names, photographs and personal credentials are not published.',
 };
 
 export const TECH_COPY = {
@@ -133,7 +133,7 @@ export const RECOGNITION_COPY = {
   certNote:
     'Certificate numbers, issuers and validity dates will be added here. Ask us if you need them now.',
   studentsNote:
-    'Students named and pictured on HR Remedy India’s testimonials page. Their training area, role and employer were not stated in text, so none are shown here.',
+    'Some of our past learners.',
 };
 
 export const TOOL_CARDS_COPY = {

@@ -20,7 +20,7 @@ export const CLIENT_QUOTES: { name: string; text: string; source: string }[] = (
 export const GENERAL_FAQS = [
   { q: 'How long has HR Remedy India been training learners?', a: 'HR Remedy India was founded in 2007 in Pune and offers practical training alongside its HR services.' },
   { q: 'Are classes held in a classroom or online?', a: 'Most programmes are offered as classroom training and as live online sessions. Ask a counsellor which formats are open for the programme you want.' },
-  { q: 'What are the fees?', a: 'Fees depend on the programme, batch and format. Contact the training desk for current training fees. This prototype does not publish fees.' },
+  { q: 'What are the fees?', a: 'Fees depend on the programme, batch and format. Contact the training desk for current training fees.' },
   { q: 'Do I get a certificate?', a: 'Programmes include a certificate from HR Remedy India on completion. The exact certificate wording for each programme is confirmed by the training desk.' },
   { q: 'Is placement guaranteed?', a: 'No. HR Remedy India offers placement assistance such as CV preparation, interview guidance and job references. Outcomes depend on the learner, the employer and the market.' },
   { q: 'Who can join the HR programmes?', a: 'Students and graduates (BBA, B.Com, MBA HR and others) and working professionals moving into HR. A counsellor will confirm eligibility for each programme.' },

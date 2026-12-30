@@ -1,5 +1,5 @@
 import { CourseCard } from '@/components/proto/CourseCard';
-import type { ProgrammeView } from '@/lib/data';
+import { toCard, type CourseCardProgramme } from '@/lib/programme-props';
 
 export function ProgrammeCard({
   p,
@@ -7,10 +7,10 @@ export function ProgrammeCard({
   photo = true,
   categoryName,
 }: {
-  p: ProgrammeView;
+  p: CourseCardProgramme;
   headingLevel?: 'h2' | 'h3';
   photo?: boolean;
   categoryName?: string;
 }) {
-  return <CourseCard p={p} categoryName={categoryName} photo={photo} headingLevel={headingLevel === 'h2' ? 2 : 3} />;
+  return <CourseCard p={toCard(p)} categoryName={categoryName} photo={photo} headingLevel={headingLevel === 'h2' ? 2 : 3} />;
 }

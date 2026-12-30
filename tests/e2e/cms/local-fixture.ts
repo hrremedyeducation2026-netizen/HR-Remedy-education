@@ -3,11 +3,12 @@
  *   npx tsx tests/e2e/cms/local-fixture.ts
  * 1. Programmes go back to the outline they had before the official brochures: the tests import the brochures themselves.
  * 2. One approved image in the media library, to choose from.
+ * 3. The course guides have no CMS record, as on a website whose guides came with a release.
  */
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { createClient } from '@supabase/supabase-js';
-import { BROCHURE_OVERLAYS, PROGRAMMES_BEFORE_BROCHURES } from '@hrri/content';
+import { BROCHURE_OVERLAYS, COURSE_GUIDE_PAGES, PROGRAMMES_BEFORE_BROCHURES } from '@hrri/content';
 import { localEnv } from './local-staff';
 
 const must = <T extends { error: { message: string } | null }>(r: T) => {
@@ -46,7 +47,12 @@ async function main() {
       { onConflict: 'bucket,object_path' },
     ),
   );
-  console.log(`${restored} programmes back to their earlier outline; 1 image in the media library`);
+
+  const guides = must(await db.from('content_entries').select('id').in('source_key', COURSE_GUIDE_PAGES.map((p) => `landing:${p.path}`))).data!.map((r) => r.id);
+  for (const table of ['content_revisions', 'content_drafts'] as const) must(await db.from(table).delete().in('entry_id', guides));
+  must(await db.from('content_entries').delete().in('id', guides));
+
+  console.log(`${restored} programmes back to their earlier outline; 1 image in the media library; ${guides.length} guides without a record`);
 }
 
 main().catch((e) => {

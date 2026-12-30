@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ARTICLES, CATEGORIES, KEYWORD_PAGES, LANDING_PAGES, MOVED_PAGES, COURSE_GUIDE_PAGES, PROGRAMMES, SUPPORT_CONTENT, cataloguePath, getLandingPage, keywordPath, publicPath, withSupport, withSupportFaqs } from '@hrri/content';
+import { ARTICLES, CATEGORIES, KEYWORD_PAGES, LANDING_PAGES, MOVED_PAGES, COURSE_GUIDE_PAGES, PROGRAMMES, SUPPORT_CONTENT, cataloguePath, getLandingPage, keywordPath, publicPath, withSupport } from '@hrri/content';
 
 const ARTICLE = 'digital-marketing-career-scope';
 
@@ -9,7 +9,8 @@ function textsOf(page: string): string[] {
   if (l) return [...l.sections.map((s) => s.heading), ...l.faqs.map((f) => f.q)];
   const [, , area, slug] = (cataloguePath(page) ?? '').split('/');
   const own = slug ? PROGRAMMES.find((p) => p.categorySlug === area && p.slug === slug) : CATEGORIES.find((c) => c.slug === area);
-  return [...(SUPPORT_CONTENT[page]?.sections ?? []).map((s) => s.heading), ...withSupportFaqs(page, own?.faqs ?? []).map((f) => f.q)];
+  const shown = withSupport({ sections: own?.sections, faqs: own?.faqs ?? [] }, page);
+  return [...(shown.sections ?? []).map((s) => s.heading), ...shown.faqs.map((f) => f.q)];
 }
 
 describe('course guide pages', () => {
@@ -64,7 +65,7 @@ describe('support text', () => {
 
   it('is on a page once, however often it is added', () => {
     for (const p of LANDING_PAGES.filter((x) => SUPPORT_CONTENT[x.path])) {
-      expect(withSupport(p)).toEqual(p);
+      expect(withSupport(p, p.path)).toEqual(p);
       const texts = textsOf(p.path);
       expect(new Set(texts).size, p.path).toBe(texts.length);
     }
