@@ -1,4 +1,6 @@
 import type { ExtraContent, Faq, LandingPage } from '@hrri/shared';
+import { s } from './landing-course-guides';
+import { TOPIC_SUPPORT } from './support-topics';
 
 /**
  * Extra answers for existing pages: questions that belong on a page we already have and that its copy did not answer yet.
@@ -15,9 +17,12 @@ export interface SupportContent {
   faqs?: LandingPage['faqs'];
   /** More related pages. */
   related?: string[];
+  /** Where facts about outside bodies come from, shown as links. Kept in the repository only. */
+  sources?: ExtraContent['sources'];
+  /** Day of the last change to this entry, when it is later than SUPPORT_UPDATED. */
+  updated?: string;
 }
 
-const s = (heading: string, body: string | string[], bullets?: string[]) => ({ heading, body: [body].flat(), ...(bullets ? { bullets } : {}) });
 const q = (question: string, a: string) => ({ q: question, a });
 
 export const SUPPORT_CONTENT: Record<string, SupportContent> = {
@@ -509,7 +514,13 @@ export const SUPPORT_CONTENT: Record<string, SupportContent> = {
   },
 };
 
-/** Day this text was last changed: the sitemap date of the pages that show it. */
+for (const [path, x] of Object.entries(TOPIC_SUPPORT)) {
+  const own = SUPPORT_CONTENT[path] ?? {};
+  const related = [...new Set([...(own.related ?? []), ...(x.related ?? [])])];
+  SUPPORT_CONTENT[path] = { ...own, ...x, sections: [...(own.sections ?? []), ...(x.sections ?? [])], faqs: [...(own.faqs ?? []), ...(x.faqs ?? [])], ...(related.length ? { related } : {}) };
+}
+
+/** Day this text was last changed, unless an entry has its own date: the sitemap date of the pages that show it. */
 export const SUPPORT_UPDATED = '2026-12-29';
 
 /** Text that a page already has (a CMS row saved with it, for example) is not added a second time. */
@@ -520,14 +531,20 @@ type Supported = ExtraContent & { faqs: Faq[] };
 /** A page with its support text after its own text. A CMS record that already holds this text is left as staff saved it. */
 export function withSupport<T extends Supported>(page: T, path: string): T {
   const x = SUPPORT_CONTENT[path];
-  if (!x || page.supportInCms) return page;
+  if (!x) return page;
+  const { sources } = x;
+  if (page.supportInCms) return sources ? { ...page, sources } : page;
   return {
     ...page,
+    ...(sources ? { sources } : {}),
     sections: added(page.sections ?? [], x.sections, (y) => y.heading),
     faqs: added(page.faqs ?? [], x.faqs, (f) => f.q),
     ...(x.related ? { related: added(page.related ?? [], x.related, (y) => y) } : {}),
   };
 }
 
-/** The same page for the CMS editor: saving it stores the support text in the record. */
-export const editableSupport = <T extends Supported>(page: T, path: string): T => (SUPPORT_CONTENT[path] ? { ...withSupport(page, path), supportInCms: true } : page);
+/** The same page for the CMS editor: saving it stores the support text in the record. The sources stay in the repository. */
+export function editableSupport<T extends Supported>(page: T, path: string): T {
+  const { sources: _sources, ...text } = withSupport(page, path);
+  return { ...text, ...(SUPPORT_CONTENT[path] ? { supportInCms: true } : {}) } as T;
+}

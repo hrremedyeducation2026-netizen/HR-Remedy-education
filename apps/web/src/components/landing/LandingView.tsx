@@ -15,6 +15,7 @@ import { localBusinessJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { getContact } from '@/lib/cms/site-content';
 import { pageLinks } from '@/lib/page-links';
+import { SourceList } from './SourceList';
 
 /** Template for location and mode landing pages. Each page has its own copy from the CMS (no spun text). */
 export async function LandingView({ page, programmes }: { page: LandingPage; programmes: ProgrammeView[] }) {
@@ -82,6 +83,11 @@ export async function LandingView({ page, programmes }: { page: LandingPage; pro
               ) : null}
             </section>
           ))}
+          {page.sources?.length ? (
+            <section>
+              <SourceList sources={page.sources} />
+            </section>
+          ) : null}
         </div>
       </Section>
 

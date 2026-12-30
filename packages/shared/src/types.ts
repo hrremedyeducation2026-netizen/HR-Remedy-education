@@ -39,6 +39,8 @@ export interface Career {
 export interface ExtraContent {
   sections?: { heading: string; body: string[]; bullets?: string[] }[];
   related?: string[];
+  /** Outside pages that the facts on this page were checked against. */
+  sources?: { label: string; url: string }[];
   /** The CMS record holds the page's support text itself, so nothing is added to it when the page is shown. */
   supportInCms?: boolean;
 }

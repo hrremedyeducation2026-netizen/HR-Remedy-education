@@ -13,11 +13,11 @@ const UPDATED = '2026-12-29';
 const VENUE = 'Classroom batches run from the training centre at 3rd Floor, Unity Commercial, Main Road, Baner, Pune 411045.';
 const FEES = 'Fees and batch dates depend on the programme and mode. A counsellor gives you both when you enquire, and asking costs nothing.';
 const CERT = 'After the training and assessments you receive a programme completion certificate from HR Remedy India. It is a training certificate, not a university degree or a licence from an outside body.';
-const SUPPORT = 'Placement assistance covers CV preparation, interview practice and job-portal guidance. It does not promise a job or a salary.';
+export const SUPPORT = 'Placement assistance covers CV preparation, interview practice and job-portal guidance. It does not promise a job or a salary.';
 const CR_WHO = 'Learners are usually life-science, pharmacy, nursing, medical and allied-health graduates. Employers set their own requirements for each role, so a counsellor checks your degree before you enrol.';
 const PHARMA_WHO = 'B.Pharm, M.Pharm, D.Pharm, B.Sc and M.Sc graduates can apply, as can people already working in pharma. A counsellor confirms eligibility for the programme you choose.';
 
-const s = (heading: string, body: string | string[], bullets?: string[]) => ({ heading, body: [body].flat(), ...(bullets ? { bullets } : {}) });
+export const s = (heading: string, body: string | string[], bullets?: string[]) => ({ heading, body: [body].flat(), ...(bullets ? { bullets } : {}) });
 
 interface Draft {
   description: string;
@@ -27,8 +27,10 @@ interface Draft {
   sections: LandingPage['sections'];
   faqs: [string, string][];
   related: string[];
+  /** Day of the last change, when it is not the day the first guides were added. */
+  updated?: string;
 }
-const make = (categorySlug: string) => (keyword: string, d: Draft): LandingPage => {
+export const make = (categorySlug: string) => (keyword: string, d: Draft): LandingPage => {
   const local = / in Pune$/.test(keyword);
   return {
     path: keywordPath(keyword),
@@ -43,7 +45,7 @@ const make = (categorySlug: string) => (keyword: string, d: Draft): LandingPage 
     sections: d.sections,
     faqs: d.faqs.map(([q, a]) => ({ q, a })),
     related: d.related,
-    updatedAt: UPDATED,
+    updatedAt: d.updated ?? UPDATED,
   };
 };
 const hr = make('hr');

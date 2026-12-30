@@ -101,7 +101,6 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
           image: photo(p.image),
           feePaise,
           batches: openBatches.map((b) => ({ startDate: b.startDate, mode: b.mode })),
-          keywords: p.keywords,
         })}
       />
 
@@ -238,13 +237,6 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
 
           <section id="skills" aria-labelledby="sk-h">
             <h2 id="sk-h">{t.skillsHeading}</h2>
-            <div className="chips-wrap">
-              {p.keywords.slice(0, 10).map((k) => (
-                <span key={k} className="badge">
-                  {k}
-                </span>
-              ))}
-            </div>
             {p.highlights && p.highlights.length > 0 && (
               <>
                 <h3>{t.highlightsHeading ?? 'What students will practise'}</h3>

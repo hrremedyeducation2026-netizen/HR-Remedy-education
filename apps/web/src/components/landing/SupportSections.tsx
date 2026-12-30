@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ExtraContent } from '@hrri/shared';
 import { pageLinks } from '@/lib/page-links';
+import { SourceList } from './SourceList';
 
 /** The extra sections and guide links of a course or area page, shown after the page's own text. */
 export async function SupportSections({ page, area = false }: { page: ExtraContent; area?: boolean }) {
@@ -23,6 +24,7 @@ export async function SupportSections({ page, area = false }: { page: ExtraConte
       </>
     ),
   }));
+  if (page.sources?.length) blocks.push({ heading: 'Sources and further reading', content: <SourceList sources={page.sources} /> });
   if (guides.length)
     blocks.push({
       heading: 'Related guides',
