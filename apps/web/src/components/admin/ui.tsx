@@ -77,8 +77,9 @@ export function Badge({ value, label }: { value: string; label?: string }) {
 }
 
 export function Table({ caption, head, children, empty }: { caption: string; head: ReactNode; children: ReactNode; empty?: ReactNode }) {
+  // relative: hidden text in a cell would otherwise widen the whole page on a phone.
   return (
-    <div className="overflow-x-auto rounded-lg border border-line bg-white focus-visible:outline-2 focus-visible:outline-gold-700" tabIndex={0} role="region" aria-label={caption}>
+    <div className="relative overflow-x-auto rounded-lg border border-line bg-white focus-visible:outline-2 focus-visible:outline-gold-700" tabIndex={0} role="region" aria-label={caption}>
       <table className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-brand-50 text-xs text-brand-900">

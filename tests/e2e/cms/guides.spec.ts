@@ -57,9 +57,18 @@ test('a guide is drafted from its built-in text, published, and shows the built-
   await expect(editor.getByText('Draft created.')).toBeVisible();
   await expect(editor.getByRole('button', { name: 'Publish this version' })).toHaveCount(0);
   expect((await publicPage(path)).shown).not.toContain(marker);
+  const entry = new URL(editor.url()).pathname;
+  await editor.goto(`/admin/preview?id=${entry.split('/').pop()}`);
+  await expect(editor.getByText(marker)).toBeVisible();
+  await expect(editor.getByRole('heading', { level: 1, name: guide.seo.h1, exact: true })).toBeVisible();
+  await editor.setViewportSize({ width: 390, height: 844 });
+  for (const list of ['/admin/pages', '/admin/training']) {
+    await editor.goto(list);
+    expect(await editor.evaluate(() => document.documentElement.scrollWidth), list).toBe(390);
+  }
 
   const owner = await signedIn(browser, 'owner');
-  await owner.goto(new URL(editor.url()).pathname);
+  await owner.goto(entry);
   await publish(owner);
   await eventually(async () => {
     const live = await publicPage(path);
