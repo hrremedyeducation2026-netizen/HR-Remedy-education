@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { CATEGORIES, KEYWORD_PAGES, PILLAR_PAGES, publicPath, punePath } from '@hrri/content';
+import { CATEGORIES, KEYWORD_PAGES, PILLAR_PAGES, publicPath, punePath, withSupport } from '@hrri/content';
 import { SupportSections } from '@/components/landing/SupportSections';
 import { ProgrammeCard } from '@/components/programme/ProgrammeCard';
 import { EnquiryForm } from '@/components/proto/EnquiryForm';
@@ -54,7 +54,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const { category } = await params;
   const [data, catalogue, labels] = await Promise.all([getCategoryPage(category), getCatalogue(), getSharedCopy('shared-training')]);
   if (!data) return redirectOrNotFound(`/training/${category}`);
-  const { category: c, programmes } = data;
+  const { programmes } = data;
+  const c = withSupport(data.category, publicPath(`/training/${category}`));
   const t = fillDeep(labels.copy['category-page'], { category: c.name, categoryLower: c.name.toLowerCase(), categoryShort: c.shortName || c.name, count: programmes.length });
   const famId = CAT_SLUG_TO_FAMILY[c.slug] ?? 'hr';
   const protoCat = catById(famId);
@@ -205,7 +206,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         </section>
       )}
 
-      <SupportSections path={`/training/${c.slug}`} area />
+      <SupportSections page={c} area />
 
       {others.length > 0 && (
         <section className="section cat-related" aria-labelledby="r-h">

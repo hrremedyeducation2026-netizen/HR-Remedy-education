@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import { SUPPORT_CONTENT, getLandingPage, publicPath } from '@hrri/content';
+import type { ExtraContent } from '@hrri/shared';
+import { pageLinks } from '@/lib/page-links';
 
-/** The support text (packages/content/src/support-sections.ts) of a course or area page, shown after the page's own text. */
-export function SupportSections({ path, area = false }: { path: string; area?: boolean }) {
-  const x = SUPPORT_CONTENT[publicPath(path)];
-  const guides = (x?.related ?? []).map((r) => getLandingPage(r)).filter((r) => r !== undefined);
-  const blocks = (x?.sections ?? []).map((s) => ({
+/** The extra sections and guide links of a course or area page, shown after the page's own text. */
+export async function SupportSections({ page, area = false }: { page: ExtraContent; area?: boolean }) {
+  const guides = await pageLinks(page.related);
+  const blocks = (page.sections ?? []).map((s) => ({
     heading: s.heading,
     content: (
       <>
@@ -31,13 +31,17 @@ export function SupportSections({ path, area = false }: { path: string; area?: b
           <h2>Related guides</h2>
           {guides.map((g) => (
             <p key={g.path}>
-              <Link href={g.path}>{g.seo.h1}</Link>
+              <Link href={g.path}>{g.title}</Link>
             </p>
           ))}
         </>
       ),
     });
-  const sections = blocks.map((b) => <section key={b.heading}>{b.content}</section>);
+  const sections = blocks.map((b) => (
+    <section key={b.heading} data-cms="more">
+      {b.content}
+    </section>
+  ));
   if (!area || !sections.length) return sections;
   return (
     <div className="section">

@@ -39,9 +39,12 @@ describe('CMS content on exact-keyword pages', () => {
 
   it('shows the draft in a staff preview, with the exact title and H1', async () => {
     cms.preview = true;
-    cms.rows = [row('2026-12-22')];
+    cms.rows = [{ ...row('2026-12-22'), draft: true }];
     const p = (await getLanding('/hr-courses'))!;
     expect([p.hero.lead, p.seo.title]).toEqual(['Staff copy', 'HR Courses']);
+    // An unedited import shows what visitors see, in a preview too.
+    cms.rows = [row('2026-12-22')];
+    expect(await getLanding('/hr-courses')).toEqual(repo);
   });
 
   it('serves a row saved at an old address from the current one, with its staff copy and the exact title and H1', async () => {

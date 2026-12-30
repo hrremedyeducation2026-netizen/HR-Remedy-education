@@ -35,7 +35,15 @@ export interface Career {
   work: string;
 }
 
-export interface TrainingCategory {
+/** Text after a page's own content: extra sections and links to related pages. */
+export interface ExtraContent {
+  sections?: { heading: string; body: string[]; bullets?: string[] }[];
+  related?: string[];
+  /** The CMS record holds the page's support text itself, so nothing is added to it when the page is shown. */
+  supportInCms?: boolean;
+}
+
+export interface TrainingCategory extends ExtraContent {
   slug: string;
   code: string;
   name: string;
@@ -64,7 +72,7 @@ export interface SeoFields {
   noindex?: boolean;
 }
 
-export interface Programme {
+export interface Programme extends ExtraContent {
   slug: string;
   code: string;
   categorySlug: string;
@@ -107,7 +115,7 @@ export interface Programme {
   seo: SeoFields;
 }
 
-export interface LandingPage {
+export interface LandingPage extends ExtraContent {
   path: string;
   type: SeoPageType;
   intent: SearchIntent;

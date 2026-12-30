@@ -190,7 +190,18 @@ const KEYWORD_LANDINGS = new Map([...PILLAR_PAGES, ...KEYWORD_PAGES].map((p) => 
 const KEYWORD_IMPORT_DAY = '2026-12-22';
 
 /** CMS rows of the two Pune pages that got a new repository page on 2026-12-23: the old rows are no longer shown. */
-const RETIRED_ROWS = new Set(['/training/hr/pune', '/training/clinical-research/pune']);
+export const RETIRED_ROWS = new Set(['/training/hr/pune', '/training/clinical-research/pune']);
+
+/** The repository page that a landing page row stands for, while the row still is the unedited import. */
+export const unedited = (path: string, publishedDay: string, draft = false) => (!draft && publishedDay <= KEYWORD_IMPORT_DAY ? KEYWORD_LANDINGS.get(path) : undefined);
+
+/**
+ * Pages with built-in text: the website shows it until staff publish a CMS record for the page, and again when that record is
+ * unpublished, so a deploy or an unpublished record never makes the address a 404.
+ * The other Pune and classroom pages were always CMS pages: one that staff unpublished stays unpublished.
+ */
+const HAS_BUILT_IN = new Set([...KEYWORD_LANDINGS.keys(), ...[...RETIRED_ROWS].map(publicPath)]);
+export const BUILT_IN_PAGES = published(LANDING_PAGES).filter((p) => HAS_BUILT_IN.has(p.path) && !cataloguePath(p.path));
 
 /**
  * CMS landing pages. A row keeps the address it was saved with; the page is served at its current address (publicPath).
@@ -198,22 +209,19 @@ const RETIRED_ROWS = new Set(['/training/hr/pune', '/training/clinical-research/
  * The rest of a keyword page is the repository copy until staff publish an edit (or preview a draft); then the CMS copy is shown.
  */
 const cmsLandings = async (): Promise<LandingPage[]> => {
-  const [rows, preview, { programmes }] = await Promise.all([cmsOrThrow(cmsLandingPages()), isDraftPreview(), getCatalogue()]);
+  const [rows, { programmes }] = await Promise.all([cmsOrThrow(cmsLandingPages()), getCatalogue()]);
   const pages = rows
     .filter((p) => !RETIRED_ROWS.has(p.path))
-    .map((p) => {
+    .map(({ draft, ...p }) => {
       const path = publicPath(p.path);
+      const same = unedited(path, p.updatedAt, draft);
+      if (same) return same;
       const repo = KEYWORD_LANDINGS.get(path);
-      if (repo && !preview && p.updatedAt <= KEYWORD_IMPORT_DAY) return repo;
-      // shortcut: support text always follows the CMS text, so staff cannot remove it in the CMS; store it in the row if they need to.
-      return landingSchedule(withSupport({ ...p, path, seo: repo ? { ...p.seo, title: repo.seo.title, h1: repo.seo.h1 } : exactSeo(path, p.seo), related: p.related?.map(publicPath) }));
+      return landingSchedule(withSupport({ ...p, path, seo: repo ? { ...p.seo, title: repo.seo.title, h1: repo.seo.h1 } : exactSeo(path, p.seo), related: p.related?.map(publicPath) }, path));
     });
-  // A keyword page that is not in the CMS yet is served from the repository, so a deploy never 404s.
-  // The other Pune and classroom pages were always CMS pages: one that staff unpublished stays unpublished.
   const have = new Set(pages.map((p) => p.path));
-  const own = new Set([...KEYWORD_LANDINGS.keys(), ...[...RETIRED_ROWS].map(publicPath)]);
   // The number of HR programmes in the text is counted from the programmes that are published now.
-  return withLiveHrProgrammes([...pages, ...published(LANDING_PAGES).filter((p) => own.has(p.path) && !have.has(p.path) && !cataloguePath(p.path))], programmes);
+  return withLiveHrProgrammes([...pages, ...BUILT_IN_PAGES.filter((p) => !have.has(p.path))], programmes);
 };
 
 export async function getLanding(path: string): Promise<LandingPage | null> {

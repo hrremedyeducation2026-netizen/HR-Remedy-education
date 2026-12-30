@@ -1,18 +1,19 @@
-import type { LandingPage } from '@hrri/shared';
+import type { ExtraContent, Faq, LandingPage } from '@hrri/shared';
 
 /**
  * Extra answers for existing pages: questions that belong on a page we already have and that its copy did not answer yet.
  * Keyed by public address.
  *
  * Landing pages in this repository get them in landing.ts. Course pages, area pages and landing pages whose text lives in
- * the CMS get them at render time, after the CMS text, so staff edits are never replaced. Facts come only from the
+ * the CMS get them at render time, after the CMS text, until staff save the page: the record then holds this text too
+ * (supportInCms) and is shown exactly as saved. Facts come only from the
  * published programme records, and a worked example uses invented sample data. Clinical research, pharma and payroll pages
  * describe the programme only, without worked examples.
  */
 export interface SupportContent {
   sections?: LandingPage['sections'];
   faqs?: LandingPage['faqs'];
-  /** More related pages (landing pages only). */
+  /** More related pages. */
   related?: string[];
 }
 
@@ -514,16 +515,19 @@ export const SUPPORT_UPDATED = '2026-12-29';
 /** Text that a page already has (a CMS row saved with it, for example) is not added a second time. */
 const added = <T>(own: T[], extra: T[] = [], key: (x: T) => unknown) => [...own, ...extra.filter((x) => !own.some((o) => key(o) === key(x)))];
 
-export const withSupportFaqs = (path: string, faqs: LandingPage['faqs']) => added(faqs, SUPPORT_CONTENT[path]?.faqs, (f) => f.q);
+type Supported = ExtraContent & { faqs: Faq[] };
 
-/** A landing page with its support text after its own text. */
-export function withSupport(page: LandingPage): LandingPage {
-  const x = SUPPORT_CONTENT[page.path];
-  if (!x) return page;
+/** A page with its support text after its own text. A CMS record that already holds this text is left as staff saved it. */
+export function withSupport<T extends Supported>(page: T, path: string): T {
+  const x = SUPPORT_CONTENT[path];
+  if (!x || page.supportInCms) return page;
   return {
     ...page,
-    sections: added(page.sections, x.sections, (y) => y.heading),
-    faqs: withSupportFaqs(page.path, page.faqs),
+    sections: added(page.sections ?? [], x.sections, (y) => y.heading),
+    faqs: added(page.faqs ?? [], x.faqs, (f) => f.q),
     ...(x.related ? { related: added(page.related ?? [], x.related, (y) => y) } : {}),
   };
 }
+
+/** The same page for the CMS editor: saving it stores the support text in the record. */
+export const editableSupport = <T extends Supported>(page: T, path: string): T => (SUPPORT_CONTENT[path] ? { ...withSupport(page, path), supportInCms: true } : page);

@@ -7,6 +7,7 @@ import { redirect } from 'next/navigation';
 import { STATIC_ROUTES } from '@/lib/cms/visual/editor-data';
 import { isContentKind, publishBlockers, validateDocument, type ContentKind } from '@/lib/cms/kinds';
 import { dbMessage, staffFor, type Staff } from '../auth';
+import { pageBlockers, type EntryRow } from '../editable';
 
 type StaffDb = Staff['db'];
 
@@ -78,12 +79,14 @@ async function thumbnailClash(db: StaffDb, id: string, src: string): Promise<str
 
 /** Shared by the editor and the media managers: version check, pre-publish checks, publish, cache refresh. */
 async function publishEntry(db: StaffDb, id: string, version: number, note?: string): Promise<EditorState> {
-  const { data: row } = await db.from('content_entries').select('kind, path, content_drafts(data, version)').eq('id', id).single();
+  const { data: row } = await db.from('content_entries').select('kind, path, status, published, published_at, content_drafts(data, version)').eq('id', id).single();
   const draft = (row as any)?.content_drafts;
   const d = (Array.isArray(draft) ? draft[0] : draft) as { data: Record<string, unknown>; version: number } | undefined;
   if (!row || !d) return { message: 'This item no longer exists.' };
   if (d.version !== version) return { message: 'This item changed after you opened it. Reload before publishing.', version };
-  const blockers = publishBlockers(row.kind as ContentKind, d.data, hasApprovedHeading(row.path));
+  // A draft that was never published has no path yet: a landing page's address is in its text.
+  const address = row.path ?? (row.kind === 'landing_page' ? String(d.data.path ?? '') : null);
+  const blockers = [...publishBlockers(row.kind as ContentKind, d.data, hasApprovedHeading(address)), ...(await pageBlockers(row as EntryRow, d.data))];
   const thumb = (d.data.thumbnail as { src?: string } | null | undefined)?.src;
   if (row.kind === 'programme' && thumb) {
     const other = await thumbnailClash(db, id, thumb);

@@ -22,7 +22,8 @@ const entries = JSON.parse(readFileSync(seedFile, 'utf8')).map((e) => ({
   ...e,
   content_drafts: { data: e.published, version: 1, updated_at: now(), updated_by: null },
 }));
-const tables = { content_entries: entries, content_revisions: [], media_assets: [], redirects: [] };
+// Version 1 is the imported text, as the importer records it.
+const tables = { content_entries: entries, content_revisions: entries.map((e) => ({ id: randomUUID(), entry_id: e.id, version: 1, action: 'import', note: null, created_at: now(), data: structuredClone(e.published) })), media_assets: [], redirects: [] };
 const USERS = { 'owner@example.test': ['owner'], 'editor@example.test': ['editor'] };
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 const token = (email) => {
@@ -87,6 +88,11 @@ const RPC = {
     Object.assign(e, { published: structuredClone(e.content_drafts.data), published_version: p_expected_version, status: 'published', published_at: now() });
     revise(e, 'publish', p_note);
     return { path: e.path, oldPath: e.path };
+  },
+  cms_set_status({ p_entry_id, p_status }) {
+    const e = find(p_entry_id);
+    e.status = p_status;
+    return { path: e.path };
   },
   cms_rollback_entry({ p_entry_id, p_revision_id }) {
     const e = find(p_entry_id);

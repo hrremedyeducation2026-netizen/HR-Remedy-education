@@ -344,7 +344,7 @@ export const LANDING_PAGES: LandingPage[] = [
 // Keyword pillar pages (hr-practical-training, clinical-research-course, ...).
 LANDING_PAGES.push(...PILLAR_PAGES, ...KEYWORD_PAGES);
 // In place: the site also reads PILLAR_PAGES and KEYWORD_PAGES directly, and they hold the same objects.
-for (const p of LANDING_PAGES) Object.assign(p, withSupport(p));
+for (const p of LANDING_PAGES) Object.assign(p, withSupport(p, p.path));
 
 export const PUBLISHED_LANDING_PAGES = LANDING_PAGES.filter((p) => p.status === 'published');
 export const getLandingPage = (path: string) => LANDING_PAGES.find((p) => p.path === path);

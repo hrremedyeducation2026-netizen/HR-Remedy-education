@@ -58,6 +58,10 @@ const moduleOutline = z.object({
   tools: lines(40, 200).optional(),
 });
 const base = { slug: slugSchema, sortOrder, featured: z.boolean().default(false) };
+const sections = z.array(z.object({ heading: req(160, 'Heading'), body: lines(12, 2000), bullets: lines(30).optional() })).max(20);
+const related = z.array(z.string().trim().regex(/^\/[a-z0-9/-]*$/, 'Use site paths such as /hr-courses.')).max(12);
+/** Extra sections and links after a page's own text. supportInCms: the record holds the page's support text itself (packages/content support-sections.ts). */
+const extra = { sections: sections.optional(), related: related.optional(), supportInCms: z.boolean().optional() };
 
 // Catalogue documents keep any additional imported fields (loose), but every known field is typed.
 export const categorySchema = z.looseObject({
@@ -74,6 +78,7 @@ export const categorySchema = z.looseObject({
   image: imageRef.default(''),
   accent: plain(30).default(''),
   officialUrl: hrefSchema.nullable().optional(),
+  ...extra,
   seo: seoSchema,
 });
 
@@ -116,6 +121,7 @@ export const programmeSchema = z.looseObject({
   ctaHref: hrefSchema.optional().default(''),
   // Optional programme video (visual CMS). Loads from YouTube only when a visitor presses play.
   video: z.object({ youtubeId: z.union([youtubeId, z.literal('')]).default(''), title: plain(160).default(''), transcriptUrl: z.union([z.literal(''), z.string().regex(/^https:\/\/[^\s<>"']+$/)]).default('') }).nullable().optional(),
+  ...extra,
   seo: seoSchema,
 });
 
@@ -128,9 +134,9 @@ export const landingPageSchema = z.looseObject({
   programmeSlugs: lines(30, 120),
   categorySlug: plain(120).optional(),
   hero: z.object({ eyebrow: plain(120).default(''), lead: plain(800).default('') }),
-  sections: z.array(z.object({ heading: req(160, 'Heading'), body: lines(12, 2000), bullets: lines(30).optional() })).max(20).default([]),
+  ...extra,
+  sections: sections.default([]),
   faqs: z.array(faq).max(20).default([]),
-  related: z.array(z.string().trim().regex(/^\/[a-z0-9/-]*$/, 'Use site paths such as /hr-courses.')).max(12).optional(),
   seo: seoSchema,
 });
 
@@ -320,6 +326,11 @@ const BASE_FIELDS: FieldDef[] = [
 const JSON_HINT = 'Structured list. Edit carefully; the server checks the format before saving.';
 // Friendly list inputs (same as the visual editor) for the structured lists of programmes and categories.
 const FAQ_FIELD: FieldDef = { name: 'faqs', label: 'Questions', type: 'visual', spec: itemsSpec('faqs', 'Frequently asked questions', 'question', [textSpec('q', 'Question', '', 300, { required: true }), areaSpec('a', 'Answer', '', 2000, { required: true })], [], 30) };
+const SECTIONS_FIELD: FieldDef = { name: 'sections', label: 'Sections', type: 'visual', spec: itemsSpec('sections', 'Sections', 'section', [textSpec('heading', 'Section heading', '', 160, { required: true }), linesSpec('body', 'Paragraphs (one per line)', [], 12), linesSpec('bullets', 'Bullet points (one per line)', [], 30)], [], 20, { hint: 'Each section has a heading, paragraphs and optional bullet points, in the website’s own style. Reorder with the arrows.' }) };
+const MORE_FIELDS: FieldDef[] = [
+  { ...SECTIONS_FIELD, label: 'More sections', spec: { ...SECTIONS_FIELD.spec!, label: 'More sections (after the page’s own text)' } },
+  { name: 'related', label: 'Related guides (internal links, one site path per line)', type: 'lines', hint: 'Shown as links under “Related guides”, for example /hr-courses. Up to 12.' },
+];
 const CAREERS_FIELD: FieldDef = { name: 'careers', label: 'Career opportunities', type: 'visual', spec: itemsSpec('careers', 'Career opportunities', 'role', [textSpec('role', 'Role', '', 120, { required: true }), areaSpec('work', 'What the work involves', '', 600)], [], 30) };
 const MODULES_FIELD: FieldDef = {
   name: 'modules',
@@ -349,7 +360,7 @@ export const KIND_META: Record<ContentKind, { label: string; singular: string; g
     singular: 'category',
     group: 'Training',
     titleField: 'name',
-    fields: [{ name: 'name', label: 'Name', type: 'text' }, { name: 'shortName', label: 'Short name', type: 'text' }, { name: 'code', label: 'Code', type: 'text' }, ...BASE_FIELDS, { name: 'intro', label: 'Introduction', type: 'textarea', wide: true }, { name: 'description', label: 'Description', type: 'textarea', wide: true }, { name: 'eligibility', label: 'Eligibility', type: 'textarea' }, { name: 'methods', label: 'Training methods', type: 'lines' }, { name: 'image', label: 'Image', type: 'image' }, CAREERS_FIELD, FAQ_FIELD, ...SEO_FIELDS],
+    fields: [{ name: 'name', label: 'Name', type: 'text' }, { name: 'shortName', label: 'Short name', type: 'text' }, { name: 'code', label: 'Code', type: 'text' }, ...BASE_FIELDS, { name: 'intro', label: 'Introduction', type: 'textarea', wide: true }, { name: 'description', label: 'Description', type: 'textarea', wide: true }, { name: 'eligibility', label: 'Eligibility', type: 'textarea' }, { name: 'methods', label: 'Training methods', type: 'lines' }, { name: 'image', label: 'Image', type: 'image' }, CAREERS_FIELD, FAQ_FIELD, ...MORE_FIELDS, ...SEO_FIELDS],
   },
   programme: {
     label: 'Programmes',
@@ -384,6 +395,7 @@ export const KIND_META: Record<ContentKind, { label: string; singular: string; g
       MODULES_FIELD,
       CAREERS_FIELD,
       FAQ_FIELD,
+      ...MORE_FIELDS,
       { name: 'fee', label: 'Verified fee { amountInr, note }', type: 'json', hint: 'Only a fee confirmed by management. Use null to show “Request fee details”.' },
       ...SEO_FIELDS,
     ],
@@ -398,7 +410,7 @@ export const KIND_META: Record<ContentKind, { label: string; singular: string; g
       ...BASE_FIELDS,
       { name: 'hero.eyebrow', label: 'Small label above the heading', type: 'text' },
       { name: 'hero.lead', label: 'Introduction paragraph', type: 'textarea', wide: true },
-      { name: 'sections', label: 'Sections', type: 'visual', spec: itemsSpec('sections', 'Sections', 'section', [textSpec('heading', 'Section heading', '', 160, { required: true }), linesSpec('body', 'Paragraphs (one per line)', [], 12), linesSpec('bullets', 'Bullet points (one per line)', [], 30)], [], 20, { hint: 'Each section has a heading, paragraphs and optional bullet points, in the website’s own style. Reorder with the arrows.' }) },
+      SECTIONS_FIELD,
       { name: 'faqs', label: 'Questions', type: 'visual', spec: itemsSpec('faqs', 'Frequently asked questions', 'question', [textSpec('q', 'Question', '', 300, { required: true }), areaSpec('a', 'Answer', '', 2000, { required: true })], [], 20) },
       { name: 'programmeSlugs', label: 'Programmes to list (slugs, one per line)', type: 'lines' },
       { name: 'related', label: 'Related pages (internal links, one site path per line)', type: 'lines', hint: 'Shown as a "related pages" block, for example /hr-courses or /training/hr/pune. Up to 12.' },

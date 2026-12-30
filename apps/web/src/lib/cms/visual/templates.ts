@@ -464,6 +464,9 @@ trainingIndex.group = 'training';
 /** Search values kept inside a structured record. */
 const entitySeo: SectionSpec = { id: 'seo', label: 'Search appearance (SEO)', kind: 'SEO', component: 'lib/seo.ts', selector: 'h1', control: 'editable', fields: [text('seo.title', 'Page title', '', SEO_TITLE_MAX, { required: true, hint: 'Shown in search results and browser tabs.' }), area('seo.description', 'Description', '', SEO_DESCRIPTION_MAX, { required: true, hint: 'One or two sentences for search results.' })] };
 
+/** Extra text and links of a course or area page. */
+const moreSection: SectionSpec = { id: 'more', label: 'More sections and related guides', kind: 'Text', component: 'components/landing/SupportSections.tsx', selector: '[data-cms="more"]', control: 'editable', fields: [items('sections', 'Sections', 'section', [text('heading', 'Section heading', '', 160, { required: true }), lines('body', 'Paragraphs', [], 12), { ...lines('bullets', 'Bullet points (optional)', [], 30), optional: true }], [], 20), lines('related', 'Related guides (one site path per line)', [], 12, { hint: 'For example /hr-courses. Shown as links under “Related guides”.' })] };
+
 const P = 'app/(site)/training/[category]/[slug]/page.tsx';
 const programme: TemplateSpec = {
   id: 'programme',
@@ -493,6 +496,7 @@ const programme: TemplateSpec = {
     reused('experts', 'Expert trainers', 'People', P, '#experts', 't:shared-expertise', 'Module names come from the training area, the heading from Programme and category page wording.'),
     { id: 'careers', label: 'Career information', kind: 'Cards', component: P, selector: '#careers', control: 'editable', fields: [items('careers', 'Roles', 'role', [text('role', 'Role', '', 120, { required: true }), area('work', 'What the work involves', '', 600)], [], 30)] },
     { ...reused('batches', 'Batches and fees', 'Pricing', P, '#batches', 't:shared-training', 'The wording is shared by all programmes. Verified fees are edited in the Training editor; payment logic is application-controlled.'), control: 'partial' },
+    moreSection,
     { id: 'faq', label: 'Questions', kind: 'FAQ', component: P, selector: '#faq', control: 'editable', fields: [items('faqs', 'Questions', 'question', [text('q', 'Question', '', 300, { required: true }), area('a', 'Answer', '', 2000, { required: true })], [], 30)] },
     { ...reused('enquire', 'Enquiry form', 'Form', 'components/proto/EnquiryForm.tsx', '#enquire', 't:shared-training', 'The heading and text are shared by all programmes. Form fields, consent and delivery are application-controlled.'), control: 'partial' },
     { id: 'related', label: 'You may also consider', kind: 'Cards', component: P, selector: 'section.band-paper:last-of-type', control: 'editable', optional: true, fields: [lines('relatedSlugs', 'Related programme slugs', [], 12, { hint: 'Programme slugs, one per line.' })] },
@@ -515,6 +519,7 @@ const category: TemplateSpec = {
     { id: 'careers', label: 'Where this can lead', kind: 'Cards', component: 'app/(site)/training/[category]/page.tsx', selector: '#careers', control: 'editable', fields: [items('careers', 'Roles', 'role', [text('role', 'Role', '', 120, { required: true }), area('work', 'What the work involves', '', 600)], [], 30)] },
     { id: 'methods', label: 'Training methods', kind: 'List', component: 'app/(site)/training/[category]/page.tsx', selector: '#methods', control: 'editable', fields: [lines('methods', 'Methods', [], 20)] },
     { id: 'faq', label: 'Questions', kind: 'FAQ', component: 'app/(site)/training/[category]/page.tsx', selector: '#faq, section:has(details)', control: 'editable', fields: [items('faqs', 'Questions', 'question', [text('q', 'Question', '', 300, { required: true }), area('a', 'Answer', '', 2000, { required: true })], [], 30)] },
+    moreSection,
     entitySeo,
   ]),
 };

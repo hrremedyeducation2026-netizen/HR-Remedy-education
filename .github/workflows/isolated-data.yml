@@ -62,8 +62,8 @@ jobs:
           node ../../node_modules/next/dist/bin/next start -p 3100 > ../../web.log 2>&1 &
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3100/robots.txt && exit 0; sleep 1; done
           exit 1
-      - name: Visual CMS, brochure import and curriculum in the browser
-        run: npx playwright test cms/visual-cms cms/brochure-flow cms/curriculum-db --project=desktop
+      - name: Visual CMS, brochure import, curriculum and guides in the browser
+        run: npx playwright test cms/visual-cms cms/brochure-flow cms/curriculum-db cms/guides --project=desktop
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
