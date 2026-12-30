@@ -6,7 +6,7 @@ import { PaperAccent } from '@/components/paper/PaperAccent';
 import { useMemo, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import type { TrainingCategory } from '@hrri/shared';
-import type { ProgrammeView } from '@/lib/data';
+import type { ExplorerProgramme } from '@/lib/programme-props';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { catById } from '@/lib/proto/site';
 import { CourseCard } from '@/components/proto/CourseCard';
@@ -28,8 +28,8 @@ export function ProgrammeExplorerProto({
   copy,
 }: {
   copy: ExplorerCopy;
-  categories: TrainingCategory[];
-  programmes: ProgrammeView[];
+  categories: Pick<TrainingCategory, 'slug' | 'name' | 'shortName'>[];
+  programmes: ExplorerProgramme[];
 }) {
   const [tab, setTab] = useState('all');
   const [q, setQ] = useState('');

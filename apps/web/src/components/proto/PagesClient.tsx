@@ -17,7 +17,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import type { ProgrammeView } from '@/lib/data';
+import type { ProgrammeChoice } from '@/lib/programme-props';
 import { useContact, useSharedCopy, useSiteContent } from '@/components/cms/SiteContent';
 import { useCompanies } from '@/components/cms/useCompanies';
 import { useFamily } from '@/components/cms/useFamily';
@@ -214,7 +214,7 @@ export function PlacementsClient({
   shown: string[];
   claims?: ClaimOverride[] | null;
   initialArea?: string;
-  programmes: ProgrammeView[];
+  programmes: ProgrammeChoice[];
   categories: { slug: string; name: string }[];
 }) {
   const hero = c.hero as HeroCopy;
@@ -1141,7 +1141,7 @@ export function ContactClient({
 }: {
   copy: PageFields;
   social?: SocialAccount[];
-  programmes: ProgrammeView[];
+  programmes: ProgrammeChoice[];
   categories: { slug: string; name: string }[];
 }) {
   const hero = c.hero as HeroCopy;

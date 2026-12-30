@@ -2,6 +2,7 @@ import { BRAND } from '@hrri/shared';
 import { ContactClient } from '@/components/proto/PagesClient';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getCatalogue } from '@/lib/data';
+import { enquiryChoices } from '@/lib/programme-props';
 import { localBusinessJsonLd } from '@/lib/seo';
 import { getContact } from '@/lib/cms/site-content';
 import { pageMetadata } from '@/lib/cms/visual/metadata';
@@ -17,12 +18,12 @@ export const generateMetadata = async () => {
 };
 
 export default async function ContactPage() {
-  const [{ programmes, categories }, L, footer, contact] = await Promise.all([getCatalogue(), getPageCopy('contact'), getSharedCopy('shared-footer'), getContact()]);
+  const [catalogue, L, footer, contact] = await Promise.all([getCatalogue(), getPageCopy('contact'), getSharedCopy('shared-footer'), getContact()]);
   const social = safeSocial((footer.copy.social?.accounts as unknown) ?? SOCIAL_DEFAULTS);
   return (
     <>
       <JsonLd data={localBusinessJsonLd(contact)} />
-      <ContactClient programmes={programmes} categories={categories} copy={L.copy} social={social} />
+      <ContactClient {...enquiryChoices(catalogue)} copy={L.copy} social={social} />
       <CmsExtraBlocks blocks={L.blocks} />
     </>
   );

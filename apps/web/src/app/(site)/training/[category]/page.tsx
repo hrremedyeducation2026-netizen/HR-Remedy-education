@@ -9,6 +9,7 @@ import { Accordion, Photo } from '@/components/proto/ui';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { PaperAccent, type PaperVariant } from '@/components/paper/PaperAccent';
 import { getCatalogue, getCategoryPage } from '@/lib/data';
+import { enquiryChoices } from '@/lib/programme-props';
 import { CAT_SLUG_TO_FAMILY } from '@/lib/proto/routes';
 import { catById } from '@/lib/proto/site';
 import { logoByName } from '@/lib/proto/tool-logos';
@@ -254,7 +255,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             <p className="lede">{t.enquireText}</p>
           </div>
           <div className="card card-pad">
-            <EnquiryForm compact source={`Category page – ${c.name}`} programmes={catalogue.programmes} categories={catalogue.categories} />
+            <EnquiryForm compact source={`Category page – ${c.name}`} {...enquiryChoices(catalogue)} />
           </div>
         </div>
       </section>

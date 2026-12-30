@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Check, Mail, Wand2 } from 'lucide-react';
 import { IS_DEMO_MODE } from '@/config/app';
-import type { ProgrammeView } from '@/lib/data';
+import type { ProgrammeChoice } from '@/lib/programme-props';
 import { CALLBACK_FROM_LABEL, createLeadSubmitter } from '@/lib/leads/client';
 import { useContact } from '@/components/cms/SiteContent';
 import { protoActions, type EnquiryRecord } from '@/lib/proto/store';
@@ -78,7 +78,7 @@ export function EnquiryForm({
   courseId?: string;
   source?: string;
   compact?: boolean;
-  programmes?: ProgrammeView[];
+  programmes?: ProgrammeChoice[];
   categories?: { slug: string; name: string }[];
   onDone?: (e: EnquiryRecord) => void;
 }) {

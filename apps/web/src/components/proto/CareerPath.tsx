@@ -4,7 +4,7 @@ import { publicPath } from '@hrri/content/paths';
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Bookmark, Columns3, Download, MessageCircle, RotateCcw, SkipForward } from 'lucide-react';
-import type { ProgrammeView } from '@/lib/data';
+import type { ExplorerProgramme } from '@/lib/programme-props';
 import { CP_QUESTIONS, scoreCareer, type CpResult } from '@/lib/proto/career';
 import { downloadText } from '@/lib/proto/download';
 import { SPECIALISATIONS } from '@/lib/proto/placements';
@@ -22,7 +22,7 @@ export function CareerPath({
 }: {
   headingLevel?: 2 | 3;
   intro?: boolean;
-  programmes?: ProgrammeView[];
+  programmes?: ExplorerProgramme[];
   initialGoal?: string | null;
 }) {
   const uid = useId().replace(/:/g, '');
@@ -201,7 +201,7 @@ function CareerResult({
   onRestart: () => void;
   status: string;
   setStatus: (s: string) => void;
-  programmes: ProgrammeView[];
+  programmes: ExplorerProgramme[];
 }) {
   const H3 = (H === 'h2' ? 'h3' : 'h4') as 'h3' | 'h4';
   const [best, ...alts] = r.scores;

@@ -20,6 +20,7 @@ import { getSiteContent } from '@/lib/cms/site-content';
 import { fillDeep, getPageCopy, getSharedCopy } from '@/lib/cms/visual/server';
 import { BATCH_SCHEDULE } from '@/lib/batch-schedule';
 import { getCatalogue, getLandingPages, getProgrammePage } from '@/lib/data';
+import { enquiryChoices } from '@/lib/programme-props';
 import { EXPERTISE } from '@/lib/proto/expertise';
 import { familyDefaults } from '@/lib/proto/family-copy';
 import { STAGE_EXAMPLES } from '@/lib/proto/methodology';
@@ -406,8 +407,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
               courseId={p.code}
               source={`Programme sidebar – ${p.title}`}
               compact
-              programmes={catalogue.programmes}
-              categories={catalogue.categories}
+              {...enquiryChoices(catalogue)}
             />
           </div>
         </aside>
