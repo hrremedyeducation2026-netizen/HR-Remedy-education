@@ -143,7 +143,7 @@ export const CATEGORIES: TrainingCategory[] = [
     seo: {
       title: 'Pharmaceutical Training',
       description:
-        'Practical pharmaceutical training in Pune and online: pharma sales and marketing, brand management, QC and QA, and production. For B.Pharm and science graduates.',
+        'Practical pharmaceutical training in Pune and online: pharma sales, marketing, brand management, QC, QA and production, for B.Pharm and science graduates.',
       h1: 'Pharmaceutical Training',
       primaryKeyword: 'pharmaceutical training',
       secondaryKeywords: ['pharma courses', 'pharmaceutical courses after b pharm', 'pharma industry training'],
