@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Check, Mail, Wand2 } from 'lucide-react';
 import { IS_DEMO_MODE } from '@/config/app';
+import { useHydrated } from '@/hooks/useHydrated';
 import type { ProgrammeChoice } from '@/lib/programme-props';
 import { CALLBACK_FROM_LABEL, createLeadSubmitter } from '@/lib/leads/client';
 import { useContact } from '@/components/cms/SiteContent';
@@ -92,11 +93,18 @@ export function EnquiryForm({
   const [honeypot, setHoneypot] = useState('');
   const submitter = useRef<ReturnType<typeof createLeadSubmitter> | null>(null);
   const uid = useId();
+  const ready = useHydrated();
   const live = !IS_DEMO_MODE;
   // Start the clock when the form appears: the server refuses implausibly fast (automated) submissions.
   useEffect(() => {
     if (live) submitter.current ??= createLeadSubmitter();
   }, [live]);
+
+  // Keep what the visitor typed or cleared before React took over: the fields are controlled, so the next render would empty them.
+  useEffect(() => {
+    const typed = Object.fromEntries([...new FormData(formRef.current!)].filter(([k]) => k in empty()));
+    setF((x) => ({ ...x, ...typed, consent: 'consent' in typed }));
+  }, []);
 
   const up = (k: keyof F) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const v = e.target.type === 'checkbox' ? (e.target as HTMLInputElement).checked : e.target.value;
@@ -375,7 +383,8 @@ export function EnquiryForm({
           {formError}
         </p>
       ) : null}
-      <button className="btn btn-lg" type="submit" aria-disabled={busy || undefined}>
+      {/* Until React runs, a submit would reload the page with these fields in the address, so the button is not a submit button yet. */}
+      <button className="btn btn-lg" type={ready ? 'submit' : 'button'} aria-disabled={busy || undefined}>
         {busy ? (
           <>
             <span className="spin" aria-hidden />

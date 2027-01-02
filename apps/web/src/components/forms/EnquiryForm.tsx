@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { BRAND, CALLBACK_TIMES, enquirySchema, type EnquiryType } from '@hrri/shared';
 import { IS_DEMO_MODE } from '@/config/app';
 import { track } from '@/lib/analytics';
+import { useHydrated } from '@/hooks/useHydrated';
 import { getAttribution } from '@/lib/attribution';
 import { ApiError, newIdempotencyKey } from '@/lib/client';
 import { ContactPhone } from '@/components/cms/SiteContent';
@@ -35,6 +36,7 @@ const CALLBACK_LABELS: Record<(typeof CALLBACK_TIMES)[number], string> = { anyti
  */
 export function EnquiryForm({ type = 'enquiry', programme, programmeId, programmeOptions, ctaLocation, submitLabel, compact = false, showMessage = true, dark = false }: Props) {
   const uid = useId();
+  const ready = useHydrated();
   const [errors, setErrors] = useState<Partial<Record<Fields, string>>>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const [serverMessage, setServerMessage] = useState('');
@@ -297,7 +299,8 @@ export function EnquiryForm({ type = 'enquiry', programme, programmeId, programm
         {errors.consent && <FieldError id={errId('consent')} msg={errors.consent} cls={errorText} />}
       </div>
 
-      <button type="submit" className={buttonClass(dark ? 'gold' : 'primary', 'lg', 'w-full sm:w-auto')}>
+      {/* Until React runs, a submit would reload the page with these fields in the address, so the button is not a submit button yet. */}
+      <button type={ready ? 'submit' : 'button'} className={buttonClass(dark ? 'gold' : 'primary', 'lg', 'w-full sm:w-auto')}>
         {status === 'sending' ? 'Sending…' : (submitLabel ?? 'Send enquiry')}
       </button>
 

@@ -56,7 +56,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   if (!data) return redirectOrNotFound(`/training/${category}`);
   const { programmes } = data;
   const c = withSupport(data.category, publicPath(`/training/${category}`));
-  const t = fillDeep(labels.copy['category-page'], { category: c.name, categoryLower: c.name.toLowerCase(), categoryShort: c.shortName || c.name, count: programmes.length });
+  const t = fillDeep(labels.copy['category-page'], { category: c.name, categoryLower: c.name.replace(/ practical training$/i, '').replace(/\b(?![A-Z]{2})[A-Z]\w*/g, (w) => w.toLowerCase()), categoryShort: c.shortName || c.name, count: programmes.length });
   const famId = CAT_SLUG_TO_FAMILY[c.slug] ?? 'hr';
   const protoCat = catById(famId);
   // Tools named on this category's programme pages, most used first (no tool is listed that a programme doesn't name).

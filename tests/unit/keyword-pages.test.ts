@@ -194,7 +194,7 @@ describe('keyword landing pages', () => {
     const slugs = new Set(PROGRAMMES.filter((x) => x.status === 'published').map((x) => x.slug));
     for (const p of KEYWORD_PAGES) {
       for (const s of p.programmeSlugs) expect(slugs.has(s), `${p.path} ${s}`).toBe(true);
-      for (const r of p.related ?? []) expect(live.has(r) || LANDING_PAGES.some((l) => l.path === r) || ['/placements', '/online-training'].includes(r), `${p.path} -> ${r}`).toBe(true);
+      for (const r of p.related ?? []) expect(live.has(r) || LANDING_PAGES.some((l) => l.path === r) || ARTICLES.some((a) => a.status === 'published' && r === `/blog/${a.slug}`) || ['/placements', '/online-training'].includes(r), `${p.path} -> ${r}`).toBe(true);
       expect(JSON.stringify(p)).not.toMatch(/₹|\bRs\.?\s?\d|100% placement|guaranteed (job|placement)|\d+\s?lpa|\d+%/i);
     }
   });

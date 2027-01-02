@@ -84,3 +84,10 @@ test.describe('public site', () => {
     await expect(page.locator('#main')).toBeFocused();
   });
 });
+
+test('on a phone, "Request syllabus & fees" leads to a visible enquiry form', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/seo-course-pune');
+  await page.locator('a.btn[href="#enquire"]').click();
+  await expect(page.locator('#enquire').getByLabel(/^Full name/)).toBeInViewport();
+});

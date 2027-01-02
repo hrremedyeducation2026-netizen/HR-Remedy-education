@@ -97,7 +97,6 @@ export default async function ProgrammePage({ params }: { params: Promise<{ cate
           path,
           code: p.code,
           modes: p.modes,
-          duration: p.duration,
           image: photo(p.image),
           feePaise,
           batches: openBatches.map((b) => ({ startDate: b.startDate, mode: b.mode })),

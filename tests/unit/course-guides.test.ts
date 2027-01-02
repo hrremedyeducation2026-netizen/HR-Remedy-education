@@ -15,8 +15,8 @@ function textsOf(page: string): string[] {
 }
 
 describe('course guide pages', () => {
-  it('are 23 published pages whose title, H1 and address are the keyword', () => {
-    expect(GUIDES).toHaveLength(23);
+  it('are 29 published pages whose title, H1 and address are the keyword', () => {
+    expect(GUIDES).toHaveLength(29);
     expect(KEYWORD_PAGES).toEqual(expect.arrayContaining(GUIDES));
     for (const p of GUIDES) {
       expect([p.status, p.seo.title, p.path]).toEqual(['published', p.seo.h1, keywordPath(p.seo.h1)]);
@@ -60,12 +60,12 @@ describe('support text', () => {
   it('belongs to pages that exist, and links only to pages that exist', () => {
     for (const [page, x] of Object.entries(SUPPORT_CONTENT)) {
       expect(getLandingPage(page)?.status === 'published' || !!cataloguePath(page) || PROGRAMMES.some((p) => p.status === 'published' && page === `/training/${p.categorySlug}/${p.slug}`), page).toBe(true);
-      for (const r of x.related ?? []) expect(getLandingPage(r)?.status, `${page} > ${r}`).toBe('published');
+      for (const r of x.related ?? []) expect((getLandingPage(r) ?? ARTICLES.find((a) => r === `/blog/${a.slug}`))?.status, `${page} > ${r}`).toBe('published');
     }
   });
 
   it('links every page about an outside certificate to the pages its facts were read on, also after staff save the page', () => {
-    for (const path of ['/digital-marketing-certification', '/medical-coding-certification', '/shrm-certification-india', '/corporate-hr-training-programs']) {
+    for (const path of ['/digital-marketing-certification', '/medical-coding-certification', '/shrm-certification-india', '/corporate-hr-training-programs', '/hplc-training-course-guide', '/computer-system-validation-training-guide', '/courses-after-b-pharmacy', '/clinical-research-vs-pharmacovigilance', '/clinical-sas-course-guide', '/hrms-training-guide']) {
       const page = getLandingPage(path)!;
       expect(page.sources?.length, path).toBeGreaterThan(0);
       expect(withSupport({ ...page, sources: undefined, supportInCms: true }, path).sources).toEqual(page.sources);

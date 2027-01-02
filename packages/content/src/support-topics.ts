@@ -5,6 +5,8 @@ const q = (question: string, a: string) => ({ q: question, a });
 
 /** Day this text was written: the sitemap date of the pages below. */
 const updated = '2026-12-30';
+/** Text added after the first Search Console data (15 to 31 December 2026): it answers searches that the pages already appear for. */
+const later = '2027-01-02';
 
 const AICTE = { label: 'AICTE Approval Process Handbook 2024-27 (PDF)', url: 'https://aicte.gov.in/sites/default/files/APH%20Final.pdf' };
 const LABOUR = { label: 'Government of India: the four Labour Codes, press release of 21 November 2025', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463' };
@@ -44,6 +46,65 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
       { label: 'HRCI: SPHRi', url: 'https://www.hrci.org/certifications/individual-certifications/sphri' },
     ],
   },
+  '/hr-analytics-course': {
+    updated: later,
+    faqs: [
+      q('What is HR analytics?', 'HR analytics uses staff data to answer a question from the business, for example why people leave one department more often than another. You collect the data, clean it, calculate a few figures and explain what they mean. The result is a recommendation that a manager can act on, and not only a chart.'),
+    ],
+  },
+  '/clinical-research-course': {
+    updated: later,
+    faqs: [
+      q('What is the eligibility for a clinical research course?', 'Our clinical research programmes usually suit graduates in life sciences, pharmacy, nursing, medicine and allied health. Employers set their own conditions for each role, so a counsellor looks at your degree, subjects and year of passing before you enrol. Work experience is not a general condition. If your degree is in another subject, ask first and pay later.'),
+    ],
+  },
+  '/hplc-training-course-guide': {
+    sources: [
+      { label: 'LibreTexts Chemistry: high performance liquid chromatography', url: 'https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Supplemental_Modules_(Analytical_Chemistry)/Instrumentation_and_Analysis/Chromatography/High_Performance_Liquid_Chromatography' },
+      { label: 'European Medicines Agency: ICH Q2(R2) Validation of analytical procedures', url: 'https://www.ema.europa.eu/en/ich-q2r2-validation-analytical-procedures-scientific-guideline' },
+      { label: 'FDA: Q14 Analytical Procedure Development', url: 'https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q14-analytical-procedure-development' },
+      { label: 'FDA: Data Integrity and Compliance With Drug CGMP', url: 'https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers' },
+    ],
+  },
+  '/computer-system-validation-training-guide': {
+    sources: [
+      { label: 'FDA: Part 11, Electronic Records; Electronic Signatures', url: 'https://www.fda.gov/regulatory-information/search-fda-guidance-documents/part-11-electronic-records-electronic-signatures-scope-and-application' },
+      { label: 'European Commission: EudraLex Volume 4, with Annex 11', url: 'https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en' },
+      { label: 'European Commission: consultation on Chapter 4, Annex 11 and Annex 22', url: 'https://health.ec.europa.eu/consultations/stakeholders-consultation-eudralex-volume-4-good-manufacturing-practice-guidelines-chapter-4-annex_en' },
+      { label: 'ISPE: GAMP 5 Guide, second edition', url: 'https://ispe.org/publications/guidance-documents/gamp-5-guide-2nd-edition' },
+      { label: 'FDA: Computer Software Assurance', url: 'https://www.fda.gov/regulatory-information/search-fda-guidance-documents/computer-software-assurance-production-and-quality-management-system-software' },
+    ],
+  },
+  '/courses-after-b-pharmacy': {
+    sources: [
+      { label: 'Pharmacy Council of India: M.Pharm Course Regulations, 2014 (PDF)', url: 'https://www.pci.nic.in/pdf/M.Pharm%20Regulations.pdf' },
+      { label: 'Pharmacy Council of India: Pharm.D Regulations, 2008 (PDF)', url: 'https://www.pci.nic.in/pdf/PharmD_regu_2008.pdf' },
+    ],
+  },
+  '/clinical-research-vs-pharmacovigilance': {
+    sources: [
+      { label: 'World Health Organization: pharmacovigilance', url: 'https://www.who.int/teams/regulation-prequalification/regulation-and-safety/pharmacovigilance' },
+      { label: 'Indian Pharmacopoeia Commission: about PvPI', url: 'https://www.ipc.gov.in/PvPI/about.html' },
+      { label: 'European Medicines Agency: ICH E6 Good clinical practice', url: 'https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline' },
+      { label: 'CDSCO: serious adverse events in clinical trials', url: 'https://cdsco.gov.in/opencms/opencms/en/Clinical-Trial/SAE/' },
+    ],
+  },
+  '/clinical-sas-course-guide': {
+    sources: [
+      { label: 'SAS: Clinical Trials Programming exam', url: 'https://www.sas.com/en_us/certification/credentials/foundation-tools/clinical-trials-programming.html' },
+      { label: 'SAS India: Academy for Clinical Programming', url: 'https://www.sas.com/en_in/training/programs/academy-clinical-programming.html' },
+      { label: 'SAS OnDemand for Academics', url: 'https://www.sas.com/en_us/software/on-demand-for-academics.html' },
+      { label: 'CDISC: SDTM', url: 'https://www.cdisc.org/standards/foundational/sdtm' },
+      { label: 'CDISC: ADaM', url: 'https://www.cdisc.org/standards/foundational/adam' },
+    ],
+  },
+  '/hrms-training-guide': {
+    sources: [
+      { label: 'SAP Learning: human capital management', url: 'https://learning.sap.com/products/human-capital-management' },
+      { label: 'SAP Learning: certification', url: 'https://learning.sap.com/certifications' },
+      { label: 'Workday: training and certifications', url: 'https://www.workday.com/en-us/services/training-certifications.html' },
+    ],
+  },
   '/corporate-hr-training-programs': {
     sources: [{ label: 'Government of India, SHe-Box: questions and answers on the Act of 2013', url: 'https://shebox.wcd.gov.in/faq' }],
   },
@@ -51,9 +112,21 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
   // ───────────────────────── HR ─────────────────────────
   '/practical-hr-training': { related: ['/corporate-hr-training-programs', '/shrm-certification-india'] },
   '/hr-certification-courses': { related: ['/shrm-certification-india'] },
-  '/hr-courses': { related: ['/corporate-hr-training-programs'] },
-  '/payroll-training-pune': { related: ['/global-payroll-certification'] },
+  '/hr-courses': {
+    updated: later,
+    related: ['/corporate-hr-training-programs', '/hrms-training-guide'],
+    faqs: [
+      q('What is an HR course?', 'An HR course teaches the work of a human resources department: hiring people, keeping their records, running payroll, following labour law and supporting employees until they leave. A degree explains the theory. A practical HR course adds the tasks, such as screening a CV, checking a payslip or preparing a joining file.'),
+      q('What should an HR course syllabus include?', 'Look for five parts: recruitment, HR operations and records, payroll with statutory compliance, labour law, and policies with employee relations. Each part should name a task that you complete yourself. Excel belongs in every syllabus, and some add an HR system or Power BI. Ask for the hours per module, because a long list of topics can hide very little practice.'),
+    ],
+  },
+  '/digital-hr-training': { related: ['/hrms-training-guide'] },
+  '/payroll-training-pune': { related: ['/global-payroll-certification', '/blog/payroll-career-path'] },
+  '/payroll-course': { related: ['/blog/payroll-career-path'] },
+  '/hr-courses-for-freshers': { related: ['/blog/hr-interview-questions-for-freshers', '/blog/what-does-an-hr-generalist-do', '/blog/practical-training-vs-theory'] },
   '/hr-generalist-training-pune': {
+    updated: later,
+    related: ['/blog/what-does-an-hr-generalist-do'],
     sections: [
       s('HR generalist or PG Diploma in HRM: how they differ', [
         'Both begin with the same everyday work: recruitment, HR operations, payroll with statutory compliance, labour laws and POSH. The generalist programme stops there. The PG Diploma in Human Resource Management continues with HR analytics, performance management, HR business partnering and AI in HR.',
@@ -67,6 +140,7 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
       ]),
     ],
     faqs: [
+      q('What skills does an HR generalist need?', 'Four groups of skills matter. Knowledge: recruitment steps, payroll basics and labour law. Tools: Excel, email and an HR system. People skills: listening, explaining a rule calmly and keeping things confidential. Order: dates, files and follow-ups. Freshers can show the last two from college or an earlier job, and learn the first two in training.'),
       q('Can I take HR generalist training online?', 'Yes. The programme runs as live online sessions as well as in the Baner classroom. You practise with the same Excel files and hand in the same assignments.'),
       q('Is there a separate IT recruitment course?', 'No. Recruitment is the first module of the programme, and hiring for technical roles is practised within it. The certificate names the full programme.'),
     ],
@@ -98,7 +172,7 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
     sources: [LABOUR, LABOUR_MH],
   },
   '/mba-vs-pgdm-in-hr': {
-    updated,
+    updated: later,
     sections: [
       s('Online, executive and corporate PGDM: what the names mean', 'The word in front of PGDM tells you how it is taught or for whom. It does not tell you whether the programme is approved.', [
         'PGDM: a full-time programme of at least 21 months after a bachelor’s degree. The institute needs approval from AICTE.',
@@ -114,6 +188,7 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
         'Compare the total cost, including hostel, exams and refund rules',
       ]),
     ],
+    faqs: [q('Which HR course makes sense after an MBA in HR?', 'One that adds practice in a subject your degree only described. Payroll, HR analytics and HR audit are common choices, because you work with files and numbers. If you already have HR experience, compare business partnering or the executive programme in advanced HR practices.')],
     sources: [AICTE],
   },
   '/hr-audit-certification': {
@@ -126,7 +201,8 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
     ],
   },
   '/master-certification-in-performance-management-system': {
-    updated,
+    updated: later,
+    faqs: [q('What is PMS in HR?', 'PMS stands for performance management system. It is the yearly cycle in which a company sets goals, follows progress, gives feedback, reviews results and links them to development and pay. The form and the software are only tools. The system works when managers and employees agree early on what good work looks like.')],
     sections: [
       s('A weak goal and a better one', [
         'An invented recruiter has the goal “improve hiring”. At the end of the year the manager says it was not achieved, and the recruiter says it was. Both are right, because nobody defined the goal.',
@@ -178,23 +254,144 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
     ],
   },
   '/pharmacovigilance-courses': {
-    updated,
-    faqs: [q('Do you offer a PG diploma in pharmacovigilance?', 'No. There are two ways to study it with us: the practical programme in pharmacovigilance, or the PG Diploma in Clinical Research, where it is one of seven modules. If an advert asks for a PG diploma in this exact subject, ask the employer whether other training is accepted.')],
+    updated: later,
+    related: ['/pharmacovigilance-course-pune', '/clinical-research-vs-pharmacovigilance', '/blog/pharmacovigilance-career-guide'],
+    faqs: [
+      q('Do you teach Argus Safety or another safety database?', 'No. You practise with sample safety case forms and get an overview of the medical dictionaries. Safety databases are licensed to companies, and new staff are usually trained on their employer’s system. Learn the case process first: it is the same in every database.'),
+      q('Do you offer a PG diploma in pharmacovigilance?', 'No. There are two ways to study it with us: the practical programme in pharmacovigilance, or the PG Diploma in Clinical Research, where it is one of seven modules. If an advert asks for a PG diploma in this exact subject, ask the employer whether other training is accepted.'),
+    ],
   },
   '/regulatory-affairs-course': {
-    updated,
+    updated: later,
+    sections: [
+      s('Regulatory affairs courses in Pune', [
+        'The Pune classroom is in Baner, and the same programme also runs as live online sessions. It suits pharmacy and life-science graduates who want to work on dossiers, labels and approvals and not at the laboratory bench.',
+      ], [
+        'Want one subject: take the regulatory affairs programme with its four modules',
+        'Want to see the whole field first: take the PG Diploma in Clinical Research, where regulatory affairs is module 5 of 7',
+        'Work in production or quality already: you know the documents of Module 3, so ask for the parts on submissions and lifecycle changes',
+        'Bring to the first visit: your degree, your subjects, your year of passing and two job adverts you find interesting',
+      ]),
+    ],
     faqs: [q('Do you offer a PG diploma in regulatory affairs?', 'No. Regulatory affairs is a practical programme of its own and also module 5 of the PG Diploma in Clinical Research. Both lead to a completion certificate from HR Remedy India. For a university award in this subject, look at pharmacy colleges and universities.')],
   },
   '/medical-coding-course': { related: ['/medical-coding-certification'] },
   '/medical-coding-training': { related: ['/medical-coding-certification'] },
+  '/medical-coding-course-pune': {
+    updated: later,
+    related: ['/medical-coding-certification'],
+    faqs: [
+      q('Is this a medical billing course?', 'No. Medical coding turns diagnoses, procedures or side effects into standard codes. Medical billing uses codes to claim payment from an insurer or a patient. We teach coding with a focus on the clinical research dictionaries, and billing is not a module.'),
+      q('Can I take a CPC certification course with you in Pune?', 'No. CPC is a credential of AAPC, an outside body, and you take its exam with AAPC. Our course teaches medical coding and ends with our own completion certificate. Our guide to medical coding certification compares CPC with other credentials.'),
+    ],
+  },
+  '/clinical-research-course-pune': {
+    updated: later,
+    faqs: [q('Is there a clinical research course in Pune with 100 per cent placement?', 'Be careful with that promise, because no institute decides whom an employer hires. We offer placement assistance: CV preparation, interview practice and job-portal guidance. If an institute advertises full placement, ask how many learners joined, how many were hired and for which roles, and ask to speak to two of them.')],
+  },
+  '/clinical-research-courses-for-life-science-graduates': {
+    updated: later,
+    related: ['/clinical-research-vs-pharmacovigilance', '/courses-after-b-pharmacy'],
+    faqs: [
+      q('Which clinical research course suits a biotechnology graduate?', 'Clinical trials and clinical data management are good starting points, because you already know study design and careful records. Choose pharmacovigilance if you liked pharmacology or immunology. The PG diploma lets you see all areas before you decide.'),
+      q('Can a microbiology graduate work in clinical research?', 'Yes. Microbiology helps with infection studies, laboratory reports and medical terms. You will work with documents and data more than at a bench. If you want to stay in a laboratory, compare the quality control side of pharma as well.'),
+    ],
+  },
+  '/clinical-data-management-course': {
+    updated: later,
+    related: ['/clinical-sas-course-guide', '/clinical-data-management-course-pune'],
+    faqs: [q('Which software is used in clinical data management?', 'Companies collect trial data in electronic data capture (EDC) systems such as Medidata Rave or the clinical products of Oracle and Veeva. In this programme you work with sample electronic case report forms and Excel. It does not include access to those systems or a certificate from their makers.')],
+  },
+  '/clinical-data-management-courses': { related: ['/clinical-sas-course-guide', '/clinical-data-management-course-pune'] },
+  '/pharmacovigilance-practical-training': {
+    updated: later,
+    related: ['/pharmacovigilance-course-pune', '/clinical-research-vs-pharmacovigilance'],
+    sections: [
+      s('The path of one safety case', 'The four modules follow a case from its arrival to the report.', [
+        'Arrival: a doctor, a patient, a study site or a journal article reports a side effect',
+        'Triage: is the information sufficient, how serious is the event and how soon must it be reported?',
+        'Duplicate check: the same event is often reported by two people',
+        'Data entry and coding: facts go into fixed fields, and medical terms get a dictionary code',
+        'Narrative: a short text tells what happened, in the order of time',
+        'Medical review and reporting: a physician assesses the case, and it goes to the authority within the deadline',
+        'Follow-up: open questions go back to the person who reported',
+      ]),
+      s('Accuracy and speed: how the work is judged', [
+        'Teams in drug safety measure two things: whether a case was sent on time and whether it was right the first time. That is why training should include correcting a case that contains mistakes, and not only filling in empty forms.',
+        'Good preparation costs nothing. Learn common medical abbreviations, read the side-effect section of a pack leaflet and write three sentences about it without copying.',
+      ]),
+    ],
+  },
+  '/clinical-trials-practical-training': {
+    updated: later,
+    related: ['/clinical-trials-course', '/clinical-research-vs-pharmacovigilance', '/clinical-sas-course-guide'],
+    sections: [
+      s('What you look for in a trial file', 'The programme uses sample protocols and checklists for the trial master file. A trial file proves that the study was run as planned. These papers come up again and again.', [
+        'Ethics committee approval: does its date lie before the first participant joined?',
+        'Signed consent forms: the right version, signed and dated by the participant',
+        'Delegation log: which member of the team may do which task, and from what date',
+        'Source records: the hospital notes or laboratory reports behind each entry in the case report form',
+        'Product accountability: how many packs arrived, were handed out and came back',
+        'Monitoring reports: what the monitor found and whether the site put it right',
+      ]),
+      s('Site, sponsor or contract research organisation?', [
+        'Trial work is spread over three kinds of employer. A site is the hospital or clinic that sees the participants. The sponsor is the company or institute that is responsible for the study. A contract research organisation (CRO) takes over tasks for sponsors, such as monitoring or data management.',
+        'The site is the place to learn how a study feels in practice. A CRO shows you several studies and stricter routines. Adverts seldom explain the difference, so check the employer’s website before you apply.',
+      ]),
+    ],
+  },
+  '/regulatory-affairs-practical-training': {
+    updated: later,
+    related: ['/regulatory-affairs-course'],
+    sections: [
+      s('What a regulatory team does after approval', 'Many learners think of the first application only. For a product on the market, most of the work comes later.', [
+        'A new supplier or a changed step in production: check whether the authority must approve it first',
+        'A new side effect: update the product information and the pack leaflet',
+        'The end of the approval period: prepare the renewal on time',
+        'A question from the authority: collect answers from production, quality and medical teams, and reply by the date given',
+        'A sale in another country: compare what that country asks for with the dossier you already have',
+      ]),
+      s('Skills that matter in this job', [
+        'The work is reading, comparing and planning. You need patience with long documents, a good sense of dates and the confidence to ask a production manager for a missing certificate. Clear English matters, because the answer to an authority has to be short and complete.',
+        'The programme works with sample dossiers and published guidance documents. Practise finding one requirement in a guideline and writing it in a sentence that a colleague can follow.',
+      ]),
+    ],
+  },
+  '/medical-writing-practical-training': {
+    updated: later,
+    sections: [
+      s('Medical writing for clinical trials', 'One study needs several documents, and each has its own reader. These are the ones a medical writer meets most often.', [
+        'Protocol: the plan of the study, for investigators and ethics committees',
+        'Investigator’s brochure: what is known about the product so far',
+        'Informed consent form: for participants, in plain language',
+        'Patient narratives: a short history of each serious event',
+        'Clinical study report: the methods and results, for the authorities',
+        'Plain-language summary: the result for people without medical training',
+      ]),
+      s('How one document gets written', [
+        'The writer first collects the sources: the protocol, the statistical tables and earlier reports. Then comes an outline, which the team agrees on before anybody writes sentences. Draft, review and correction follow, usually more than once. Before release, a second person checks every number against its source.',
+        'That is why the programme has a module on review and editing. Much of a writer’s week goes into comments, versions and checks.',
+      ]),
+    ],
+    related: ['/medical-writing-course'],
+  },
+  '/medical-writing-course': {
+    updated: later,
+    sections: [
+      s('Medical writing for medical devices', [
+        'Devices need documents too, from a thermometer to a heart valve. Writers work on clinical evaluation reports, which collect the evidence that a device is safe and does its job, on clinical investigation plans and on instructions for use. The reader of the last one may be a nurse in a hurry, so every step has to be short and clear.',
+        'The four modules of our programme do not list device documents separately. The skills carry over: finding sources, building an argument from evidence and checking numbers. Ask the training desk if device writing is your goal.',
+      ]),
+    ],
+  },
   '/clinical-research-courses': { related: ['/clinical-research-courses-pune', '/medical-writing-course'] },
 
   // ───────────────────────── Digital marketing ─────────────────────────
   '/practical-digital-marketing-training': { related: ['/digital-marketing-certification', '/content-writing-course', '/corporate-hr-training-programs'] },
   '/digital-marketing-course': {
-    updated,
+    updated: later,
     related: ['/digital-marketing-certification', '/content-writing-course'],
-    faqs: [q('Is this a diploma or PG diploma in digital marketing?', 'No. It is a three-month practical programme, and you receive a completion certificate. If a job or a visa needs a diploma, ask which awarding bodies are accepted before you choose any course. If you need skills and work samples, compare the syllabus instead.')],
+    faqs: [q('What is digital marketing?', 'Digital marketing is everything a business does online to find customers and keep them: its website, search engines, paid ads, social media, email and messages. Each channel has its own job. Search reaches people who already look for something, and social media reaches people who do not know you yet. The results can be measured, and that is why numbers are part of the job.'), q('How do I choose a digital marketing course?', 'Start with the job or the business goal, and compare syllabuses against it. Check that you will work in real tools, build at least one campaign plan and get comments on it. Ask who teaches, which version of each tool is used and what the certificate says. Ask for the total fee and the refund rules in writing.'), q('Is this a diploma or PG diploma in digital marketing?', 'No. It is a three-month practical programme, and you receive a completion certificate. If a job or a visa needs a diploma, ask which awarding bodies are accepted before you choose any course. If you need skills and work samples, compare the syllabus instead.')],
   },
   '/digital-marketing-course-online': {
     updated,
@@ -253,9 +450,46 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
       ]),
     ],
   },
+  '/social-media-marketing-course-pune': {
+    updated: later,
+    sections: [
+      s('A content week you could plan in class', 'The example is invented: a bakery in Aundh wants more orders for birthday cakes. Five posts, each with a job to do.', [
+        'Monday: a short video of a cake being finished, to stop the thumb',
+        'Tuesday: a price list with sizes, to answer the question that every customer sends',
+        'Thursday: a customer’s photo, used with permission, to build trust',
+        'Friday: a story with a poll on two flavours, to start a conversation',
+        'Saturday: an order reminder with a phone number and the last time to call',
+      ]),
+      s('What to measure, and what to ignore', [
+        'Followers look good in a report but say little about orders. In the measurement module you follow reach, engagement and conversions. For the bakery that means messages, calls and orders that began on social media.',
+        'Compare posts with the same job. A video for new people and a price list for buyers should not be judged by the same number.',
+      ]),
+    ],
+  },
+  '/seo-course-pune': {
+    updated: later,
+    sections: [
+      s('What you practise in the SEO course in Pune', 'The six modules lead to one project: an SEO audit and a 90-day plan for a sample website.', [
+        'Keyword work: group search terms by what the searcher wants, and give each group one page',
+        'Page work: rewrite a title, a heading and a description, and add useful internal links',
+        'Technical checks: find pages that Google cannot reach, slow pages and errors in the sitemap',
+        'Local SEO: see what a business in Pune needs for searches with “near me” or a part of the city',
+        'Reporting: read clicks, impressions and positions in Search Console and explain them to a client',
+      ]),
+      s('Classroom in Baner or live online', [
+        'The classroom is at our Baner centre. The live online batch has the same modules and the same project. In both, you work in your own browser with Search Console, Analytics, keyword tools and WordPress, so bring a laptop.',
+        'The advanced track is part of the programme. If you already do SEO at work, tell the training desk what you have done, and ask which sessions will be new to you.',
+      ]),
+    ],
+    faqs: [
+      q('Do I need coding for the SEO course?', 'No. You learn to read the parts of a page that matter for search, such as titles, headings and links. Changes to code are usually made by a developer, and you learn how to describe them.'),
+      q('Can I learn only SEO, without the full digital marketing course?', 'Yes. SEO is a programme of its own. If you also want paid ads, social media and email, compare it with Digital Marketing with AI, where SEO is one of the subjects.'),
+      q('How long does it take to rank a website?', 'Nobody can promise a date. New pages often need months, and results depend on competition, content and links from other websites. In the course you learn to show progress with Search Console data and not with promises.'),
+    ],
+  },
   '/seo-course': {
     updated,
-    related: ['/content-writing-course', '/digital-marketing-certification'],
+    related: ['/content-writing-course', '/digital-marketing-certification', '/blog/seo-interview-questions'],
     sections: [
       s('GEO and AEO: optimising for AI answers', [
         'GEO means generative engine optimisation and AEO means answer engine optimisation. Both describe the wish to appear in AI answers. We teach the topic within SEO and not as a separate course, for a simple reason: Google says that optimising for its AI features is still SEO.',
@@ -466,8 +700,25 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
       q('Does it cover the pharmaceutical supply chain?', 'It covers the distribution side: wholesalers, stockists, chemists and hospital supply. Procurement, warehousing and cold-chain logistics are not separate subjects here.'),
     ],
   },
+  '/qa-qc-course-in-pune': {
+    updated: later,
+    related: ['/hplc-training-course-guide', '/computer-system-validation-training-guide'],
+    faqs: [
+      q('What is the difference between QA and QC?', 'Quality control (QC) tests the product: raw materials, samples from production and the finished batch. Quality assurance (QA) looks after the system: procedures, training, records, audits and the decision to release a batch. QC finds a fault in a sample. QA makes sure that the fault is investigated and does not come back.'),
+    ],
+  },
+  '/pharma-courses-pune': { updated: later, related: ['/courses-after-b-pharmacy'] },
   '/qc-qa-training-for-pharma': {
-    updated,
+    updated: later,
+    related: ['/hplc-training-course-guide', '/computer-system-validation-training-guide', '/courses-after-b-pharmacy'],
+    sections: [
+      s('GMP, GLP and GCP: which one applies where?', 'The three names look alike, but they belong to different stages of a medicine. This programme teaches GMP.', [
+        'GLP, good laboratory practice: for safety studies in the laboratory, before a medicine is tested in people',
+        'GCP, good clinical practice: for clinical trials with people. It belongs to our clinical research programmes.',
+        'GMP, good manufacturing practice: for making and testing the product. The World Health Organization describes it as the part of quality assurance that keeps production and control consistent.',
+      ]),
+    ],
+    sources: [{ label: 'World Health Organization: good manufacturing practices', url: 'https://www.who.int/teams/health-product-policy-and-standards/standards-and-specifications/norms-and-standards/gmp' }],
     faqs: [
       q('Will I get a GMP certificate?', 'Good manufacturing practice is part of the syllabus, and the completion certificate names the quality programme. It is not a GMP certificate for a factory. Authorities issue such certificates for a manufacturing site after an inspection, not to students.'),
       q('Does the course cover validation?', 'Yes, as a concept: calibration and validation when a laboratory is set up, and validation protocols with the GMP topics. Computer system validation and the validation of analytical methods are not separate topics.'),
