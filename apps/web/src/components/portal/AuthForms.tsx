@@ -118,6 +118,7 @@ export function LoginForm() {
   const s = useFormState();
   return (
     <form
+      method="post"
       noValidate
       className="space-y-5"
       onSubmit={async (e) => {
@@ -204,6 +205,7 @@ export function RegisterForm() {
   const s = useFormState();
   return (
     <form
+      method="post"
       noValidate
       className="space-y-5"
       onSubmit={async (e) => {
@@ -272,6 +274,7 @@ export function ForgotPasswordForm() {
   const s = useFormState();
   return (
     <form
+      method="post"
       noValidate
       className="space-y-5"
       onSubmit={async (e) => {
@@ -314,6 +317,7 @@ export function ResetPasswordForm() {
   if (!token) return <p className="text-ink-soft">This reset link is incomplete. Request a new one from the forgot-password page.</p>;
   return (
     <form
+      method="post"
       noValidate
       className="space-y-5"
       onSubmit={async (e) => {

@@ -21,7 +21,7 @@ export default async function ToolsPage() {
       <PageHero eyebrow={L.copy.hero.eyebrow} title={L.copy.hero.title} lede={L.copy.hero.lede} />
       <section className="section-tight">
         <div className="wrap">
-          <ToolGrid />
+          <ToolGrid headingLevel={2} />
           <div className="row" style={{ marginTop: 24 }}>
             {(L.copy.grid.links as { label: string; href: string }[]).map((l, i) => (
               <Link key={l.href} href={l.href} className={i ? 'btn btn-soft' : 'btn'}>

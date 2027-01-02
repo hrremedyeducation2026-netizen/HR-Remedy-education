@@ -27,7 +27,7 @@ export function buildMetadata(p: PageSeo): Metadata {
   const index = INDEXABLE && !p.noindex;
   return {
     title: { absolute: title },
-    description: truncate(p.description, 165),
+    description: truncate(p.description, 160),
     alternates: { canonical: url },
     robots: index ? { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } : { index: false, follow: !p.noindex },
     openGraph: {
@@ -114,7 +114,8 @@ export function itemListJsonLd(items: { name: string; path: string }[]) {
 
 /**
  * Course schema. Offers/price appear only when a fee is approved and published; no ratings or reviews are
- * emitted (none are verified). Course instances reflect only real published batches.
+ * emitted (none are verified). Course instances reflect only real published batches. No courseWorkload: it must be an exact
+ * ISO 8601 duration, and published durations are ranges or approximate.
  */
 export function courseJsonLd(p: {
   title: string;
@@ -122,7 +123,6 @@ export function courseJsonLd(p: {
   path: string;
   code: string;
   modes: string[];
-  duration: string | null;
   image?: string;
   feePaise?: number | null;
   batches?: { startDate: string; mode: string }[];
@@ -130,7 +130,7 @@ export function courseJsonLd(p: {
   const modeMap: Record<string, string> = { classroom: 'Onsite', online: 'Online', hybrid: 'Blended' };
   const instances = (p.batches ?? []).length
     ? p.batches!.map((b) => ({ '@type': 'CourseInstance', courseMode: modeMap[b.mode] ?? b.mode, startDate: b.startDate.slice(0, 10), ...(b.mode !== 'online' ? { location: { '@id': `${SITE_URL}/#pune-centre` } } : {}) }))
-    : p.modes.map((m) => ({ '@type': 'CourseInstance', courseMode: modeMap[m] ?? m, ...(p.duration ? { courseWorkload: p.duration } : {}) }));
+    : p.modes.map((m) => ({ '@type': 'CourseInstance', courseMode: modeMap[m] ?? m }));
   return {
     '@context': 'https://schema.org',
     '@type': 'Course',
