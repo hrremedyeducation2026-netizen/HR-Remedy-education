@@ -28,6 +28,7 @@ export interface Page {
   descriptions: string[];
   canonicals: string[];
   h1: string[];
+  headings: string[];
   headingJumps: string[];
   ogImage: string;
   lang: string;
@@ -76,6 +77,7 @@ export function parsePage(path: string, status: number, redirectedTo: string, ht
     descriptions: meta('description'),
     canonicals: tags(noSvg, 'link').filter((t) => attr(t, 'rel') === 'canonical').map((t) => attr(t, 'href') ?? ''),
     h1: [...noSvg.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => plain(m[1])),
+    headings: headings.map((h) => `h${h.level} ${h.text}`),
     headingJumps: headings.flatMap((h, i) => (i && h.level > headings[i - 1].level + 1 ? [`h${headings[i - 1].level} to h${h.level} at "${h.text.slice(0, 50)}"`] : [])),
     ogImage: meta('og:image')[0] ?? '',
     lang: attr(tags(html, 'html')[0] ?? '', 'lang') ?? '',

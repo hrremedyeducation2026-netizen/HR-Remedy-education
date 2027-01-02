@@ -239,7 +239,6 @@
 .course-main > section { scroll-margin-top: calc(var(--header-h) + 64px); padding-block: 28px; border-bottom: 1px solid var(--line); }
 .course-main > section:last-child { border-bottom: 0; }
 /* Below 1040px the form follows the text: "Request syllabus & fees" and the Enquire link lead to it. */
-.course-side > .side-card { scroll-margin-top: calc(var(--header-h) + 64px); }
 @media (min-width: 1040px) { .course-side { position: sticky; top: calc(var(--header-h) + 72px); } }
 .side-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-paper); display: grid; gap: 10px; }
 .side-card h2 { font-size: 1.25rem; margin: 0; }
