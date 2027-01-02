@@ -46,6 +46,18 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
       { label: 'HRCI: SPHRi', url: 'https://www.hrci.org/certifications/individual-certifications/sphri' },
     ],
   },
+  '/hr-analytics-course': {
+    updated: later,
+    faqs: [
+      q('What is HR analytics?', 'HR analytics uses staff data to answer a question from the business, for example why people leave one department more often than another. You collect the data, clean it, calculate a few figures and explain what they mean. The result is a recommendation that a manager can act on, and not only a chart.'),
+    ],
+  },
+  '/clinical-research-course': {
+    updated: later,
+    faqs: [
+      q('What is the eligibility for a clinical research course?', 'Our clinical research programmes usually suit graduates in life sciences, pharmacy, nursing, medicine and allied health. Employers set their own conditions for each role, so a counsellor looks at your degree, subjects and year of passing before you enrol. Work experience is not a general condition. If your degree is in another subject, ask first and pay later.'),
+    ],
+  },
   '/hplc-training-course-guide': {
     sources: [
       { label: 'LibreTexts Chemistry: high performance liquid chromatography', url: 'https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Supplemental_Modules_(Analytical_Chemistry)/Instrumentation_and_Analysis/Chromatography/High_Performance_Liquid_Chromatography' },
@@ -100,10 +112,18 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
   // ───────────────────────── HR ─────────────────────────
   '/practical-hr-training': { related: ['/corporate-hr-training-programs', '/shrm-certification-india'] },
   '/hr-certification-courses': { related: ['/shrm-certification-india'] },
-  '/hr-courses': { related: ['/corporate-hr-training-programs', '/hrms-training-guide'] },
+  '/hr-courses': {
+    updated: later,
+    related: ['/corporate-hr-training-programs', '/hrms-training-guide'],
+    faqs: [
+      q('What is an HR course?', 'An HR course teaches the work of a human resources department: hiring people, keeping their records, running payroll, following labour law and supporting employees until they leave. A degree explains the theory. A practical HR course adds the tasks, such as screening a CV, checking a payslip or preparing a joining file.'),
+      q('What should an HR course syllabus include?', 'Look for five parts: recruitment, HR operations and records, payroll with statutory compliance, labour law, and policies with employee relations. Each part should name a task that you complete yourself. Excel belongs in every syllabus, and some add an HR system or Power BI. Ask for the hours per module, because a long list of topics can hide very little practice.'),
+    ],
+  },
   '/digital-hr-training': { related: ['/hrms-training-guide'] },
   '/payroll-training-pune': { related: ['/global-payroll-certification'] },
   '/hr-generalist-training-pune': {
+    updated: later,
     sections: [
       s('HR generalist or PG Diploma in HRM: how they differ', [
         'Both begin with the same everyday work: recruitment, HR operations, payroll with statutory compliance, labour laws and POSH. The generalist programme stops there. The PG Diploma in Human Resource Management continues with HR analytics, performance management, HR business partnering and AI in HR.',
@@ -117,6 +137,7 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
       ]),
     ],
     faqs: [
+      q('What skills does an HR generalist need?', 'Four groups of skills matter. Knowledge: recruitment steps, payroll basics and labour law. Tools: Excel, email and an HR system. People skills: listening, explaining a rule calmly and keeping things confidential. Order: dates, files and follow-ups. Freshers can show the last two from college or an earlier job, and learn the first two in training.'),
       q('Can I take HR generalist training online?', 'Yes. The programme runs as live online sessions as well as in the Baner classroom. You practise with the same Excel files and hand in the same assignments.'),
       q('Is there a separate IT recruitment course?', 'No. Recruitment is the first module of the programme, and hiring for technical roles is practised within it. The certificate names the full programme.'),
     ],
@@ -365,9 +386,9 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
   // ───────────────────────── Digital marketing ─────────────────────────
   '/practical-digital-marketing-training': { related: ['/digital-marketing-certification', '/content-writing-course', '/corporate-hr-training-programs'] },
   '/digital-marketing-course': {
-    updated,
+    updated: later,
     related: ['/digital-marketing-certification', '/content-writing-course'],
-    faqs: [q('Is this a diploma or PG diploma in digital marketing?', 'No. It is a three-month practical programme, and you receive a completion certificate. If a job or a visa needs a diploma, ask which awarding bodies are accepted before you choose any course. If you need skills and work samples, compare the syllabus instead.')],
+    faqs: [q('What is digital marketing?', 'Digital marketing is everything a business does online to find customers and keep them: its website, search engines, paid ads, social media, email and messages. Each channel has its own job. Search reaches people who already look for something, and social media reaches people who do not know you yet. The results can be measured, and that is why numbers are part of the job.'), q('How do I choose a digital marketing course?', 'Start with the job or the business goal, and compare syllabuses against it. Check that you will work in real tools, build at least one campaign plan and get comments on it. Ask who teaches, which version of each tool is used and what the certificate says. Ask for the total fee and the refund rules in writing.'), q('Is this a diploma or PG diploma in digital marketing?', 'No. It is a three-month practical programme, and you receive a completion certificate. If a job or a visa needs a diploma, ask which awarding bodies are accepted before you choose any course. If you need skills and work samples, compare the syllabus instead.')],
   },
   '/digital-marketing-course-online': {
     updated,
@@ -676,7 +697,13 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
       q('Does it cover the pharmaceutical supply chain?', 'It covers the distribution side: wholesalers, stockists, chemists and hospital supply. Procurement, warehousing and cold-chain logistics are not separate subjects here.'),
     ],
   },
-  '/qa-qc-course-in-pune': { updated: later, related: ['/hplc-training-course-guide', '/computer-system-validation-training-guide'] },
+  '/qa-qc-course-in-pune': {
+    updated: later,
+    related: ['/hplc-training-course-guide', '/computer-system-validation-training-guide'],
+    faqs: [
+      q('What is the difference between QA and QC?', 'Quality control (QC) tests the product: raw materials, samples from production and the finished batch. Quality assurance (QA) looks after the system: procedures, training, records, audits and the decision to release a batch. QC finds a fault in a sample. QA makes sure that the fault is investigated and does not come back.'),
+    ],
+  },
   '/pharma-courses-pune': { updated: later, related: ['/courses-after-b-pharmacy'] },
   '/qc-qa-training-for-pharma': {
     updated: later,

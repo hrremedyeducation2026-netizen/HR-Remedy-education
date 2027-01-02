@@ -100,10 +100,10 @@ export function EnquiryForm({
     if (live) submitter.current ??= createLeadSubmitter();
   }, [live]);
 
-  // Keep what the visitor typed before React took over: the fields are controlled, so the next render would empty them.
+  // Keep what the visitor typed or cleared before React took over: the fields are controlled, so the next render would empty them.
   useEffect(() => {
-    const typed = Object.fromEntries([...new FormData(formRef.current!)].filter(([k, v]) => k in empty() && v));
-    if (Object.keys(typed).length) setF((x) => ({ ...x, ...typed, consent: 'consent' in typed }));
+    const typed = Object.fromEntries([...new FormData(formRef.current!)].filter(([k]) => k in empty()));
+    setF((x) => ({ ...x, ...typed, consent: 'consent' in typed }));
   }, []);
 
   const up = (k: keyof F) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {

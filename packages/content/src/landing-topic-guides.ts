@@ -462,12 +462,12 @@ export const TOPIC_GUIDE_PAGES: LandingPage[] = [
     lead: 'Clinical research finds out whether a treatment works and is safe, through planned studies. Pharmacovigilance watches over the safety of medicines, during studies and for as long as they are sold. The two fields share many terms, but the working day is quite different.',
     programmes: ['pg-diploma-clinical-research', 'clinical-trials', 'pharmacovigilance', 'clinical-data-management'],
     sections: [
-      s('The difference side by side', 'Read each line for clinical research first and pharmacovigilance second.', [
-        'Question: does the treatment work in this study? / Is this medicine still safe for the people who use it?',
-        'Time: from the protocol to the final report of a study / from the first trial to the last day on the market',
-        'Main documents: protocol, consent form, case report form, monitoring report / safety case report, case narrative, periodic safety report',
-        'People you deal with: investigators, participants, site staff / doctors, patients who report, safety physicians, authorities',
-        'Rhythm: visits and study milestones / a daily inbox of cases with fixed deadlines',
+      s('The difference side by side', 'Five points in which the two fields differ.', [
+        'The question. Clinical research: does the treatment work in this study? Pharmacovigilance: is this medicine still safe for the people who use it?',
+        'The time. Clinical research: from the protocol to the final report of a study. Pharmacovigilance: from the first trial to the last day on the market.',
+        'The documents. Clinical research: protocol, consent form, case report form and monitoring report. Pharmacovigilance: safety case report, case narrative and periodic safety report.',
+        'The people. Clinical research: investigators, participants and site staff. Pharmacovigilance: doctors and patients who report, safety physicians and authorities.',
+        'The rhythm. Clinical research: visits and study milestones. Pharmacovigilance: a daily inbox of cases with fixed deadlines.',
       ]),
       s('A working day in clinical research', [
         'At a hospital site, a coordinator plans participant visits, checks that consent is recorded and files the study documents. A monitor visits several sites and compares the entries with the source records. In the office, others clean data, prepare submissions or write reports.',
@@ -479,7 +479,7 @@ export const TOPIC_GUIDE_PAGES: LandingPage[] = [
       ]),
       s('Rules both fields share', [
         'Good Clinical Practice, ICH E6, applies to trials. Its revision E6(R3) has been in use in the European Union since 23 July 2025 with its principles and Annex 1, and Annex 2 follows on 15 January 2027. In India, the New Drugs and Clinical Trials Rules, 2019 set out how serious adverse events in trials are reported.',
-        'The World Health Organization describes pharmacovigilance as detecting, assessing, understanding and preventing adverse effects and other problems with medicines and vaccines. India’s own programme, PvPI, started in July 2010. Its coordination centre has been at the Indian Pharmacopoeia Commission in Ghaziabad since April 2011.',
+        'The World Health Organization describes pharmacovigilance as detecting, assessing, understanding and preventing adverse effects and other problems with medicines and vaccines. India’s own programme, the Pharmacovigilance Programme of India (PvPI), started in July 2010. Its coordination centre has been at the Indian Pharmacopoeia Commission in Ghaziabad since April 2011.',
       ]),
       s('Where data management and medical coding fit', [
         'Clinical data management belongs to the study side: it designs the forms, checks the entries and locks the database. Medical coding serves both sides. The same dictionary, MedDRA, is used for side effects in a trial and for cases after approval.',
@@ -520,14 +520,14 @@ export const TOPIC_GUIDE_PAGES: LandingPage[] = [
       s('A sound syllabus', 'Look for these topics in this order. A course that starts with clinical tables and skips the basics will leave gaps.', [
         'Base SAS: reading files, cleaning, combining and summarising data',
         'SAS macros and PROC SQL: writing code that can be used again',
-        'CDISC standards: SDTM for the collected data and ADaM for the analysis data',
+        'CDISC standards: the Study Data Tabulation Model (SDTM) for the collected data and the Analysis Data Model (ADaM) for the analysis',
         'Tables, listings and figures for a study report',
         'Define-XML: the file that describes the datasets to an authority',
         'Basic statistics: enough to understand what the statistician asks for',
         'Checking: a second person programs the same result independently, and the two are compared',
       ]),
       s('SDTM and ADaM in two sentences', [
-        'SDTM arranges the collected trial data in a standard structure, so that a reviewer finds every study laid out in the same way. ADaM builds the datasets for the analysis on top of it, and each number can be traced back. CDISC, the organisation behind both, lists them as required standards for data submitted to the US regulator FDA.',
+        'SDTM arranges the collected trial data in a standard structure, so that a reviewer finds every study laid out in the same way. ADaM builds the datasets for the analysis on top of it, and each number can be traced back. CDISC, the Clinical Data Interchange Standards Consortium, is the organisation behind both. It lists them as required standards for data submitted to the US regulator FDA.',
       ]),
       s('The SAS exam', 'SAS runs its own certification. These details were correct on 2 January 2027. Check them again before you book.', [
         'Name: SAS Certified Professional: Clinical Trials Programming Using SAS 9.4, exam A00-282',
@@ -570,10 +570,10 @@ export const TOPIC_GUIDE_PAGES: LandingPage[] = [
     programmes: ['digital-hr', 'generalist', 'payroll'],
     sections: [
       s('HRMS, HRIS, HCM and ATS: what the letters mean', 'Vendors use the names loosely. In practice they point to these things.', [
-        'HRIS: the employee database, with records and documents',
-        'HRMS: the database plus daily processes such as leave, attendance, payroll inputs and reviews',
-        'HCM: a wider suite for large companies, often with learning, pay planning and succession',
-        'ATS: the applicant tracking system, which handles vacancies and candidates before they join',
+        'HRIS, human resource information system: the employee database, with records and documents',
+        'HRMS, human resource management system: the database plus daily processes such as leave, attendance, payroll inputs and reviews',
+        'HCM, human capital management: a wider suite for large companies, often with learning, pay planning and succession',
+        'ATS, applicant tracking system: handles vacancies and candidates before they join',
       ]),
       s('Two goals, two kinds of training', 'Decide this first. It saves the most money.', [
         'HR user: you work in an HR team and need to keep records, run leave and attendance, prepare payroll inputs and pull reports. General HR training with HRMS practice is enough.',
