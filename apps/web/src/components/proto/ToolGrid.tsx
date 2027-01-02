@@ -27,7 +27,7 @@ export function ToolGrid({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
           <li key={slug}>
             <Link href={`/free-student-tools/${slug}`} className="tool-card">
               <I size={22} aria-hidden />
-              <H data-no-reveal>{title}</H>
+              <H data-no-reveal={headingLevel === 2 || undefined}>{title}</H>
               <span className="small muted">{text}</span>
               <span className="tc-go" aria-hidden>
                 Open <ArrowRight size={14} />
