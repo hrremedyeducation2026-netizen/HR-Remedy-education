@@ -60,7 +60,7 @@ describe('support text', () => {
   it('belongs to pages that exist, and links only to pages that exist', () => {
     for (const [page, x] of Object.entries(SUPPORT_CONTENT)) {
       expect(getLandingPage(page)?.status === 'published' || !!cataloguePath(page) || PROGRAMMES.some((p) => p.status === 'published' && page === `/training/${p.categorySlug}/${p.slug}`), page).toBe(true);
-      for (const r of x.related ?? []) expect(getLandingPage(r)?.status, `${page} > ${r}`).toBe('published');
+      for (const r of x.related ?? []) expect((getLandingPage(r) ?? ARTICLES.find((a) => r === `/blog/${a.slug}`))?.status, `${page} > ${r}`).toBe('published');
     }
   });
 

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CATEGORIES, COURSE_GUIDE_PAGES, LANDING_PAGES, PROGRAMMES, SUPPORT_CONTENT, TOPIC_GUIDE_PAGES, cataloguePath, getLandingPage, withSupport } from '@hrri/content';
+import { ARTICLES, CATEGORIES, COURSE_GUIDE_PAGES, LANDING_PAGES, PROGRAMMES, SUPPORT_CONTENT, TOPIC_GUIDE_PAGES, cataloguePath, getLandingPage, withSupport } from '@hrri/content';
 
 const cms = vi.hoisted(() => ({ rows: [] as unknown[], faqs: [] as unknown[] }));
 vi.mock('server-only', () => ({}));
@@ -11,7 +11,7 @@ vi.mock('@/lib/cms/read', async () => {
     sameDocument: (a: object, b: object) => sameValue({ ...a, sortOrder: 0 }, { ...b, sortOrder: 0 }),
     cmsLandingPages: async () => cms.rows,
     cmsCatalogue: async () => ({ categories: CATEGORIES, programmes: PROGRAMMES }),
-    cmsArticles: async () => [],
+    cmsArticles: async () => ARTICLES.filter((a) => a.status === 'published'),
     cmsDocs: async (kind: string) => (kind === 'faq' ? cms.faqs : []),
     cmsPage: async () => null,
     cmsSetting: async () => null,

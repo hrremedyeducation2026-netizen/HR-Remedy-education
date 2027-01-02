@@ -121,9 +121,12 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
     ],
   },
   '/digital-hr-training': { related: ['/hrms-training-guide'] },
-  '/payroll-training-pune': { related: ['/global-payroll-certification'] },
+  '/payroll-training-pune': { related: ['/global-payroll-certification', '/blog/payroll-career-path'] },
+  '/payroll-course': { related: ['/blog/payroll-career-path'] },
+  '/hr-courses-for-freshers': { related: ['/blog/hr-interview-questions-for-freshers', '/blog/what-does-an-hr-generalist-do', '/blog/practical-training-vs-theory'] },
   '/hr-generalist-training-pune': {
     updated: later,
+    related: ['/blog/what-does-an-hr-generalist-do'],
     sections: [
       s('HR generalist or PG Diploma in HRM: how they differ', [
         'Both begin with the same everyday work: recruitment, HR operations, payroll with statutory compliance, labour laws and POSH. The generalist programme stops there. The PG Diploma in Human Resource Management continues with HR analytics, performance management, HR business partnering and AI in HR.',
@@ -252,7 +255,7 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
   },
   '/pharmacovigilance-courses': {
     updated: later,
-    related: ['/pharmacovigilance-course-pune', '/clinical-research-vs-pharmacovigilance'],
+    related: ['/pharmacovigilance-course-pune', '/clinical-research-vs-pharmacovigilance', '/blog/pharmacovigilance-career-guide'],
     faqs: [
       q('Do you teach Argus Safety or another safety database?', 'No. You practise with sample safety case forms and get an overview of the medical dictionaries. Safety databases are licensed to companies, and new staff are usually trained on their employer’s system. Learn the case process first: it is the same in every database.'),
       q('Do you offer a PG diploma in pharmacovigilance?', 'No. There are two ways to study it with us: the practical programme in pharmacovigilance, or the PG Diploma in Clinical Research, where it is one of seven modules. If an advert asks for a PG diploma in this exact subject, ask the employer whether other training is accepted.'),
@@ -486,7 +489,7 @@ export const TOPIC_SUPPORT: Record<string, SupportContent> = {
   },
   '/seo-course': {
     updated,
-    related: ['/content-writing-course', '/digital-marketing-certification'],
+    related: ['/content-writing-course', '/digital-marketing-certification', '/blog/seo-interview-questions'],
     sections: [
       s('GEO and AEO: optimising for AI answers', [
         'GEO means generative engine optimisation and AEO means answer engine optimisation. Both describe the wish to appear in AI answers. We teach the topic within SEO and not as a separate course, for a simple reason: Google says that optimising for its AI features is still SEO.',
